@@ -1199,6 +1199,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   first statement of the do-while body, puts `addiu s1,s1,1` in the `beqz` slot (`u32 i`
   gives `sltu`) (field func_800B0618). Wrapping only one store in a do-while pins its
   `lui/ori` after the next store.
+- A pointer returned after two stores while it lives in a stack slot: `arg0->cnt = idx;
+  arg0->prim = p; return e;` gives `sw; sw; lw v0` where the game has `lw v0; sw; sw`. The
+  .sched2 dump shows the load marked true-dependent on both stores because after reload
+  `sp` is not treated as a fixed base, so the game's RTL had the move into v0 before the
+  stores; a plain `r = e;` is removed by cse and combine, and `gte_use` or a do-while(0)
+  around it does not help. An empty volatile asm that copies the value (`gte_copy(r, e)`:
+  `=r`(r) : `0`(e)) keeps the copy where it is (magic_satan func_801B11F8); a tied
+  `=r`/`0` pair in a volatile asm reloads its input before every other operand whatever
+  the operand order, and the volatile asm blocks any other load from moving above it,
+  where a non-volatile one lets sched2 sink `lw v0` below the stores. cse does not reuse
+  an HImode load across a conditional branch: a second `arg0->vB8.vz` after an `if` is
+  re-read from memory; held in a local it is not.
 
 ### Registers
 
@@ -1899,6 +1911,23 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   is a block-local pseudo for local-alloc and takes the lowest free registers. Two copies
   of `&sc->w1C` give `addiu a2,a0,28` plus a `move` in the preheader, one variable gives
   one register (magic_hades func_801B3354).
+- Reload picks its spill registers by `hard_reg_n_uses`, and registers named in asm
+  clobbers count as heavily used: when a pseudo sits in t0, clobbering v1, a0 to a3, t1 to
+  t3, t8, t9 and t7 (gte_clob_va, gte_clob_t123_89, gte_clob_t7) keeps t0 the first reload
+  register for the rest of the function, and a volatile `gte_copy(k, idx)` pair then gives
+  `lw t0; lw v0; sw t0; sw s2` (magic_satan func_801B1790). local-alloc sorts the
+  quantities of a block with an exchange sort that compares quantity numbers (birth order)
+  instead of the sorted order: with exactly three local quantities only the orders
+  [2,1,0], [0,1,2] and [0,2,1] come out, so some register orders cannot be reached by
+  priority tweaks (priority = floor_log2(refs) * refs / (death - birth), birth 2n for a
+  set, death 2n for the last use, a label counts as an insn); wraps and `gte_use` could
+  not give the game's order in magic_lasboss3 func_801B0C18, an empty clobber asm
+  (`gte_clob_v1()` after the colour word, before the store) did. More of them in
+  include/gte.h: gte_clob_s012() (a scratchpad base set before a loop takes s3 and the
+  loop pointers s0 to s2), gte_clob_a0() (a model pointer live across it keeps out of a0:
+  magic_odin2 func_801B1C40 from 133 to 25 differing words). Declaration order sets pseudo
+  numbers and spill slots: `i` before `idx` gives `i` s7 and `idx` fp, `n`, `sh`, `e`
+  gives slots 0x20, 0x28, 0x30.
 
 ### Control flow
 
@@ -2736,6 +2765,24 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   hoisted after the guard with `arg0 + k` staying in the loop; as one expression the whole
   sum is hoisted into an extra saved register; `t = (s16)arg2 * 4; t += 0x98; l[2] = arg0
   + t;` stops combine from turning `arg0 + (x + 0x98)` into `(arg0 + 0x98) + x`.
+- A stack parameter indexed as `arg5[i]` in a loop whose other pointers are stepped keeps
+  the parameter pseudo in memory and loads the giv's initial value in the preheader (`lw
+  a3,172(sp)` after the guard); with `arg5++` the load goes to the function head; in
+  sched2 an incoming-stack-arg load sits at the very top only if the parameter pseudo is
+  the biv itself. A `do { } while (0);` around the last statement of a body (`pk +=
+  0x20;`) adds a weighted reference to the giv `pk+4` without moving the stores before it;
+  a constant placed after an if/else, as the first insn of the join, is moved by reorg
+  into the `beqz` slot, before the `if` it is not. loop.c's hoist threshold (`-dL`: `Loop
+  from 42 to 798: 258 real insns`): a 0xFFFFFF mask was hoisted at life 13 where the game
+  keeps it in the loop; at 261 insns it stays, and three dead sets (`r = (T *)0; r = (T
+  *)1; r = (T *)2;`) before the first use add 3 insns at loop time and are deleted by flow
+  afterwards (magic_queir func_801B104C). The `14 - arg2` constant is hoisted when
+  `threshold * savings * life >= insn_count`; a dead pre-loop `sh = 0;` makes `sh`
+  multi-set so that the subtract is no longer a movable (magic_knights func_801B15E8).
+  `&D[row][idx]` gives `(sym+noff)+rowoff` with separate givs, `(T *)((u8 *)D + (idx *
+  0x18 + row * 0x600))` gives `addu a3,s1,sym` from the combined giv shared with the field
+  accesses (magic_debaria func_801B036C: 378 differing lines down to 58); `for (i = 0;
+  ...)` in place of a separate `i = 0;` gives `beqz` where the other form gives `blez`.
 
 ### Stack frame
 
@@ -3254,6 +3301,15 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   w = v[1]; D_a = w >> 16; D_b = w;` gives `lw; srl` where `v[1] >> 16` becomes an `lh`. A
   packet as a u32 array whose OT link is `((*ot << 8) >> 8) | 0x06000000` gives the game's
   `sll/srl`; `pp = &D_x;` read through `*pp` gives `lui s1; addiu s1` and `lw x,0(s1)`.
+- In the spell overlays a `Handwritten` header on a GTE function is often wrong: of the 8
+  shatter-family and model-draw functions read in the last batches 7 were plain compiler
+  output and matched (magic_satan, magic_debaria, magic_queig, magic_queir,
+  magic_lasboss3, magic_sting), so read the asm. A small one can be a part of a big
+  matched function (magic_phoenix func_801B122C was the first two loops of magic_alex
+  func_801B1124, 688 insns; magic_sting func_801B165C a prep loop plus the G3 and G4 loops
+  of func_801B0080) and tools/twins.py misses those because the sizes differ: grep the
+  matched C of other overlays for the same macro sequence. Overlay pairs with the same
+  code (magic_gesui and magic_otsunami) take the same C with the symbols renamed.
 
 ## Hand-written assembly
 
