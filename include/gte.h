@@ -528,4 +528,15 @@
     asm volatile("lhu $13,4(%0)\n\tlhu $12,0(%0)\n\tsll $13,$13,16\n\tor $12,$12,$13\n\tmtc2 $12,$0\n\tlwc2 $1,8(%0)" \
                  : : "r"(p) : "$12", "$13", "memory")
 
+/* an empty volatile asm that lists v1 ($3) as clobbered: a value that lives across it takes another register (steers
+ * which of v0, v1 and a0 a block-local value gets: the quantity that dies before it can still take v1) */
+#define gte_clob_v1() asm volatile("" : : : "$3")
+
+/* an empty volatile asm that lists s0 to s2 ($16 to $18) as clobbered: a value that lives across it (a scratchpad base set
+ * before a loop) takes s3 or a later saved register, the values born after it take s0 to s2 */
+#define gte_clob_s012() asm volatile("" : : : "$16", "$17", "$18")
+
+/* an empty volatile asm that lists a0 ($4) as clobbered: a value (a model pointer) that is live across it keeps out of a0 */
+#define gte_clob_a0() asm volatile("" : : : "$4")
+
 #endif /* GTE_H */

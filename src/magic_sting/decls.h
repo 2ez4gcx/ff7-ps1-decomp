@@ -98,7 +98,7 @@ s32 func_801B3BEC(u16 *arg0, s32 arg1);
 s32 func_80039B40(s32);
 s32 func_801B3AB0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3);
 M2C_UNK func_800D41FC(s32 *, void *, MgMat *);
-s32 func_801B165C(M2C_UNK *, M2C_UNK, M2C_UNK, s32, MgMat *, s32 *);
+s32 func_801B165C(M2C_UNK *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, MgMat *arg4, s32 *arg5);
 extern u8 D_801518E4[][0xB9C];
 typedef struct { s32 unk0; s32 unk4; s16 unk8; s16 unkA; s16 unkC; u16 unkE; } StDesc;
 extern u8 D_80151909[][0xB9C];

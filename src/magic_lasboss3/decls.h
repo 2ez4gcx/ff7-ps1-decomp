@@ -112,7 +112,6 @@ extern Lb3Tmpl D_801BBB08;
 extern struct { s32 v; s16 p4; s16 p6; s16 p8; s16 f; } D_801BBAF8;
 extern s32 D_801BBE34;
 void func_801B4804(void);
-s32 func_801B0C18(void *, s32, s32, s32, void *, void *, MgMat *);
 void func_801B2E4C(u8 *arg0, s16 arg1);
 void func_801B2F80(void);
 extern MgSVec D_801BB950;
@@ -341,5 +340,9 @@ extern u8 D_801BBC90[];
 extern u8 D_801BBC94[];
 extern MgSVec D_801BBC88;
 void func_801B7798(void);
+typedef struct { s16 vi[3]; s16 col; u32 uv0; u16 uv1; u16 uv2; } LbFt3;
+typedef struct { MgSVec v[3]; MgSVec pad; MgSVec c; } LbSc;
+typedef struct { s32 *model; u32 flags; s16 pad8; s16 col; u16 tpage; } LbObj;
+s32 func_801B0C18(LbObj *arg0, s32 arg1, s32 arg2, s32 arg3, MgSVec *arg4, s16 *arg5, MgMat *arg6);
 
 #endif /* MAGIC_LASBOSS3_DECLS_H */

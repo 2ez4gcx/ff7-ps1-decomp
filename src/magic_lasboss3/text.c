@@ -88,7 +88,116 @@ void func_801B0464(MgSVec *pos, MgSVec *rot, MgVec *scale, s32 dist) {
 
 INCLUDE_ASM("../asm/us/magic_lasboss3/nonmatchings/text", func_801B057C);
 
-INCLUDE_ASM("../asm/us/magic_lasboss3/nonmatchings/text", func_801B0C18);
+s32 func_801B0C18(LbObj *arg0, s32 arg1, s32 arg2, s32 arg3, MgSVec *arg4, s16 *arg5, MgMat *arg6) {
+    u8 *base;
+    s16 *list;
+    LbFt3 *r;
+    LbSc *sc;
+    MgMat *sm;
+    MgMat *sm2;
+    s16 *p0;
+    s16 *p1;
+    s16 *p2;
+    u8 *pk;
+    u32 *ot;
+    u32 w;
+    u32 c;
+    u32 k;
+    s32 flag;
+    s32 otz;
+    s32 mac;
+    s32 i;
+    s32 n;
+    u16 tpage;
+
+    sc = (LbSc *)0x1F800000;
+    sm = (MgMat *)0x1F800028;
+    sm2 = (MgMat *)0x1F800048;
+    base = (u8 *)arg0->model + 4;
+    list = (s16 *)(base + *arg0->model);
+    n = *list;
+    list++;
+    tpage = arg0->tpage | (*(u16 *)list & 0x19F);
+    list++;
+    pk = (u8 *)arg3;
+    for (i = 0; i < n; arg4++, list += 8, i++) {
+        r = (LbFt3 *)list;
+        p0 = (s16 *)(base + r->vi[0]);
+        p1 = (s16 *)(base + r->vi[1]);
+        p2 = (s16 *)(base + r->vi[2]);
+        sc->v[0].vx = arg5[i] * 0x100;
+        sc->v[0].vy = arg5[i] * 0x80;
+        sc->v[0].vz = 0;
+        func_8003BF8C(&sc->v[0], sm);
+        sc->c.vx = (p0[0] + p1[0] + p2[0]) / 3;
+        sc->c.vy = (p0[1] + p1[1] + p2[1]) / 3;
+        sc->c.vz = (p0[2] + p1[2] + p2[2]) / 3;
+        sc->v[0].vx = p0[0] - sc->c.vx;
+        sc->v[0].vy = p0[1] - sc->c.vy;
+        sc->v[0].vz = p0[2] - sc->c.vz;
+        sc->v[1].vx = p1[0] - sc->c.vx;
+        sc->v[1].vy = p1[1] - sc->c.vy;
+        sc->v[1].vz = p1[2] - sc->c.vz;
+        sc->v[2].vx = p2[0] - sc->c.vx;
+        sc->v[2].vy = p2[1] - sc->c.vy;
+        sc->v[2].vz = p2[2] - sc->c.vz;
+        sm->t[0] = sc->c.vx + arg4->vx;
+        sm->t[1] = sc->c.vy + arg4->vy;
+        sm->t[2] = sc->c.vz + arg4->vz;
+        gte_SetRotMatrix(arg6);
+        gte_ldmcol_m(sm);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m(sm2);
+        gte_ldmcol_m((u8 *)sm + 2);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm2 + 2);
+        gte_ldmcol_m((u8 *)sm + 4);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm2 + 4);
+        gte_SetTransMatrix_m(arg6);
+        gte_ldv0w_m(&sm->t[0]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stir3_m(&sm2->t[0]);
+        gte_SetRotMatrix(sm2);
+        gte_SetTransMatrix_m(sm2);
+        gte_ldv3_m(sc, &sc->v[1], &sc->v[2]);
+        gte_rtpt();
+        gte_stflg_m(&flag);
+        gte_nclip();
+        if ((flag & 0x60000) == 0) {
+            gte_stopz_m(&mac);
+            if (mac > 0 || arg5[i] > 0) {
+                gte_avsz3();
+                *(u32 *)pk = 0x07000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((LbTag *)pk)->addr = ((LbTag *)ot)->addr;
+                ((LbTag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                *(u32 *)(pk + 0xC) = r->uv0;
+                *(u16 *)(pk + 0x14) = r->uv1;
+                *(u16 *)(pk + 0x1C) = r->uv2;
+                *(u16 *)(pk + 0x16) = tpage;
+                if (arg0->flags & 0x80) {
+                    c = *(u8 *)&r->col;
+                } else {
+                    c = arg0->col;
+                }
+                k = 0x24000000;
+                w = (c << 16) | ((c << 8) | k) | c;
+                gte_clob_v1();
+                *(u32 *)(pk + 4) = w;
+                do {
+                    pk += 0x20;
+                } while (0);
+            }
+        }
+    }
+    return (s32)pk;
+}
 
 s32 func_801B1254(s16 **pp) {
     s32 v;
