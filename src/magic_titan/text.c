@@ -6,7 +6,208 @@ M2C_UNK *func_801B0040(void) {
     return &D_801C0EC8;
 }
 
-INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B0068);
+s32 func_801B0068(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u8 *pk;
+    s32 flag;
+    s32 opz;
+    s32 otz;
+    u32 w;
+    u8 *base;
+    s16 *list;
+    u8 *va;
+    u8 *vb;
+    u8 *vc;
+    u32 *ot;
+    u16 tpage;
+    s32 n;
+    s32 i;
+
+    base = ((TiModel *)arg0)->data + 4;
+    list = (s16 *)(base + *(u32 *)((TiModel *)arg0)->data);
+    n = *list;
+    list++;
+    tpage = ((TiModel *)arg0)->fC | (*(u16 *)list & 0x19F);
+    list++;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    pk = (u8 *)arg3;
+    for (i = 0; i < n; list += 8, i++) {
+        TiFt3 *r;
+
+        r = (TiFt3 *)list;
+        gte_ldv3_mk(va, vb, vc);
+        gte_rtpt();
+        va = base + list[8];
+        vb = base + list[9];
+        vc = base + list[10];
+        gte_stflg_mk(&flag);
+        gte_nclip();
+        if ((flag & 0x60000) == 0) {
+            gte_stopz_m(&opz);
+            if (opz > 0) {
+                gte_avsz3();
+                *(u32 *)pk = 0x07000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((TiTag *)pk)->addr = ((TiTag *)ot)->addr;
+                ((TiTag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                *(u32 *)(pk + 0xC) = r->uv0;
+                *(u16 *)(pk + 0x14) = r->uv1;
+                *(u16 *)(pk + 0x1C) = r->uv2;
+                *(u16 *)(pk + 0x16) = tpage;
+                if (((TiModel *)arg0)->f4 & 0x80) {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = r->col;
+                    a = c << 16;
+                    x = (c << 8) | 0x24000000;
+                    w = a | x | c;
+                    *(u32 *)(pk + 4) = w;
+                } else {
+                    *(u32 *)(pk + 4) = 0x24808080;
+                }
+                pk += 0x20;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; list += 10, i++) {
+        TiFt4 *r;
+        u32 tg;
+
+        r = (TiFt4 *)list;
+        gte_ldv3_mk(va, vb, vc);
+        gte_rtpt();
+        va = base + list[10];
+        vb = base + list[11];
+        vc = base + list[12];
+        gte_stflg_mk(&flag);
+        gte_nclip();
+        if ((flag & 0x60000) == 0) {
+            gte_stopz_m(&opz);
+            if (opz >= 0) {
+                tg = 0x09000000;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                gte_ldv0(base + r->vi[3]);
+                gte_rtps();
+                gte_stsxy_m(pk + 0x20);
+                gte_avsz4();
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                *(u32 *)pk = tg;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((TiTag *)pk)->addr = ((TiTag *)ot)->addr;
+                ((TiTag *)ot)->addr = (u32)pk;
+                *(u32 *)(pk + 0xC) = r->uv0;
+                *(u16 *)(pk + 0x14) = r->uv1;
+                *(u16 *)(pk + 0x1C) = r->uv2;
+                *(u16 *)(pk + 0x24) = r->uv3;
+                *(u16 *)(pk + 0x16) = tpage;
+                if (((TiModel *)arg0)->f4 & 0x80) {
+                    u32 c;
+                    u32 a;
+                    u32 x;
+
+                    c = r->col;
+                    a = c << 16;
+                    x = (c << 8) | 0x2C000000;
+                    w = a | x | c;
+                    *(u32 *)(pk + 4) = w;
+                } else {
+                    *(u32 *)(pk + 4) = 0x2C808080;
+                }
+                pk += 0x28;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; list += 10, i++) {
+        gte_ldv3_mk(va, vb, vc);
+        gte_rtpt();
+        va = base + list[10];
+        vb = base + list[11];
+        vc = base + list[12];
+        gte_stflg_mk(&flag);
+        gte_nclip();
+        if ((flag & 0x60000) == 0) {
+            gte_stopz_m(&opz);
+            if (opz >= 0) {
+                gte_avsz3();
+                *(u32 *)pk = 0x06000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((TiTag *)pk)->addr = ((TiTag *)ot)->addr;
+                ((TiTag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                *(u32 *)(pk + 4) = ((TiG3 *)list)->c0;
+                *(u32 *)(pk + 0xC) = ((TiG3 *)list)->c1;
+                *(u32 *)(pk + 0x14) = ((TiG3 *)list)->c2;
+                pk += 0x1C;
+            }
+        }
+    }
+    n = *list;
+    list += 2;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; list += 12, i++) {
+        u32 tg;
+
+        gte_ldv3_mk(va, vb, vc);
+        gte_rtpt();
+        va = base + list[12];
+        vb = base + list[13];
+        vc = base + list[14];
+        gte_stflg_mk(&flag);
+        gte_nclip();
+        if ((flag & 0x60000) == 0) {
+            gte_stopz_m(&opz);
+            if (opz >= 0) {
+                tg = 0x08000000;
+                gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                gte_ldv0(base + ((TiG4 *)list)->vi[3]);
+                gte_rtps();
+                gte_stsxy_m(pk + 0x20);
+                gte_avsz4();
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                *(u32 *)pk = tg;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((TiTag *)pk)->addr = ((TiTag *)ot)->addr;
+                ((TiTag *)ot)->addr = (u32)pk;
+                *(u32 *)(pk + 4) = ((TiG4 *)list)->c0;
+                *(u32 *)(pk + 0xC) = ((TiG4 *)list)->c1;
+                *(u32 *)(pk + 0x14) = ((TiG4 *)list)->c2;
+                *(u32 *)(pk + 0x1C) = ((TiG4 *)list)->c3;
+                pk += 0x24;
+            }
+        }
+    }
+    return (s32)pk;
+}
 
 INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B0830);
 
