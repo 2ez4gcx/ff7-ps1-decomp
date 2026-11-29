@@ -1180,6 +1180,15 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   battle func_800DDCE8 (wrapping the final return changes sched2) and `do { off += 0x34;
   if (++i < n) goto loop; } while (0);` for the loop registers of battle func_800B5AAC
   (i=a0, off=a1): run it on a plain draft before hand-placing wraps.
+- A volatile STORE between a candidate insn and a branch does not stop reorg from filling
+  the delay slot with the candidate, a volatile LOAD does: with the struct non-volatile,
+  the stores written as `*(volatile s32 *)&r->b = -1` and a plain `k = r->a`, `li t0,3`
+  went into the `beq` slot (battle func_800A5AC8). A store through a struct pointer
+  (`typedef struct { s32 *p; } MdPtr; q->p = ...`) does not conflict in sched1 with a
+  later load of a plain scalar global, so the load rises above it; the same store through
+  `s32 **q` kept the load below (magic_mod func_801B0994). In sched2, insns of equal
+  priority are taken in insn order even when the other has the higher `ref_count` (snobo
+  func_800AAB88: `move a1,s2` with count 1 before `andi` with 2).
 
 ### Registers
 
@@ -1847,6 +1856,19 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   gets in the loop, where four temps are live and first-fit lands on a2 (magic_tifa
   func_801B2F08); a table base in a user variable set before the tag puts its `la` ahead
   of the tag `lui` (magic_garyu func_801B02B0).
+- The operand order of an add: a base register that cse knows to be constant (a symbol
+  address) always goes second in `base + n * k`, and base-first needs a base that is not
+  known constant at that point. `do { b = D_x; rec = b + ...; } while (0)` gives
+  base-first in cse1 (it stops at NOTE_INSN_LOOP_END) but cse2 ignores the note, replaces
+  `b` by the constant register loop.c hoisted and flips the operands back: only a real
+  CODE_LABEL between the two uses would keep it, which the game's asm does not have (snobo
+  func_800A0F1C, one word left). A user variable that holds a product (`ib = id * 0xB9C;`
+  declared after `off`) fixed such an order in battle func_800B5AAC, and `k = 0xF;` kept
+  in a variable stops fold turning `(m + 15) - cur` into `m - (cur - 15)` (magic_hades
+  func_801B8404). When every hand-made variant fixes one difference and breaks another,
+  run wrapall on the nearest draft (631 wraps found the hades match); for a function over
+  250 insns wrap a chosen window of lines and log each score, since a whole-function run
+  can time out before it prints anything.
 
 ### Control flow
 
@@ -2658,6 +2680,17 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   (magic_nanntoka func_801B1D48). `s32 p` with a `slt` against `arg0 + 0x2850`, void *
   parameters and three `p += 8;` that raise p's priority above s gave magic_hades
   func_801B8404 the game's s0/s1.
+- main func_800140F4 matched with: `rect.y = 0xF0 + i * 0x4A` in place of a manual running
+  `y` (a giv of `i`: the preheader order then follows the game); the first loop's `i` and
+  inner `k` reused as the counters of the two later loops (that fixed every saved and
+  temporary register); `off = k * 8 + i * 0x40;` computed in the inner loop instead of
+  stepping `off += 0x40`, which stops loop.c making a `tbl + off` pointer giv; the table
+  base held in a variable (`tbl = (u8 *)0x8019D5EC;`, `off + (s32)tbl`) for `addu
+  v0,v1,a3` and the hoisted a3; a constant cast (`(u8 *)0x8019D5EE + off`) for `lui at;
+  addu at,idx,at`; and `i = 0;` only after the `if`, with no pre-set, so reorg copies the
+  join's first insn into the branch slot. In magic_odin1 func_801B2BE0 the kill block
+  written inline as `p->unk0 = -1; return;` with `s = 0xF00;` after the `if (t >= 0x78)`
+  test gave the game's arm order (the /15 arm first, ending in `j`).
 
 ### Stack frame
 
