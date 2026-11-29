@@ -1741,5 +1741,7 @@ extern const u8 D_800A028C[];
 extern u8 D_800707C5[][8];
 extern s32 (*D_8009FE8C[])(s32);
 u8 func_800A5AC8(s32 arg0, s32 arg1, s32 arg2, BtlRes *r);
+void func_800BACEC(s32 arg0);
+typedef struct { BtlMatrix *p; BtlMatrix m; } BtlSpMat;
 
 #endif /* BATTLE_DECLS_H */

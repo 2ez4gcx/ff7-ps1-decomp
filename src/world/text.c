@@ -2208,7 +2208,52 @@ void func_800A6C00(s32 arg0) {
 
 INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800A6C3C);
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800A6FC0);
+void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3) {
+    W4Mat m;
+    W4Vec v;
+    s32 one;
+
+    func_8003BF8C(arg2, &m);
+    func_8003B48C((M2C_UNK *)&m);
+    gte_ldv0(arg1);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stlvnl(&v);
+    arg0[0].pos = *(W4Pos *)&v;
+    func_800A6884(&arg0[0].pos, &arg0[0].f10, &arg0[0].f20, &arg0[0].f22);
+    one = 1;
+    arg0[0].f24 = one;
+    arg0[0].f28 = 0;
+    arg0[0].f1C = 0;
+    arg0[0].f26 = arg2->vy;
+    arg0[1].pos = *(W4Pos *)&v;
+    arg0[1].pos.x = arg0[1].pos.x - arg3;
+    func_800A6884(&arg0[1].pos, &arg0[1].f10, &arg0[1].f20, &arg0[1].f22);
+    arg0[1].f24 = one;
+    arg0[1].f28 = 0;
+    arg0[1].f1C = 0;
+    arg0[1].f26 = arg2->vy;
+    arg0[2].pos = *(W4Pos *)&v;
+    arg0[2].pos.x = arg3 + arg0[2].pos.x;
+    func_800A6884(&arg0[2].pos, &arg0[2].f10, &arg0[2].f20, &arg0[2].f22);
+    arg0[2].f24 = one;
+    arg0[2].f28 = 0;
+    arg0[2].f1C = 0;
+    arg0[2].f26 = arg2->vy;
+    arg0[3].pos = *(W4Pos *)&v;
+    arg0[3].pos.z = arg0[3].pos.z - arg3;
+    func_800A6884(&arg0[3].pos, &arg0[3].f10, &arg0[3].f20, &arg0[3].f22);
+    arg0[3].f24 = one;
+    arg0[3].f28 = 0;
+    arg0[3].f1C = 0;
+    arg0[3].f26 = arg2->vy;
+    arg0[4].pos = *(W4Pos *)&v;
+    arg0[4].pos.z = arg3 + arg0[4].pos.z;
+    func_800A6884(&arg0[4].pos, &arg0[4].f10, &arg0[4].f20, &arg0[4].f22);
+    arg0[4].f24 = one;
+    arg0[4].f28 = 0;
+    arg0[4].f1C = 0;
+    arg0[4].f26 = arg2->vy;
+}
 
 INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800A71E8);
 

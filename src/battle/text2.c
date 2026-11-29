@@ -1772,7 +1772,36 @@ void func_800BA4C8(void) {
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800BA598);
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800BACEC);
+void func_800BACEC(s32 arg0) {
+    s32 i;
+    u8 *e;
+    u8 *row;
+    BtlMatrix *m;
+    BtlSpMat *sp;
+
+    sp = (BtlSpMat *)0x1F800020;
+    for (i = 0; i < D_801518F4[arg0].n; i++) {
+        row = D_80151A58[arg0];
+        e = row + i * 0x34;
+        m = *(BtlMatrix **)(e + 0x30);
+        sp->p = m;
+        sp->m = *m;
+        gte_SetRotMatrix_d(&sp->m);
+        gte_ldmcol4(e, 0);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h(e);
+        gte_ldmcol4(e + 2, 0);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h(e + 2);
+        gte_ldmcol4(e + 4, 0);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h(e + 4);
+        gte_SetRotTrans_d4(&sp->m);
+        gte_ldv0c(e + 0x28);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stlvnl_c(e + 0x14);
+    }
+}
 
 void func_800BAF34(BtlCoord34 *arg0) {
     s32 flag;

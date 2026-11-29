@@ -466,4 +466,16 @@
  * across it out of a2 (steers a pointer into a3 where an address induction variable of a loop takes a2) */
 #define gte_clob_a2() asm volatile("" : : : "$6")
 
+/* the same for the temporaries t0 to t3, t8 and t9 ($8 to $11, $24, $25): a value live across it takes a saved register */
+#define gte_clob_t0123_89() asm volatile("" : : : "$8", "$9", "$10", "$11", "$24", "$25")
+
+/* the same without t0 ($8): a value live across it that has no other choice takes t0; and an empty asm that only reads
+ * a value (one more register reference for the allocator's priorities, no code) */
+#define gte_clob_t123_89() asm volatile("" : : : "$9", "$10", "$11", "$24", "$25")
+#define gte_use(x) asm volatile("" : : "r"(x))
+
+/* an empty asm that lists v1, a0, a2, a3, t0 to t3, t8 and t9 as clobbered: the values live across it (the pointer, the
+ * three results of a transform) take v0, a1, t4 and then saved registers, as in code that uses only those */
+#define gte_clob_tmp() asm volatile("" : : : "$3", "$4", "$6", "$7", "$8", "$9", "$10", "$11", "$24", "$25")
+
 #endif /* GTE_H */

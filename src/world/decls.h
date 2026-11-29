@@ -1026,5 +1026,7 @@ typedef struct { u16 x; u16 y; u16 z; u16 pad; } WmScr8;
 typedef struct { s16 x; s16 z; u16 ang; s16 rad; u8 list[12]; } WmCtr;
 extern W4SVec D_800A0768;
 typedef struct { u8 flag; u8 idx; u8 pad2[0x1E]; } FdLitEnt;
+typedef struct { W4Pos pos; s16 f10; u8 pad12[0xA]; s32 f1C; s16 f20; s16 f22; s16 f24; s16 f26; s16 f28; u8 pad2A[6]; } WmQuad30;
+void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3);
 
 #endif /* WORLD_DECLS_H */
