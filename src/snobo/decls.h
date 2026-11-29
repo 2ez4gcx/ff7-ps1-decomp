@@ -1360,5 +1360,12 @@ extern SbVec3 D_80102808;
 void func_800A4D38(SbCamV *arg0);
 typedef struct { s16 sx; s16 sy; u8 pad4[0xC]; s16 v[3]; u8 pad16[0x2A]; SbBlock32 m; } SbCamW;
 void func_800A50B4(SbCamW *arg0, s32 arg1);
+void func_800A5964(void *arg0);
+typedef struct { u8 pad0[3]; u8 len; u8 r; u8 g; u8 b; u8 code; s32 xy0; s32 xy1; } SbLineF2;
+typedef struct { s16 x; s16 y; s16 z; s16 pad; } SbSVec;
+extern SbSVec D_800BFFB8[];
+extern u8 D_800BFFE8[];
+extern u8 D_800BFFE9[];
+extern u8 D_800BFFEA[];
 
 #endif /* SNOBO_DECLS_H */

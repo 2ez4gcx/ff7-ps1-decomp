@@ -456,4 +456,14 @@
     asm volatile("lwc2 $0,0($12)\n\tlwc2 $1,4($12)\n\tlwc2 $2,0($13)\n\tlwc2 $3,4($13)\n\tlwc2 $4,0($14)\n\t" \
                  "lwc2 $5,4($14)")
 
+/* the far colour (control registers 21 to 23) from three registers, each times 16 (PSY-Q's SetFarColor: three
+ * constants stay in three registers where gte_SetFarColorN shares one) */
+#define gte_SetFarColor(r, g, b) \
+    asm volatile("sll $12,%0,4\n\tsll $13,%1,4\n\tsll $14,%2,4\n\tctc2 $12,$21\n\tctc2 $13,$22\n\tctc2 $14,$23" \
+                 : : "r"(r), "r"(g), "r"(b) : "$12", "$13", "$14")
+
+/* an empty volatile asm that lists a2 ($6) as clobbered: the register allocator then keeps every value that is live
+ * across it out of a2 (steers a pointer into a3 where an address induction variable of a loop takes a2) */
+#define gte_clob_a2() asm volatile("" : : : "$6")
+
 #endif /* GTE_H */

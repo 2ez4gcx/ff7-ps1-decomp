@@ -48,7 +48,6 @@ extern MgMat D_800FA63C;
 void func_8003B48C(MgMat *);
 void func_8003B51C(MgMat *);
 void func_801B35F0(HdBlk *h, MgSVec *p);
-void func_801B3354(void *, s32);
 void func_801B45B4(void);
 extern s16 D_800D3544;
 void func_801B9820(void);
@@ -244,5 +243,6 @@ HdPolyEnt *func_801B0C24(HdTriCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3);
 typedef struct { s16 x; s16 y; s16 z; s16 pad; s16 vx; s16 vy; s16 vz; s16 pad2; } HdPt;
 typedef struct { s32 near; s32 far; u8 pad8[8]; s32 j1; s32 j2; u8 pad18[8]; MgMat m20; MgMat m40; MgMat m60; s32 pad80; s32 w84; s16 w88; s16 pad8A; HdPt tbl[20]; } HdScr;
 void func_8003AB84(MgMat *, s32 *, s32 *, s32);
+void func_801B3354(HdObj *arg0, s32 arg1);
 
 #endif /* MAGIC_HADES_DECLS_H */

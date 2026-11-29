@@ -550,7 +550,22 @@ void func_801B32FC(s32 *arg0, s32 *arg1, s32 *arg2, s32 *arg3) {
     gte_stszotz(&arg0[7]);
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text2", func_801B3354);
+void func_801B3354(HdObj *arg0, s32 arg1) {
+    s32 i;
+
+    gte_ldv0c(D_801F74D0);
+    gte_rtps();
+    gte_stsxy(D_801F76D0);
+    gte_stszotz(&arg0->w1C);
+    for (i = 1; i < arg1; i++) {
+        gte_ldv0c(&D_801F74D0[i]);
+        gte_rtps();
+        D_801F74D0[i - 1].pad = *(u16 *)&arg0->w1C;
+        gte_stsxy(&D_801F76D0[i]);
+        gte_stszotz(&arg0->w1C);
+    }
+    D_801F74D0[i - 1].pad = *(u16 *)&arg0->w1C;
+}
 
 void func_801B3434(HdRot *s, MgSVec *p, s32 n, s32 a3) {
     s32 i;

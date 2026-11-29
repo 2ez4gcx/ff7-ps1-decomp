@@ -1262,7 +1262,57 @@ void func_800A5848(SbObjB *p) {
     D_801027F4 = p->unk40;
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A5964);
+void func_800A5964(void *arg0) {
+    SbSVec v;
+    s32 z;
+    s16 *q;
+    SbLineF2 *p;
+    u8 *ot;
+    s32 i;
+    s32 k;
+
+    gte_SetRotMatrix(arg0);
+    do {
+        gte_SetTransMatrix_m(arg0);
+        p = (SbLineF2 *)D_80102798;
+        q = (s16 *)D_800BFFB8;
+        gte_clob_a2();
+    } while (0);
+    for (i = 0; i < 3;) {
+        p++;
+        p--;
+        k = i * 4;
+        do {
+            p->len = 3;
+            p->code = 0x40;
+        } while (0);
+        p->r = D_800BFFE8[k];
+        p->g = D_800BFFE9[k];
+        p->b = D_800BFFEA[k];
+        v.x = q[0];
+        v.y = q[1];
+        v.z = q[2];
+        q += 4;
+        gte_ldv0_k(&v);
+        gte_rtps();
+        gte_stsxy_m(&p->xy0);
+        gte_stszotz_m(&z);
+        v.x = q[0];
+        v.y = q[1];
+        v.z = q[2];
+        q += 4;
+        gte_ldv0_k(&v);
+        gte_rtps();
+        gte_stsxy_m(&p->xy1);
+        gte_stszotz_m(&z);
+        ot = D_80102794;
+        ((SbTag *)p)->addr = ((SbTag *)ot)->addr;
+        ((SbTag *)ot)->addr = (u32)p;
+        i++;
+        p++;
+    }
+    D_80102798 = (u8 *)p;
+}
 
 void func_800A5B3C(SbObjQ *arg0, s32 *arg1) {
     SbQ *q;

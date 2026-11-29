@@ -95,7 +95,49 @@ void func_801B04A8(void) {
 
 INCLUDE_ASM("../asm/us/magic_matra/nonmatchings/text", func_801B0574);
 
-INCLUDE_ASM("../asm/us/magic_matra/nonmatchings/text", func_801B0EE0);
+void func_801B0EE0(MtRing *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    MtPolyG4 *p;
+    s32 c0;
+    s32 c1;
+    s32 k;
+    s32 i;
+    s32 q;
+    s32 m;
+
+    if (arg3 != 0) {
+        c0 = arg0->c1;
+        c1 = arg0->c0;
+    } else {
+        gte_SetFarColor(0x60, 0x60, 0x60);
+        m = arg1;
+        q = 0x1000 / arg2;
+        arg1 = q * m;
+        gte_ldrgb(&arg0->rgb);
+        gte_mtc2(8, arg1);
+        gte_dpcs();
+        gte_strgb(&arg0->c0);
+        c0 = arg0->c0;
+        c1 = arg0->c1;
+    }
+    p = (MtPolyG4 *)D_801DC890;
+    k = (arg0->otz2 + arg0->otz) >> 3;
+    for (i = 0; i < 4; i++) {
+        *(s32 *)((u8 *)p + 8) = arg0->sxy[0][i];
+        *(s32 *)((u8 *)p + 0x10) = arg0->sxy[0][(i + 1) & 3];
+        *(s32 *)((u8 *)p + 0x18) = arg0->sxy[1][i];
+        *(s32 *)((u8 *)p + 0x20) = arg0->sxy[1][(i + 1) & 3];
+        *(s32 *)((u8 *)p + 4) = c0;
+        *(s32 *)((u8 *)p + 0xC) = c0;
+        *(s32 *)((u8 *)p + 0x14) = c1;
+        *(s32 *)((u8 *)p + 0x1C) = c1;
+        p->tag.len = 8;
+        ((u8 *)p)[7] = 0x3A;
+        p->tag.addr = ((MgTag *)D_801517C0 + k + 0x1C)->addr;
+        ((MgTag *)D_801517C0 + k + 0x1C)->addr = (u32)p;
+        p++;
+    }
+    D_801DC890 = (MgLineG2 *)p;
+}
 
 void func_801B107C(MtBeam *arg0, s32 arg1, s32 arg2) {
     s32 k;
