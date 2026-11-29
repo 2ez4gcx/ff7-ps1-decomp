@@ -1329,7 +1329,117 @@ void func_800A4A78(SbObjA *p, s16 i) {
     func_8003B2CC(&p->unk14, &p->unk34, &p->unk34, b);
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A4B78);
+s32 func_800A4B78(void *arg0, s32 arg1, void *arg2) {
+    SbSV8 *a0 = arg0;
+    SbWorld *a1 = (SbWorld *)arg1;
+    SbHit *a2 = arg2;
+    s32 i;
+    s32 lim;
+    s32 p;
+    s32 p0;
+    s32 p1;
+    s32 p2;
+    s32 d;
+    SbSV8 *v;
+
+    gte_clob_t0123_89();
+    gte_clob_t123_89();
+    lim = ((SbWorldL *)a1)->lim;
+    p = ((u16)a0->vx << 16) | (u16)a0->vz;
+    for (i = 0x47; i != -1; i--) {
+        do {
+            gte_use(lim);
+            gte_use(lim);
+            gte_use(lim);
+            gte_use(lim);
+            gte_use(i);
+            gte_use(p);
+        } while (0);
+        gte_use(i);
+        d = a1->v[a1->tri[i].b[0]].vx - a0->vx;
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        do {
+            do {
+                d = a1->v[a1->tri[i].b[0]].vz - a0->vz;
+            } while (0);
+        } while (0);
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        do {
+            do {
+                d = a1->v[a1->tri[i].b[1]].vx - a0->vx;
+            } while (0);
+        } while (0);
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        d = a1->v[a1->tri[i].b[1]].vz - a0->vz;
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        do {
+            do {
+                d = a1->v[a1->tri[i].b[2]].vx - a0->vx;
+            } while (0);
+        } while (0);
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        d = a1->v[a1->tri[i].b[2]].vz - a0->vz;
+        if (d < 0) {
+            d = -d;
+        }
+        if (lim < d) {
+            continue;
+        }
+        a2->idx = a1->tri[i];
+        v = &a1->v[a2->idx.b[0]];
+        p0 = (v->vx << 16) | (u16)v->vz;
+        v = &a1->v[a2->idx.b[2]];
+        p2 = (v->vx << 16) | (u16)v->vz;
+        gte_ldsxy3_rk(p, p2, p0);
+        gte_nclip();
+        do {
+            gte_stopz_m(&a2->cross);
+        } while (0);
+        if (a2->cross < 0) {
+            continue;
+        }
+        v = &a1->v[a2->idx.b[1]];
+        p1 = (v->vx << 16) | (u16)v->vz;
+        gte_ldsxy3_rk(p, p0, p1);
+        gte_nclip();
+        gte_stopz_m(&a2->cross);
+        if (a2->cross < 0) {
+            continue;
+        }
+        gte_ldsxy3_rk(p, p1, p2);
+        gte_nclip();
+        gte_stopz_m(&a2->cross);
+        if (a2->cross >= 0) {
+            break;
+        }
+    }
+    return i;
+}
 
 s32 func_800A4DF8(u8 *arg0) {
     s32 r;

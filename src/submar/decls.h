@@ -200,5 +200,8 @@ void func_80043F6C(Rect16 *, s32, s32, s32);
 void func_800438D4(DispEnv *, s32, s32, s32, s32);
 s32 func_80042DA8(void);
 void func_80042DB8(s32);
+typedef struct { s16 x; s16 y; s16 z; s16 pad; u32 c; } SubClipV;
+typedef struct { u32 tag; u32 f4; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; } SubClipPrim;
+void func_800ACCA8(SubClipV *arg0, SubClipV *arg1, SubClipV *arg2);
 
 #endif /* SUBMAR_DECLS_H */

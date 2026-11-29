@@ -478,4 +478,13 @@
  * three results of a transform) take v0, a1, t4 and then saved registers, as in code that uses only those */
 #define gte_clob_tmp() asm volatile("" : : : "$3", "$4", "$6", "$7", "$8", "$9", "$10", "$11", "$24", "$25")
 
+/* an empty asm that lists t0 and t1 ($8, $9) as clobbered, at the top of a function: the parameters that live through
+ * the whole function take t2 and t3, and the values born later (a transform's results, a scratchpad base) take t0 and t1 */
+#define gte_clob_t01() asm volatile("" : : : "$8", "$9")
+
+/* the first screen XY result (data register 12) to a word at offset 8 of a pointer register; the first two screen XY
+ * results to offsets 8 and 12 (line packets) */
+#define gte_stsxy0_8(p) asm volatile("swc2 $12,8(%0)" : : "r"(p) : "memory")
+#define gte_stsxy01_8(p) asm volatile("swc2 $12,8(%0)\n\tswc2 $13,12(%0)" : : "r"(p) : "memory")
+
 #endif /* GTE_H */
