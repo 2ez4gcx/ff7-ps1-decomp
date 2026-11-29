@@ -371,7 +371,7 @@ typedef struct { u8 pad0[4]; s32 flags; u16 unk8; } KnSt;
 s32 func_8003B66C();
 M2C_UNK func_8003B6DC(s32);
 u8 *func_800D7D3C(void *, s32, M2C_UNK, u8 *);
-u8 *func_801B15E8(void *, s32, M2C_UNK, u8 *);
+u8 *func_801B15E8(void *arg0, s32 arg1, M2C_UNK arg2, u8 *arg3);
 extern s32 D_801ECE30;
 extern s32 D_801ECE34;
 extern s32 D_801ECE38;
@@ -431,5 +431,8 @@ typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B02E8(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
 extern MgSVec *D_801EC494;
+typedef struct { MgSVec v[4]; s16 s[8]; } KnQuad;
+typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; u16 padE; u16 *f10; } KnMdl;
+extern KnQuad *D_801EC49C;
 
 #endif /* MAGIC_KNIGHTS_DECLS_H */

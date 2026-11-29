@@ -305,7 +305,7 @@ extern s32 *D_801BBB64[];
 void func_801B7610(void);
 extern MgSVec D_801BBEE8[];
 extern s16 D_801BC528[];
-s32 func_801B057C(void *, s32, s32, s32, void *, void *, Lb3Coord *);
+s32 func_801B057C(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgSVec *arg4, s16 *arg5, Lb3Coord *arg6);
 extern u16 D_800F5B74;
 extern s32 D_801590E8[];
 extern u8 D_801590E4[];

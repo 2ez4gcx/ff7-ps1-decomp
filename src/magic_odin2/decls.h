@@ -162,7 +162,7 @@ typedef struct { u8 za[6]; s16 s06; u8 zb[8]; s16 s10; u8 zc[2]; s16 s14; u8 zd[
 typedef struct { u16 vv[3]; u8 zg[0x12]; MgMat mm; } OdObj;
 void func_8003B2CC(MgMat *, s16 *, OdObj *);
 s16 *func_800D4FA8(s32);
-s32 func_801B1C40(s16 *, s32, s32, s32);
+s32 func_801B1C40(s16 *arg0, s32 arg1, s32 arg2, s32 arg3);
 void func_801B3F54(void);
 extern u16 D_801DCCBC;
 extern u16 D_801DCCC0;
@@ -183,5 +183,9 @@ typedef struct { MgSVec a; MgSVec b; } ClTrail;
 extern ClScratch2 *D_801F1D48;
 extern MgSVec D_801F1D38[];
 extern ClTrail D_801F5FC4[];
+typedef struct { s16 vi[3]; s16 pad6; u32 c0; u32 c1; u32 c2; } VhG3;
+typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
+typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
+typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 
 #endif /* MAGIC_ODIN2_DECLS_H */
