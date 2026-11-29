@@ -1211,6 +1211,14 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   where a non-volatile one lets sched2 sink `lw v0` below the stores. cse does not reuse
   an HImode load across a conditional branch: a second `arg0->vB8.vz` after an `if` is
   re-read from memory; held in a local it is not.
+- Writing the tag store of a packet through a struct member (`((MgPolyT *)pk)->tag = ...`)
+  lets sched1 hoist a global load above it. A scratchpad store like `lui at; sw
+  v0,0x1F800088` is not a plain constant store: explow.c forces constant addresses into
+  pseudos, so cse shares them with later call-argument constants; the game's separate `lui
+  t0` / `lui a0` per argument means those pseudos got no hard register and reload
+  rematerialized the constant, which is why such a function head only matches once the
+  loop pseudos take the s registers first. Tail-duplicated call blocks in both arms of an
+  `if` are merged by the late jump pass (magic_brizag2 func_801B498C is written that way).
 
 ### Registers
 
@@ -1928,6 +1936,27 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   magic_odin2 func_801B1C40 from 133 to 25 differing words). Declaration order sets pseudo
   numbers and spill slots: `i` before `idx` gives `i` s7 and `idx` fp, `n`, `sh`, `e`
   gives slots 0x20, 0x28, 0x30.
+- A clobber of a register placed in the HOLE of a loop-carried pointer's live range
+  (between its last use and its re-set after `rtpt`) steers a giv away from that register:
+  gte_clob_t2() swapped `vc` and the pk+0x1C giv between t2 and t3 and took magic_vahamut2
+  func_801B0E54 from 38 lines to 0. A colour word `a = c | (c << 8); w = a | (c << 16);
+  gte_use(a); *(u32 *)(pk + 4) = w | K; gte_use(w);` keeps `a` alive past the first `or`
+  and `w` past the second, which makes local-alloc tie each result to the second operand
+  (eight other forms of the same expression gave the same wrong registers). local-alloc
+  gives s0 to a block-local arg0 that is live across the first call, so arg3 lands in s1;
+  making arg0 global (`if (n > 0) { gte_use(arg0); do { ... } while (i < n); }`) gave arg3
+  in s0 and arg0 in s1 (the `if` plus `for` form adds a duplicate guard). `gte_use(arg9)`
+  in the loop lifts a stack parameter's priority above arg4 and arg5. reload spills the
+  hard register that holds the cheapest pseudos, so which parameter ends up spilled
+  follows the allocation order of the pseudos in the last saved registers (`.greg` shows
+  `Spilling reg N`). A pure rotation of the reload registers (t0/t1/a3) is
+  `last_spill_reg` carried over from the previous function in the file: `tools/work.py put
+  --in-file` (magic_brizag2 func_801B29DC). `gte_clob_s012()` at the top of the loop body
+  steers loop-carried pseudos away from s0 to s2 and lets `i = 0;` be the first statement,
+  where a volatile asm in the function head blocks combine from folding `i = 0` into the
+  guard, splits the sched regions and changes the frame (magic_lasboss3 func_801B057C).
+  `arg0` itself as the model pointer with `gte_clob_a0()` first gives a single `move
+  t8,a0` prologue (magic_odin2 func_801B1C40).
 
 ### Control flow
 
@@ -2783,6 +2812,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   0x18 + row * 0x600))` gives `addu a3,s1,sym` from the combined giv shared with the field
   accesses (magic_debaria func_801B036C: 378 differing lines down to 58); `for (i = 0;
   ...)` in place of a separate `i = 0;` gives `beqz` where the other form gives `blez`.
+- To swap the preheader inits of two givs make the OTHER biv's first increment come first
+  in insn order: a dead pair `list += 10; list -= 10;` right before `pk += 0x28` makes
+  loop.c discover the list biv before the pk biv (in `-dL` the possible-biv list `iv_list`
+  is the reverse of discovery) and the inits come out in the game's order (magic_knights
+  func_801B15E8, 2 words to 0); increments written in the cull paths instead break the `r`
+  giv. When the loop pointer is the list biv itself (`list += 8` with `list[8..10]`,
+  `*(u32 *)(list + 4)`), loop.c makes one giv whose init lands after the guard, a separate
+  `r` pointer gives an extra giv with its init before the guard. `gte_use(va);
+  gte_use(vb); gte_use(vc);` at the top of a loop lifts va above a mask constant in
+  priority keeping the order vc, vb, va; a literal `0x08000000` in the store instead of a
+  `u32 tg` variable lets the compiler temp be hoisted (a user variable set once is a
+  possible biv with life 1 and is not hoisted).
 
 ### Stack frame
 
@@ -3310,6 +3351,14 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   of func_801B0080) and tools/twins.py misses those because the sizes differ: grep the
   matched C of other overlays for the same macro sequence. Overlay pairs with the same
   code (magic_gesui and magic_otsunami) take the same C with the symbols renamed.
+- Model-draw GTE functions of the spell overlays (FT3, FT4, G3, G4 loops over a model:
+  knights, lasboss3, sting, titan, odin2, brizag2, vahamut2) are one family: start from
+  the nearest matched one, with its loop structure and allocation tricks (magic_titan
+  func_801B0068 matched with the t7-clobber macro variants gte_ldv3_mk / gte_stflg_mk and
+  the colour word written as `w = a | x | c`; brizag2 func_801B29DC was the G4 variant of
+  func_801B2548 and func_801B200C). The clobber macros of include/gte.h (gte_clob_a2, t01,
+  t2, t3, v0, v1, a0, t7, s012, va, tmp, t123_89, t0123_89; gte_use, gte_copy) are the
+  levers for register order once the structure matches.
 
 ## Hand-written assembly
 
