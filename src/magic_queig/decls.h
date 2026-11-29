@@ -83,5 +83,14 @@ s32 func_80042DA8(void);
 void func_8003A28C(MgSVec *, MgSVec *, s32, s32);
 void func_800D5774(s32);
 s32 func_801B1898(void *, s32);
+typedef struct { u32 addr : 24; u32 len : 8; } QgTag;
+typedef struct { QgTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 uvclut0; s32 xy1; s32 uvtp1; s32 xy2; u16 uv2; u16 pad; } QgPolyFT3;
+typedef struct { u16 idx[3]; u16 pad6; u32 w8; u16 uv1; u16 uv2; } QgShEnt;
+typedef struct { u8 pad0[4]; QgTag *ot; s32 shift; QgPolyFT3 *prim; s32 w10; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 cnt; s32 thr; MgMat m2C; MgMat m4C; u8 pad6C[0x20]; s32 scale; u8 pad90[0x1C]; MgSVec vAC; MgSVec vB4; MgSVec vBC; MgSVec vC4; u8 padCC[8]; MgSVec vD4; } QgShCtx;
+QgShEnt *func_801B06B8(QgShCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3);
+typedef struct { QgTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 uvclut0; s32 xy1; s32 uvtp1; s32 xy2; u16 uv2; u16 pad; s32 xy3; u16 uv3; u16 pad2; } QgPolyFT4;
+typedef struct { u16 idx[4]; u32 w8; u16 uv1; u16 uv2; u16 uv3; u16 pad; } QgShEnt4;
+typedef struct { u8 pad0[4]; QgTag *ot; s32 shift; QgPolyFT4 *prim; s32 w10; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 cnt; s32 thr; MgMat m2C; MgMat m4C; u8 pad6C[0x20]; s32 scale; u8 pad90[0x1C]; MgSVec vAC; MgSVec vB4; MgSVec vBC; MgSVec vC4; MgSVec vCC; MgSVec vD4; } QgShCtx4;
+QgShEnt4 *func_801B1100(QgShCtx4 *arg0, u8 *arg1, u16 *arg2, s32 arg3);
 
 #endif /* MAGIC_QUEIG_DECLS_H */

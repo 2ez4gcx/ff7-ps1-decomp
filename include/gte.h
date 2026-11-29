@@ -511,4 +511,21 @@
 #define gte_swcopy(p, off, v, r, x) \
     asm volatile("sw %1,%3(%2)" : "=r"(r) : "r"(v), "r"(p), "i"(off), "0"(x) : "memory")
 
+/* an empty volatile asm that lists t7 ($15) as clobbered: with gte_clob_va() and gte_clob_t123_89() every temporary but
+ * t0 counts as used explicitly, so reload keeps t0 as its first spill register even when a value lives in t0 */
+#define gte_clob_t7() asm volatile("" : : : "$15")
+
+/* the matrix helpers of the debaria / queig / queir shatter code, the pointer register used directly: a column
+ * (halfwords at 0, 6 and 12) into IR1 to IR3 through t4 to t6 ($12 to $14); IR1 to IR3 back to a column; vector 0 from
+ * halfwords at 0 and 4 (xy) and the word at 8 through t4 and t5 */
+#define gte_ldmcol_d(p) \
+    asm volatile("lhu $12,0(%0)\n\tlhu $13,6(%0)\n\tlhu $14,12(%0)\n\tmtc2 $12,$9\n\tmtc2 $13,$10\n\tmtc2 $14,$11" \
+                 : : "r"(p) : "$12", "$13", "$14", "memory")
+#define gte_stir3h_d(p) \
+    asm volatile("mfc2 $12,$9\n\tmfc2 $13,$10\n\tmfc2 $14,$11\n\tsh $12,0(%0)\n\tsh $13,6(%0)\n\tsh $14,12(%0)" \
+                 : : "r"(p) : "$12", "$13", "$14", "memory")
+#define gte_ldv0w_d(p) \
+    asm volatile("lhu $13,4(%0)\n\tlhu $12,0(%0)\n\tsll $13,$13,16\n\tor $12,$12,$13\n\tmtc2 $12,$0\n\tlwc2 $1,8(%0)" \
+                 : : "r"(p) : "$12", "$13", "memory")
+
 #endif /* GTE_H */
