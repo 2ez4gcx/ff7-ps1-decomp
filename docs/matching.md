@@ -1189,6 +1189,16 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   `s32 **q` kept the load below (magic_mod func_801B0994). In sched2, insns of equal
   priority are taken in insn order even when the other has the higher `ref_count` (snobo
   func_800AAB88: `move a1,s2` with count 1 before `andi` with 2).
+- cse1 folds every `q + const` load whose result goes straight into a register store into
+  an absolute `lui; lhu %lo(sym)` access, even after a volatile asm, so the game's `lhu
+  -48(a3)` / `lw 4(a3)` through a base register is not reachable that way; a load that is
+  itself an asm operand (`q[-4]`) is not folded (submar func_800A7FC4, 2 insns left).
+  Reorg fills a `beqz` slot with an `andi` only if the shifted value is in a different
+  register from the compare result: `x = z & 0xFFFF;` as the first statement inside `if
+  (lim < y)` does it (submar func_800A9130); `i = 0;` before the `if`, with `i++` as the
+  first statement of the do-while body, puts `addiu s1,s1,1` in the `beqz` slot (`u32 i`
+  gives `sltu`) (field func_800B0618). Wrapping only one store in a do-while pins its
+  `lui/ori` after the next store.
 
 ### Registers
 
@@ -1869,6 +1879,26 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   run wrapall on the nearest draft (631 wraps found the hades match); for a function over
   250 insns wrap a chosen window of lines and log each score, since a whole-function run
   can time out before it prints anything.
+- A variable with two sets and two deaths is allocated by global alloc, after all
+  single-death temps: reusing one temp for two different values (the OR result and the
+  mfc2 result) put the OR result in the game's register and left v0/v1 to the other temps
+  (submar func_800ACCA8); a quantity merged with an `or` result carries both quantities'
+  references over its whole life (`-dl`). `do { } while (0)` around a SINGLE mention adds
+  one weighted reference, so the global-alloc order of three near-equal pseudos can be
+  chosen: two nested levels plus `gte_use(i)` or `gte_use(p)` gave the exact order tri, i,
+  p, cross (snobo func_800A39CC, whose twin took the same C unchanged). An empty `asm
+  volatile("" : : : "$6")` that clobbers registers steers the allocator without changing
+  the code: a value live across it avoids them (include/gte.h: gte_clob_a2, gte_clob_t01,
+  gte_clob_t123_89, gte_clob_t0123_89, gte_clob_tmp; gte_use(x) is an empty asm that only
+  reads x, one more register reference). cse numbers the registers of an extended block in
+  order of first mention and puts the later one second in a commutative op: `m = arg1; q =
+  0x1000 / arg2; arg1 = q * m;` gave `mult v0,a1` where `arg1 * (0x1000 / arg2)` gave
+  `mult a1,v0` (magic_matra func_801B0EE0). A scratchpad struct pointer `sp = (T
+  *)0x1F800020; sp->p = m; sp->m = *m;` gives a block copy as offsets from one hoisted
+  base register where two separate constants gave two registers; a short variable per copy
+  is a block-local pseudo for local-alloc and takes the lowest free registers. Two copies
+  of `&sc->w1C` give `addiu a2,a0,28` plus a `move` in the preheader, one variable gives
+  one register (magic_hades func_801B3354).
 
 ### Control flow
 
@@ -2691,6 +2721,21 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   join's first insn into the branch slot. In magic_odin1 func_801B2BE0 the kill block
   written inline as `p->unk0 = -1; return;` with `s = 0xF00;` after the `if (t >= 0x78)`
   test gave the game's arm order (the /15 arm first, ending in `j`).
+- loop.c emits the giv inits in reverse order of the first biv increment in the loop
+  (`p++; i++;` against `i++; p++;`); a dummy `p++; p--;` at the top of the body gets an
+  order that the use of `p` after the other biv's increment forbids, but adds about 8
+  weighted references (snobo func_800A5964). `for (i = 0; i < 4; i++)` with `a->sxy[0][i]`
+  and `a->sxy[0][(i + 1) & 3]` (a 2-D array field) instead of a `do`/`while` with a `j =
+  i` copy avoids a pointer giv (magic_matra). Reading `b->f1` through a `volatile` struct
+  cast stops loop.c from making a `b + 1` address giv (field func_800B0618: 52 differing
+  lines down to 9); stores written `*(volatile u32 *)&q[k] = ...` keep the `8(a2)` offsets
+  where loop.c would combine q+8, q+12, q+16 into one pointer. `row = D_80151A58[arg0]; e
+  = row + i * 0x34;` as two statements keeps the symbol and `arg0 * 0xB9C` in the loop
+  body with a separate `i * 0x34` giv, one expression `&D[arg0][i * 0x34]` lets loop.c
+  merge the symbol into the giv. `k = (s16)arg2 * 4 + 0x98;` set in the loop body is
+  hoisted after the guard with `arg0 + k` staying in the loop; as one expression the whole
+  sum is hoisted into an extra saved register; `t = (s16)arg2 * 4; t += 0x98; l[2] = arg0
+  + t;` stops combine from turning `arg0 + (x + 0x98)` into `(arg0 + 0x98) + x`.
 
 ### Stack frame
 
@@ -3193,6 +3238,22 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   reports at 1.00 may still differ in constants and in the base symbol of a table (snobo2
   func_800A5F00 against snobo func_800A4D38: `li a0,0x20` for 0x40 and the array at
   D_800B85CC for D_800C0000).
+- Of the 20 smallest GTE functions that had no earlier attempt, 16 were real hand-written
+  assembly (jet, highway, world, battle: t0 to t9 as ALU scratch, trapping add/addi/sub,
+  rtps right after lwc2 without nops, `sb` followed by `sw` to the same place, OT
+  insertion expanded by hand, a register read that nothing set; in submar the libgte
+  RotMatrix-style routines): they stay asm. But the `Handwritten` flag and a note about t
+  registers can be wrong: battle func_800BACEC was plain compiler output (its t registers
+  are GCC's block-copy temps), so read the asm before giving up. A GTE function with a
+  matched twin or sibling is a port (snobo func_800A50B4 and snobo2 func_800A627C from
+  func_800A4D38, field func_800B0618 and world func_800C5CD4 as one C, highway
+  func_800A2ADC from three siblings). cse keeps a global pointer across a plain
+  gte_SetRotMatrix (an asm with a clobber list but no memory clobber): gte_SetRotMatrix_mm
+  adds the clobber and forces the re-read; a macro operand written as an expression
+  (`gte_ldv0w_m((u8 *)D_x + 0x14)`) avoids a reused local becoming a saved register; `u32
+  w = v[1]; D_a = w >> 16; D_b = w;` gives `lw; srl` where `v[1] >> 16` becomes an `lh`. A
+  packet as a u32 array whose OT link is `((*ot << 8) >> 8) | 0x06000000` gives the game's
+  `sll/srl`; `pp = &D_x;` read through `*pp` gives `lui s1; addiu s1` and `lw x,0(s1)`.
 
 ## Hand-written assembly
 
