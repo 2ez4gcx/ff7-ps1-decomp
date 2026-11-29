@@ -710,7 +710,7 @@ extern u8 D_800DFE36;
 extern u8 D_800DFE37;
 extern u8 D_800DFE38;
 extern u8 D_800DFE39;
-M2C_UNK func_800B0618(void *, void *, void *);
+s32 func_800B0618(void *arg0, void *arg1, void *arg2);
 s32 func_800B4EAC(void *arg0, u8 *arg1);
 typedef struct { s16 p[4]; s16 t[4]; s16 s[4]; u8 b18; u8 b19; u8 pad1A[0x22]; } FdSlotB;
 extern FdSlotB D_800DFE3C[];
@@ -857,5 +857,8 @@ s32 func_800B2F40();
 s32 func_800B2DD4(FdObjQ *p, void *arg1);
 s32 func_800B1E40(WmHdr3 *arg0, u8 *arg1);
 typedef struct { u8 flag; u8 idx; u8 pad2[0x1E]; } FdLitEnt;
+typedef struct { u8 pad0[3]; u8 cnt; u8 pad4[0x14]; u16 f18; s32 f1C; u8 *f20; } FdSkH;
+typedef struct { u8 f0; u8 f1; u8 pad2[0x1E]; } FdSkRec;
+typedef struct { s16 m[9]; s16 pad; s32 t[3]; } FdSkMat;
 
 #endif /* FIELD_DECLS_H */

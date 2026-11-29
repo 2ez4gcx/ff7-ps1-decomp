@@ -905,7 +905,7 @@ typedef struct { u8 pad0[1]; s8 f1; u8 pad2[0x1E]; W4Mat *f20; } WmHdr4;
 typedef struct { u8 pad0[0x10]; s32 f10; u8 pad14[0x2E]; s16 f42; s16 f44; u8 pad46[4]; u16 f4A; u8 pad4C[4]; u8 f50; u8 pad51[0xD]; s8 f5E; } WmObj5;
 void func_800A36AC();
 void func_800C4148();
-void func_800C5CD4();
+s32 func_800C5CD4(void *arg0, void *arg1);
 void func_800C08A8();
 void func_800B5E28(WmHdr4 *arg0, WmObj5 *obj, s16 arg2, s16 arg3, s32 arg4);
 typedef struct W4Fx { struct W4Fx *next; s32 x; s32 y; s32 z; s32 f10; s16 vx; s16 vy; s16 vz; u8 pad1A[2]; u8 f1C; u8 f1D; u8 pad1E; u8 f1F; u16 f20; u8 pad22[2]; u8 prim[2][0x28]; } W4Fx;
@@ -1028,5 +1028,8 @@ extern W4SVec D_800A0768;
 typedef struct { u8 flag; u8 idx; u8 pad2[0x1E]; } FdLitEnt;
 typedef struct { W4Pos pos; s16 f10; u8 pad12[0xA]; s32 f1C; s16 f20; s16 f22; s16 f24; s16 f26; s16 f28; u8 pad2A[6]; } WmQuad30;
 void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3);
+typedef struct { u8 pad0[3]; u8 cnt; u8 pad4[0x14]; u16 f18; s32 f1C; u8 *f20; } WmSkH;
+typedef struct { u8 f0; u8 f1; u8 pad2[0x1E]; } WmSkRec;
+typedef struct { s16 m[9]; s16 pad; s32 t[3]; } WmSkMat;
 
 #endif /* WORLD_DECLS_H */

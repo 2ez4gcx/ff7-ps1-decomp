@@ -96,7 +96,87 @@ void func_800A0554(void) {
 
 INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A057C);
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A2ADC);
+void func_800A2ADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    HwSrc *s;
+    HwEntX *d;
+    HwMdlB *m;
+    u16 *p;
+    u8 *q;
+    s32 l[4];
+    s32 r;
+    s32 c;
+    s32 t;
+    s32 k;
+    s32 i;
+
+    s = (HwSrc *)arg1;
+    d = (HwEntX *)D_8010EA34;
+    ((u16 *)d)[0] = s->m[0];
+    ((u16 *)d)[1] = s->m[1];
+    ((u16 *)d)[2] = s->m[2];
+    ((u16 *)d)[3] = s->m[3];
+    ((u16 *)d)[4] = s->m[4];
+    ((u16 *)d)[5] = s->m[5];
+    ((u16 *)d)[6] = s->m[6];
+    ((u16 *)d)[7] = s->m[7];
+    ((u16 *)d)[8] = s->m[8];
+    d->unk14 = s->t[0];
+    d->unk18 = s->t[1];
+    d->unk1C = s->t[2];
+    if (s->f24 != (u8 *)&D_8010EB90) {
+        func_8003A63C(s->f24 + 4, d, d);
+    }
+    ((HwEntX *)D_8010EA34)->unk14 = ((HwEntX *)D_8010EA34)->unk14 - D_800B41C8.x;
+    ((HwEntX *)D_8010EA34)->unk18 = ((HwEntX *)D_8010EA34)->unk18 - D_800B41C8.y;
+    ((HwEntX *)D_8010EA34)->unk1C = ((HwEntX *)D_8010EA34)->unk1C - D_800B41C8.z;
+    gte_SetRotMatrix(D_801163E8);
+    gte_ldmcol_m((HwEntX *)D_8010EA34);
+    gte_mvmva(1, 0, 3, 3, 0);
+    gte_stir3h_m((HwEntX *)D_8010EA34);
+    p = (u16 *)D_8010EA34 + 1;
+    gte_ldmcol_m(p);
+    gte_mvmva(1, 0, 3, 3, 0);
+    p = (u16 *)D_8010EA34 + 1;
+    gte_stir3h_m(p);
+    p = (u16 *)D_8010EA34 + 2;
+    gte_ldmcol_m(p);
+    gte_mvmva(1, 0, 3, 3, 0);
+    p = (u16 *)D_8010EA34 + 2;
+    gte_stir3h_m(p);
+    gte_SetTransMatrix_m(D_801163E8);
+    gte_ldv0w_m((u8 *)D_8010EA34 + 0x14);
+    gte_mvmva(1, 0, 0, 0, 0);
+    gte_stir3_m((u8 *)D_8010EA34 + 0x14);
+    gte_SetRotMatrix_mm((HwEntX *)D_8010EA34);
+    gte_SetTransMatrix_m((HwEntX *)D_8010EA34);
+    c = func_800ACCDC(&((HwEntX *)D_8010EA34)->unk14, (*(HwMdlB **)arg1)->f1C);
+    if (((HwEntX *)D_8010EA34)->unk1C < D_80116424 + 0x3E8) {
+        c &= 1;
+    } else {
+        c = 0;
+    }
+    if (c != 0) {
+        m = *(HwMdlB **)arg1;
+        if (m->n != 0) {
+            q = m->p10;
+            r = *(s32 *)(arg0 + 0x5098);
+            for (i = 0; i < (*(HwMdlB **)arg1)->n; i++) {
+                k = (s16)arg2 * 4 + 0x98;
+                r = func_800B404C(q, r, arg0 + k);
+                q += 0x28;
+            }
+            *(s32 *)(arg0 + 0x5098) = r;
+        } else {
+            l[0] = m->fC;
+            l[1] = *(s32 *)(arg0 + 0x5090);
+            t = (s16)arg2 * 4;
+            t += 0x98;
+            l[2] = arg0 + t;
+            l[3] = *(s32 *)arg1;
+            *(s32 *)(arg0 + 0x5090) = func_800B3BFC(l);
+        }
+    }
+}
 
 void func_800A2F4C(s32 arg0, s32 arg1, s32 arg2) {
     s32 *t;

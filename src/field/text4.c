@@ -205,7 +205,81 @@ void func_800AFDE4(void) {
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800AFE1C);
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800B0618);
+s32 func_800B0618(void *arg0, void *arg1, void *arg2) {
+    FdSkH *h;
+    u8 *d;
+    FdSkRec *b;
+    FdSkRec *p;
+    u8 *tbl;
+    u8 *row;
+    s16 *sc;
+    FdSkMat sm;
+    FdSkMat *smp;
+    u8 pad[0x40];
+    s16 *sc2;
+    u32 i;
+
+    h = arg0;
+    d = arg1;
+    b = (FdSkRec *)(h->f18 + h->f1C);
+    tbl = h->f20;
+    gte_SetBackColor_k(d[0], d[1], d[2]);
+    sc = (s16 *)0x1F800200;
+    sc[0] = d[3] << 4;
+    *(s16 *)0x1F800206 = d[4] << 4;
+    *(s16 *)0x1F80020C = d[5] << 4;
+    *(s16 *)0x1F800202 = d[6] << 4;
+    *(s16 *)0x1F800208 = d[7] << 4;
+    *(s16 *)0x1F80020E = d[8] << 4;
+    *(s16 *)0x1F800204 = d[9] << 4;
+    *(s16 *)0x1F80020A = d[10] << 4;
+    *(s16 *)0x1F800210 = d[11] << 4;
+    *(s32 *)0x1F800214 = *(s32 *)0x1F800218 = *(s32 *)0x1F80021C = 0;
+    gte_SetColorMatrix_d(sc);
+    sm.m[0] = d[0xC] | (d[0xD] << 8);
+    sm.m[1] = d[0xE] | (d[0xF] << 8);
+    sm.m[2] = d[0x10] | (d[0x11] << 8);
+    sm.m[3] = d[0x12] | (d[0x13] << 8);
+    sm.m[4] = d[0x14] | (d[0x15] << 8);
+    sm.m[5] = d[0x16] | (d[0x17] << 8);
+    sm.m[6] = d[0x18] | (d[0x19] << 8);
+    sm.m[7] = d[0x1A] | (d[0x1B] << 8);
+    sm.m[8] = (d[0x1D] << 8) | d[0x1C];
+    sm.t[0] = sm.t[1] = sm.t[2] = 0;
+    i = 0;
+    if (h->cnt != 0) {
+        sc2 = (s16 *)0x1F800220;
+        smp = &sm;
+        p = b;
+        do {
+            i++;
+            if (p->f0 != 0) {
+                gte_SetRotMatrix_d(smp);
+                row = tbl + ((volatile FdSkRec *)p)->f1 * 0x20;
+                gte_ldmcol4(row, 0);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h(sc2);
+                row = tbl + ((volatile FdSkRec *)p)->f1 * 0x20;
+                gte_ldmcol4(row + 2, 0);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h((void *)0x1F800222);
+                row = tbl + ((volatile FdSkRec *)p)->f1 * 0x20;
+                gte_ldmcol4(row + 4, 0);
+                gte_mvmva(1, 0, 3, 3, 0);
+                gte_stir3h((void *)0x1F800224);
+                gte_SetTransMatrix(smp);
+                row = tbl + ((volatile FdSkRec *)p)->f1 * 0x20;
+                gte_ldv0w(row + 0x14);
+                gte_mvmva(1, 0, 0, 0, 0);
+                gte_stir3((void *)0x1F800234, 0);
+                gte_SetLightMatrix_d(sc2);
+            }
+            func_800B0A48((FdLitHdr *)p);
+            p++;
+        } while (i < h->cnt);
+    }
+    return 1;
+}
 
 void func_800B0A48(FdLitHdr *arg0) {
     u8 *tbl;

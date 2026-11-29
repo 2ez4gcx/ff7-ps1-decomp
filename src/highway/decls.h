@@ -428,7 +428,7 @@ extern HwV4 D_800A0030;
 extern HwV4 D_800A0040;
 M2C_UNK func_8003BA68(HwV4 *, HwV4 *, s32 *);
 extern struct { u8 pad[0x1C]; s16 unk1C; } *D_800BDA20;
-M2C_UNK func_800A2ADC(s32, s32, s32, s32);
+void func_800A2ADC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 s32 func_800A31C8(s32 arg0, s32 arg1, HwEntX *arg2);
 s32 func_800ACCDC(void *, s16);
 void func_800AA438(s16 arg0, s16 arg1, s32 arg2);
@@ -520,5 +520,6 @@ extern s32 D_800BE540;
 extern s32 D_800BE544;
 extern s32 D_800BE548;
 extern M2C_UNK func_8003A08C();
+typedef struct { u8 pad0[6]; s16 n; u8 pad8[4]; s32 fC; u8 *p10; u8 pad14[8]; s16 f1C; } HwMdlB;
 
 #endif /* HIGHWAY_DECLS_H */

@@ -487,4 +487,11 @@
 #define gte_stsxy0_8(p) asm volatile("swc2 $12,8(%0)" : : "r"(p) : "memory")
 #define gte_stsxy01_8(p) asm volatile("swc2 $12,8(%0)\n\tswc2 $13,12(%0)" : : "r"(p) : "memory")
 
+/* gte_SetRotMatrix with a "memory" clobber: a global pointer passed to it is read again by the next macro that takes it
+ * (CSE keeps a value across an asm that has a clobber list but no "memory") */
+#define gte_SetRotMatrix_mm(m) \
+    asm volatile("move $12,%0\n\tlw $13,0($12)\n\tlw $14,4($12)\n\tctc2 $13,$0\n\tctc2 $14,$1\n\t" \
+                 "lw $13,8($12)\n\tlw $14,12($12)\n\tlw $15,16($12)\n\tctc2 $13,$2\n\tctc2 $14,$3\n\tctc2 $15,$4" \
+                 : : "r"(m) : "$12", "$13", "$14", "$15", "memory")
+
 #endif /* GTE_H */
