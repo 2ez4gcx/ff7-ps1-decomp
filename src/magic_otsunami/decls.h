@@ -44,5 +44,14 @@ extern s8 D_800F5B70;
 extern s8 D_800F5B71;
 extern s8 D_800F5B72;
 extern u8 D_8015190F[][0xB9C];
+typedef struct { u32 addr : 24; u32 len : 8; } OtsuTag;
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } OtsuVec;
+typedef struct { OtsuTag tag; u32 rgbc; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; u16 pad2; s16 x3; s16 y3; u8 u3; u8 v3; u16 pad3; } OtsuFT4;
+extern u16 D_801C0F8A;
+extern s16 D_801C0F88;
+extern u8 D_800FA63C[];
+void func_8003B48C(void *);
+void func_8003B51C(void *);
+s32 func_8004656C(s32, s32, s32, s32);
 
 #endif /* MAGIC_OTSUNAMI_DECLS_H */

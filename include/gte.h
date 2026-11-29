@@ -494,4 +494,21 @@
                  "lw $13,8($12)\n\tlw $14,12($12)\n\tlw $15,16($12)\n\tctc2 $13,$2\n\tctc2 $14,$3\n\tctc2 $15,$4" \
                  : : "r"(m) : "$12", "$13", "$14", "$15", "memory")
 
+/* an empty volatile asm that copies a value into a variable (no instruction): the copy is a real set at this point, so a
+ * return value kept in a spilled variable is loaded before the stores that follow it, as the game's code has it */
+#define gte_copy(r, x) asm volatile("" : "=r"(r) : "0"(x))
+
+/* an empty volatile asm that lists v1 and a0 to a3 ($3 to $7) as clobbered: a value live across it that has no other
+ * choice takes t0 (the reload register of a store of a spilled variable) */
+#define gte_clob_va() asm volatile("" : : : "$3", "$4", "$5", "$6", "$7")
+
+/* gte_copy without volatile: the scheduler may move the load of the copied value (a loop-carried pointer kept in the
+ * frame) next to the other loads before the stores */
+#define gte_copyn(r, x) asm("" : "=r"(r) : "0"(x))
+
+/* a word store of v at offset off of a pointer register, with the copy of x into r of gte_copy in the same statement: the
+ * reloads of v and x (both kept in the frame) come before the store, v first, as the game's code has them */
+#define gte_swcopy(p, off, v, r, x) \
+    asm volatile("sw %1,%3(%2)" : "=r"(r) : "r"(v), "r"(p), "i"(off), "0"(x) : "memory")
+
 #endif /* GTE_H */

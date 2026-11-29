@@ -46,5 +46,14 @@ M2C_UNK func_800D54EC(s32, u8 *);
 extern u8 D_80151918[][0xB9C];
 extern u8 D_801B0E9C[];
 extern s16 D_801C10EC;
+typedef struct { u32 addr : 24; u32 len : 8; } GesuTag;
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } GesuVec;
+typedef struct { GesuTag tag; u32 rgbc; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; u16 pad2; s16 x3; s16 y3; u8 u3; u8 v3; u16 pad3; } GesuFT4;
+extern u16 D_801C1106;
+extern s16 D_801C1104;
+extern u8 D_800FA63C[];
+void func_8003B48C(void *);
+void func_8003B51C(void *);
+s32 func_8004656C(s32, s32, s32, s32);
 
 #endif /* MAGIC_GESUI_DECLS_H */

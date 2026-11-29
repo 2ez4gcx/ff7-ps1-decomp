@@ -332,7 +332,96 @@ u16 *func_801B0EA8(SatCtx3 *arg0, u8 *arg1, s32 *arg2) {
 
 INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B1178);
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B11F8);
+SaPolyEnt *func_801B11F8(SaShCtx3 *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
+    s32 i;
+    s32 n;
+    s32 sh;
+    SaPolyEnt *e;
+    SaPolyFT3 *p;
+    SatTri *t;
+    s32 idx;
+    s32 c;
+    s32 ir0;
+    s32 code;
+    SaPolyEnt *r;
+
+    idx = arg0->cnt;
+    p = arg0->prim;
+    sh = 14 - arg0->shift;
+    n = arg2[0];
+    e = (SaPolyEnt *)(arg2 + 2);
+    for (i = 0; i < n; i++, idx++, e++) {
+        if (D_801E1A6C[idx].fE < 0xC) {
+            t = &D_801E1A6C[idx];
+            *(MgB8 *)&arg0->v90 = *(MgB8 *)t;
+            *(MgB8 *)&arg0->v70 = *(MgB8 *)(arg1 + e->idx[0]);
+            arg0->v70.vx -= arg0->v90.vx;
+            arg0->v70.vy -= arg0->v90.vy;
+            arg0->v70.vz -= arg0->v90.vz;
+            *(MgB8 *)&arg0->v78 = *(MgB8 *)(arg1 + e->idx[1]);
+            arg0->v78.vx -= arg0->v90.vx;
+            arg0->v78.vy -= arg0->v90.vy;
+            arg0->v78.vz -= arg0->v90.vz;
+            *(MgB8 *)&arg0->v80 = *(MgB8 *)(arg1 + e->idx[2]);
+            arg0->v80.vx -= arg0->v90.vx;
+            arg0->v80.vy -= arg0->v90.vy;
+            arg0->v80.vz -= arg0->v90.vz;
+            arg0->m50.t[0] = arg0->v90.vx;
+            arg0->m50.t[1] = arg0->v90.vy + D_801E1A6C[idx].f12;
+            arg0->m50.t[2] = arg0->v90.vz;
+            if (D_801E1A6C[idx].f6 < arg3) {
+                if (D_80062D98 == 0) {
+                    D_801E1A6C[idx].f8 += D_801E1A6C[idx].f10;
+                    D_801E1A6C[idx].fC += D_801E1A6C[idx].f14;
+                    D_801E1A6C[idx].f12 += D_801E1A6C[idx].f16;
+                    t->fE = D_801E1A6C[idx].fE + 1;
+                }
+            }
+            func_8003BF8C((MgSVec *)&D_801E1A6C[idx].f8, &arg0->m50);
+            func_8003A63C(&arg0->m30, &arg0->m50, &arg0->m50);
+            gte_SetRotTrans_d4(&arg0->m50);
+            gte_ldv3(&arg0->v70, &arg0->v78, &arg0->v80);
+            gte_rtpt();
+            p->tag.len = 7;
+            p->uvtp1 = e->uv1 | arg0->w14;
+            p->uvclut0 = e->w8;
+            if (D_801E1A6C[idx].fE < 5) {
+                ir0 = 0;
+                code = 0x24;
+            } else {
+                ir0 = (D_801E1A6C[idx].fE - 4) << 9;
+                code = 0x26;
+            }
+            gte_stflg(&arg0->flag);
+            if ((arg0->flag & 0x60000) != 0) {
+                D_801E1A6C[idx].fE = 0xC;
+            } else {
+                gte_nclip();
+                p->uv2 = e->uv2;
+                gte_stopz(&arg0->area);
+                if (arg0->area != 0) {
+                    gte_stsxy3(&p->xy0, &p->xy1, &p->xy2);
+                    gte_avsz3();
+                    gte_stotz(&arg0->otz);
+                    c = e->col;
+                    arg0->w28 = (c << 16) | (c << 8) | c;
+                    gte_ldrgb(&arg0->w28);
+                    gte_mtc2(8, ir0);
+                    gte_dpcs();
+                    gte_strgb(&p->r0);
+                    p->code = code;
+                    p->tag.addr = (arg0->ot + (arg0->otz >> sh))->addr;
+                    (arg0->ot + (arg0->otz >> sh))->addr = (u32)p;
+                    p++;
+                }
+            }
+        }
+    }
+    gte_copy(r, e);
+    arg0->cnt = idx;
+    arg0->prim = p;
+    return r;
+}
 
 INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B1790);
 

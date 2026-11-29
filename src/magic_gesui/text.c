@@ -62,7 +62,104 @@ s32 func_801B01FC(s32 arg0, s16 arg1) {
     return (D_801D930C[arg1][0] * ((t * 64) >> 16) * 0x10) >> 16;
 }
 
-INCLUDE_ASM("../asm/us/magic_gesui/nonmatchings/text", func_801B0290);
+void func_801B0290(void) {
+    MgObj20 *p;
+    GesuVec v[4];
+    GesuFT4 *q;
+    u16 clut;
+    u16 tpage;
+    s32 otz;
+    s16 t;
+    s16 i;
+    s16 j;
+    s16 x;
+    s32 k;
+    s32 c;
+    GesuTag *e;
+
+    p = &D_80162978[D_8015169C];
+    t = (u16)p->unk2 * D_801C1106 - 1000;
+    tpage = func_8004656C(0, 1, 0x300, 0);
+    clut = func_80046634(0x80, 0x1E0);
+    q = (GesuFT4 *)D_801D9108;
+    func_8003B48C(D_800FA63C);
+    func_8003B51C(D_800FA63C);
+    for (i = -4; i < 16; i++) {
+        for (j = 0; j < 16; j++) {
+            x = i - t / 1000;
+            k = t + (x - 8) * 1000;
+            v[0].vx = (j - 8) * 1000;
+            v[1].vx = (j - 8) * 1000 + 1000;
+            v[2].vx = (j - 8) * 1000;
+            v[3].vx = (j - 8) * 1000 + 1000;
+            v[0].vz = k * D_801C10EC;
+            v[1].vz = k * D_801C10EC;
+            v[2].vz = (k + 1000) * D_801C10EC;
+            v[3].vz = (k + 1000) * D_801C10EC;
+            v[0].vy = func_801B01FC((s16)(p->unk2 * 160 - x * 400), j) - 0xC8;
+            v[2].vy = func_801B01FC((s16)(p->unk2 * 160 - (x + 1) * 400), j) - 0xC8;
+            v[1].vy = func_801B01FC((s16)(p->unk2 * 160 - x * 400), (s16)(j + 1)) - 0xC8;
+            v[3].vy = func_801B01FC((s16)(p->unk2 * 160 - (x + 1) * 400), (s16)(j + 1)) - 0xC8;
+            gte_ldv3(&v[0], &v[1], &v[2]);
+            gte_rtpt();
+            gte_stsxy3(&q->x0, &q->x1, &q->x2);
+            gte_ldv0c(&v[3]);
+            gte_rtps();
+            gte_stsxy(&q->x3);
+            gte_avsz4();
+            gte_stotz(&otz);
+            if (otz > 0) {
+                c = D_801C1104;
+                *(u32 *)q = 0x09000000;
+                q->rgbc = c * 0x10101 + (c == 0x80 ? 0x2C000000 : 0x2E000000);
+                q->u0 = j << 6;
+                q->v0 = x << 6;
+                q->u1 = (j + 1) << 6;
+                q->v1 = x << 6;
+                q->u2 = j << 6;
+                q->v2 = (x + 1) << 6;
+                q->u3 = (j + 1) << 6;
+                q->v3 = (x + 1) << 6;
+                if (q->u1 == 0) {
+                    q->u3 = 0xFF;
+                    q->u1 = 0xFF;
+                }
+                if (q->v2 == 0) {
+                    q->v3 = 0xFF;
+                    q->v2 = 0xFF;
+                }
+                if ((j & 7) >= 4) {
+                    func_801B01AC(&q->u0, &q->u1);
+                    func_801B01AC(&q->u2, &q->u3);
+                }
+                if ((x & 7) >= 4) {
+                    func_801B01AC(&q->v0, &q->v2);
+                    func_801B01AC(&q->v1, &q->v3);
+                }
+                q->tpage = tpage;
+                q->clut = clut;
+                e = (GesuTag *)((otz >> 2 << 2) + D_801517C0 + 0x70);
+                q->tag.addr = e->addr;
+                e->addr = (u32)q;
+                q++;
+            }
+        }
+    }
+    D_801D9108 = (u8 *)q;
+    if (D_80062D98 == 0) {
+        D_801C1106 -= 3;
+        if (p->unk2 < 4) {
+            D_801C1104 += 0x20;
+        }
+        if (p->unk2 >= 0x2B) {
+            D_801C1104 -= 0x10;
+        }
+        p->unk2++;
+        if (p->unk2 == 0x32) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B07EC(void) {
     MgTask *p;

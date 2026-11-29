@@ -101,7 +101,7 @@ void func_801B1978(void);
 extern u8 D_801EC6E0[];
 void func_801B3384(MgSVec *arg0, u16 *arg1);
 typedef struct { s32 v; } MgWord;
-s32 func_801B122C(s32 *, s32, M2C_UNK, s32);
+s32 func_801B122C(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern s32 D_800F8368;
 extern u8 D_800FAFF4[][0x40F4];
 extern s32 D_8016209C;
@@ -179,5 +179,9 @@ extern MgSVec D_801EC790;
 s32 func_8003BBDC(void *, void *, s32 *, s32 *);
 void func_8003B64C(s32 *, s32 *);
 s32 func_8003B66C();
+typedef struct { s16 vi[3]; u8 col; u8 pad7; u32 uv0; u16 uv1; u16 uv2; } VhFt3;
+typedef struct { s16 vi[4]; u32 uv0; u16 uv1; u16 uv2; u16 uv3; u8 col; u8 pad13; } VhFt4;
+typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
+typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 
 #endif /* MAGIC_PHOENIX_DECLS_H */
