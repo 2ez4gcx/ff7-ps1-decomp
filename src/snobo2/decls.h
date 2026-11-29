@@ -1113,5 +1113,9 @@ extern u8 D_800B84F0[];
 s32 func_8003BF8C();
 extern SbVec3 D_80106A10;
 void func_800A5F00(SbCamV *arg0);
+typedef struct { s16 v[8]; } SbH8;
+extern u16 D_80103D06;
+typedef struct { s16 sx; s16 sy; u8 pad4[0xC]; s16 v[3]; u8 pad16[0x2A]; SbBlock32 m; } SbCamW;
+void func_800A627C(SbCamW *arg0, s32 arg1);
 
 #endif /* SNOBO2_DECLS_H */

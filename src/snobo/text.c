@@ -1128,7 +1128,103 @@ common:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A50B4);
+void func_800A50B4(SbCamW *arg0, s32 arg1) {
+    s16 *cam;
+    SbH8 *tgt;
+    s32 a;
+    s16 g;
+    s32 b;
+    s32 t;
+    s32 d;
+    s16 h;
+    s16 k;
+    s32 u;
+    s32 x;
+
+    if (D_801027C4 >= 0) {
+        cam = &D_800FFAF4;
+        tgt = &D_800BFE90;
+        if (arg1 == 1) {
+            u = (u16)D_801027BC;
+            D_800FFAF6 = func_800A8B20((D_800BFE92[0] - u) & 0xFFF, (s16)D_800FFAF6, 0x40);
+        } else {
+            switch (D_800BFF8C[(u8)D_800DB1E0]) {
+            case 1:
+                if (D_800DB1E8 > 0x80) {
+                    a = func_8003CC1C(-D_800DB208.v[0], -D_800DB210) & 0xFFF;
+                    goto common;
+                }
+            case 2:
+                a = (u16)D_801027BC;
+common:
+                b = (u16)D_801027BC;
+                if ((u32)(((a - b) & 0xFFF) - 0x401) < 0x7FF) {
+                    a = (a + 0x800) & 0xFFF;
+                }
+                t = (a - b) & 0xFFF;
+                if ((u32)(t - 0x201) < 0x5FF) {
+                    a = b + 0x200;
+                } else if ((u32)(t - 0x801) < 0x5FF) {
+                    a = b - 0x200;
+                }
+                k = ((u16)D_800DB1E8 << 16) >> 20;
+                if (k < 4) {
+                    k = 4;
+                }
+                cam[1] = func_800A8B20((0x800 - a) & 0xFFF, cam[1], k);
+            }
+        }
+        if (((u8 **)D_801028D4)[3][D_801027C4] & 8) {
+            g = 0x40;
+        } else if (D_800DB1E6 > 8) {
+            g = 0x80;
+        } else {
+            g = D_800C0000[((u8 **)D_801028D4)[2][D_801027C4]].f * 3;
+        }
+        g += (u16)tgt->v[0];
+        if (arg1 == 1 && (D_801027AC & 1)) {
+            cam[0] = g;
+        } else {
+            d = (s16)(g - (u16)cam[0]);
+            if (d != 0) {
+                x = (s16)cam[0];
+                if (d > 0) {
+                    x += 4;
+                } else {
+                    x -= 4;
+                }
+                cam[0] = x;
+            }
+        }
+        cam[2] = tgt->v[2];
+        func_8003BF8C(&D_800FFAF4, &arg0->m);
+        func_8003B2CC(&arg0->m, (u8 *)&D_800FFAF4 + 8, &arg0->v);
+        *(s32 *)((u8 *)arg0 + 0x54) = tgt->v[4] - arg0->v[0];
+        *(s32 *)((u8 *)arg0 + 0x58) = tgt->v[5] - arg0->v[1];
+        *(s32 *)((u8 *)arg0 + 0x5C) = tgt->v[6] - arg0->v[2];
+        arg0->v[0] = (D_800DB1F8.v[0] >> 12) - (u16)D_8010284C;
+        arg0->v[1] = (D_800DB1FC >> 12) - (u16)D_80102850;
+        arg0->v[2] = (D_800DB200 >> 12) - (u16)D_80102854;
+        func_8003B6BC(0, 0);
+        func_8003B6DC(0xA0);
+        func_8003B48C(&arg0->m);
+        func_8003B51C(&arg0->m);
+        gte_ldv0(&arg0->v);
+        gte_rtps();
+        gte_stsxy_m(arg0);
+        a = arg0->sy;
+        h = a;
+        if (h < 0) {
+            a = -a;
+        } else if (h > 0x40) {
+            a = (0x40 - a) * 2;
+        } else {
+            a = 0;
+        }
+        arg0->m.v[6] += (s16)a;
+        D_801027F4 = arg0->m;
+    }
+}
 
 INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A5508);
 

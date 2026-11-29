@@ -1737,7 +1737,103 @@ common:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800A627C);
+void func_800A627C(SbCamW *arg0, s32 arg1) {
+    s16 *cam;
+    SbH8 *tgt;
+    s32 a;
+    s16 g;
+    s32 b;
+    s32 t;
+    s32 d;
+    s16 h;
+    s16 k;
+    s32 u;
+    s32 x;
+
+    if (D_801069CC >= 0) {
+        cam = (s16 *)&D_80103D04;
+        tgt = (SbH8 *)&D_800B8384;
+        if (arg1 == 1) {
+            u = (u16)D_801053B4;
+            D_80103D06 = func_800AA140((D_800B8386 - u) & 0xFFF, (s16)D_80103D06, 0x40);
+        } else {
+            switch (D_800B84F0[(u8)D_800DDE70]) {
+            case 1:
+                if ((s16)D_800DDE78 > 0x80) {
+                    a = func_8003CC1C(-((SbBlock16 *)&D_800DDE98)->v[0], -D_800DDEA0) & 0xFFF;
+                    goto common;
+                }
+            case 2:
+                a = (u16)D_801053B4;
+common:
+                b = (u16)D_801053B4;
+                if ((u32)(((a - b) & 0xFFF) - 0x401) < 0x7FF) {
+                    a = (a + 0x800) & 0xFFF;
+                }
+                t = (a - b) & 0xFFF;
+                if ((u32)(t - 0x201) < 0x5FF) {
+                    a = b + 0x200;
+                } else if ((u32)(t - 0x801) < 0x5FF) {
+                    a = b - 0x200;
+                }
+                k = ((u16)D_800DDE78 << 16) >> 20;
+                if (k < 4) {
+                    k = 4;
+                }
+                cam[1] = func_800AA140((0x800 - a) & 0xFFF, cam[1], k);
+            }
+        }
+        if (((u8 **)D_80106AF8)[3][D_801069CC] & 8) {
+            g = 0x20;
+        } else if (D_800DDE76 > 8) {
+            g = 0x80;
+        } else {
+            g = D_800B85CC[((u8 **)D_80106AF8)[2][D_801069CC]].f * 3;
+        }
+        g += (u16)tgt->v[0];
+        if (arg1 == 1 && (D_801053A0 & 1)) {
+            cam[0] = g;
+        } else {
+            d = (s16)(g - (u16)cam[0]);
+            if (d != 0) {
+                x = (s16)cam[0];
+                if (d > 0) {
+                    x += 4;
+                } else {
+                    x -= 4;
+                }
+                cam[0] = x;
+            }
+        }
+        cam[2] = tgt->v[2];
+        func_8003BF8C(&D_80103D04, &arg0->m);
+        func_8003B2CC(&arg0->m, (u8 *)&D_80103D04 + 8, &arg0->v);
+        *(s32 *)((u8 *)arg0 + 0x54) = tgt->v[4] - arg0->v[0];
+        *(s32 *)((u8 *)arg0 + 0x58) = tgt->v[5] - arg0->v[1];
+        *(s32 *)((u8 *)arg0 + 0x5C) = tgt->v[6] - arg0->v[2];
+        arg0->v[0] = (D_800DDE88.v[0] >> 12) - (u16)D_80106A60;
+        arg0->v[1] = (D_800DDE8C >> 12) - (u16)D_80106A64;
+        arg0->v[2] = (D_800DDE90 >> 12) - (u16)D_80106A68;
+        func_8003B6BC(0, 0);
+        func_8003B6DC(0xA0);
+        func_8003B48C(&arg0->m);
+        func_8003B51C(&arg0->m);
+        gte_ldv0(&arg0->v);
+        gte_rtps();
+        gte_stsxy_m(arg0);
+        a = arg0->sy;
+        h = a;
+        if (h < 0) {
+            a = -a;
+        } else if (h > 0x40) {
+            a = (0x40 - a) * 2;
+        } else {
+            a = 0;
+        }
+        arg0->m.v[6] += (s16)a;
+        D_801069FC = arg0->m;
+    }
+}
 
 void func_800A66D0(arg0) {
     s32 k;
