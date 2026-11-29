@@ -539,4 +539,13 @@
 /* an empty volatile asm that lists a0 ($4) as clobbered: a value (a model pointer) that is live across it keeps out of a0 */
 #define gte_clob_a0() asm volatile("" : : : "$4")
 
+/* an empty volatile asm that lists t2 ($10) / t3 ($11) as clobbered: a value that is live across it (a loop's address
+ * induction variable) takes another register, while a pointer that is dead at that point can still take it */
+#define gte_clob_t2() asm volatile("" : : : "$10")
+#define gte_clob_t3() asm volatile("" : : : "$11")
+
+/* an empty volatile asm that lists v0 ($2) as clobbered: a block-local value that is live across it takes another
+ * register (steers the order in which block-local temporaries get v0 and v1) */
+#define gte_clob_v0() asm volatile("" : : : "$2")
+
 #endif /* GTE_H */
