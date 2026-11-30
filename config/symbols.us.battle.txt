@@ -25,3 +25,6 @@ D_8015190F_f = 0x8015190F; // allow_duplicated:True
 D_80151214_a = 0x80151214; // allow_duplicated:True
 D_80151214_b = 0x80151214; // allow_duplicated:True
 D_80151214_c = 0x80151214; // allow_duplicated:True
+D_800F5194_a = 0x800F5194; // allow_duplicated:True
+D_800F5194_b = 0x800F5194; // allow_duplicated:True
+D_800F5194_c = 0x800F5194; // allow_duplicated:True
