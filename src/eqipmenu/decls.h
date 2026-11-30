@@ -208,5 +208,12 @@ extern s32 D_801DF6D8;
 extern s32 D_801DF6DC;
 extern s32 D_801DF6E0;
 extern s32 D_801DF6E4;
+s32 func_801D5BD0(void);
+extern s32 D_801D882C;
+extern u8 D_801DF656[];
+extern s16 D_801DF65E;
+extern u8 D_801DF67A[];
+extern u8 D_8009C778[];
+extern u8 D_8009C798[];
 
 #endif /* EQIPMENU_DECLS_H */
