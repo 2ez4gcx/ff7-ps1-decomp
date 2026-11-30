@@ -2041,7 +2041,7 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   *volatile *)&D)->f` takes `&D` into a shared register, reading through a lower-base
   array (`extern T *volatile D_80062EFC[]; D_80062EFC[10]->f` for `D_80062F24`) gives the
   game's `lui; lw` before every store.
-- `k = (x << 6)`-style address contexts: `*(p + (j + i*4)*6 + 0x4C)` in one expression
+- Address contexts: `*(p + (j + i*4)*6 + 0x4C)` in one expression
   expands with the MULT first (`addu t,j; addu t,p`), separate statements `k = j + i*4; q
   = p + k*6; c = *(q + 0x4C);` give the game's operand order; `i = 0; if ((u32)i <
   (u32)n)` gave 8 extra frame bytes (statmenu func_801D14E0). Weighted references can flip

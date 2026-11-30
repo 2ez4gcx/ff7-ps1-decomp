@@ -1,1 +1,2 @@
 // MENU/EQIPMENU.MNU: name = 0xADDRESS; // type:func
+D_801DF658_s = 0x801DF658; // the same address read as a scalar s16 by func_801D54B0 (decls.h declares D_801DF658 as a struct)
