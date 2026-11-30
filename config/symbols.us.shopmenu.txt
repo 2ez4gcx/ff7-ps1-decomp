@@ -1,1 +1,2 @@
 // MENU/SHOPMENU.MNU: name = 0xADDRESS; // type:func
+D_8009D260_s = 0x8009D260; // the same main-executable word read as a plain scalar by func_801D1CC4 in the draw cases (direct lui/lw) and through a hoisted register in input case 1
