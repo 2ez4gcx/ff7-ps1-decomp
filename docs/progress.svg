@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" aria-label="Decompilation progress: 90.9% of the functions and 74.9% of the code in C">
+<rect x="0.5" y="0.5" width="839" height="533" rx="8" fill="#ffffff" stroke="#d0d7de"/>
+<text x="24" y="34" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#1f2328" text-anchor="start">Final Fantasy VII (PS1): matching decompilation progress</text>
+<text x="24" y="86" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2328" text-anchor="start">Functions in C</text>
+<rect x="214" y="72" width="360" height="20" rx="10" fill="#d8dee4"/>
+<rect x="214" y="72" width="327.3" height="20" rx="10" fill="#2da44e"/>
+<text x="588" y="87" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">90.9%</text>
+<text x="650" y="87" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">7,661 of 8,426</text>
+<text x="24" y="120" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2328" text-anchor="start">Code in C (bytes)</text>
+<rect x="214" y="106" width="360" height="20" rx="10" fill="#d8dee4"/>
+<rect x="214" y="106" width="269.8" height="20" rx="10" fill="#2da44e"/>
+<text x="588" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">74.9%</text>
+<text x="650" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">2,624,884 of 3,502,944</text>
+<line x1="24" y1="144" x2="816" y2="144" stroke="#d8dee4"/>
+<text x="214" y="164" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">functions (upper bar), code bytes (lower bar)</text>
+<text x="24" y="199" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">main executable</text>
+<rect x="214" y="188" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="188" width="288.1" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="202" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="202" width="244.8" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="198" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">80.0%  858 of 1,072</text>
+<text x="588" y="212" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">68.0%  of the code bytes</text>
+<text x="24" y="237" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">field</text>
+<rect x="214" y="226" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="226" width="325.2" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="240" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="240" width="211.8" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="236" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">90.3%  393 of 435</text>
+<text x="588" y="250" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">58.8%  of the code bytes</text>
+<text x="24" y="275" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">world</text>
+<rect x="214" y="264" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="264" width="342.0" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="278" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="278" width="236.3" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="274" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">95.0%  436 of 459</text>
+<text x="588" y="288" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">65.6%  of the code bytes</text>
+<text x="24" y="313" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">battle</text>
+<rect x="214" y="302" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="302" width="319.7" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="316" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="316" width="204.3" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="312" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">88.8%  745 of 839</text>
+<text x="588" y="326" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">56.8%  of the code bytes</text>
+<text x="24" y="351" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">minigames</text>
+<rect x="214" y="340" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="340" width="309.2" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="354" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="354" width="199.2" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="350" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">85.9%  1,131 of 1,317</text>
+<text x="588" y="364" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">55.3%  of the code bytes</text>
+<text x="24" y="389" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">menus</text>
+<rect x="214" y="378" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="378" width="355.6" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="392" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="392" width="305.1" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="388" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">98.8%  240 of 243</text>
+<text x="588" y="402" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">84.8%  of the code bytes</text>
+<text x="24" y="427" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">spell effects (MAGIC)</text>
+<rect x="214" y="416" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="416" width="342.3" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="430" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="430" width="314.6" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="426" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">95.1%  3,800 of 3,997</text>
+<text x="588" y="440" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">87.4%  of the code bytes</text>
+<text x="24" y="465" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">ending</text>
+<rect x="214" y="454" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="454" width="336.8" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="468" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="468" width="299.4" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="464" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">93.5%  58 of 62</text>
+<text x="588" y="478" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">83.2%  of the code bytes</text>
+<text x="24" y="503" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">dschange</text>
+<rect x="214" y="492" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<rect x="214" y="506" width="360" height="9" rx="4.5" fill="#d8dee4"/>
+<text x="588" y="502" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">0.0%  0 of 2</text>
+<text x="588" y="516" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">0.0%  of the code bytes</text>
+</svg>

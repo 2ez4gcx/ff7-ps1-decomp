@@ -23,6 +23,8 @@ PSY-Q used (GCC 2.6.3 and 2.7.2, see [docs/toolchain.md](docs/toolchain.md)), an
 executable is split into source files by how its parts were compiled. Progress, as
 `tools/progress.py` counts it (code: the functions' bytes):
 
+![Decompilation progress: functions and code in C, overall and per group](docs/progress.svg)
+
 | Part | Executables | Functions in C | Code in C |
 |---|---|---|---|
 | Main executable (`src/main/`: game code, AKAO sound driver, PSY-Q libraries) | 1 | 858 of 1072 (80%) | 68% |
@@ -133,6 +135,8 @@ ADDRESS NAME` writes its splat config and adds it to `config/targets.txt`.
 - `tools/match.py FILE.c` checks every function of a C file against the game.
 - `tools/progress.py` counts the functions and code bytes in C (`--targets`: per
   executable).
+- `tools/progress_svg.py` redraws the progress bars above (`docs/progress.svg`) from the same
+  counts: run it after a build, together with `tools/progress.py`, and commit the result.
 
 See [docs/toolchain.md](docs/toolchain.md) for the compiler options of each file, what
 GCC 2.6.3 and 2.7.2 need to produce the game's code, and the other tools (the
