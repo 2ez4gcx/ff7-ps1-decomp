@@ -1277,6 +1277,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   (mode == 0) {...} else switch (mode) { case 2: ...; case 1: ... }` gives the game's
   layout where a three-case switch makes another compare tree; `gte_use(b)` before a slot
   read stops sched1 hoisting that load above the `b` chain.
+- What cse does with stores (GCC 2.7.2's cse.c: `note_mem_written`, `find_best_addr`): a
+  store through a struct member or a `reg+const` address does NOT invalidate scalar
+  globals in the table, only a store through a plain-register address does (that gives
+  `addiu 64` plus `0(a0)` instead of `64(v1)`). A pointer to a struct-array element at a
+  constant address (`cu = &D_801DF590[3]; D_8009CE60[cu->top + cu->pos]`) folds to direct
+  `lui; lh` reads in cse and a later store through an array element invalidates them: that
+  gave `lw s0,64(v1)` / `sw v0,64(v1)` and the reload of both cursor fields after the
+  store (eqipmenu func_801D6C2C), where `D_x[3].top` written directly gave a hoisted `la`
+  and extra frame and an asm memory barrier shared the `D_8009CE60` base in a register
+  where the game re-derives it with `lui at`. cse follows a taken branch when the else
+  label has one use and a barrier precedes it: `else if ((&D_80062D7E)[-1] & 0x20)` gives
+  the game's reload of a button word, a differently-formed address stops the reuse.
 
 ### Registers
 
@@ -2087,6 +2099,24 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   many exits). A loop base written as `D_8009CBDC - 0x464 + ...` and `D_8009CBDC - 0x444 +
   ...` makes cse share one register (184 to 165 lines); `while (1)` with the check at the
   top gives a loop shape where `for (;;)` rotates it.
+- For `sym[off + k]` with `off = ch * 0x84` in its own variable GCC gives the `lbu
+  v1,sym+k(a0)` memory operand and a `beqz` to the shared fail block; without the `off`
+  variable a separate `la` pseudo (a `u8` temp compared `< 0xFF` gives `sltiu`). A dead `i
+  = 0;` before the first `if` of a function whose `for (i = 0; ...)` init already gives
+  the game's prologue order is to be deleted; a switch default arm written as `if (D_x !=
+  0) goto L2;` with `L2:` on the case body keeps the case arm (an identical copy of the
+  arm inside the `if` makes cross-jump keep the later copy and drop the case arm);
+  separate pointers per phase (`pl`, `p`) fix saved-register swaps; `yt = e[0]; x0 =
+  e[-1]; gte_copy(y0, yt);` with `gte_clob_a1();` at the top of a `while` body reproduces
+  `lb v0; lb a0; move a1,v0`. A call with field-offset arguments cast to an
+  `s32`-parameter prototype (`func_801D0228`, `func_8002708C`) removes the `sll/sra`; a
+  call argument written as `(u8 *)&D_x + k` from the same symbol as an earlier field read
+  is derived from the `la` register by cse; a dynamic cursor access through an alias array
+  symbol typed with the field at offset 0 (`D_801D3DDE[n].top`) gives the `sym+2`
+  plus-register form. A switch written in the order `case 0x67`, `case 0x62`, `default`
+  gives the game's layout where a three-way `if` order did not; `if (b != 0) { ...;
+  return; } fail; return;` gives the game's shared fail placement; `gte_use(n)` between
+  the first two stores and `off = n * 0x12` keeps the product after the stores.
 
 ### Control flow
 
@@ -3574,6 +3604,16 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   loses the 8-byte pads between jump tables (text.o's rodata ended at 0xCC instead of 0xD0
   because the linker script does not align input sections: the pad has to be inside an
   object).
+- eqipmenu is complete (every function of the target in C: func_801D0BD0, func_801D1D5C,
+  func_801D54B0, func_801D5BD0 and func_801D6C2C of 456 to 1260 insns matched in five
+  batches); the last of the menus with big functions are itemmenu func_801D0E80 (1837
+  insns: rewritten from the asm to the game's word count in one batch, aligned diff 67 +
+  108 after it), shopmenu func_801D1CC4 and mgicmenu func_801D0490. The workflow that
+  worked: write the C from the asm section by section (m2c's draft is only a start and for
+  the largest functions m2c cannot draft them), compile after each section, match with the
+  register-normalised aligned diff first and the real diff last, then apply the per-arm
+  variables, the single-symbol aliases, the dead sets and the clobber macros of rounds 27
+  to 35; work/*/mini.py style sandboxes answer 'which form keeps this' in a second.
 
 ## Hand-written assembly
 
