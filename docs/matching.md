@@ -1231,6 +1231,27 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   16) | ((g << 8) | K) | g;` in one expression folds `g << 16` into a later shift, three
   single-set temps (`c16 = g << 16; cv = (g << 8) | K; col = c16 | cv | g;`) reproduce the
   game's head (magic_osen).
+- A `move` that the game keeps before a store but ours puts after it: sched1 boosts a
+  producer whose variable has ONE set (`reg_n_sets == 1`, `birthing_insn_p`), which is
+  what happens to a single-set pointer or copy that is live out of its block (`chars =
+  D_8009C738;` landed after the first loads; the `move v1,v0` of a call result landed
+  after the store in savemenu func_801D06B0). The fix is a variable with TWO sets that is
+  live out of the compare block (`ret = f(...); D_x = 0; if (ret == 1) { ret = D_y[0].row;
+  ... } else { gte_use(ret); ... }`: the second set in the then arm reuses `ret` as the
+  row temp), or assigning the pointer right after the first call; `gte_use(ret)` in the
+  else arm stops combine from merging the copy into the branch. A call with no argument
+  (`func_8001DE70();`) lets reorg steal the else-arm `li a0,0x32` into the `beqz` delay
+  slot, passing 0x32 in the then-arm does not; `i++;` or `ys += 0xC;` written AFTER a call
+  is moved by sched1 above the call into its delay slot; the same call written in BOTH
+  arms of an `if` (`f(0x10, 0xB, A, 7)` against `f(0x10, 0xB, B, 7)`) gives the game's
+  shared jal with the constant argument in each arm and a filled delay slot. A
+  single-symbol alias makes cse share the address register of many scalar globals: name
+  one lower-address symbol that decls.h does not use (`extern u8 D_801D8AAA[]`) and read
+  each global as an element (`*(s8 *)&D_801D8AAA[1]`, `*(s16 *)&D_801D8AAA[0xA]`), or give
+  a block of cursors one struct array (`SvCursor D_801E379C[]`, 0x12 bytes each:
+  `D_801E37A7` is [0].row): that gave the game's `lui/addiu s1,...; lb a1,0(s1)` and
+  `addiu a0,s0,97` / `addiu a0,s1,-15` (eqipmenu func_801D0BD0 197 to 109 words, savemenu
+  124 to 49).
 
 ### Registers
 
@@ -1989,6 +2010,25 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   between a shift amount and a call argument took v1, writing the expression twice (cse
   shares it) gave a1 and removed the delay-slot move. `k = 0; if (k < n) {` in place of
   `if (n != 0) {` gave the game's frame and spill slots without `u8 pad[8]` (magic_lgirl).
+- A variable that spans regions keeps its register out of s0 where a block-local pointer
+  sits: splitting `t` into `t`/`bit`/`tb` (and `y` into `y`/`yb`) made `t` block-local so
+  local-alloc gave it s0; `gte_clob_s0()` between two `if`s pushed a u16 out of s0
+  (cnfgmenu func_801D080C 99 to 24 lines). global.c's priority is `int(floor_log2(refs) *
+  refs / len * 10000)` and a tie goes to the lower regno: in magic_sting func_801B0B40
+  `arg2` (5 refs, len 413) tied with a loop temp (3 refs, len 124), and four `gte_use(i)`
+  of an untouched variable between two loops lengthened arg2's range and spilled it as the
+  game does (a cheap lever to lengthen a parameter's range). loop.c's combine_movables
+  only merges movables whose `n_times_used == 1`: two equal constants in two arms merge
+  and are hoisted, ONE user variable set before the `if` and used in both arms (`k3 =
+  0x24000000;`) is not hoisted and its `lui` then fills the `beqz` slot. A 2-byte constant
+  pseudo (`rect[3] = 0xB`) hoisted by loop.c occupies a register where the game has none
+  and reload rematerialises it with `ori t0,zero,0xB`. Identical string literals in one
+  file merge: the game has two copies of `"bu10:"`, so the rodata came out 16 bytes short
+  until the extern names (`D_801D03B8`, `D_801D03C0`) were used (put keeps them as
+  INCLUDE_RODATA asm). Reaching a volatile pointer global with another struct type: `(*(T
+  *volatile *)&D)->f` takes `&D` into a shared register, reading through a lower-base
+  array (`extern T *volatile D_80062EFC[]; D_80062EFC[10]->f` for `D_80062F24`) gives the
+  game's `lui; lw` before every store.
 
 ### Control flow
 
@@ -2880,6 +2920,16 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   rematerialises `lui t3; addiu t3` and combine no longer merges. Arrays instead of
   scalars for globals the game addresses through one hoisted register (`extern s16
   D_x[];`) give `s0 = &symbol`.
+- A constant held in a variable gives the game's order for `y + (row * 0x12 + k)`: with `k
+  = 0x23;` the constant is added to the product first and then the base (fold and combine
+  otherwise move the constant outermost and loop.c builds a derived giv); `i * 0x40 +
+  ((anim << 3) + ka)` makes the `move s1,zero` giv init come after the guard where a
+  running `off += 0x40` did not; `q = &cursor[1].col;` assigned after the call that reads
+  `cursor[2].row` lets cse express it as `addiu s5,v1,-19` from that address; `s2 << 2` in
+  an increment arm gives `addiu v1,s0,1; move s2,v1` where `s2 * 4` did not. A
+  register-normalised aligned diff tunes the structure independently of the allocation
+  (cnfgmenu 144 to 18 lines), and a sandbox compile of a small C file with a target's
+  flags answers 'which form keeps this move' questions in seconds.
 
 ### Stack frame
 
@@ -3424,6 +3474,17 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   sets, constants held apart, arrays for globals) give the registers; eqipmenu
   func_801D0BD0 (m2c cannot draft it) was written by hand from the asm and compiled to
   1019 against 1007 insns at the first try.
+- Menu functions over 800 insns can be written from scratch or by hand from the asm when
+  m2c cannot draft them: limtmenu func_801D042C (861 insns), eqipmenu func_801D0BD0 (1007)
+  and savemenu func_801D06B0 (1089, 1073 words) matched in three consecutive batches with
+  the levers above (single-symbol aliases, constants held in variables, counter roles,
+  dead sets, a permuter run of 10 minutes at the end when the aligned diff is under ~40:
+  it found the last change of eqipmenu); savemenu func_801D3AB0 (1122 insns) was a port of
+  its twin with a different pre-switch part and case 7. GTE model-draw spell functions
+  port between overlays: the C of magic_sting func_801B0080 / magic_tupon / magic_vahamut2
+  compiled almost as-is for magic_odin2 func_801B114C (plus a uv offset and `tpage + ...`
+  instead of `|`) and magic_sting func_801B0B40 is that port with the FT3/FT4 V-flips
+  `pk[0xD] = 0xFE - pk[0xD]`: run tools/twins.py scan after each batch.
 
 ## Hand-written assembly
 
