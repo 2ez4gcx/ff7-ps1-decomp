@@ -1385,6 +1385,27 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   `addu prod,base` (expand_binop puts a register ahead of a MEM operand); the game's `addu
   base,prod` comes from an ARRAY_REF on a struct-array member (`((ChoBufZ
   *)*pb)->r[*pi].q` with `typedef struct { u8 pad0[0x4010]; ChoRowZ r[1]; } ChoBufZ`).
+- A VOLATILE insn between two statements keeps combine from merging across them:
+  `can_combine_p` refuses to merge across a volatile insn (the `volatile_insn_p` loop), so
+  `t &= 0x1F; gte_use(t); w = t;` (an empty `gte_clob_t7();` works too) keeps the
+  zero_extend of a QImode register as a second `andi s1,v1,0xff` where every asm-free form
+  folded it into one `andi` (battle func_800DC0CC: about 25 forms had failed). Per-arm
+  calls and cross-jump: jump.c's cross-jump first tries `find_cross_jump(jump, JUMP_LABEL,
+  1)` where ONE equal call insn before the jump suffices: it redirects the jumps to a new
+  label placed before the last arm's call, and the loop over the other jumps to the same
+  label is then skipped because the new label's uid is at least `max_uid`, so the arms'
+  bodies are never merged: writing the call in EVERY arm keeps two identical 50-insn
+  copies of script cases (the game's layout), a shared `goto call` label or one call after
+  the switch merges them. `g1 = f(..); t = D_x[..]; gte_clob_t7(); gl = g1;` in each arm
+  keeps `move s3,v0` after the `lbu` instead of in the `lw` shadow; `wid += w;` written
+  after a call that `wid` crosses lets sched1 hoist the add back above the call, so its
+  priority no longer ties with the argument move and the move lands first in the block.
+  sched1's birthing boost applies only to insns that become ready through a dependent
+  inside the same block: pre-loop constants and pointers whose only user is in the loop
+  are not boosted and their preheader order is creation order; a higher priority places an
+  insn earlier (`gte_use(kk)` after `kk = ...` moved `kk` before `pb`/`pi`). The game's
+  packet stores are STRUCT accesses (`((BtlTileZ *)D_x)->x`: the stack-slot reloads and
+  the global reload come in the game's order, where M2C_FIELD forms are plain derefs).
 
 ### Registers
 
@@ -2305,6 +2326,30 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   (write a normal `for`). A word-aligned struct assignment (`typedef struct { s32
   w[0x110]; } MnRec; sp38 = *(MnRec *)p;`) gives the game's movstrsi loops and frame (a
   `u8[N]` struct gives byte copies).
+- loop.c (gcc-2.7.2 source): `combine_movables` merges equal invariant sets only when both
+  temps are used exactly ONCE and are not global (`n_times_used` counts SETS, not uses):
+  with a real outer `while (1)` the mask constants of several sections are hoisted out of
+  the outer loop into saved registers (the game does not do that: chocobo func_800A9D94);
+  a merged group of single-use shifts is hoisted by `threshold * savings * lifetime >=
+  insn_count` so it always hoists in a big loop; in `scan_loop` a user variable set AFTER
+  the first label or jump of the loop is not hoisted unless all its uses are in the same
+  basic block as the set, compiler temps are hoisted; a `do { } while (0)` around the
+  sites did not stop an `arg0 * 8` hoist because an inner loop keeps its own copy of the
+  expression; four dead sets of variables used elsewhere at the top of a loop body (`tx =
+  1; ty = 2; gl = 3; k7 = 4;`) raise the real insn count past the hoist threshold (compare
+  constants then stay in the loop as in the game). A function-level constant `k6 = 6;` set
+  once at the top and used as `k6 + y` in a loop gives `li t0,6` plus `addu v0,t0,t1` and
+  no slot of its own (set in the same block as its use it is folded by cse).
+  `gte_use(arg0)` FOUR times keeps `arg0` out of the spill slots (one use spills it, ten
+  put it too high); `gte_use10(w); gte_use10(wid);` at the TOP of a loop body gave the
+  game's order for the function-level variables (at the tail they sit next to other asm
+  barriers and inflated sched1 priorities); a fresh block-local `pq = D_x;` for packet
+  stores fixed two pointer registers (reusing the function-level `q` made it a global
+  pseudo that took a1). A 4-case switch after `if (c == 0xFF) break;` compiles to a
+  compare tree, the same cases plus 0xFF in one switch become a jump table. Base-first
+  adds: `*pb + *pi * 0x28` always gives `addu prod,base`; the game's `addu base,prod`
+  comes from an ARRAY_REF on a struct-array member. chocobo/text.c and text3.c build with
+  `-funroll-loops`.
 
 ### Control flow
 
@@ -3840,6 +3885,14 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   func_80023AD4 (972 insns, the menu state machine) each in one or two batches by writing
   the whole function from the asm and m2c's draft first and fixing the register lines
   afterwards.
+- Big functions are matched in two to four batches: first draft written from the asm with
+  every case (the m2c draft may not compile: duplicate `default:` labels, `saved_reg_s0`
+  artifacts: fix it first), then the register-normalised aligned diff (shape before
+  registers), then the levers above. battle func_800DC0CC (931 insns) took three batches;
+  world func_800B9B2C (850 of 899 insns: frame 88 against 64, seven function-level
+  variables s2 to s8 in the game) and chocobo func_800A8AE8 (17 raw lines) and
+  func_800A9D94 are the open ones of this round. Bash heredocs with long text that
+  contains quotes can fail with `unexpected EOF`: write such scripts with the Write tool.
 
 ## Hand-written assembly
 
