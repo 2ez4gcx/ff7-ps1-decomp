@@ -204,5 +204,6 @@ typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B1124(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
+MgPolyT *func_801B1F7C(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
 
 #endif /* MAGIC_ALEX_DECLS_H */

@@ -59,9 +59,71 @@ s32 func_8003DE84(s32 arg0) {
     return temp_v0;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003DE9C);
+s32 func_8003DE9C(u8 arg0, s32 *arg1, s32 arg2) {
+    s32 n;
+    s32 c;
+    s32 cb;
+    s32 r;
+    s32 *p;
+    s32 *q;
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib2", func_8003DFD4);
+    c = arg0;
+    cb = D_80051628;
+    n = 3;
+    do {
+        q = D_800515A8;
+        p = q + c;
+        r = 0;
+        D_80051628 = 0;
+        if (c != 1 && (D_80051638 & 0x10)) {
+            func_8003EF30(1, 0, 0, 0);
+        }
+        if (arg1 == 0 || *p == 0 || func_8003EF30(2, arg1, arg2, 0) == 0) {
+            D_80051628 = cb;
+            if (func_8003EF30(arg0, arg1, arg2, 0) == 0) {
+                goto ok;
+            }
+        }
+        n -= 1;
+    } while (n != -1);
+    D_80051628 = cb;
+    r = -1;
+ok:
+    return r + 1;
+}
+
+s32 func_8003DFD4(u8 arg0, s32 *arg1) {
+    s32 n;
+    s32 c;
+    s32 cb;
+    s32 r;
+    s32 *p;
+    s32 *q;
+
+    c = arg0;
+    cb = D_80051628;
+    n = 3;
+    do {
+        q = D_800515A8;
+        p = q + c;
+        r = 0;
+        D_80051628 = 0;
+        if (c != 1 && (D_80051638 & 0x10)) {
+            func_8003EF30(1, 0, 0, 0);
+        }
+        if (arg1 == 0 || *p == 0 || func_8003EF30(2, arg1, 0, 0) == 0) {
+            D_80051628 = cb;
+            if (func_8003EF30(arg0, arg1, 0, 1) == 0) {
+                goto ok;
+            }
+        }
+        n -= 1;
+    } while (n != -1);
+    D_80051628 = cb;
+    r = -1;
+ok:
+    return r + 1;
+}
 
 s32 func_8003E100(u8 arg0, s32 *arg1, s32 arg2) {
     s32 n;
