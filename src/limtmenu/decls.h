@@ -29,5 +29,31 @@ typedef struct { u8 a[8]; Blk b[3]; u8 rest[0x3E4]; } Ent;
 extern Ent D_8009D8F8[];
 extern Blk D_801D1324[];
 
-s32 func_801D11A8(void);
+s32 func_801D11A8(void);s32 func_801D042C(s32 arg0);
+extern u16 D_8009C75A[][0x42];
+extern u8 D_801D2128[];
+extern u8 D_801D21B8[];
+extern u8 D_801D2224[];
+extern u8 D_801D22D8[];
+extern u8 D_801D22FC[];
+extern u8 D_801D2324[];
+extern s16 D_801D232E[];
+extern s16 D_801D2336;
+extern s16 D_801D233C[];
+extern s16 D_801D233E;
+extern s8 D_801D2366[];
+extern s8 D_801D2367;
+extern s8 D_801D2378[];
+extern s8 D_801D238A[];
+extern s8 D_801D238B;
+extern u8 D_801D2392[];
+extern s8 D_801D239D;
+extern s8 D_801D23AF;
+extern u16 D_80062D7C;
+extern u16 D_80062D7E;
+s32 func_800230C4(s32);
+s32 func_8001EB2C(s32, s32);
+s32 func_800264A8(void *);
+void func_80026F44();
+
 #endif /* LIMTMENU_DECLS_H */
