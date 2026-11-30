@@ -1,4 +1,5 @@
 // BATTLE/BATTLE.X: name = 0xADDRESS; // type:func
+D_800A0240 = 0x800A0240; // force_not_migration:True
 D_800A01A8 = 0x800A01A8; // force_not_migration:True
 D_800A0DC8 = 0x800A0DC8; // force_not_migration:True
 D_800A0290 = 0x800A0290; // force_not_migration:True
@@ -14,3 +15,13 @@ D_800A0278 = 0x800A0278; // force_not_migration:True
 func_800D3544 = 0x800D3544; // type:func
 D_800A028C = 0x800A028C; // force_not_migration:True
 D_800A02C0 = 0x800A02C0; // force_not_migration:True
+// aliases of one address under distinct names: GCC merges equal SYMBOL_REFs by name pointer (loop.c), func_800BEA38 needs them apart
+D_8015190F_a = 0x8015190F; // allow_duplicated:True
+D_8015190F_b = 0x8015190F; // allow_duplicated:True
+D_8015190F_c = 0x8015190F; // allow_duplicated:True
+D_8015190F_d = 0x8015190F; // allow_duplicated:True
+D_8015190F_e = 0x8015190F; // allow_duplicated:True
+D_8015190F_f = 0x8015190F; // allow_duplicated:True
+D_80151214_a = 0x80151214; // allow_duplicated:True
+D_80151214_b = 0x80151214; // allow_duplicated:True
+D_80151214_c = 0x80151214; // allow_duplicated:True
