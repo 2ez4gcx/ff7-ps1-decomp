@@ -146,7 +146,7 @@ void func_800DCF94(s16 arg0);
 extern s8 D_800F1E4F;
 extern s16 D_800F1E50;
 void func_800A8D88(s32 arg0, s32 arg1);
-M2C_UNK func_800A8E84(M2C_UNK);
+s32 func_800A8E84(s32 arg0);
 void func_800BB9FC(s32 arg0);
 void func_800BBA40(s32 arg0);
 s16 func_800C03B8(s16 arg0, s16 arg1);
@@ -1747,5 +1747,9 @@ s32 func_800B153C(s32, s32, s32);
 extern s32 D_800E7CFC[];
 extern u16 D_800F83B0;
 extern u16 D_800F83D8;
+extern u16 D_800A02C0[];
+extern u16 D_800F7DB8[];
+extern u16 D_800F7DDE[];
+extern s32 D_800F8438[][0x1A];
 
 #endif /* BATTLE_DECLS_H */

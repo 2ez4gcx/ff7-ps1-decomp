@@ -415,5 +415,8 @@ extern u16 D_8012C45C;
 typedef struct { u8 pad0[4]; u8 r; u8 g; u8 b; u8 pad7[7]; u16 clut; } CondorCell;
 typedef struct { u8 pad00[0x22]; u8 b22; u8 b23; u8 pad24[7]; u8 b2B; u8 pad2C[0x1C]; s16 x; s16 y; s16 w4C; s16 w4E; s16 w50; s16 w52; u8 pad54[0x24]; } CondorAct3;
 void func_800B0404(CondorEnt *arg0, CondorAct3 *e);
+void func_800BDA24(void);
+void func_800A28E4(u16 arg0, s32 arg1, s32 arg2, u16 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, s32 arg9, s32 arg10, u16 *arg11);
+extern u16 D_8012C3BC;
 
 #endif /* CONDOR_DECLS_H */
