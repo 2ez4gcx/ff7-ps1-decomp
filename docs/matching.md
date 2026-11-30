@@ -1343,6 +1343,29 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   temp that has two sets in different blocks is not boosted and lands early in its block;
   a constant stored on the stack that loop.c would hoist stays local if its variable has a
   dead first set in the loop body.
+- Arms of a switch that end with the same call (battle func_800B1D48): the game has NO
+  shared `push:` label: every arm ends with its own call (`D_800F4AC4[11] = x;
+  func_800B16D0(N); break;`); jump.c's cross-jump, which runs AFTER reload and sched2
+  (toplev.c: `jump_optimize(insns, 1, 1, 0)`), needs two identical insns before two jumps
+  to one label (the store plus the call insn), so the arms keep their own `li a0,N` and
+  the compute insn lands in the `j L` slot; with `a = N; goto push;` only the store
+  matches and nothing merges (28 shape lines to 0). It also means that shared store tails
+  need the same HARD registers in every arm: the allocation decides the tails (block-local
+  temps take the lowest free register before a global variable is allocated;
+  `gte_clob_a0()` between a temp's load and use moved it from a1 to a0). fold-const.c
+  turns `x & (1 << i)` into `(x >> i) & 1`: keep the mask in a variable (`ym = 1 << i; x &
+  ym`) for the game's `sllv`/`and`; reorg's `relax_delay_slots` turns `bnez top; j end`
+  into `beqz end; j top` when no label lies between: an empty `do { } while (0);` after
+  the outer loop prevents it (it adds 2 weighted references to a variable: `gte_use` twice
+  restores the order); a fresh single-set variable per arm for a call result that crosses
+  calls puts the `andi` in the next `jal`'s slot; a loop pointer copy `t4 = D_x; m = ((T
+  *)t4)->mask[0]; q = t4;` keeps the game's `lw v0,V; move a1,v0`; two loads of `V[1]`
+  come from a store to `V[11]` between them (a store through V invalidates cse's memory):
+  `c = P[V[1]]; V[11] |= c; t6 = V[1] + 1; V[1] = t6 + z;`. calls.c expands register
+  arguments first, then stores the stack arguments, then loads the registers, so a `move
+  a1,...` after a conditional stack argument is the natural order; calling through a cast
+  prototype with `s32` arguments removes the `lbu` and `andi 0xFFFF` that `u8`/`u16`
+  prototypes add.
 
 ### Registers
 
@@ -2232,6 +2255,15 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   gives the game's compare chain and shares the compare's constant 1 with a later store as
   `li s0,1` in the `beqz` slot; the same call written in both arms (a clamp inside each
   decrement arm) lets cross-jump merge the tails with no reload.
+- The game's `move a2,v1; andi v1,a2,0xff` pair (a copy before a mask) comes from a QImode
+  local (`u8 u; u = c;` with `s32 c = (s8)*p;`, the copy made before the `if`): GCC 2.7.2
+  keeps the copy because its quantity mode differs and the `andi` is its zero_extend
+  (every other form folded it away); `gte_copyn(w2, 0x30);` as the first statement puts
+  `li s4,0x30` first and a loop that uses a counter `i` (`D_x[i]`, offsets `i * 0x38 +
+  0x20`) lets loop.c build the givs itself and fixes a prologue order (patymenu
+  func_801D0250). The second batch matched what the first could not by a different shape
+  of the SAME code, not by more tricks: when a difference survives all forms of a
+  statement, change the loop form or the arm structure around it.
 
 ### Control flow
 
@@ -3748,6 +3780,13 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   func_801D0250 (259 insns) is the last menu function left. For such functions a diff run
   takes about a second, so a batch can try many variants in a row; the permuter is useless
   above ~1000 insns.
+- The menus group is 100% in C (243 of 243 functions, all the code bytes): the last
+  functions were patymenu func_801D0250 and shopmenu func_801D1CC4. The first big non-menu
+  function written in full was battle func_800B1D48 (825 words, two batches: write the
+  whole function from the asm and m2c's draft first, shape lines before register lines,
+  then the levers of rounds 27 to 39). The code that is left is concentrated in about 40
+  functions of 850 to 5765 insns (battle, condor, chocobo, world, field, jet, main) and
+  the GTE families that the four copies of chocobo/field/highway/world share.
 
 ## Hand-written assembly
 
