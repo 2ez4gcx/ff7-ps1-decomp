@@ -1366,6 +1366,25 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   a1,...` after a conditional stack argument is the natural order; calling through a cast
   prototype with `s32` arguments removes the `lbu` and `andi 0xFFFF` that `u8`/`u16`
   prototypes add.
+- `break` or `return 0` decides which copy cross-jump keeps: jump.c's cross-jump (after
+  reload and sched2) merges identical tails and the chain head is the last jump in program
+  order: `return 0` arms are redirected to the end label one by one in forward order, so
+  each later arm merges into the FIRST copy; `break` arms are all in the chain from the
+  start, so earlier ones merge into the LAST copy (battle func_800A8E84: four cases
+  matched only after `return 0` became `break`). cse.c
+  `note_mem_written`/`invalidate_memory`: a QImode store invalidates every cached scalar
+  load, HImode and SImode stores through `reg+const` invalidate only struct mems and
+  varying-address mems, a pointer pseudo set before a loop is `varying`; by cse.c a store
+  through a struct member or a `reg+const` address does not invalidate scalar globals,
+  only a store through a plain register does. A switch with an empty `case 0: break;`
+  gives the `beq 1; slti v0,v1,2; bnez end; li 2; beq` shape. A compound assignment for a
+  head (`D_80062F4C = A4; D_80062F4C |= A5 << 8;`) reproduces the game's two `sh
+  v1,520(gp)` and the load order. A literal `0x1C6B0` added to a pointer folds into the
+  address (`lui at,2; sb -14668(at)`), a held constant (`kk = 0x1C6B0;` before the loop)
+  gives `addu v1,v1,t7; sb v0,4(v1)`. Base-first adds: `*pb + *pi * 0x28` always gives
+  `addu prod,base` (expand_binop puts a register ahead of a MEM operand); the game's `addu
+  base,prod` comes from an ARRAY_REF on a struct-array member (`((ChoBufZ
+  *)*pb)->r[*pi].q` with `typedef struct { u8 pad0[0x4010]; ChoRowZ r[1]; } ChoBufZ`).
 
 ### Registers
 
@@ -2264,6 +2283,28 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   func_801D0250). The second batch matched what the first could not by a different shape
   of the SAME code, not by more tricks: when a difference survives all forms of a
   statement, change the loop form or the arm structure around it.
+- A u16 read-modify-write in the `la; lhu 0(reg); or; sh 0(reg)` form needs an alias ARRAY
+  at an unused lower address (`D_800F7DDE[1]` for `D_800F7DE0`): decls.h declares the
+  global as a scalar and the array form gives `la` + `0(reg)`; alias arrays also give
+  shared address registers (`D_8009D2A3[1]` for `D_8009D2A4` gave `lui s1/addiu s1`) where
+  a pointer variable is folded to absolute addressing by cse and a `gte_copyn` pointer is
+  unknown to sched1. A user pointer variable for a constant address (`pa = &D_x;` once,
+  not `&D_x` twice) has the right allocation priority; `for (i = 0; ...)` before a loop
+  keeps `move s8,zero` in the first call's delay slot where `i = 0;` at the top let sched1
+  float it to the head. A fresh single-set variable per site for each repeated chain (per
+  link site, per tail re-read, per flag) is what keeps shared multi-set variables from
+  becoming global pseudos in the wrong registers (chocobo func_800A8AE8: frame 80 instead
+  of 72); spilled variables go last in the declaration list; `do { y += 0x3C; } while (0)`
+  around each running increment ranks y1 to y3 above yc; one `gte_use(x)` at the loop end
+  gives x its register. The movable threshold in loop.c: dead `k = N;` sets form a movable
+  chain and lower it (each hoist lowers the threshold by 3), `k = i + N;` sets do not: ten
+  of them keep two table `la`s in the loop while a pre-loop colour constant is still
+  hoisted; DEST_ADDR versus DEST_REG giv order: direct `sa[i].f` accesses make DEST_ADDR
+  givs so the a0/a1 moves land first in the preheader. chocobo/text.c and text3.c build
+  with `-funroll-loops`: a plain 6-iteration `for` with a small body is unrolled 3 times
+  (write a normal `for`). A word-aligned struct assignment (`typedef struct { s32
+  w[0x110]; } MnRec; sp38 = *(MnRec *)p;`) gives the game's movstrsi loops and frame (a
+  `u8[N]` struct gives byte copies).
 
 ### Control flow
 
@@ -3787,6 +3828,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   then the levers of rounds 27 to 39). The code that is left is concentrated in about 40
   functions of 850 to 5765 insns (battle, condor, chocobo, world, field, jet, main) and
   the GTE families that the four copies of chocobo/field/highway/world share.
+- `put` drops the work file's prototypes for symbols that are already defined in C: a
+  function declared with `s16`/`u16` parameters in the target file's own declaration block
+  gets sign extensions in the in-file build that the standalone check (work-file
+  prototypes) does not have: `matches alone, but not in its file`: call it through a cast
+  of an address-alias data symbol (`((FnT)D_8001EB2C)(a, b)` with `extern u8
+  D_8001EB2C[]`: a direct `jal` and no function declaration; main func_80023AD4). Big
+  functions matched since round 38: battle func_800B1D48 (825 words) and func_800A8E84
+  (872 insns, 36 cases) and condor func_800BDA24 (854 insns; m2c's draft was almost the
+  source: compile it as it is and look at the diff before writing anything) and main
+  func_80023AD4 (972 insns, the menu state machine) each in one or two batches by writing
+  the whole function from the asm and m2c's draft first and fixing the register lines
+  afterwards.
 
 ## Hand-written assembly
 
