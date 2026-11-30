@@ -697,7 +697,7 @@ typedef struct { s16 a; s16 b; V8 v; s16 c; s16 d; s16 e; s16 f; u8 pad[0xC]; } 
 void func_800D3F8C(void);
 s32 func_800A5E0C(u8 *dst, u8 *src, u16 *args);
 void func_800A61D4(void);
-M2C_UNK func_800B1D48(s32, u8 *, s32);
+void func_800B1D48(s32 arg0, u8 *arg1, s32 arg2);
 M2C_UNK func_800B2A2C(s32, s32);
 extern u16 D_800F7DBC;
 extern u16 D_800F83CC;
@@ -1743,5 +1743,9 @@ extern s32 (*D_8009FE8C[])(s32);
 u8 func_800A5AC8(s32 arg0, s32 arg1, s32 arg2, BtlRes *r);
 void func_800BACEC(s32 arg0);
 typedef struct { BtlMatrix *p; BtlMatrix m; } BtlSpMat;
+s32 func_800B153C(s32, s32, s32);
+extern s32 D_800E7CFC[];
+extern u16 D_800F83B0;
+extern u16 D_800F83D8;
 
 #endif /* BATTLE_DECLS_H */
