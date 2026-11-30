@@ -1289,6 +1289,26 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   where the game re-derives it with `lui at`. cse follows a taken branch when the else
   label has one use and a barrier precedes it: `else if ((&D_80062D7E)[-1] & 0x20)` gives
   the game's reload of a button word, a differently-formed address stops the reuse.
+- A shift (or any single-set result) that the game has in a CALL's delay slot with the
+  argument move ahead of it (`move a0,s4; jal; srl s1,s1,9`), where ours has `jal; move
+  a0,s4 (slot); srl`: sched1 keeps a pseudo whose `reg_n_calls_crossed == 0` from moving
+  below the next call (`sched_before_next_call`) and boosts a single-set result (a
+  birthing insn) to the priority of the call that was just scheduled, so in the backward
+  pass the shift is picked right after the call and ahead of the unboosted `move a0`;
+  reorg's backward scan then takes the insn nearest the call into the slot. The source
+  form is a FRESH single-set variable that is never live across a call anywhere (`rx = v2;
+  if (rx != 0xFFFF) { id = v2 & 0x1FF; ry = (u32)rx >> 9; ks = f(id); ... rc = ry; g(...,
+  rc, ...); }`): a function-level variable such as `rc` that lives across calls elsewhere
+  does not work, cse merges a second variable that holds the same value (the compare and
+  the shift must read the same fresh `rx`), and `rc = ry;` before the third call gives
+  `rc` its references back; declare the fresh variables at the end of the list so that no
+  other pseudo number changes (itemmenu func_801D0E80). In reorg.c `stop_search_p` stops
+  the backward scan at any asm insn, so a call with an asm right before it takes its slot
+  from the forward scan. A free statement written after a call (`rf = 5;`) is hoisted
+  above the call by sched1; two identical `rb = 0;` sets before two `if (rg != 0)` guards
+  let thread_jumps send the first guard to the end (a separate counter variable for the
+  second loop keeps the branch target); the aligned diff tools that normalise branch
+  addresses can hide a branch-target difference.
 
 ### Registers
 
@@ -2117,6 +2137,22 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   gives the game's layout where a three-way `if` order did not; `if (b != 0) { ...;
   return; } fail; return;` gives the game's shared fail placement; `gte_use(n)` between
   the first two stores and `off = n * 0x12` keeps the product after the stores.
+- A big menu function reuses about 7 FUNCTION-LEVEL variables across its loops and blocks
+  (s0..s6 plus arg0 in s7): all loop counters, pointers and indices share them. A draft
+  with one variable per loop (about 30 of them) never converged; with the shared variables
+  the priority order s0 > s1 > s2 > s3 > s4 was set by adding about 12 weighted references
+  to the s0 variable (`gte_use10(ra)` plus two `gte_use` inside loops:
+  work/spells87/prio.py shows the order) and the register-only lines went from 108 to 35
+  at once (itemmenu func_801D0E80). Reading a global as an array element in the pre-loop
+  call (`D_801D3D74[0].x`) and assigning the pointer variable after that call gives `lui
+  v0; addiu v0; move s3,v0` ahead of the pointer and counter inits; `ka = 0; kt = ...; ka
+  = 0xFF; if (kt != ka)` keeps `li v0,0xff` in the loop, `kf = 0xFF;` before the loop
+  gives `li s2,0xff` / `move s1,zero` in the game's order; `kd = id - 0x57; q = kd << 1; q
+  = q + kd; q = q + (q << 4); q = q << 1; q += base` gives a game chain's registers;
+  `gte_clob_v0()` before a constant's second store pushed `li 0xA` into v1. For a big
+  function that m2c cannot draft (mgicmenu func_801D0490): write the head and the first
+  cases from the asm and align them first; `s16 D_801D2A74[]`-style array aliases make cse
+  share the window address in s0 as in the game.
 
 ### Control flow
 
