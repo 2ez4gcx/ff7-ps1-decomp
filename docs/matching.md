@@ -1219,6 +1219,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   rematerialized the constant, which is why such a function head only matches once the
   loop pseudos take the s registers first. Tail-duplicated call blocks in both arms of an
   `if` are merged by the late jump pass (magic_brizag2 func_801B498C is written that way).
+- A `do { } while (0)` around an init block is a scheduling barrier for the first insn
+  after the loop-end note (that insn depends on every pending store), so a store written
+  inside the wrap cannot sink below the next load; without the wrap the schedule is a
+  different one (magic_tifa func_801B5C74). cse.c of GCC 2.7.2 does not flush its table on
+  a volatile asm (it only makes ASM_OPERANDS costly): an empty clobber asm after a call
+  does not stop a value computed before the call from being reused after it (main
+  func_80021F58); the clobber macros steer allocation only. `(x << 6) + 6` followed by `+
+  0x20` folds to `+ 38` in fold-const: `cnt = 6; ... ((x << 6) + cnt) + 0x20` keeps `addiu
+  v0,v0,6` and `addiu a1,a1,32` apart (limtmenu func_801D042C). A colour word `col = (g <<
+  16) | ((g << 8) | K) | g;` in one expression folds `g << 16` into a later shift, three
+  single-set temps (`c16 = g << 16; cv = (g << 8) | K; col = c16 | cv | g;`) reproduce the
+  game's head (magic_osen).
 
 ### Registers
 
@@ -1957,6 +1969,26 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   guard, splits the sched regions and changes the frame (magic_lasboss3 func_801B057C).
   `arg0` itself as the model pointer with `gte_clob_a0()` first gives a single `move
   t8,a0` prologue (magic_odin2 func_801B1C40).
+- Short stack parameters lose the stack-slot equivalence of the later stack parameters:
+  after a `short` (s16/u16/s8/u8) stack parameter the following ones have no REG_EQUIV
+  note (`-dr`), so reload spills them to fresh slots, as the game does: the frame grows by
+  8 and the incoming-argument copies appear (`lw s5,164; sw s5,88`). A caller's `(s16)`
+  casts are the clue; `put` rewrites the prototype in decls.h (magic_kujata func_801B2250
+  with arg5 and arg6 s16, func_801B1AF4 with arg7 s16): for a near miss whose frame is too
+  small or that spills one stack argument where the game spills two, try it first. The
+  allocation order can be pushed with weighted references: prio.py prints
+  `floor_log2(refs) * refs / len`, a mention at loop depth 2 adds 2 references and
+  `gte_use10(x)` (an empty asm that reads x ten times) adds ten; a window of about 0.0007
+  cannot be hit with integer counts (kujata 1AF4, 570 knob combinations). movstrsi (a
+  struct copy of 8 bytes or more) clobbers four scratch registers that local-alloc assigns
+  real hard registers (v1,a0,a2,a3 for the first copy, v1,a0,a1,a2 for the second): a
+  global pseudo live across the copy conflicts with a2 and a3 (magic_tifa func_801B5C74:
+  `q` ends in t0 where the game has a2). In limtmenu func_801D042C counters that cross
+  roles between loops (one pseudo is the inner counter of loop 1 and the outer of loop 2)
+  were given roles A, B, C and every s0..s4 assignment followed; a user variable shared
+  between a shift amount and a call argument took v1, writing the expression twice (cse
+  shares it) gave a1 and removed the delay-slot move. `k = 0; if (k < n) {` in place of
+  `if (n != 0) {` gave the game's frame and spill slots without `u8 pad[8]` (magic_lgirl).
 
 ### Control flow
 
@@ -2824,6 +2856,30 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   priority keeping the order vc, vb, va; a literal `0x08000000` in the store instead of a
   `u32 tg` variable lets the compiler temp be hoisted (a user variable set once is a
   possible biv with life 1 and is not hoisted).
+- A list pointer used at offset 0 stops loop.c from eliminating its biv: `((T *)(arg5 -
+  14))->uv2` is `mem (reg biv)`, so the biv stays in a stack slot and an extra giv `arg5 -
+  2` appears; keeping `list` as the biv with positive offsets (`list[3]`, `*(u32 *)(list +
+  4)`, `list[8..10]`) makes the single giv of the game. A user variable set inside an
+  inner loop (`yy = j * 0x40 + 6;`) is hoisted to the inner loop's preheader as a
+  non-replaceable giv, and loop.c reduces it only if the outer biv is eliminable (`!
+  v->replaceable && ! bl->eliminable && REG_USERVAR_P` subtracts copy_cost from the
+  benefit: -6572 against 118): reg_dead_after_loop scans straight-line code after the loop
+  for a conditional jump, so the counter must be set right after the loop (a dead `j = 0;`
+  there), and the giv then lives in the frame as in the game; the game's spill slots with
+  higher regnos than the user variables are loop.c pseudos, so the source uses natural
+  index expressions. The hoist threshold in numbers: `2 * (1 + n_non_fixed_regs)` (58),
+  minus 3 per movable already moved, and force_movables doubles the savings of a chain's
+  first insn: four dead chained sets in the loop body (`n = t2 + 5; id = n + n; col = id +
+  id; w = (u8 *)(col + col);`) took the move count to 18 so that a `t2*2 + t2` chain
+  stayed in the loop; the sinks must be variables used elsewhere (cse deletes dead sets of
+  unused variables). A constant that loop.c would hoist twice (`c != -1`) stays in the
+  loop if it is assigned in two places (`m1 = -1; if (c != m1 ...)` before each test). A
+  `(plus reg symbol)` source of a struct copy is merged by combine into the movstrsi
+  address (`lui at/addiu/addu` per word): a pseudo set at the top of the function (`bp =
+  D_801D1324;`) that is live across a loop using all of s0..s8 gets no register, reload
+  rematerialises `lui t3; addiu t3` and combine no longer merges. Arrays instead of
+  scalars for globals the game addresses through one hoisted register (`extern s16
+  D_x[];`) give `s0 = &symbol`.
 
 ### Stack frame
 
@@ -3359,6 +3415,15 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   func_801B2548 and func_801B200C). The clobber macros of include/gte.h (gte_clob_a2, t01,
   t2, t3, v0, v1, a0, t7, s012, va, tmp, t123_89, t0123_89; gte_use, gte_copy) are the
   levers for register order once the structure matches.
+- A calls through a cast of a function pointer with other parameter types drops the
+  `sll/sra 16` an s16 prototype adds; `q->u0 = q->u2 = 0x80` stores u2 first (the chain
+  order is the store order); the unused bytes between the locals and the saved registers
+  need `u8 pad[N]`. Menu functions over 800 insns can be written from scratch (limtmenu
+  func_801D042C, 861 insns, frame 160, two jump tables with no split needed): m2c's draft
+  of the nested draw loops gives the structure, the levers above (counter roles, dead
+  sets, constants held apart, arrays for globals) give the registers; eqipmenu
+  func_801D0BD0 (m2c cannot draft it) was written by hand from the asm and compiled to
+  1019 against 1007 insns at the first try.
 
 ## Hand-written assembly
 
