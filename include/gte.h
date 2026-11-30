@@ -552,4 +552,8 @@
  * with the loop depth), where gte_use(x) gives one; it raises a pointer's priority above a constant base's */
 #define gte_use10(x) asm volatile("" : : "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x))
 
+/* an empty volatile asm that lists s0 ($16) as clobbered: a value live across it cannot take s0 (a global value
+ * whose range holds the asm keeps out of s0; near40: cnfgmenu func_801D080C) */
+#define gte_clob_s0() asm volatile("" : : : "$16")
+
 #endif /* GTE_H */

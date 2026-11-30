@@ -1,1 +1,3 @@
 // MENU/SAVEMENU.MNU: name = 0xADDRESS; // type:func
+D_801D03B8 = 0x801D03B8; // force_not_migration:True
+D_801D03C0 = 0x801D03C0; // force_not_migration:True

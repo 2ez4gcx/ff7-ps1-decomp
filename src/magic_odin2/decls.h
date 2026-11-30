@@ -96,7 +96,7 @@ extern u8 D_801F7284[];
 extern u8 D_801F7324[];
 s32 func_801B29C8(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct { s32 a; s32 b; u16 c; s16 d; s16 e; u16 f; } OdDesc;
-s32 func_801B114C(OdDesc *, s32, s32, s32);
+s32 func_801B114C(OdDesc *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_8015122E[];
 extern u8 D_801518E4[];
 void func_801B4C38(void);
@@ -187,5 +187,7 @@ typedef struct { s16 vi[3]; s16 pad6; u32 c0; u32 c1; u32 c2; } VhG3;
 typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
+typedef struct { s16 vi[3]; u8 col; u8 pad7; u32 uv0; u16 uv1; u16 uv2; } VhFt3;
+typedef struct { s16 vi[4]; u32 uv0; u16 uv1; u16 uv2; u16 uv3; u8 col; u8 pad13; } VhFt4;
 
 #endif /* MAGIC_ODIN2_DECLS_H */

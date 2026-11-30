@@ -119,7 +119,7 @@ extern M2C_UNK D_801CC810;
 extern M2C_UNK D_801CC818;
 extern u8 D_801CC94A[];
 s32 func_800D29D4(s32 *, s32, s32, s32);
-s32 func_801B0B40(s32 *, s32, s32, s32);
+s32 func_801B0B40(s32 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern MgSVecList D_801C497C;
 extern MgSVec *D_801CC83C[];
 extern MgSVec D_801CC948[];
