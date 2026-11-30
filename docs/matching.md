@@ -1264,6 +1264,19 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   movables, and one behind a conditional branch is not hoisted at all: compute the address
   unconditionally first (`q = D_x; p = q + c; r = 0;`; `p = &D_x[c];` as one statement
   made the sll/lui order wrong): main func_8003DE9C and func_8003DFD4.
+- A load of a struct member does not rise above an earlier store to a struct-typed global
+  in sched1 or sched2, a load of a scalar global does (`MainBox D_801D88B8` kept `lhu`
+  after `D_801DF6C8.f0 = 4`, eqipmenu func_801D54B0). A shared pointer variable that
+  several switch arms set (`cp = &D_801DF673`) is multi-set, so sched1 assumes it aliases
+  a later global load and keeps source order; ONE POINTER VARIABLE PER ARM (`cp1..cp4`)
+  lets the load rise above the `sb` and gives the game's `li v1,N; sb v1,0(s0)` tail that
+  cross-jumps (62 to 40 lines, eqipmenu func_801D5BD0). A call written in each switch arm
+  instead of a `goto`, with the constant held in a variable (`kc = 0x35; y = i * 0x2A +
+  (D_801D88CC * 5 + kc)`), makes the jump pass cross-jump the shared tail like the game
+  (without the variable fold reassociates `yb + (dd * 0x2A + 0x44)`: 77 to 25 lines); `if
+  (mode == 0) {...} else switch (mode) { case 2: ...; case 1: ... }` gives the game's
+  layout where a three-case switch makes another compare tree; `gte_use(b)` before a slot
+  read stops sched1 hoisting that load above the `b` chain.
 
 ### Registers
 
@@ -2061,6 +2074,19 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   a call (`s2 = s2 + 1; f(1);`) lets the sum cross the call and use s0 in place; `n = 0; i
   = 0;` first and `for (; i < 9; ...)` gave `move a1,zero; move t0,zero` before a lui
   chain.
+- The game's intermediates in a switch with many arms are block-local temps (local-alloc
+  registers): shared multi-set variables (`p0`, `q0`, `t`) take global-alloc registers
+  (a0/a3) instead, so a FRESH SINGLE-BLOCK VARIABLE PER ARM for every intermediate
+  (`p0/p1/p2`, `q1/q2`, `c1`, `c2`) fixes the register order and also cross-jumps the
+  shared tail (eqipmenu func_801D5BD0 154 to 0 lines; func_801D6C2C 269 to 184 lines with
+  its own `chN` per `c = (EqpChar *)...` use); `p2 = c*0x84 + base; p = p2 + D_801DF6DC`
+  keeps the game's association and `c1 = idx; p = base + c1*0x84; c2 = idx2; q = base +
+  c2*0x84;` before a call gives the game's interleaving of loads (40 to 7 lines). A `s32`
+  return with a bare `return;` makes v0 live at the epilogue so reorg stops filling delay
+  slots with `li v0,1` or `slti v0` (three slot differences at once on a function with
+  many exits). A loop base written as `D_8009CBDC - 0x464 + ...` and `D_8009CBDC - 0x444 +
+  ...` makes cse share one register (184 to 165 lines); `while (1)` with the check at the
+  top gives a loop shape where `for (;;)` rotates it.
 
 ### Control flow
 
@@ -3534,6 +3560,20 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   (cursors at +0xC from the lower symbol) so that `D_801D24CC` keeps decls.h's `u8[]` type
   for another function, and `func_80028030` is declared unprototyped because text.c calls
   it with one argument.
+- When `tools/work.py diff` says OK but `put` refuses because the game reads a global as a
+  plain scalar while decls.h declares it as a struct or an array that another function of
+  the file uses (a struct read shares one address register inside an extended block, `((S
+  *)&T)->top` and `*(short *)&T` do too, only a scalar gives separate `lui/lh` pairs, and
+  a block-scope extern is a conflicting-types error), add an ALIAS SYMBOL: a line
+  `D_801DF658_s = 0x801DF658;` in config/symbols.us.TARGET.txt and `extern s16
+  D_801DF658_s;` in the work file: the linker resolves the alias to the same address, the
+  compiler sees a scalar and the struct accesses elsewhere stay untouched (eqipmenu
+  func_801D54B0; a constant-address cast `*(s16 *)0x801DF658` was one instruction off, and
+  changing decls.h to a scalar with a cast struct view grew another function by 4 bytes).
+  Splitting the file at the function is no way out for this: a split inside one game file
+  loses the 8-byte pads between jump tables (text.o's rodata ended at 0xCC instead of 0xD0
+  because the linker script does not align input sections: the pad has to be inside an
+  object).
 
 ## Hand-written assembly
 
