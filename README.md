@@ -27,7 +27,7 @@ executable is split into source files by how its parts were compiled. Progress, 
 
 | Part | Executables | Functions in C | Code in C |
 |---|---|---|---|
-| Main executable (`src/main/`: game code, AKAO sound driver, PSY-Q libraries) | 1 | 858 of 1072 (80%) | 68% |
+| Main executable (`src/main/`: game code, AKAO sound driver, PSY-Q libraries) | 1 | 859 of 1072 (80%) | 70% |
 | Field (`src/field/`) | 1 | 393 of 435 (90%) | 59% |
 | Battle (`src/battle/`, `brom/`, `batini/`, `batres/`) | 4 | 747 of 839 (89%) | 59% |
 | World map (`src/world/`) | 1 | 436 of 459 (95%) | 66% |
@@ -35,7 +35,7 @@ executable is split into source files by how its parts were compiled. Progress, 
 | Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1132 of 1317 (86%) | 56% |
 | Ending, disc change (`src/ending/`, `dschange/`) | 2 | 58 of 64 (91%) | 60% |
 | Spell effects (`src/magic_*/`) | 290 | 3800 of 3997 (95%) | 87% |
-| **All** | **319** | **7667 of 8426 (91%)** | **76%** |
+| **All** | **319** | **7668 of 8426 (91%)** | **76%** |
 
 The main executable's files: `text.c` … `text5.c` are the game's code
 (0x800110B8–0x80029A4F), `akao.c` the AKAO sound driver, CD and movie code

@@ -1,25 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" aria-label="Decompilation progress: 91.0% of the functions and 75.8% of the code in C">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="534" viewBox="0 0 840 534" role="img" aria-label="Decompilation progress: 91.0% of the functions and 75.9% of the code in C">
 <rect x="0.5" y="0.5" width="839" height="533" rx="8" fill="#ffffff" stroke="#d0d7de"/>
 <text x="24" y="34" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="18" font-weight="bold" fill="#1f2328" text-anchor="start">Final Fantasy VII (PS1): matching decompilation progress</text>
 <text x="24" y="86" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2328" text-anchor="start">Functions in C</text>
 <rect x="214" y="72" width="360" height="20" rx="10" fill="#d8dee4"/>
 <rect x="214" y="72" width="327.6" height="20" rx="10" fill="#2da44e"/>
 <text x="588" y="87" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">91.0%</text>
-<text x="650" y="87" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">7,667 of 8,426</text>
+<text x="650" y="87" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">7,668 of 8,426</text>
 <text x="24" y="120" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" font-weight="bold" fill="#1f2328" text-anchor="start">Code in C (bytes)</text>
 <rect x="214" y="106" width="360" height="20" rx="10" fill="#d8dee4"/>
-<rect x="214" y="106" width="272.8" height="20" rx="10" fill="#2da44e"/>
-<text x="588" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">75.8%</text>
-<text x="650" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">2,654,680 of 3,502,944</text>
+<rect x="214" y="106" width="273.2" height="20" rx="10" fill="#2da44e"/>
+<text x="588" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="16" font-weight="bold" fill="#1f2328" text-anchor="start">75.9%</text>
+<text x="650" y="121" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="13" font-weight="normal" fill="#59636e" text-anchor="start">2,658,568 of 3,502,944</text>
 <line x1="24" y1="144" x2="816" y2="144" stroke="#d8dee4"/>
 <text x="214" y="164" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">functions (upper bar), code bytes (lower bar)</text>
 <text x="24" y="199" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">main executable</text>
 <rect x="214" y="188" width="360" height="9" rx="4.5" fill="#d8dee4"/>
-<rect x="214" y="188" width="288.1" height="9" rx="4.5" fill="#2da44e"/>
+<rect x="214" y="188" width="288.5" height="9" rx="4.5" fill="#2da44e"/>
 <rect x="214" y="202" width="360" height="9" rx="4.5" fill="#d8dee4"/>
-<rect x="214" y="202" width="244.8" height="9" rx="4.5" fill="#54aeff"/>
-<text x="588" y="198" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">80.0%  858 of 1,072</text>
-<text x="588" y="212" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">68.0%  of the code bytes</text>
+<rect x="214" y="202" width="250.9" height="9" rx="4.5" fill="#54aeff"/>
+<text x="588" y="198" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">80.1%  859 of 1,072</text>
+<text x="588" y="212" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="normal" fill="#59636e" text-anchor="start">69.7%  of the code bytes</text>
 <text x="24" y="237" font-family="-apple-system,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="normal" fill="#1f2328" text-anchor="start">field</text>
 <rect x="214" y="226" width="360" height="9" rx="4.5" fill="#d8dee4"/>
 <rect x="214" y="226" width="325.2" height="9" rx="4.5" fill="#2da44e"/>
