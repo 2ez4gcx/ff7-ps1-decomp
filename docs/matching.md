@@ -1324,6 +1324,25 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   slot; a hoisted `li 8` of two identical calls is merged and spilled by loop.c so reload
   rematerialises it as `li t1`: `do { k5 = 0xCE; } while (0);` in the first arm brings
   back the game's `li v0,8` before the stores.
+- sched1 can pin a stack store behind loads: in the `-dS` dump a stack-argument store (`li
+  v0,7; sw 16(sp)`) has REG_DEP_ANTI on loads through an unknown pointer (a `gte_copyn`
+  result, any non-constant pseudo) because sp is not a fixed base: whether the base is a
+  known symbol (a single-set pointer, which cse1 gives a REG_EQUAL note) decides it: a
+  plain `wp4 = &D_801D70A6;` with the field read as `*(s16 *)((u8 *)&D_801D70A6 - 2)` lets
+  the `sw` rise above the loads and stays register-relative as `-2(s0)`, where `wp4[-1]`
+  folds to absolute `lui; lh` (cse1 folds a `reg + const` load address only when the
+  register has a known constant value; a bare-register address (offset 0) is never
+  folded). A multi-set user constant such as `ks` makes a stack-arg `li` UNBOOSTED in
+  sched1 and it floats to the top of the block ahead of the a0 move, while a literal in
+  the call is a boosted single-set temp that stays next to its `sw`; a single-set user
+  constant at the function top (`w = 0x30;`) is boosted and sinks past the first call: a
+  LIVE no-op second set (`gte_copyn(pb, pb)`) makes `reg_n_sets` 2 and the `la` moves up
+  into a load shadow (a dead pre-set such as `pb = 0;` does not help: it is deleted before
+  sched1). An empty volatile asm that reads a value (`gte_use(y1)`) is a ONE-WAY barrier
+  in sched1: it orders a value chain before the next load without changing the code. A
+  temp that has two sets in different blocks is not boosted and lands early in its block;
+  a constant stored on the stack that loop.c would hoist stays local if its variable has a
+  dead first set in the loop body.
 
 ### Registers
 
@@ -2192,6 +2211,27 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   (`tbl[(re + (AA2 * 3 + rb)) * 8]` for the compare, `(AA2 * 3 + (re + rb))` for the
   argument); a name with a suffix such as an alias symbol is only in the ELF after
   `tools/build.py NAME --split` regenerated the address file.
+- A dead set in a SKIPPED arm: a `wp += 12; wp -= 12;` pair inside an `if (arg0 & 2)` arm
+  makes cse forget the pointer, so a read after the join stays `lh a0,-24(s0)` as in the
+  game (cse1's skip-block path invalidates the pseudos that are set in the skipped arm; a
+  redundant `wp = &D_x;` there is deleted before that happens); one variable set again in
+  the skipped arm (`dt = id - 0x80` ... `dt = id - 0x100`) forces cse to recompute an
+  expression in each arm. In a big menu function written in full (shopmenu func_801D1CC4:
+  3706 lines to 0 in five batches) the game's intermediates are block-local temps: a fresh
+  single-set variable per switch arm, per loop and per sum moves the allocation (by
+  priority flips via pseudo order and block-local allocation: splitting `wp`, `i`, `y`,
+  `off`, `type`, `v` per draw case cut register-only lines from ~340 to 163, while
+  splitting `n`, `color`, `qty` made it worse: those stay function-level); a row count
+  used by another switch needs its own variable (combine then knows it is only 5, 6, 10 or
+  11 and the draw loops get `beqz`); a different symbol per read (`D_x[..].pad`, `D_y`,
+  `D_z + 1` for three reads of one count) stops cse sharing one address; the game's
+  in-place `addiu s0,s0,-2; jal; move a0,s0`: `yd = wp4 - 1; func(yd); gte_use(yd);`;
+  `gte_use(m); gte_use10(cp);` after a call makes `m` cross the call and keeps `cp` ahead
+  of it. Operand order: `D_x[i3 + D_y.top]` gives `addu v0,s1,v0` and a fresh variable for
+  the sum (`yc = w4 + ya`) gives `addu a1,v0,a1`; `case 2: break;` in `switch (type)`
+  gives the game's compare chain and shares the compare's constant 1 with a later store as
+  `li s0,1` in the `beqz` slot; the same call written in both arms (a clamp inside each
+  decrement arm) lets cross-jump merge the tails with no reload.
 
 ### Control flow
 
@@ -3701,6 +3741,13 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   alias symbols, dead pseudos for the frame; a permuter run only at the end and only below
   ~1000 insns; a sandbox that compiles a 20-line C file with the target's flags answers
   'which form keeps this' in a second.
+- Every big menu function of the game is now in C: eqipmenu, itemmenu, mgicmenu, savemenu,
+  cnfgmenu, limtmenu, statmenu and shopmenu (func_801D1CC4, 2297 words, the last: m2c
+  could not draft it and it took five batches from a 175-word start: head and cases from
+  the asm, then 3706 to 312 to 183 to 102 to 10 to 0 aligned lines): patymenu
+  func_801D0250 (259 insns) is the last menu function left. For such functions a diff run
+  takes about a second, so a batch can try many variants in a row; the permuter is useless
+  above ~1000 insns.
 
 ## Hand-written assembly
 
