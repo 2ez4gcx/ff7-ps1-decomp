@@ -215,5 +215,19 @@ extern s16 D_801DF65E;
 extern u8 D_801DF67A[];
 extern u8 D_8009C778[];
 extern u8 D_8009C798[];
+s32 func_801D6C2C(s32 arg0);
+extern u8 D_801DF510[];
+extern u8 D_8009D898[];
+extern u8 D_8009D86D[][0x440];
+extern u8 D_801D8868[];
+extern u8 D_801D8878[];
+extern u8 D_801D8888[];
+extern u8 D_801D84C0[];
+extern s16 D_801DF5CE;
+extern u8 D_801DF5EA[];
+extern u8 D_801DF5FC[];
+extern u8 D_801DF60E[];
+extern s16 D_801DF634;
+extern s16 D_801DF63A;
 
 #endif /* EQIPMENU_DECLS_H */
