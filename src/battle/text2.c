@@ -2314,7 +2314,324 @@ void func_800BCA58(s16 arg0) {
     D_801031EC = D_801518A4[arg0].z;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800BCB1C);
+void func_800BCB1C(u8 arg0, s16 arg1, s16 arg2) {
+    BtlScrW *sp;
+    BtlMove28 *p;
+    u8 idx;
+    s32 t;
+    s32 t5;
+    s32 k8;
+    s32 i;
+    u8 **tp;
+    s32 ch0;
+    s32 bs0;
+    u8 bb0;
+    s32 ch1;
+    s32 bs1;
+    u8 bb1;
+    s32 ch2;
+    s32 bs2;
+    u8 bb2;
+    s32 ch3;
+    s32 bs3;
+    u8 bb3;
+    s32 ch4;
+    s32 bs4;
+    u8 bb4;
+    s32 ch5;
+    s32 bs5;
+    u8 bb5;
+    s32 ch6;
+    s32 bs6;
+    u8 bb6;
+    s32 ch7;
+    s32 bs7;
+    u8 bb7;
+    s32 ch8;
+    s32 bs8;
+    u8 bb8;
+    s32 ch9;
+    s32 bs9;
+    u8 bb9;
+
+    idx = arg0;
+    sp = (BtlScrW *)0x1F800020;
+    sp->run = 1;
+    tp = D_801A0000;
+    sp->p = tp[arg2 * 3 + idx];
+    if (arg2 == -3) {
+        tp = D_801A0008;
+        sp->p = tp[idx];
+    }
+    if (arg2 == -1) {
+        sp->p = D_800EA194;
+    }
+    if (arg2 == -2) {
+        sp->p = D_800E9E5C[(u8)D_80163F30];
+    }
+    if (D_8015184C[idx].pos == 0xFF) {
+        D_80151850[idx * 0xE] = 0;
+        D_8015184C[idx].pos = 0;
+        D_8015184E[idx].w = 0;
+        D_80151851[idx * 0xE] = 0;
+    }
+    if (sp->run != 0) {
+        do {
+            sp->op = sp->p[D_8015184C[idx].pos++];
+            switch (sp->op) {
+            case 0xFE:
+                if (D_8015184E[idx].w == 0) {
+                    sp->op = sp->p[D_8015184C[idx].pos];
+                    if (sp->op == 0xC0) {
+                        ((BtlSt6 *)&D_80151844[idx])->pos = 0;
+                        D_8015184E[idx].w = 0;
+                    }
+                }
+                break;
+            case 0xD7:
+                *(s32 *)0x1F800000 = sp->p[D_8015184C[idx].pos++];
+                *(s32 *)0x1F800004 = sp->p[D_8015184C[idx].pos++];
+                (&D_80166F68)[*(s32 *)0x1F800000] = *(u8 *)0x1F800004;
+                func_800CDDA4();
+                break;
+            case 0xD5:
+                t5 = func_800BFA98(sp->p, arg0 & 0xFF);
+                *(s32 *)0x1F800000 = t5;
+                ((void (*)(s32, s32, s32))func_800BBA84)(t5, -1, 0x40);
+                break;
+            case 0xD6:
+                func_800BBA84(0x10C, -1, 0x40);
+                D_80163C74 = ((u8 *(*)(s32, s32, s32))func_800C4FC8)(0xFA, 0xFA, 0xFA);
+                break;
+            case 0xD9:
+                D_80151844[idx].x = (u16)D_80158D00;
+                D_80151844[idx].y = (u16)D_80158D02;
+                D_80151844[idx].z = (u16)D_80158D04;
+                break;
+            case 0xE1:
+                D_80151844[idx].x = (u16)D_80163628[D_80163B3C].a;
+                D_80151844[idx].y = (u16)D_80163628[D_80163B3C].b;
+                D_80151844[idx].z = (u16)D_80163628[D_80163B3C].c;
+                break;
+            case 0xDD:
+                D_80163B3C = sp->p[D_8015184C[idx].pos++];
+                break;
+            case 0xE2:
+                p = &D_800F7ED8[func_800BC11C(func_800C0410)];
+                p->x6 = (u16)D_80163628[D_80163B3C].a;
+                p->x8 = (u16)D_80163628[D_80163B3C].b;
+                p->xA = (u16)D_80163628[D_80163B3C].c;
+                p->x4 = sp->p[D_8015184C[idx].pos++];
+                p->xC = D_80151844[idx].x;
+                p->xE = D_80151844[idx].y;
+                p->x10 = D_80151844[idx].z;
+                p->x12 = arg0 & 0xFF;
+                break;
+            case 0xDA:
+                D_80151850[idx * 0xE + 1] = 0;
+                break;
+            case 0xDB:
+                D_80151850[idx * 0xE + 1] = 1;
+                break;
+            case 0xDE:
+                if (sp->p[D_8015184C[idx].pos++] != 0) {
+                    D_80161EEC = 3;
+                }
+                break;
+            case 0xF9:
+                D_80151844[idx].x = func_800BFA98(sp->p, idx);
+                D_80151844[idx].y = func_800BFA98(sp->p, idx);
+                D_80151844[idx].z = func_800BFA98(sp->p, idx);
+                break;
+            case 0xF8:
+                i = func_800BC11C(func_800BE49C);
+                D_800F7EE0[i].a = func_800BFA98(sp->p, idx);
+                D_800F7EE0[i].b = func_800BFA98(sp->p, idx);
+                D_800F7EE4[i].a = func_800BFA98(sp->p, idx);
+                D_800F7EE4[i].b = func_800BFA98(sp->p, idx);
+                D_800F7EDC[i].b = func_800BFA98(sp->p, idx);
+                D_800F7EDC[i].a = func_800BFA98(sp->p, idx);
+                D_800F7EF0[i * 0x28] = arg0;
+                gte_use(i);
+                break;
+            case 0xF5:
+                D_8015184E[idx].w = sp->p[D_8015184C[idx].pos++];
+                break;
+            case 0xF4:
+                if (D_8015184E[idx].w != 0) {
+                    ((BtlSt6 *)&D_80151844[idx])->wait = D_8015184E[idx].w + 0xFFFF;
+                    ((BtlSt6 *)&D_80151844[idx])->pos = D_8015184C[idx].pos + 0xFFFF;
+                    sp->run = 0;
+                }
+                break;
+            case 0xDC:
+                D_80151850[idx * 0xE] = 1;
+                break;
+            case 0xF1:
+                D_80151850[idx * 0xE] = 0;
+                break;
+            case 0xDF:
+                D_80161EEC = 0xF;
+                break;
+            case 0xF3:
+                *(s32 *)0x1F80000C = sp->p[D_8015184C[idx].pos++];
+                *(s32 *)0x1F800008 = func_800BFA98(sp->p, idx);
+                k8 = 0x800;
+                ((BtlScrH *)sp)->hA = *(u16 *)0x1F800008 + k8 - (u16)D_80151A46[D_80161EEC][0];
+                sp->h8 = ((D_801518EA[D_801590CC].b * D_801518EA[D_801590CC].a) >> 12) + ((D_801518EA[D_80161EEC].b * D_801518EA[D_80161EEC].a) >> 12);
+                D_80151844[idx].x = D_80151A4C[D_80161EEC].v.a - ((func_80039A74((s16)((BtlScrH *)sp)->hA) * (s16)sp->h8 / 0x1000) << *(s32 *)0x1F80000C);
+                D_80151844[idx].z = D_80151A50[D_80161EEC][0] + ((func_80039B40((s16)((BtlScrH *)sp)->hA) * (s16)sp->h8 / 0x1000) << *(s32 *)0x1F80000C);
+                D_80151844[idx].y = D_801518A4[idx].y - func_800BFA98(sp->p, idx);
+                break;
+            case 0xF2:
+                *(s32 *)0x1F80000C = sp->p[D_8015184C[idx].pos++];
+                *(s32 *)0x1F800008 = func_800BFA98(sp->p, idx);
+                k8 = 0x800;
+                ((BtlScrH *)sp)->hA = *(u16 *)0x1F800008 + k8 - (u16)D_80151A46[D_801590CC][0];
+                sp->h8 = ((D_801518EA[D_801590CC].b * D_801518EA[D_801590CC].a) >> 12) + ((D_801518EA[D_80161EEC].b * D_801518EA[D_80161EEC].a) >> 12);
+                D_80151844[idx].x = D_80151A4C[D_801590CC].v.a - ((func_80039A74((s16)((BtlScrH *)sp)->hA) * (s16)sp->h8 / 0x1000) << *(s32 *)0x1F80000C);
+                D_80151844[idx].z = D_80151A50[D_801590CC][0] + ((func_80039B40((s16)((BtlScrH *)sp)->hA) * (s16)sp->h8 / 0x1000) << *(s32 *)0x1F80000C);
+                D_80151844[idx].y = D_801518A4[idx].y - func_800BFA98(sp->p, idx);
+                break;
+            case 0xEF:
+                *(s32 *)0x1F80000C = sp->p[D_8015184C[idx].pos++];
+                ch0 = *(s32 *)0x1F80000C * 0xB9C;
+                bb0 = sp->p[D_8015184C[idx].pos++];
+                bs0 = (s32)D_8015190F_a;
+                *(s32 *)0x1F800014 = *(u8 *)(ch0 + bs0 + bb0);
+                *(s32 *)0x1F800000 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800004 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800008 = func_800BFA98(sp->p, idx);
+                func_800BFF88(*(s16 *)0x1F80000C, *(s16 *)0x1F800014, arg0 & 0xFF, 0);
+                sp->run = 0;
+                break;
+            case 0xF7:
+                ch1 = D_80161EEC * 0xB9C;
+                bb1 = sp->p[D_8015184C[idx].pos++];
+                bs1 = (s32)D_8015190F_a;
+                *(s32 *)0x1F800014 = *(u8 *)(ch1 + bs1 + bb1);
+                *(s32 *)0x1F800000 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800004 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800008 = func_800BFA98(sp->p, idx);
+                func_800BFF88(D_80161EEC, *(s16 *)0x1F800014, arg0 & 0xFF, 1);
+                sp->run = 0;
+                break;
+            case 0xF0:
+                ch2 = D_801590CC * 0xB9C;
+                bb2 = sp->p[D_8015184C[idx].pos++];
+                bs2 = (s32)D_8015190F_a;
+                *(s32 *)0x1F800014 = *(u8 *)(ch2 + bs2 + bb2);
+                *(s32 *)0x1F800000 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800004 = func_800BFA98(sp->p, idx);
+                *(s32 *)0x1F800008 = func_800BFA98(sp->p, idx);
+                func_800BFF88(D_801590CC, *(s16 *)0x1F800014, arg0 & 0xFF, 0);
+                sp->run = 0;
+                break;
+            case 0xEB:
+                sp->h8 = func_800BC11C(func_800BFB88);
+                *(s32 *)0x1F80000C = t = D_800F7EDC[(s16)sp->h8].c = sp->p[D_8015184C[idx].pos++];
+                D_800F7EE0[(s16)sp->h8].b = (ch3 = t * 0xB9C, bb3 = sp->p[D_8015184C[idx].pos++], bs3 = (s32)D_8015190F_b, *(u8 *)(ch3 + bs3 + bb3));
+                D_800F7EE4[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EE8[(s16)sp->h8].a = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].a = sp->p[D_8015184C[idx].pos++];
+                D_800F7EE4[(s16)sp->h8].a = arg0 & 0xFF;
+                D_800F7EF0[(s16)sp->h8 * 0x28] = 0;
+                break;
+            case 0xE9:
+                sp->h8 = func_800BC11C(func_800BFB88);
+                D_800F7EDC[(s16)sp->h8].c = D_80161EEC;
+                D_800F7EE0[(s16)sp->h8].b = (ch4 = D_80161EEC * 0xB9C, bb4 = sp->p[D_8015184C[idx].pos++], bs4 = (s32)D_8015190F_b, *(u8 *)(ch4 + bs4 + bb4));
+                D_800F7EE4[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EE8[(s16)sp->h8].a = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].a = sp->p[D_8015184C[idx].pos++];
+                D_800F7EE4[(s16)sp->h8].a = arg0 & 0xFF;
+                D_800F7EF0[(s16)sp->h8 * 0x28] = 1;
+                break;
+            case 0xE7:
+                sp->h8 = func_800BC11C(func_800BFB88);
+                D_800F7EDC[(s16)sp->h8].c = D_801590CC;
+                D_800F7EE0[(s16)sp->h8].b = (ch5 = D_801590CC * 0xB9C, bb5 = sp->p[D_8015184C[idx].pos++], bs5 = (s32)D_8015190F_b, *(u8 *)(ch5 + bs5 + bb5));
+                D_800F7EE4[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EE8[(s16)sp->h8].a = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].b = func_800BFA98(sp->p, idx);
+                D_800F7EDC[(s16)sp->h8].a = sp->p[D_8015184C[idx].pos++];
+                D_800F7EE4[(s16)sp->h8].a = arg0 & 0xFF;
+                D_800F7EF0[(s16)sp->h8 * 0x28] = 0;
+                break;
+            case 0xE6:
+                p = &D_800F7ED8[func_800BC11C(func_800C0410)];
+                p->x6 = func_800BFA98(sp->p, idx);
+                p->x8 = func_800BFA98(sp->p, idx);
+                p->xA = func_800BFA98(sp->p, idx);
+                p->x4 = sp->p[D_8015184C[idx].pos++];
+                p->xC = D_80151844[idx].x;
+                p->xE = D_80151844[idx].y;
+                p->x10 = D_80151844[idx].z;
+                p->x12 = arg0 & 0xFF;
+                break;
+            case 0xE0:
+                *(s32 *)0x1F800014 = sp->p[D_8015184C[idx].pos++];
+                *(s32 *)0x1F80000C = sp->p[D_8015184C[idx].pos++];
+                *(s32 *)0x1F800000 = D_8015120E[D_80161EEC].e[*(s32 *)0x1F800014].x + (s16)D_80151A4C[D_80161EEC].v.a;
+                *(s32 *)0x1F800008 = D_80151212[D_80161EEC].e[*(s32 *)0x1F800014].x + (s16)D_80151A50[D_80161EEC][0];
+                if (*(s32 *)0x1F800014 == 0) {
+                    *(s32 *)0x1F800004 = D_80151210[D_80161EEC].e[0].x;
+                } else {
+                    *(s32 *)0x1F800004 = D_80151210[D_80161EEC].e[*(s32 *)0x1F800014].x + (s16)D_80151A4C[D_80161EEC].v.b;
+                }
+                p = &D_800F7ED8[func_800BC11C(func_800C0410)];
+                p->x6 = *(u16 *)0x1F800000;
+                p->x8 = *(u16 *)0x1F800004;
+                p->xA = *(u16 *)0x1F800008;
+                p->x4 = *(u16 *)0x1F80000C;
+                p->xC = D_80151844[idx].x;
+                p->xE = D_80151844[idx].y;
+                p->x10 = D_80151844[idx].z;
+                p->x12 = arg0 & 0xFF;
+                break;
+            case 0xD8:
+                *(s32 *)0x1F80001C = D_801517F0[sp->p[D_8015184C[idx].pos++]];
+                ch6 = *(s32 *)0x1F80001C * 0xB9C;
+                bb6 = sp->p[D_8015184C[idx].pos++];
+                bs6 = (s32)D_8015190F_c;
+                *(s32 *)0x1F800014 = *(u8 *)(ch6 + bs6 + bb6);
+                func_800BE69C(*(s16 *)0x1F80001C, idx, sp->p, 1);
+                break;
+            case 0xE5:
+                ch7 = D_80161EEC * 0xB9C;
+                bb7 = sp->p[D_8015184C[idx].pos++];
+                bs7 = (s32)D_8015190F_c;
+                *(s32 *)0x1F800014 = *(u8 *)(ch7 + bs7 + bb7);
+                func_800BE69C(D_80161EEC, idx, sp->p, 1);
+                break;
+            case 0xE4:
+                ch8 = D_801590CC * 0xB9C;
+                bb8 = sp->p[D_8015184C[idx].pos++];
+                bs8 = (s32)D_8015190F_c;
+                *(s32 *)0x1F800014 = *(u8 *)(ch8 + bs8 + bb8);
+                func_800BE69C(D_801590CC, idx, sp->p, 0);
+                break;
+            case 0xE3:
+                *(s32 *)0x1F800010 = sp->p[D_8015184C[idx].pos++];
+                ch9 = *(s32 *)0x1F800010 * 0xB9C;
+                bb9 = sp->p[D_8015184C[idx].pos++];
+                bs9 = (s32)D_8015190F_c;
+                *(s32 *)0x1F800014 = *(u8 *)(ch9 + bs9 + bb9);
+                func_800BE69C(*(s16 *)0x1F800010, idx, sp->p, 0);
+                break;
+            case 0xFF:
+                ((BtlSt6 *)&D_80151844[idx])->pos = D_8015184C[idx].pos - 1;
+                sp->run = 0;
+                break;
+            default:
+                sp->run = 0;
+                break;
+            }
+        } while (sp->run != 0);
+    }
+}
 
 void func_800BE49C(void) {
     s32 i;
