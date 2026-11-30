@@ -1875,5 +1875,23 @@ extern s16 D_8019DA0E;
 extern s16 D_8019DA10;
 extern s32 D_8019DA9C;
 extern s32 D_8019DAA4;
+void func_80023AD4(s32 arg0);
+typedef struct { s32 w[0x110]; } MnRec;
+typedef void (*MnFnDE0C)(void *, s32, s32, s32, s32);
+typedef void (*MnFn708C)(s32, s32, s32, s32);
+typedef void (*MnFnEB2C)(s32, s32);
+typedef void (*MnFnCF3C)(s32, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+extern u8 D_8001CF3C[];
+extern u8 D_8001EB2C[];
+extern u8 D_80049308[];
+extern u8 D_80049450[];
+extern u8 D_8004945C[];
+extern u8 D_8004948C[];
+extern u8 D_80049492[];
+extern s32 D_80062F80;
+extern s32 D_8006301C;
+extern s8 D_8009A0E5;
+extern s8 D_8009A0F7;
+extern s8 D_8009A0F6[];
 
 #endif /* MAIN_DECLS_H */
