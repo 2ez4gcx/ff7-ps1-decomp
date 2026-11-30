@@ -3415,7 +3415,7 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   func_801B2548 and func_801B200C). The clobber macros of include/gte.h (gte_clob_a2, t01,
   t2, t3, v0, v1, a0, t7, s012, va, tmp, t123_89, t0123_89; gte_use, gte_copy) are the
   levers for register order once the structure matches.
-- A calls through a cast of a function pointer with other parameter types drops the
+- A call through a cast of a function pointer with other parameter types drops the
   `sll/sra 16` an s16 prototype adds; `q->u0 = q->u2 = 0x80` stores u2 first (the chain
   order is the store order); the unused bytes between the locals and the saved registers
   need `u8 pad[N]`. Menu functions over 800 insns can be written from scratch (limtmenu
