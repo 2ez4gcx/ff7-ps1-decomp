@@ -397,7 +397,60 @@ void func_801D116C(s32 arg0) {
     func_80026A34(0, 1, 0x3F, (s32)rect);
 }
 
-INCLUDE_ASM("../asm/us/statmenu/nonmatchings/text", func_801D14E0);
+void func_801D14E0(s32 arg0, s32 arg1) {
+    s16 rect[4];
+    u8 sp20[8];
+    u8 *p;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 x;
+    s32 y;
+    u8 c;
+    s32 off;
+    s32 single;
+    s32 xx;
+    s32 neg;
+    s32 k;
+    u8 *q;
+
+    p = D_8009D84C[D_801D1E1C];
+    n = p[0x21];
+    i = 0;
+    if ((u32)i < (u32)n) {
+        single = n < 2;
+        x = 6;
+        do {
+            j = 0;
+            neg = -(i > 0);
+            y = arg1;
+            do {
+                k = j + i * 4;
+                q = p + k * 6;
+                c = *(q + 0x4C);
+                if (c != 0xFF) {
+                    off = 0;
+                    if (single == 0) {
+                        off = neg & 8;
+                    }
+                    xx = arg0 + x;
+                    func_80026F44(xx + off, y + 5, ((s32 (*)(s32, s32, s32))func_80015248)(5, c, 8), 7);
+                }
+                j++;
+                y += 0xC;
+            } while (j < 4);
+            i++;
+            x += 0x2C;
+        } while (i < n);
+    }
+    rect[0] = 0;
+    rect[1] = 0;
+    rect[2] = 0xFF;
+    rect[3] = 0xFF;
+    func_80026A34(0, 1, 0x7F, (s32)rect);
+    ((void (*)(u8 *, s32, s32, s16, s32))func_8001DE0C)(sp20, arg0, arg1, D_801D1D82[n], D_801D1D92);
+    func_8001E040(sp20);
+}
 
 void func_801D167C(s32 arg0) {
     u8 pad[8];

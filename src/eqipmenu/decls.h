@@ -55,7 +55,6 @@ extern u8 D_801DF6EC[];
 void func_801D0184(s32 x, s32 y, u8 *slots);
 s32 func_801D5300(s32 x, s32 y, s32 item);
 typedef struct { u8 filled; u8 count; u8 pad[8]; s16 v[8]; } EqpStatDiff;
-extern EqpStatDiff *D_801D8B08;
 void func_801D1BF4(void);
 extern u8 D_801D8674[][0x14];
 void func_801D3AA0(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3);
@@ -168,5 +167,19 @@ s32 func_800264A8(void *);
 s32 func_80020058(s32);
 s32 func_8001786C(s32);
 s32 func_80017678(void);
+void func_801D1D5C(s32 arg0, s32 arg1, s32 arg2);
+typedef struct { u8 a; u8 b; } EqpMatSlot;
+typedef struct { u8 filled; u8 count; u8 pad2[2]; s32 unk4; u8 pad8[2]; s16 v[8]; EqpMatSlot m[5]; } EqpStatDiff2;
+extern char D_801D83F8[][10];
+extern char D_801D8584[];
+extern char D_801D8598[];
+extern char D_801D8728[];
+extern char D_801D8714[];
+extern char D_801D8610[];
+extern char D_801D8638[];
+extern char D_801D864C[];
+extern char D_801D8624[];
+extern u8 D_801D86D8[][0x14];
+extern EqpStatDiff2 *D_801D8B08;
 
 #endif /* EQIPMENU_DECLS_H */

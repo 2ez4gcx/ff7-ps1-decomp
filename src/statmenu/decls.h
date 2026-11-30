@@ -16,7 +16,7 @@ extern u8 D_801D1DE4[];
 void func_801D037C(s32 arg0, s32 arg1, s32 arg2);
 void func_801D0964(s32 arg0, s32 arg1, u8 *arg2, u8 *arg3);
 void func_801D167C(s32 arg0);
-void func_801D14E0();
+void func_801D14E0(s32 arg0, s32 arg1);
 void func_801D0B74(u8 *arg0, s32 arg1);
 void func_801D0D28(s32 arg0, s32 arg1);
 void func_801D116C(s32 arg0);
@@ -49,5 +49,7 @@ extern u8 D_800738A8[];
 extern u8 D_8009D84E[];
 extern u8 D_801D1C7A[];
 extern u8 D_801D1CD4[];
+extern s16 D_801D1D82[];
+extern s16 D_801D1D92;
 
 #endif /* STATMENU_DECLS_H */

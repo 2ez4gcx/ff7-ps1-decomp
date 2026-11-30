@@ -629,7 +629,194 @@ void func_801D1BF4(void) {
     func_80026A34(0, 1, 0x1F, 0);
 }
 
-INCLUDE_ASM("../asm/us/eqipmenu/nonmatchings/text", func_801D1D5C);
+void func_801D1D5C(s32 arg0, s32 arg1, s32 arg2) {
+    s16 rect[4];
+    s32 id;
+    s32 s0;
+    s32 icon;
+    s32 i;
+    s32 j;
+    s32 y;
+    s32 mask;
+    s32 color;
+    s32 str;
+    s32 t;
+
+    id = (u8)arg0;
+    if (arg0 == -1) {
+        return;
+    }
+    func_80015248(8, 0xB, 8);
+    s0 = D_800730DC[id * 20];
+    if (s0 < 9) {
+        func_80026F44(0x18, 0x72, D_801D83F8[s0], 6);
+    }
+    func_80026F44(0x18, 0x64, ((void *(*)(s32))func_80021258)(id), 7);
+    icon = func_8002603C(id);
+    gte_use(icon);
+    gte_use(s0);
+    func_80028CA0(8, 0x63, 0x80, 0x20, 0x10, 0x10, (s16)icon, 0);
+    gte_use(icon);
+    gte_use(icon);
+    gte_use(icon);
+    gte_use(icon);
+    gte_use(icon);
+    if (id != 0x30 && id != 0x49 && id != 0x5A && id != 0x2C) {
+        for (i = 0; i < D_801D8B08->count; i++) {
+            if (i < D_801D8B08->filled) {
+                func_80028CA0((s16)(0x7C + i * 0xF), 0x63, 0x90, 0x20, 0x10, 0x10, (s16)icon, 0);
+            } else {
+                func_80028CA0((s16)(0x7C + i * 0xF), 0x63, 0x90, 0x30, 0x10, 0x10, (s16)icon, 0);
+            }
+        }
+        func_80028E00(0x96, 0x7E, D_801D8B08->unk4, 7, 7);
+        if ((u32)arg0 >> 8 != 0xFFFFFF) {
+            func_80028E00(0x8F, 0x72, (u32)arg0 >> 8, 8, 7);
+            func_80026A34(0, 1, 0x1F, 0);
+        } else {
+            func_80026A34(0, 1, 0x1F, 0);
+            func_80026F44(0x96, 0x72, D_801D8598, 7);
+        }
+        func_80026F44(0x3C, 0x7E, D_801D8584, 5);
+        func_80026F44(0x70, 0x8C, D_801D8584 - 0x64, 5);
+        func_80026F44(0x7C, 0x72, D_801D8584 - 0x14, 5);
+        func_80026F44(8, 0x8C, D_801D8584 - 0x78, 5);
+        func_80026F44(0x70, 0x8C, D_801D8584 - 0x64, 5);
+        switch ((u8)D_80062FFC) {
+        case 1:
+            i = 0;
+            y = 0x98;
+            gte_use10(y);
+        loop1:
+            if (D_801D8B08->m[i].a != 0xFF) {
+                color = -(D_801D8B08->m[i].b != 0) & 7;
+                str = func_80015248(0, D_801D8B08->m[i].a, 8);
+                gte_clob_s2_6();
+                func_80026F44(0x18, y, str, color);
+                y += 0xC;
+            }
+            i++;
+            if (i >= 5) {
+                break;
+            }
+            goto loop1;
+            break;
+        case 2:
+            func_80026F44(0x14, 0x98, func_80015248(1, D_801D8B08->m[0].a, 8), 7);
+            break;
+        case 3:
+        case 0x13:
+            i = 0;
+            y = 0x98;
+            gte_use10(y);
+        loop3:
+            if (D_801D8B08->m[i].a != 0xFF) {
+                color = -(D_801D8B08->m[i].b != 0) & 7;
+                func_80026F44(0x18, y, func_80015248(5, D_801D8B08->m[i].a, 8), color);
+                y += 0xC;
+            }
+            i++;
+            if (i >= 5) {
+                break;
+            }
+            goto loop3;
+            break;
+        default:
+            switch (id) {
+            case 0:
+                func_80026F44(0x12, 0x98, D_801D8728, 7);
+                func_80029114(0x54, 0x9A, D_801D8B08->m[0].b, 2, 6);
+                func_8002708C(0x4C, 0x9A, 0xB3, 7);
+                func_8002708C(0x62, 0x9A, 0xD3, 7);
+                break;
+            case 1:
+                func_80026F44(0x12, 0x98, D_801D8714, 7);
+                func_80029114(0x54, 0x9A, D_801D8B08->m[0].b, 2, 6);
+                func_8002708C(0x4C, 0x9A, 0xB3, 7);
+                func_8002708C(0x62, 0x9A, 0xD3, 7);
+                break;
+            case 2:
+                func_80026F44(0x12, 0x98, D_801D8610, 7);
+                func_80029114(0x56, 0x9A, D_801D8B08->m[0].b, 2, 6);
+                func_8002708C(0x4E, 0x9A, 0xB3, 7);
+                func_8002708C(0x64, 0x9A, 0xD3, 7);
+                break;
+            case 3:
+                func_80026F44(0x12, 0x98, D_801D8638, 7);
+                func_80029114(0x44, 0x9A, D_801D8B08->m[0].b, 2, 6);
+                func_8002708C(0x3C, 0x9A, 0xB3, 7);
+                func_8002708C(0x52, 0x9A, 0xD3, 7);
+                break;
+            case 4:
+                func_80026F44(0x12, 0x98, D_801D864C, 7);
+                func_80029114(0x3C, 0x9A, D_801D8B08->m[0].b, 2, 6);
+                func_8002708C(0x34, 0x9A, 0xB3, 7);
+                func_8002708C(0x4A, 0x9A, 0xD3, 7);
+                break;
+            case 0x10:
+                func_80026F44(0x12, 0x98, D_801D8624, 7);
+                func_80029114(0x44, 0x9A, D_801D8B08->m[0].b, 3, 6);
+                func_8002708C(0x3D, 0x9A, 0xB3, 7);
+                func_8002708C(0x59, 0x9A, 0xD3, 7);
+                break;
+            case 5:
+            case 6:
+            case 7:
+            case 8:
+            case 9:
+            case 10:
+            case 11:
+            case 12:
+            case 13:
+            case 14:
+            case 15:
+                func_80026F44(0x12, 0x98, D_801D86D8[id], 7);
+                break;
+            default:
+                func_80026F44(0x12, 0x98, ((void *(*)(s32))func_80021258)(id), 7);
+                break;
+            }
+            func_80026A34(0, 1, 0x1F, 0);
+            break;
+        }
+        func_801D1BF4();
+    } else if (id != 0x49 && id < 0x4A && id == 0x2C) {
+        func_80026A34(0, 1, 0x1F, 0);
+        rect[0] = 0;
+        rect[1] = 5;
+        rect[2] = 0x16C;
+        rect[3] = 0xDB;
+        func_80026A94((s16 *)arg2, (u16 *)rect);
+        mask = arg0 >> 8;
+        for (i = 0; i < 7; i++) {
+            for (j = 0; j < 2; j++) {
+                t = i * 2 + j + arg1 / 12 * 2;
+                gte_clob_v1();
+                if ((mask >> (t % 24)) & 1) {
+                    func_80026F44(j != 0 ? 0x7A : 0x1D, i * 0xC + 0x90 - arg1 % 12, func_80015248(2, t % 24, 8), 7);
+                }
+            }
+        }
+        rect[0] = 0x18;
+        rect[1] = 0x8F;
+        rect[2] = 0xB4;
+        rect[3] = 0x49;
+        func_80026A94((s16 *)arg2, (u16 *)rect);
+        rect[0] = 0x18;
+        rect[1] = 0x8E;
+        rect[2] = 0xB4;
+        rect[3] = 0x4B;
+        func_80027B84(rect);
+        for (i = 0; i < 0x18; i++) {
+            if ((mask >> i) & 1) {
+                func_80028CA0((s16)(0x18 + i % 12 * 15), (s16)(i / 12 * 13 + 0x73), 0x90, 0x20, 0x10, 0x10, (s16)icon, 0);
+            } else {
+                func_80028CA0((s16)(0x18 + i % 12 * 15), (s16)(i / 12 * 13 + 0x73), 0x90, 0x30, 0x10, 0x10, (s16)icon, 0);
+            }
+        }
+        func_80026A34(0, 1, 0x1F, 0);
+    }
+}
 
 void func_801D26A4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
     u8 *base;
