@@ -1252,6 +1252,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   `D_801E37A7` is [0].row): that gave the game's `lui/addiu s1,...; lb a1,0(s1)` and
   `addiu a0,s0,97` / `addiu a0,s1,-15` (eqipmenu func_801D0BD0 197 to 109 words, savemenu
   124 to 49).
+- `gte_use(i);` between two stores acts as a barrier in sched1: it stops the scheduler
+  from pulling every store after the argument moves (`rect[0] = 0; gte_use(i); rect[1] =
+  0;` put `sh zero,32(sp)` first in cnfgmenu func_801D080C's post-loop store block). A
+  `gte_use(icon)` right after a call keeps the single-set `move s7,v0` of its result from
+  being boosted down toward its use, so the `sll/sra` of an argument lands after the `sw
+  v0,16/20(sp)` stores as in the game (eqipmenu func_801D1D5C); `gte_use(id)` right after
+  a load orders it before the next load (both loads are boosted and the first one ready is
+  placed last). A movable that loop.c hoists (`r = 0` at the top of a loop body) is
+  emitted in loop order: it lands last in the preheader only if it comes after the other
+  movables, and one behind a conditional branch is not hoisted at all: compute the address
+  unconditionally first (`q = D_x; p = q + c; r = 0;`; `p = &D_x[c];` as one statement
+  made the sll/lui order wrong): main func_8003DE9C and func_8003DFD4.
 
 ### Registers
 
@@ -2029,6 +2041,26 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   *volatile *)&D)->f` takes `&D` into a shared register, reading through a lower-base
   array (`extern T *volatile D_80062EFC[]; D_80062EFC[10]->f` for `D_80062F24`) gives the
   game's `lui; lw` before every store.
+- `k = (x << 6)`-style address contexts: `*(p + (j + i*4)*6 + 0x4C)` in one expression
+  expands with the MULT first (`addu t,j; addu t,p`), separate statements `k = j + i*4; q
+  = p + k*6; c = *(q + 0x4C);` give the game's operand order; `i = 0; if ((u32)i <
+  (u32)n)` gave 8 extra frame bytes (statmenu func_801D14E0). Weighted references can flip
+  near-equal priorities where an old note said 'one more reference would flip them': six
+  more `gte_use(icon)` raised the icon to 9 references so that it takes s7 and the
+  0x2AAAAAAB constant takes s8; a call result in its own variable, then `gte_clob_s2_6()`
+  (an empty asm clobbering s2 to s6), then the call that uses it puts the colour in s7
+  while the `andi` stays in the first jal's delay slot; `gte_use(s0)` right after `icon =
+  f(id)` makes the table byte cross two calls so it takes s0. A constant stored in two
+  blocks (`0x100`) is merged by loop.c into one spilled pseudo that reload rematerialises
+  as `li t1`: `cst = 0; cst = 0x100;` with a separate variable per block gives the game's
+  `li v0,0x100`; `-dg` shows which spill register a rematerialised constant uses
+  (`Spilling reg 9` gave t1 where the game has v0). A commutative `or` takes its operand
+  order from the cse quantity order (the first mention in the extended block): reusing the
+  old multi-set `s2` as the masked temp and a fresh `tmp` for `s2 - 1` (`tmp = s2 - 1; s2
+  = D.unk2 & 0xFFFC; D.unk2 = s2 | tmp; f(tmp);`) gave (masked, s2-1); an increment BEFORE
+  a call (`s2 = s2 + 1; f(1);`) lets the sum cross the call and use s0 in place; `n = 0; i
+  = 0;` first and `for (; i < 9; ...)` gave `move a1,zero; move t0,zero` before a lui
+  chain.
 
 ### Control flow
 
@@ -3485,6 +3517,23 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   compiled almost as-is for magic_odin2 func_801B114C (plus a uv offset and `tpage + ...`
   instead of `|`) and magic_sting func_801B0B40 is that port with the FT3/FT4 V-flips
   `pk[0xD] = 0xFE - pk[0xD]`: run tools/twins.py scan after each batch.
+- Twins and parts: tools/twins.py scan --ops finds candidates by operation similarity even
+  when the sizes differ: magic_alex func_801B1F7C (730 insns, 0.96 alike to the 688-insn
+  model-draw family) was func_801B1124 plus a min-of-three-`vy` block after `rtpt` (`short
+  m` holds the minimum, `if (m != 0)`, `gte_mv12(m >> 2)` feeds IR0; a dead `k1 =
+  0x24000000;` before the first loop keeps the `lui` in the `beqz` slot); magic_brizag
+  func_801B03C0 was queig's shatter front end plus the draw part of func_801B116C;
+  eqipmenu func_801D1D5C and shopmenu func_801D0340 have the same asm (port with
+  `tools/twins.py port` and put: it matched at once); main func_8003DE9C and func_8003DFD4
+  followed the matched func_8003E100. Five medium menu functions (statmenu func_801D14E0,
+  eqipmenu func_801D1D5C, shopmenu func_801D0340, func_801D1868, func_801D11A4) and
+  cnfgmenu func_801D080C (1189 insns) matched in two batches with the levers of rounds 31
+  to 33. The permuter is useless on 1189-insn functions (4 iterations in several minutes):
+  finish by hand with a register-normalised aligned diff. For `put`'s whole-file check on
+  cnfgmenu the cursor table is `extern struct { u32 w[3]; CnCursor c[4]; } D_801D24C0`
+  (cursors at +0xC from the lower symbol) so that `D_801D24CC` keeps decls.h's `u8[]` type
+  for another function, and `func_80028030` is declared unprototyped because text.c calls
+  it with one argument.
 
 ## Hand-written assembly
 
