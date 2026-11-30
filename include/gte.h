@@ -548,4 +548,8 @@
  * register (steers the order in which block-local temporaries get v0 and v1) */
 #define gte_clob_v0() asm volatile("" : : : "$2")
 
+/* an empty volatile asm that reads x ten times: ten more references of x in the register priority (each one counts
+ * with the loop depth), where gte_use(x) gives one; it raises a pointer's priority above a constant base's */
+#define gte_use10(x) asm volatile("" : : "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x), "r"(x))
+
 #endif /* GTE_H */

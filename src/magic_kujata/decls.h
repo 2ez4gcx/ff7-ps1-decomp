@@ -176,7 +176,7 @@ extern MgMat D_801F02C8;
 extern MgMat D_801F02E8;
 void func_801B575C(void);
 s32 func_801B1AF4(void *, s32, s32, s32, s32, s32, s32, s32, void *, void *);
-s32 func_801B2250(void *, s32, s32, s32, s32, s32, s32, void *, void *);
+s32 func_801B2250(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6, void *arg7, void *arg8);
 extern MgKjState *D_801F020C;
 void func_801B54CC(void);
 typedef struct { MgVec a; MgVec b; MgVec n; } KjTri;
@@ -247,5 +247,8 @@ typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B2DB8(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
+typedef struct { s32 *model; u32 f4; u8 pad8[4]; u16 tpage; } KjObj;
+typedef struct { u32 addr : 24; u32 len : 8; } KjTag;
+extern u8 D_801EFD00[];
 
 #endif /* MAGIC_KUJATA_DECLS_H */

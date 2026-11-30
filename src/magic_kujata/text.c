@@ -286,7 +286,122 @@ INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B1348);
 
 INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B1AF4);
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B2250);
+s32 func_801B2250(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6, void *arg7, void *arg8) {
+    u8 *base;
+    s16 *list;
+    s16 *b;
+    s16 *c;
+    KjSc *sc;
+    MgMat *sm;
+    u32 *ot;
+    u32 w;
+    s32 flag;
+    s32 otz;
+    s32 i;
+    s32 n;
+    u16 tpage;
+
+    func_8003B69C(0, 0, 0);
+    sc = (KjSc *)0x1F800300;
+    sm = (MgMat *)0x1F800328;
+    base = (u8 *)((KjObj *)arg0)->model + 4;
+    list = (s16 *)(base + *((KjObj *)arg0)->model);
+    n = *list;
+    list++;
+    tpage = ((KjObj *)arg0)->tpage | (*(u16 *)list & 0x19F);
+    list++;
+    arg0 = base + list[0];
+    b = (s16 *)(base + list[1]);
+    c = (s16 *)(base + list[2]);
+    for (i = 0; i < n; i++) {
+        sc->c.vx = (((s16 *)arg0)[0] + b[0] + c[0]) / 3;
+        sc->c.vy = (((s16 *)arg0)[1] + b[1] + c[1]) / 3;
+        sc->c.vz = (((s16 *)arg0)[2] + b[2] + c[2]) / 3;
+        sc->v[0].vx = ((s16 *)arg0)[0] - sc->c.vx;
+        sc->v[0].vy = ((s16 *)arg0)[1] - sc->c.vy;
+        sc->v[0].vz = ((s16 *)arg0)[2] - sc->c.vz;
+        sc->v[1].vx = b[0] - sc->c.vx;
+        sc->v[1].vy = b[1] - sc->c.vy;
+        sc->v[1].vz = b[2] - sc->c.vz;
+        sc->v[2].vx = c[0] - sc->c.vx;
+        sc->v[2].vy = c[1] - sc->c.vy;
+        sc->v[2].vz = c[2] - sc->c.vz;
+        ((MgMat *)arg8)->t[0] = sc->c.vx + (((MgSVec *)arg4)->vx * arg5 >> 12);
+        ((MgMat *)arg8)->t[1] = sc->c.vy + (((MgSVec *)arg4)->vy * arg5 >> 12);
+        ((MgMat *)arg8)->t[2] = sc->c.vz + (((MgSVec *)arg4)->vz * arg5 >> 12);
+        arg4 += 8;
+        gte_use10(arg3);
+        gte_use10(arg3);
+        gte_use10(arg3);
+        gte_use10(arg0);
+        gte_use10(arg0);
+        gte_use10(arg0);
+        gte_use(arg8);
+        gte_use(arg8);
+        gte_use(b);
+        gte_use(b);
+        gte_use(c);
+        gte_SetRotMatrix(arg7);
+        gte_ldmcol_m(arg8);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m(sm);
+        gte_ldmcol_m((u8 *)arg8 + 2);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm + 2);
+        gte_ldmcol_m((u8 *)arg8 + 4);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm + 4);
+        gte_SetTransMatrix_m(arg7);
+        gte_ldv0w_m(&((MgMat *)arg8)->t[0]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stir3_m(&sm->t[0]);
+        gte_SetRotMatrix(sm);
+        gte_SetTransMatrix_m(sm);
+        gte_ldv3_m(sc, &sc->v[1], &sc->v[2]);
+        gte_rtpt();
+        arg0 = base + list[8];
+        b = (s16 *)(base + list[9]);
+        c = (s16 *)(base + list[10]);
+        gte_stflg_m(&flag);
+        if ((flag & 0x60000) == 0) {
+            gte_avsz3();
+            *(u32 *)arg3 = 0x07000000;
+            gte_stotz_m(&otz);
+            ot = (u32 *)otz;
+            ot = (u32 *)((s32)ot >> (14 - arg2));
+            ot = (u32 *)((s32)ot << 2);
+            ot = (u32 *)((u32)ot + (u32)arg1);
+            ((KjTag *)arg3)->addr = ((KjTag *)ot)->addr;
+            ((KjTag *)ot)->addr = (u32)arg3;
+            gte_stsxy3_m(arg3 + 8, arg3 + 0x10, arg3 + 0x18);
+            *(u16 *)(arg3 + 0x16) = tpage;
+            w = list[3] | (list[3] << 8) | (list[3] << 16);
+            gte_ldrgb_m(&w);
+            gte_mv12((u16)arg6);
+            gte_mtir0_t();
+            gte_dpcs();
+            gte_strgb_m(&w);
+            *(u32 *)(arg3 + 4) = w | 0x26000000;
+            *(u32 *)(arg3 + 0xC) = *(u32 *)(list + 4);
+            *(u16 *)(arg3 + 0x14) = list[6];
+            *(u16 *)(arg3 + 0x1C) = list[7];
+            arg3 += 0x20;
+            if ((s16)arg6 != 0 && (i & 1) == 0) {
+                sm->m[0][0] = sm->m[1][1] = sm->m[2][2] = (s16)arg6 * 2;
+                sm->m[2][1] = 0;
+                sm->m[2][0] = 0;
+                sm->m[1][2] = 0;
+                sm->m[1][0] = 0;
+                sm->m[0][2] = 0;
+                sm->m[0][1] = 0;
+                func_8003B48C(sm);
+                arg3 = (u8 *)func_800D4D90(D_801EFD00, D_801517C0 + 0x70, 0xC, (s32)arg3);
+            }
+        }
+        list += 8;
+    }
+    return (s32)arg3;
+}
 
 s32 func_801B292C(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, void *arg6, void *arg7, void *arg8) {
     s16 *base;
