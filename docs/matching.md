@@ -1309,6 +1309,21 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   let thread_jumps send the first guard to the end (a separate counter variable for the
   second loop keeps the branch target); the aligned diff tools that normalise branch
   addresses can hide a branch-target difference.
+- A `move a0,zero` (or any argument move) that ends up last in a block where the game has
+  it first: a multi-set variable (`ra = rg * 8; ra += tbl;`) keeps the `sll` after the
+  move; a FRESH single-set variable declared last (`rq = rg * 8 + (s32)tbl;`) is boosted
+  by sched1, the `sll` then goes ahead of the unboosted argument move in the backward pass
+  and the move ends up first (mgicmenu func_801D0490). A running offset written as `k = i
+  * 0x440;` at the top of a loop body, or `rb * 0x14 + (s32)D_x`, makes loop.c emit its
+  init after the hoisted constants (the game's `mult; move s1; li s4,0xff; move s0; sra;
+  mfhi` order); `rd++` written once after a whole if/else-if/else chain, not in every arm,
+  puts the increment in the `j` delay slot and lets the two arms cross-jump; `f(0x64,
+  expr)` written in BOTH arms of an `if` with the expression inline and no variable gives
+  temps in v0/v1 and a cross-jumped tail; a fresh variable for a short result declared
+  last (`w = f(...)`, then `w / 2 - k`) puts its `move s0,v0` in the next call's delay
+  slot; a hoisted `li 8` of two identical calls is merged and spilled by loop.c so reload
+  rematerialises it as `li t1`: `do { k5 = 0xCE; } while (0);` in the first arm brings
+  back the game's `li v0,8` before the stores.
 
 ### Registers
 
@@ -2153,6 +2168,30 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   function that m2c cannot draft (mgicmenu func_801D0490): write the head and the first
   cases from the asm and align them first; `s16 D_801D2A74[]`-style array aliases make cse
   share the window address in s0 as in the game.
+- The FRAME of a big function: `.frame` shows `vars=`, and an 8-byte slot with no code
+  comes from a dead `(use (reg))` pseudo: a three-insn combine (symbol set, add, load)
+  leaves the symbol set alive when its pseudo has another user, combine cannot place the
+  add pseudo's REG_DEAD note and `distribute_notes` inserts a `(use (reg))` after the last
+  jump; the pseudo's class is `ST_REGS or none`, it gets no hard register and reload gives
+  it an 8-byte slot (every `assign_stack_local` slot is rounded to 8). Reload slots come
+  after the declared locals, so `u8 pad[N]` moves the other slots instead of adding space.
+  In mgicmenu exactly six arms read `D_8009CBDC[D_801D2AE8]` twice with the second read
+  reusing the symbol register (each leaves a dead `lui s0; addiu s0` pair); dead compare
+  pseudos from an unfolded guard are the same mechanism: a guard whose constant `0` sits
+  in a variable set in the same block (`rc = 0; ... (u32)rc < (u32)rf`) is folded by
+  combine to `(ne rf 0)` and leaves the pseudo and its slot: a frame short by a multiple
+  of 8 can be tried that way (three sites gave the missing 24 bytes); it adds one weighted
+  reference to the constant's variable per site, which can flip two allocation priorities
+  (remove a `gte_use10` of that variable). In a big menu function whose allocation matches
+  nine function-level variables: `gte_use10(p)` after `p = (u8 *)D_x;` lifts a loop
+  pointer above `i` (register-only lines 137 to 43); `extern s8 D_x[]` read as `D_x[0]`
+  twice gives the shared `lui s0; addiu s0; lb 0(s0)`; `D_801D2A4C[9]` in place of
+  `D_801D2A5E` in shared tails gives `lui s0` plus `addiu a0,s0,14`; a single-set `cp =
+  &D_x; v = *(volatile u16 *)cp;` with a later `gte_use(cp)` gives `lui s1; addiu s1; lhu
+  0(s1)`; the same item index written with two associations gives the game's recompute
+  (`tbl[(re + (AA2 * 3 + rb)) * 8]` for the compare, `(AA2 * 3 + (re + rb))` for the
+  argument); a name with a suffix such as an alias symbol is only in the ELF after
+  `tools/build.py NAME --split` regenerated the address file.
 
 ### Control flow
 
@@ -3650,6 +3689,18 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   register-normalised aligned diff first and the real diff last, then apply the per-arm
   variables, the single-symbol aliases, the dead sets and the clobber macros of rounds 27
   to 35; work/*/mini.py style sandboxes answer 'which form keeps this' in a second.
+- The five largest menu functions were matched without any m2c draft or with a draft that
+  did not compile, in two to four batches each, by writing the C from the asm section by
+  section: eqipmenu (func_801D0BD0, func_801D54B0, func_801D5BD0, func_801D6C2C), itemmenu
+  func_801D0E80 (1837 insns), mgicmenu func_801D0490 (2342 words), savemenu func_801D06B0
+  and cnfgmenu func_801D080C: the eqipmenu, itemmenu, mgicmenu, savemenu, cnfgmenu,
+  limtmenu and statmenu targets are complete. The method: head and first cases from the
+  asm, compile early, align with the register-normalised diff first (shape before
+  registers), then the levers of rounds 27 to 37 in the order the diff suggests: per-arm
+  variables, function-level variables with `gte_use10` for priorities, held constants,
+  alias symbols, dead pseudos for the frame; a permuter run only at the end and only below
+  ~1000 insns; a sandbox that compiles a 20-line C file with the target's flags answers
+  'which form keeps this' in a second.
 
 ## Hand-written assembly
 
