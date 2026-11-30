@@ -560,4 +560,8 @@
  * s7 or s8 (near41: eqipmenu func_801D1D5C, the colour of the material loops sits in s7 while s2 to s6 are free there) */
 #define gte_clob_s2_6() asm volatile("" : : : "$18", "$19", "$20", "$21", "$22")
 
+/* an empty volatile asm that lists a1 ($5) as clobbered: a value live across it cannot take a1 (a loop pointer that is live
+ * before a temporary is born: the temporary can still take a1; near45: eqipmenu func_801D6C2C) */
+#define gte_clob_a1() asm volatile("" : : : "$5")
+
 #endif /* GTE_H */
