@@ -1813,5 +1813,25 @@ extern u8 *D_800E9E5C[];
 extern BtlPos74 D_80151210[];
 extern BtlPos74 D_80151212[];
 extern BtlPos74 D_8015120E[];
+void func_800DA380(s32 *arg0, s32 arg1, s32 arg2);
+typedef struct { BtlSprt s[4]; } BtlSet50;
+extern BtlSet50 D_800F5194[];
+extern BtlSet50 D_800F5194_a[];
+typedef struct { s16 f14; u8 pad[0x5A]; } BtlWinF;
+extern u8 D_800F5534;
+extern u8 D_800F5533;
+extern u8 D_800F5530;
+extern u8 D_800F51A0;
+extern u8 D_800F526F;
+extern u8 D_800F525F;
+extern u8 D_800F5197;
+extern u8 D_800F527F;
+extern u8 D_800F51B4;
+extern BtlTile60 D_800F525C[];
+extern BtlTile60 D_800F526C[];
+extern BtlTile60 D_800F527C[];
+extern BtlTile60 D_800F528C[];
+extern u8 D_800F539C[][0x40];
+extern u8 D_800F541C[][0x40];
 
 #endif /* BATTLE_DECLS_H */
