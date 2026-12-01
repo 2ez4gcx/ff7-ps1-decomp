@@ -1406,6 +1406,27 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   insn earlier (`gte_use(kk)` after `kk = ...` moved `kk` before `pb`/`pi`). The game's
   packet stores are STRUCT accesses (`((BtlTileZ *)D_x)->x`: the stack-slot reloads and
   the global reload come in the game's order, where M2C_FIELD forms are plain derefs).
+- A PSY-Q primitive (sprite, tile) is written in the macro order: `setXY0`, `setUV0`,
+  `setWH` are stores of x, y, u, v, w, h. A QImode store invalidates cse's cached load of
+  a global index and an HImode store does not, so that order fixes which stores share one
+  load of the index (battle func_800DA380: 265 to 201 aligned lines). The ordering-table
+  links of such a builder are inline SINGLE-SET temps, not user pointers: `((BtlTag
+  *)&D_800F5194[D_800F1994].s[0])->addr = ((BtlTag *)arg0)->addr; ((BtlTag *)arg0)->addr =
+  (u32)&D_800F5194[D_800F1994].s[0];` (a multi-set user pointer shared by several arms is
+  not boosted by sched1 and its address chain rises above other stores; 171 to 80 lines
+  and the game's exact insn count). Each tile pointer is a fresh variable per site (`t1 =
+  &T[idx]; ..; t2 = &T[idx]; ..`: register-only 98 to 40).
+- sched1 (battle func_800BEA38, func_800BCB1C): ties go to the higher LUID, and a boosted
+  insn is picked as soon as it becomes ready. Memory conflicts: a store to `(const (plus
+  sym off))` (a field at a nonzero offset of a base symbol) conflicts with every `(plus
+  reg sym)` load, while struct-array loads at varying addresses do not conflict with
+  fixed-address scalar stores, so struct-array reads rise above scratchpad stores and a
+  field store through the lower base symbol stays before a later load. A table lookup is
+  written with fresh single-set variables per site (`chK = IDX * 0xB9C; bbK =
+  sp->p[pos++]; bsK = (s32)D_8015190F_x; LHS = *(u8 *)(chK + bsK + bbK);`): the `la` lands
+  after the multiply chain and is boosted by LUID order. A comma expression `(tmp =
+  lookup, LHS = tmp)` expands the lvalue address first (the three tails EC/EA/E8 of
+  func_800BEA38 then cross-jump like the game).
 
 ### Registers
 
@@ -2350,6 +2371,29 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   adds: `*pb + *pi * 0x28` always gives `addu prod,base`; the game's `addu base,prod`
   comes from an ARRAY_REF on a struct-array member. chocobo/text.c and text3.c build with
   `-funroll-loops`.
+- Alias symbols are the lever for `la`/`lui` constants. loop.c `combine_movables` merges
+  single-set pseudos whose sources are `rtx_equal_for_loop_p`, and for a SYMBOL_REF that
+  compares the NAME POINTER (`XSTR (x,0) == XSTR (y,0)`): ten `la D_8015190F` pseudos
+  merge into one group and are hoisted out of a big loop (savings 10, life 80, threshold
+  29 times the insn count) while a group of at most three stays at its use: the game does
+  not hoist its table bases because it uses distinct spellings of one address. `NAME_a =
+  0xADDR; // allow_duplicated:True` lines in `config/symbols.us.<target>.txt` plus
+  `tools/build.py <target> --split` give the spellings (battle `D_8015190F_a .. _f`,
+  `D_80151214_a .. _c`, `D_800F5194_a .. _c`): the tail arms that cross-jump must use the
+  SAME alias, or their `la` differ and cross-jump cannot merge them. A different spelling
+  is also what makes the game rematerialise `lui/addiu` after a join instead of sharing
+  one saved register (cse follows the skip-block path). A spelling that does not exist yet
+  can be tried in the work file as `D_8015190f` (lowercase hex) or `func_8015190F`.
+- loop.c hoists a pointer such as `&D_80151844[idx]` only if the loop's real insn count is
+  at most `threshold * savings * life` (func_800BCB1C: (26 - 3 x 4 moved) x 6 x 17 against
+  1428): retyping the reads of one arm as struct-array elements (the EXTERN retyped; a
+  cast `(BtlPos74 *)D_8015120E` adds a `la` pseudo and fails) cut the count under it and
+  fixed the hoist, a saved register and the allocation. `u8 idx = arg0;` (a wide `arg0 &
+  0xFF` variable gives another hoist) gives `move s3,a1`; a bare `arg0` passed to an s16
+  parameter becomes a hoisted zero_extend + `sll` (write `arg0 & 0xFF`); `gte_use(i);`
+  after the last store of an arm flips two registers by block-local priority
+  (floor_log2(refs) x refs / length); a multi-set pointer `tp = D_801A0004` fixes a head's
+  v0/v1 order; three `gte_use(v8);` after `v8 = arg2;` put v8 in a higher saved register.
 
 ### Control flow
 
@@ -3381,6 +3425,25 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   where the game does. A work file that redeclares globals with other types than decls.h
   (`u8` for `D_801E8ECC`, an array for `D_801E8ED4`) makes put refuse: use casts and
   decls.h's own declarations.
+- Where a frame full of dead slots comes from (battle func_800DA380: 208 bytes, 18 slots
+  of which two are read): a dead 8-byte slot is a pseudo with refs and no insn left. It
+  appears when combine merges a symbol set, an add of `idx * 0x50` and a plain store and
+  the symbol pseudo is shared by a second address chain, which happens when cse recomputes
+  the index after a QImode store or a call invalidated the cached load of a global index.
+  Reproduce it without changing the code by writing a byte pair as two accesses through
+  ONE symbol, the second with `+ 1` (`*(u8 *)((u8 *)&D_800F51A0 + idx * 0x50)` and the
+  same with `+ 1`) and by writing the f18/f17/f14 stores of a second window sprite in the
+  same arm (f14 as a struct cast); halfword pairs (x/y, w/h) do not create dead slots
+  (struct-member stores keep the cached index; plain pointers cost 6 or more insns). A
+  battle func_800BCB1C extra 8-byte slot was the same thing: two stores through ONE symbol
+  pseudo (`D_80151850` and `D_80151850 + 1`), removed by writing the second as a separate
+  array symbol `D_80151851[idx * 0xE] = 0;`. Slot order: a declared local that is spilled
+  takes the first slots after the locals (declaration order), a local struct sits below
+  all spills, temps and dead pseudos follow in register order; `u8 pad[128]` makes the
+  size but puts the spill slots above it (wrong offsets), a struct local holding the slot
+  at 0x18 (`typedef struct { s16 f18; u8 pad[0x56]; } BtlLoc;`) plus `s32 sp70;` as a
+  spilled user pseudo plus exactly six dead pseudos gives the slot at 0x70 and the game's
+  frame.
 
 ### How the scheduler and the allocator decide
 
@@ -3893,6 +3956,12 @@ same target at once. Each works on its own functions; only `put` writes `src/`.
   variables s2 to s8 in the game) and chocobo func_800A8AE8 (17 raw lines) and
   func_800A9D94 are the open ones of this round. Bash heredocs with long text that
   contains quotes can fail with `unexpected EOF`: write such scripts with the Write tool.
+- Big functions of the battle script interpreters (func_800BEA38 1048, func_800BCB1C 1632:
+  26 and 33 opcode arms, most arms twins of each other) took two batches each once the
+  alias symbols existed: copy the matched arm forms of the first function into the second
+  (`tools/twins.py diff`/`port`), then fix the arms that differ. A function that is 1024
+  `nop` words and `jr ra; nop` (battle func_800D1530, called as a delay by func_800D0B4C
+  and func_800D0C80) is not C: it stays `INCLUDE_ASM`.
 
 ## Hand-written assembly
 

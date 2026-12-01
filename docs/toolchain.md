@@ -178,6 +178,14 @@ file), give the new file `unit_start` in tools/psyq.py and run `tools/build.py m
 When several processes may be putting, run the split under the work lock
 (`auto_decomp.Turn()`).
 
+Re-running splat on a target after puts (`tools/build.py <target> --split`, needed for
+alias symbols) can migrate a table into the function .s that references it once only one
+function reads it: a jump table the C already emits (battle D_800A0240, read by one asm
+function) then exists twice, the file grows by its size and the sha1 differs at the first
+table after it. Pin such a table with `NAME = 0xADDR; // force_not_migration:True` in
+`config/symbols.us.<target>.txt` and split again; the `data/*.rodata.s` files splat writes
+are not linked (only `data.data.o` is), so duplicates there are harmless.
+
 ## Writing a function
 
 - `tools/match.py FILE.c` compiles a file the way `build.py` does and compares **every
