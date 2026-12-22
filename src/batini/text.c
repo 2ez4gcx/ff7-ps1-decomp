@@ -376,7 +376,131 @@ void func_801B1CB0(void) {
     D_80166F74 = rows;
 }
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B1E0C);
+void func_801B1E0C(void) {
+    s32 i;
+    s32 j;
+    s32 m;
+    s32 n;
+    s32 v;
+    u16 id;
+    u16 id2;
+    BiPI *p;
+    BiActI *act;
+    BiChr *chr;
+    BiE6 *e;
+    BiE6 *e2;
+
+    D_800F83BE[0] = 0;
+    for (i = 0; i < 3; i++) {
+        D_800F7DD4[i] = 0;
+    }
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 32; j++) {
+            D_800F89F0[i][j] = 0;
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        p = &D_800F5CC8[i];
+        act = &D_800F8580[i];
+        id = D_8016360C.slot[i].a;
+        act->b8 = -1;
+        act->h24 = 0xFFFF;
+        act->w4 = 0;
+        act->w0 = 0;
+        act->b4F = 0xFF;
+        D_800F6B34[i + 4].v = 0xFF;
+        for (j = 0; j < 16; j++) {
+            p->b10[j] = 0;
+        }
+        for (j = 0; j < 8; j++) {
+            p->b20[j] = 0;
+        }
+        if ((s16)id != -1) {
+            act->h24 = id;
+            for (j = 0; j < 3; j++) {
+                if (D_8016360C.ids[j] == (s16)id) {
+                    break;
+                }
+            }
+            id = j;
+            D_800F7DD4[j]++;
+            chr = &((BiChr *)D_800F5F44)[(s16)j];
+            D_8016360C.slot[i].a = id;
+            act->b8 = id;
+            act->w2C = act->w30 = chr->wA4;
+            act->h28 = act->h2A = chr->h9C;
+            act->bD = chr->b24;
+            act->bE = chr->b26;
+            act->h20 = chr->b25 << 1;
+            act->h22 = chr->b27 << 1;
+            act->bF = chr->b23;
+            act->b14 = chr->b21;
+            act->b15 = chr->b22;
+            act->b9 = chr->b20;
+            act->b12 = chr->bA2;
+            act->w58 = chr->wAC;
+            act->w5C = chr->wA8;
+            act->b11 = 1;
+            act->b4C = 1;
+            act->b56 = 2;
+            act->b10 = 0;
+            act->w0 = 0;
+            act->w44 = 0;
+            act->h50 = 0;
+            act->h52 = 0xFFFF;
+            act->w4 = D_80163664[i].v & 0x1F;
+            act->b4E = D_80163660[i].v;
+            p->w38 = chr;
+            p->bD = 0xFF;
+            p->bC = 0xFF;
+            p->bF = 0xFF;
+            p->w34 = ~chr->wB0;
+            D_800F83BE[0] |= 1 << (i + 4);
+            act->bC = 0;
+            for (j = 0; j < i; j++) {
+                if (D_800F8404[j + 4].h24 == act->h24) {
+                    act->bC++;
+                }
+            }
+            n = 3;
+            for (j = 0; j < n; j++) {
+                e = &D_80166F78[i][j];
+                id2 = chr->h94[j];
+                e->b0 = 0xFF;
+                e->b1 = 0;
+                e->b2 = 0;
+                e->b3 = 3;
+                if (id2 != 0xFFFF) {
+                    for (m = 0; m < 0x20; m++) {
+                        if (D_800F64EC[m] == id2) {
+                            v = D_800F6178[m].v;
+                            if (v != 0) {
+                                v ^= 2;
+                            }
+                            e->b0 = m;
+                            e->b2 = v;
+                            e->b3 = 0;
+                            break;
+                        }
+                    }
+                }
+            }
+            for (j = n; j < 0x10; j++) {
+                e2 = &D_80166F78[i][j];
+                e2->b0 = 0xFF;
+                e2->b1 = 0;
+                e2->b2 = 0;
+                e2->b3 = 3;
+            }
+            p->b29 = 0;
+        }
+    }
+    for (i = 0; i < 6; i++) {
+        if (D_800F7DD4[D_80163618[i + 4].a] >= 2) {
+            D_800F5BB8[i + 4].pad0[0xF] = D_800F83EC[i + 4].v;
+        }
+    }
+}
 
 void func_801B2308(void) {
     s32 i;
