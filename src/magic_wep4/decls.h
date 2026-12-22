@@ -7,7 +7,7 @@ void func_801B0054(void);
 void func_801B39A8();
 void func_801B3934(void);
 typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; } MgTask;
-void func_801B2A4C();
+void func_801B2A4C(void);
 extern s16 D_8015169C;
 extern MgTask D_80162978[];
 s32 func_800BBEAC(void (*)());
@@ -69,5 +69,14 @@ typedef struct { u16 x; u16 y; } Wep4Pos;
 extern u16 D_801D4F44;
 extern Wep4Pos D_801ECF86;
 extern Wep4Part D_801ECF8C[][100];
+extern u8 D_8015190F[][0xB9C];
+extern MgSVec D_801ECF84;
+extern s32 D_801D4F54[];
+extern s32 D_801D4F60[];
+void func_801B0178(void);
+void func_800D5138(s32);
+void func_800D51D4(s32);
+s32 func_800D56A8(void *);
+void func_800D55F4(s32, s32, s32);
 
 #endif /* MAGIC_WEP4_DECLS_H */

@@ -1528,7 +1528,121 @@ void func_801B4BF8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801B4E78);
+void func_801B4E78(void) {
+    KnTrTask *p;
+    KnDst2 *obj;
+    MgSVec *pt;
+    KnTrG4 *g;
+    s32 i;
+    s32 t;
+    s32 prev;
+    s32 s6;
+    s32 s5;
+    s32 c1;
+    s32 c0;
+    s32 sum;
+    s32 d1;
+    s32 d0;
+    s32 flag;
+
+    p = (KnTrTask *)&D_80162978[D_8015169C];
+    obj = p->obj;
+    pt = p->pt;
+    if (((KnTrHead *)obj)->flags & 1) {
+        func_8003B48C(&((KnTrHead *)obj)->bone[obj->unkBB0].m);
+        func_8003B51C(&((KnTrHead *)obj)->bone[obj->unkBB0].m);
+    } else {
+        func_800D41FC(&D_801EE9AC, &((KnTrHead *)obj)->bone[obj->unkBB0].m, &D_801EC914->m64);
+        func_8003B48C(&D_801EC914->m64);
+        func_8003B51C(&D_801EC914->m64);
+    }
+    func_8003BC6C(pt, &D_801EC914->v44, &D_801EC914->w8);
+    D_801EC914->vC.vx = D_801EC914->v44.vx;
+    D_801EC914->vC.vy = D_801EC914->v44.vy;
+    D_801EC914->vC.vz = D_801EC914->v44.vz;
+    func_8003BC6C(pt + 1, &D_801EC914->v44, &D_801EC914->w8);
+    D_801EC914->v14.vx = D_801EC914->v44.vx;
+    D_801EC914->v14.vy = D_801EC914->v44.vy;
+    D_801EC914->v14.vz = D_801EC914->v44.vz;
+    s6 = ((pt[0].vz >= 0 ? pt[0].vz : -pt[0].vz) * obj->unkBA6) >> 12;
+    s5 = ((pt[1].vz >= 0 ? pt[1].vz : -pt[1].vz) * obj->unkBA6) >> 12;
+    sum = s6 + s5;
+    if (sum != 0) {
+        d1 = (s6 << 12) / sum;
+        d0 = (s5 << 12) / sum;
+        c1 = d1 >= 0 ? d1 : -d1;
+        c0 = d0 >= 0 ? d0 : -d0;
+    } else {
+        c0 = 0;
+        c1 = 0;
+    }
+    D_801EC914->v34 = p->a;
+    D_801EC914->v3C = p->b;
+    func_8003B69C(0, 0, 0);
+    prev = 0;
+    if (p->unk2 >= 2) {
+        MgMat *m;
+
+        flag = ((KnTrHead *)obj)->flags & 1;
+        do {
+            m = &D_801EE9AC;
+        } while (0);
+        if (flag != 0) {
+            m = &D_801EC8F4;
+        }
+        func_8003B48C(m);
+        func_8003B51C(m);
+        g = (KnTrG4 *)D_80163C74;
+        for (i = 1; i < 9; i++) {
+            t = (i << 12) / 8;
+            D_801EC914->v1C.vx = p->a.vx + (((D_801EC914->vC.vx - p->a.vx) * t) >> 12);
+            D_801EC914->v1C.vy = p->a.vy + (((D_801EC914->vC.vy - p->a.vy) * t) >> 12);
+            D_801EC914->v1C.vz = p->a.vz + (((D_801EC914->vC.vz - p->a.vz) * t) >> 12);
+            D_801EC914->v24.vx = p->b.vx + (((D_801EC914->v14.vx - p->b.vx) * t) >> 12);
+            D_801EC914->v24.vy = p->b.vy + (((D_801EC914->v14.vy - p->b.vy) * t) >> 12);
+            D_801EC914->v24.vz = p->b.vz + (((D_801EC914->v14.vz - p->b.vz) * t) >> 12);
+            D_801EC914->v2C.vx = (D_801EC914->v1C.vx * c0 + D_801EC914->v24.vx * c1) >> 12;
+            D_801EC914->v2C.vy = (D_801EC914->v1C.vy * c0 + D_801EC914->v24.vy * c1) >> 12;
+            D_801EC914->v2C.vz = (D_801EC914->v1C.vz * c0 + D_801EC914->v24.vz * c1) >> 12;
+            D_801EC914->v44.vx = D_801EC914->v1C.vx - D_801EC914->v2C.vx;
+            D_801EC914->v44.vy = D_801EC914->v1C.vy - D_801EC914->v2C.vy;
+            D_801EC914->v44.vz = D_801EC914->v1C.vz - D_801EC914->v2C.vz;
+            func_8003A08C(&D_801EC914->v44, &D_801EC914->v44);
+            D_801EC914->v1C.vx = D_801EC914->v2C.vx + ((s6 * D_801EC914->v44.vx) >> 12);
+            D_801EC914->v1C.vy = D_801EC914->v2C.vy + ((s6 * D_801EC914->v44.vy) >> 12);
+            D_801EC914->v1C.vz = D_801EC914->v2C.vz + ((s6 * D_801EC914->v44.vz) >> 12);
+            D_801EC914->v44.vx = D_801EC914->v24.vx - D_801EC914->v2C.vx;
+            D_801EC914->v44.vy = D_801EC914->v24.vy - D_801EC914->v2C.vy;
+            D_801EC914->v44.vz = D_801EC914->v24.vz - D_801EC914->v2C.vz;
+            func_8003A08C(&D_801EC914->v44, &D_801EC914->v44);
+            D_801EC914->v24.vx = D_801EC914->v2C.vx + ((s5 * D_801EC914->v44.vx) >> 12);
+            D_801EC914->v24.vy = D_801EC914->v2C.vy + ((s5 * D_801EC914->v44.vy) >> 12);
+            D_801EC914->v24.vz = D_801EC914->v2C.vz + ((s5 * D_801EC914->v44.vz) >> 12);
+            D_801EC914->w0 = func_8003BD7C((s32)&D_801EC914->v34, (s32)&D_801EC914->v3C, (s32)&D_801EC914->v1C, (s32)&D_801EC914->v24, &g->xy0, &g->xy1, &g->xy2, &g->xy3, &D_801EC914->w4, &D_801EC914->w8);
+            if (!(D_801EC914->w8 & 0x60000)) {
+                g->tag = 0x8000000;
+                func_8003B710((s32)(pt + 2), 0x1000 - prev, (u8 *)&D_801EC914->col);
+                g->rgb0 = g->rgb1 = (D_801EC914->col & 0xFFFFFF) | 0x3A000000;
+                func_8003B710((s32)(pt + 2), 0x1000 - t, (u8 *)&D_801EC914->col);
+                g->rgb2 = g->rgb3 = D_801EC914->col;
+                func_80046794(D_801517C0 + 0x70 + ((D_801EC914->w0 >> 2) << 2), g);
+                g++;
+            }
+            prev = t;
+            D_801EC914->v34 = D_801EC914->v1C;
+            D_801EC914->v3C = D_801EC914->v24;
+        }
+        D_80163C74 = (u8 *)g;
+    }
+    if (D_80062D98 == 0) {
+        p->unk2++;
+        if (p->unk2 >= p->dur - 1) {
+            p->unk0 = -1;
+        }
+        p->a = D_801EC914->vC;
+        p->b = D_801EC914->v14;
+    }
+}
 
 void func_801B5670(s32 arg0, s32 arg1, s32 arg2) {
     MgTask *p;
@@ -4240,6 +4354,388 @@ void func_801BD7FC(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
     temp_v0->unk8 = arg3;
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801BD870);
+void func_801BD870(void) {
+    MgTask *p;
+    s32 t;
+    s32 i;
+    s32 m;
+
+    D_801F9E2C = 0;
+    D_801F9E28 = (u8 *)&D_801EEA28 + D_801ED124 * 0x5A00;
+    D_801ED124 ^= 1;
+    p = &D_80162978[D_8015169C];
+    func_8003A63C(&D_800FA63C, &D_801EC334, &D_801EE9AC);
+    if (D_80062D98 == 0) {
+        t = p->unk2;
+        if (t >= 5) {
+            t -= 5;
+            if (t < 0x14) {
+                if (t == 0xA) {
+                    func_800BBEAC((M2C_UNK *)func_801B3890);
+                    func_800BBEAC((M2C_UNK *)func_801B440C);
+                    func_800D5444(D_801EE9CC, 0, 0, (M2C_UNK *)func_801B4B04);
+                    m = D_801EE9D0 & ~D_801EE9CC;
+                    if (m != 0) {
+                        ((void (*)(s32, s32, s32, M2C_UNK *))func_800D5444)(m, 0, 0, (M2C_UNK *)func_801B4B04);
+                    }
+                    func_801B32DC(0x32, 0, 0xA, 0x1E);
+                    func_800D55F4(0x28, 0x40, 0x2B1);
+                    func_800D55F4(0x29, 0x40, 0x2B2);
+                    func_800D55F4(0x2A, 0x40, 0x2B3);
+                }
+            } else {
+                t -= 0x14;
+                if (t < 0x1E) {
+                    if (t == 0) {
+                        func_800BBEAC((M2C_UNK *)func_801B3DB0);
+                    }
+                } else {
+                    t -= 0x1E;
+                    if (t < 0x1E) {
+                        if (t == 0) {
+                            D_800F5B72 = 0;
+                            D_800F5B71 = 0;
+                            D_800F5B70 = 0;
+                            func_800D52A0(0x1000, 0x1E);
+                        }
+                        if (t == 0x1D) {
+                            D_800F8380 |= 7;
+                            for (i = 4; i < 0xA; i++) {
+                                if (!((D_801EE9D0 >> i) & 1)) {
+                                    D_80151909[i * 0xB9C] |= 4;
+                                }
+                            }
+                        }
+                        if (t == 0) {
+                            func_801BD718(0xB, (s32)&D_801CBB24);
+                        }
+                        if (t == 0x1C) {
+                            func_800C610C();
+                            func_800D2980(&D_801CBB24, 0, 0, 0);
+                        }
+                    } else {
+                        t -= 0x1E;
+                        if (t < 0x19) {
+                            if (t == 0) {
+                                func_800BBEAC((M2C_UNK *)func_801BC65C);
+                                func_801BD7FC(0x14, 0x2B4, 0x2B5, 0x2D2);
+                            }
+                            if (t == 1) {
+                                func_801BD718(0xC, (s32)D_801EC324[D_801ED120]);
+                            }
+                        } else {
+                            t -= 0x19;
+                            if (t >= 5) {
+                                t -= 5;
+                                if (t < 5) {
+                                    if (t == 0) {
+                                        func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B67C4);
+                                        D_801ED120 ^= 1;
+                                    }
+                                } else {
+                                    t -= 5;
+                                    if (t < 0x31) {
+                                        if (t == 1) {
+                                            func_801BD718(0xD, (s32)D_801EC324[D_801ED120]);
+                                        }
+                                    } else {
+                                        t -= 0x31;
+                                        if (t >= 0) {
+                                            if (t < 0x20) {
+                                                if (t == 0) {
+                                                    func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B6CAC);
+                                                    D_801ED120 ^= 1;
+                                                    func_801BD7FC(0x14, 0x2B6, 0x2B7, 0);
+                                                }
+                                            } else {
+                                                t -= 0x20;
+                                                if (t < 0x1B) {
+                                                    if (t == 0) {
+                                                        func_800BBEAC((M2C_UNK *)func_801BC6BC);
+                                                    }
+                                                    if (t == 1) {
+                                                        func_801BD718(0xE, (s32)D_801EC324[D_801ED120]);
+                                                    }
+                                                } else {
+                                                    t -= 0x1B;
+                                                    if (t < 0x21) {
+                                                        if (t == 0) {
+                                                            func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B786C);
+                                                            D_801ED120 ^= 1;
+                                                            func_801BD7FC(5, 0x2B8, 0x2B9, 0x2D3);
+                                                        }
+                                                    } else {
+                                                        t -= 0x21;
+                                                        if (t < 0xB) {
+                                                            if (t == 1) {
+                                                                func_801BD718(0xF, (s32)D_801EC324[D_801ED120]);
+                                                            }
+                                                        } else {
+                                                            t -= 0xB;
+                                                            if (t < 0x22) {
+                                                                if (t == 0) {
+                                                                    func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B7C84);
+                                                                    D_801ED120 ^= 1;
+                                                                    func_801BD7FC(0x23, 0x2BA, 0x2BB, 0);
+                                                                }
+                                                            } else {
+                                                                t -= 0x22;
+                                                                if (t < 0x1E) {
+                                                                    if (t == 0) {
+                                                                        func_800BBEAC((M2C_UNK *)func_801BC71C);
+                                                                    }
+                                                                    if (t == 1) {
+                                                                        func_801BD718(0x10, (s32)D_801EC324[D_801ED120]);
+                                                                    }
+                                                                } else {
+                                                                    t -= 0x1E;
+                                                                    if (t >= 0) {
+                                                                        if (t < 0x23) {
+                                                                            if (t == 0) {
+                                                                                func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B8070);
+                                                                                D_801ED120 ^= 1;
+                                                                                func_801BD7FC(0, 0x2BC, 0x2BD, 0);
+                                                                            }
+                                                                        } else {
+                                                                            t -= 0x23;
+                                                                            if (t < 0x10) {
+                                                                                if (t == 1) {
+                                                                                    func_801BD718(0x11, (s32)D_801EC324[D_801ED120]);
+                                                                                }
+                                                                            } else {
+                                                                                t -= 0x10;
+                                                                                if (t < 5) {
+                                                                                    if (t == 0) {
+                                                                                        func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B8388);
+                                                                                        D_801ED120 ^= 1;
+                                                                                        func_801BD7FC(0, 0x2BE, 0x2BF, 0);
+                                                                                    }
+                                                                                } else {
+                                                                                    t -= 5;
+                                                                                    if (t < 0x25) {
+                                                                                        if (t == 0) {
+                                                                                            func_800BBEAC((M2C_UNK *)func_801BC778);
+                                                                                        }
+                                                                                        if (t == 1) {
+                                                                                            func_801BD718(0x12, (s32)D_801EC324[D_801ED120]);
+                                                                                        }
+                                                                                    } else {
+                                                                                        t -= 0x25;
+                                                                                        if (t < 6) {
+                                                                                            if (t == 0) {
+                                                                                                func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B8A00);
+                                                                                                D_801ED120 ^= 1;
+                                                                                                func_801BD7FC(0, 0x2C0, 0x2C1, 0x2D4);
+                                                                                            }
+                                                                                        } else {
+                                                                                            t -= 6;
+                                                                                            if (t < 0x3A) {
+                                                                                                if (t == 1) {
+                                                                                                    func_801BD718(0x13, (s32)D_801EC324[D_801ED120]);
+                                                                                                }
+                                                                                            } else {
+                                                                                                t -= 0x3A;
+                                                                                                if (t < 7) {
+                                                                                                    if (t == 0) {
+                                                                                                        func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B8EB0);
+                                                                                                        D_801ED120 ^= 1;
+                                                                                                        func_801BD7FC(0xA, 0x2C2, 0x2C3, 0);
+                                                                                                    }
+                                                                                                } else {
+                                                                                                    t -= 7;
+                                                                                                    if (t < 0x24) {
+                                                                                                        if (t == 0) {
+                                                                                                            func_800BBEAC((M2C_UNK *)func_801BC838);
+                                                                                                        }
+                                                                                                        if (t == 1) {
+                                                                                                            func_801BD718(0x14, (s32)D_801EC324[D_801ED120]);
+                                                                                                        }
+                                                                                                    } else {
+                                                                                                        t -= 0x24;
+                                                                                                        if (t < 8) {
+                                                                                                            if (t == 0) {
+                                                                                                                func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B9AA0);
+                                                                                                                D_801ED120 ^= 1;
+                                                                                                                func_801BD7FC(0, 0x2C4, 0x2C5, 0);
+                                                                                                            }
+                                                                                                        } else {
+                                                                                                            t -= 8;
+                                                                                                            if (t < 0x6C) {
+                                                                                                                if (t == 1) {
+                                                                                                                    func_801BD718(0x15, (s32)D_801EC324[D_801ED120]);
+                                                                                                                }
+                                                                                                                if (t == 0) {
+                                                                                                                    func_800BBEAC((M2C_UNK *)func_801BC8D4);
+                                                                                                                }
+                                                                                                            } else {
+                                                                                                                t -= 0x6C;
+                                                                                                                if (t >= 0) {
+                                                                                                                    if (t < 9) {
+                                                                                                                        if (t == 0) {
+                                                                                                                            func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801B9E4C);
+                                                                                                                            D_801ED120 ^= 1;
+                                                                                                                            func_801BD7FC(0xF, 0x2C6, 0x2C7, 0);
+                                                                                                                        }
+                                                                                                                    } else {
+                                                                                                                        t -= 9;
+                                                                                                                        if (t < 0x39) {
+                                                                                                                            if (t == 1) {
+                                                                                                                                func_801BD718(0x16, (s32)D_801EC324[D_801ED120]);
+                                                                                                                            }
+                                                                                                                            if (t == 0) {
+                                                                                                                                func_800BBEAC((M2C_UNK *)func_801BC950);
+                                                                                                                            }
+                                                                                                                        } else {
+                                                                                                                            t -= 0x39;
+                                                                                                                            if (t >= 0) {
+                                                                                                                                if (t < 0xA) {
+                                                                                                                                    if (t == 0) {
+                                                                                                                                        func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801BA2E8);
+                                                                                                                                        D_801ED120 ^= 1;
+                                                                                                                                        func_801BD7FC(0x14, 0x2C8, 0x2C9, 0);
+                                                                                                                                    }
+                                                                                                                                } else {
+                                                                                                                                    t -= 0xA;
+                                                                                                                                    if (t < 0x33) {
+                                                                                                                                        if (t == 1) {
+                                                                                                                                            func_801BD718(0x17, (s32)D_801EC324[D_801ED120]);
+                                                                                                                                        }
+                                                                                                                                    } else {
+                                                                                                                                        t -= 0x33;
+                                                                                                                                        if (t >= 0) {
+                                                                                                                                            if (t < 0xB) {
+                                                                                                                                                if (t == 0) {
+                                                                                                                                                    func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801BA604);
+                                                                                                                                                    D_801ED120 ^= 1;
+                                                                                                                                                    func_801BD7FC(0x1E, 0x2CA, 0x2CB, 0);
+                                                                                                                                                }
+                                                                                                                                            } else {
+                                                                                                                                                t -= 0xB;
+                                                                                                                                                if (t >= 0x3C) {
+                                                                                                                                                    t -= 0x3C;
+                                                                                                                                                    if (t < 0xF) {
+                                                                                                                                                        if (t == 0) {
+                                                                                                                                                            func_800D55F4(0x28, 0x40, 0x2CC);
+                                                                                                                                                            func_800D55F4(0x29, 0x40, 0x2CD);
+                                                                                                                                                            func_800D55F4(0x2A, 0x40, 0x2CE);
+                                                                                                                                                        }
+                                                                                                                                                    } else {
+                                                                                                                                                        t -= 0xF;
+                                                                                                                                                        if (t >= 0xF) {
+                                                                                                                                                            t -= 0xF;
+                                                                                                                                                            if (t < 0xF) {
+                                                                                                                                                                if (t == 1) {
+                                                                                                                                                                    func_801BD718(0x18, (s32)D_801EC324[D_801ED120]);
+                                                                                                                                                                }
+                                                                                                                                                            } else {
+                                                                                                                                                                t -= 0xF;
+                                                                                                                                                                if (t < 0x30) {
+                                                                                                                                                                    if (t == 0) {
+                                                                                                                                                                        func_801B5C5C(D_801EC324[D_801ED120], &D_801ED204[D_801ED120], func_801BAD78);
+                                                                                                                                                                        D_801ED120 ^= 1;
+                                                                                                                                                                        func_801BD7FC(5, 0x2CF, 0x2D0, 0x2D1);
+                                                                                                                                                                    }
+                                                                                                                                                                } else {
+                                                                                                                                                                    t -= 0x30;
+                                                                                                                                                                    if (t >= 0x12) {
+                                                                                                                                                                        t -= 0x12;
+                                                                                                                                                                        if (t >= 0x36) {
+                                                                                                                                                                            t -= 0x36;
+                                                                                                                                                                            if (t >= 0xA) {
+                                                                                                                                                                                t -= 0xA;
+                                                                                                                                                                                if (t >= 5) {
+                                                                                                                                                                                    t -= 5;
+                                                                                                                                                                                    if (t >= 5) {
+                                                                                                                                                                                        t -= 5;
+                                                                                                                                                                                        if (t >= 5) {
+                                                                                                                                                                                            t -= 5;
+                                                                                                                                                                                            if (t < 0xA) {
+                                                                                                                                                                                                if (t == 0) {
+                                                                                                                                                                                                    D_800F5B74 = 0;
+                                                                                                                                                                                                    D_800F8380 &= 0xF8;
+                                                                                                                                                                                                    for (i = 4; i < 0xA; i++) {
+                                                                                                                                                                                                        if (!((D_801EE9D0 >> i) & 1)) {
+                                                                                                                                                                                                            D_80151909[i * 0xB9C] = (D_80151909[i * 0xB9C] & 0xFB) | (D_801FA730[i] & 4);
+                                                                                                                                                                                                        }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                    func_800BBEAC((M2C_UNK *)func_801BD2D0);
+                                                                                                                                                                                                }
+                                                                                                                                                                                            } else {
+                                                                                                                                                                                                t -= 0xA;
+                                                                                                                                                                                                if (t >= 0xA) {
+                                                                                                                                                                                                    t -= 0xA;
+                                                                                                                                                                                                    if (t >= 0xA) {
+                                                                                                                                                                                                        t -= 0xA;
+                                                                                                                                                                                                        if (t < 0x2D) {
+                                                                                                                                                                                                            if (t == 0xA) {
+                                                                                                                                                                                                                func_800D55F4(0x28, 0x40, 0x2D8);
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                        } else {
+                                                                                                                                                                                                            t -= 0x2D;
+                                                                                                                                                                                                            if (t < 0xF) {
+                                                                                                                                                                                                                if (t == 1) {
+                                                                                                                                                                                                                    func_801BD718(0x19, (s32)&D_801CBB24);
+                                                                                                                                                                                                                }
+                                                                                                                                                                                                                if (t == 0xD) {
+                                                                                                                                                                                                                    func_800C610C();
+                                                                                                                                                                                                                    func_800D2980(&D_801CBB24, 0, 0, 0);
+                                                                                                                                                                                                                }
+                                                                                                                                                                                                            } else {
+                                                                                                                                                                                                                func_800BC04C(&D_800C70AC);
+                                                                                                                                                                                                                D_800F8380 = 0;
+                                                                                                                                                                                                                p->unk0 = -1;
+                                                                                                                                                                                                            }
+                                                                                                                                                                                                        }
+                                                                                                                                                                                                    }
+                                                                                                                                                                                                }
+                                                                                                                                                                                            }
+                                                                                                                                                                                        }
+                                                                                                                                                                                    }
+                                                                                                                                                                                }
+                                                                                                                                                                            }
+                                                                                                                                                                        }
+                                                                                                                                                                    }
+                                                                                                                                                                }
+                                                                                                                                                            }
+                                                                                                                                                        }
+                                                                                                                                                    }
+                                                                                                                                                }
+                                                                                                                                            }
+                                                                                                                                        }
+                                                                                                                                    }
+                                                                                                                                }
+                                                                                                                            }
+                                                                                                                        }
+                                                                                                                    }
+                                                                                                                }
+                                                                                                            }
+                                                                                                        }
+                                                                                                    }
+                                                                                                }
+                                                                                            }
+                                                                                        }
+                                                                                    }
+                                                                                }
+                                                                            }
+                                                                        }
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801BE87C);
