@@ -4823,7 +4823,436 @@ s32 func_800AC484(u16 arg0) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800AC700);
+s32 func_800AC700(u16 arg0) {
+    W4SVec dir;
+    W4SVec rect;
+    WQuad32 pos;
+    s32 a;
+    s32 b;
+    s32 n;
+    s32 v;
+    s32 c;
+    s32 m;
+    s32 z;
+    s32 z2;
+    s16 h;
+    WmScrEnt *p;
+    WmScrEnt *p2;
+
+    if (D_8010AD3C == 0) {
+        func_800A0B40(0x43);
+    }
+    switch (arg0) {
+    case 0x300:
+        v = func_800ABB24();
+        if (func_800A993C(v) == 0) {
+            func_800A8A1C();
+            func_800A9334(v);
+            func_800AB988(v, 0);
+        }
+        return 0;
+    case 0x343:
+        ((void (*)(s32))func_800BB9A0)(((WmScrEnt *)D_8010AD3C)->f50);
+        a = D_8010AD3C;
+        func_800A8B30(a);
+        v = func_800ABB24();
+        if (func_800A993C(v) == 0) {
+            func_800A8A1C();
+            func_800A9334(v);
+        }
+        ((WmScrEnt *)D_8010AD3C)->link8 = (void *)a;
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 2;
+        break;
+    case 0x302:
+        func_800A9110();
+        func_800A31C0(((WmScrEnt *)D_8010AD40)->f40);
+        return 0;
+    case 0x330:
+        func_800A993C(func_800ABB24());
+        return 0;
+    case 0x346:
+        ((WmScrEnt *)D_8010AD3C)->f50 = func_800ABB24();
+        break;
+    case 0x307:
+        func_800A2108(func_800ABB24(), 3);
+        return 0;
+    case 0x336:
+        ((WmScrEnt *)D_8010AD3C)->f55 = func_800ABB24();
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 0x40;
+        break;
+    case 0x303:
+        ((WmScrEnt *)D_8010AD3C)->f55 = func_800ABB24();
+        ((WmScrEnt *)D_8010AD3C)->f51 &= 0xBF;
+        break;
+    case 0x304:
+        ((WmScrEnt *)D_8010AD3C)->f4C = ((WmScrEnt *)D_8010AD3C)->f40 = (func_800ABB24() << 4) & 0xFF0;
+        if (D_8010AD3C == D_8010AD40) {
+            func_800A31C0(((WmScrEnt *)D_8010AD3C)->f40);
+            return 0;
+        }
+        break;
+    case 0x328:
+        ((WmScrEnt *)D_8010AD3C)->f4C = (func_800ABB24() << 4) & 0xFFF;
+        break;
+    case 0x333:
+        a = D_8010AD3C;
+        v = func_800ABB24() << 4;
+        if (D_8010AD3C != 0 && func_800A993C(func_800ABB24()) != 0) {
+            ((WmScrEnt *)a)->f40 = func_800AE47C(&((WmScrEnt *)a)->a, &((WmScrEnt *)D_8010AD3C)->a) + v;
+        }
+        D_8010AD3C = a;
+        break;
+    case 0x344:
+        v = func_800ABB24();
+        if ((u32)v < 3) {
+            D_8010ADF4[v] = *(V4 *)&((WmScrEnt *)D_8010AD3C)->a;
+            do {
+                D_8010ADF4[v].b = 0;
+            } while (0);
+            return 0;
+        }
+        break;
+    case 0x345:
+        v = func_800ABB24();
+        if ((u32)v < 3) {
+            h = func_800AE47C(&((WmScrEnt *)D_8010AD3C)->a, &D_8010ADF4[v]);
+            ((WmScrEnt *)D_8010AD3C)->f40 = h;
+            ((WmScrEnt *)D_8010AD3C)->f4C = h;
+        }
+        break;
+    case 0x308:
+        a = func_800ABB24();
+        b = func_800ABB24();
+        p = (WmScrEnt *)D_8010AD3C;
+        z = p->a.c & 0x1FFF;
+        p->a.a = (b << 13) | (p->a.a & 0x1FFF);
+        p->a.c = (a << 13) | z;
+        if (p->a.a != p->b.a || p->a.c != p->b.c) {
+            p->f51 |= 1;
+        }
+        break;
+    case 0x309:
+        a = func_800ABB24();
+        b = func_800ABB24();
+        m = ~0x1FFF;
+        p2 = (WmScrEnt *)D_8010AD3C;
+        z2 = p2->a.c & m;
+        p2->a.a = (b & 0x1FFF) | (p2->a.a & m);
+        p2->a.c = (a & 0x1FFF) | z2;
+        if (p2->a.a != p2->b.a || p2->a.c != p2->b.c) {
+            p2->f51 |= 1;
+        }
+        break;
+    case 0x347:
+        a = D_8010AD3C;
+        if (a != 0 && func_800A993C(func_800ABB24()) != 0) {
+            ((WmScrEnt *)a)->a = ((WmScrEnt *)D_8010AD3C)->a;
+            ((WmScrEnt *)a)->b = ((WmScrEnt *)D_8010AD3C)->b;
+            ((WmScrEnt *)a)->f51 |= 1;
+        }
+        D_8010AD3C = a;
+        break;
+    case 0x30E:
+        if (func_800ABB24() != 0) {
+            ((WmScrEnt *)D_8010AD3C)->f51 &= 0xDF;
+        } else {
+            ((WmScrEnt *)D_8010AD3C)->f51 |= 0x20;
+        }
+        ((WmScrEnt *)D_8010AD3C)->f5D = func_800ABB24();
+        ((WmScrEnt *)D_8010AD3C)->f53 = 0;
+        break;
+    case 0x353:
+        func_800A9DB4((s32)&D_8010AE34);
+        return 0;
+    case 0x30A:
+        ((WmScrEnt *)D_8010AD3C)->f5C = func_800ABB24();
+        break;
+    case 0x30B:
+        ((WmScrEnt *)D_8010AD3C)->f44 = func_800ABB24();
+        break;
+    case 0x33A:
+        ((WmScrEnt *)D_8010AD3C)->f5F = func_800ABB24();
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 0x80;
+        break;
+    case 0x34F:
+        ((WmScrEnt *)D_8010AD3C)->a.b = func_800ABB24();
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 0x80;
+        break;
+    case 0x30D:
+        func_800AA1B8();
+        return 0;
+    case 0x30C:
+        if (func_800A99BC() != 0) {
+            func_800BBD20(1);
+        }
+        return 0;
+    case 0x31A:
+        func_800A8FA0();
+        return 0;
+    case 0x338:
+        ((WmScrEnt *)D_8010AD3C)->f51 &= 0xF7;
+        break;
+    case 0x339:
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 8;
+        break;
+    case 0x348:
+        a = func_800ABB24();
+        func_800AFFBC(func_800ABB24(), a);
+        return 0;
+    case 0x33B:
+        a = func_800ABB24();
+        func_800B0098(func_800ABB24(), a);
+        return 0;
+    case 0x310:
+        a = func_800ABB24();
+        func_800AF1A8(func_800ABB24(), a);
+        return 0;
+    case 0x311:
+        a = func_800ABB24();
+        func_800AF1E8(func_800ABB24(), a);
+        return 0;
+    case 0x312:
+        a = func_800ABB24();
+        func_800AF24C(func_800ABB24(), a);
+        return 0;
+    case 0x313:
+        c = func_800ABB24();
+        a = func_800ABB24();
+        ((void (*)(s32, s32, s32))func_800AF2A4)(func_800ABB24(), a, c);
+        return 0;
+    case 0x314:
+        func_800AF304(func_800ABB24());
+        func_800AF2E4(func_800ABB24());
+        return 0;
+    case 0x315:
+        c = func_800ABB24();
+        a = func_800ABB24();
+        ((void (*)(s32, s32, s32))func_800AF324)(func_800ABB24(), a, c);
+        return 0;
+    case 0x316:
+        c = func_800ABB24();
+        a = func_800ABB24();
+        ((void (*)(s32, s32, s32))func_800AF364)(func_800ABB24(), a, c);
+        return 0;
+    case 0x31C:
+        func_800A1D54(func_800ABB24());
+        return 0;
+    case 0x31E:
+        func_800A1D24(func_800ABB24() << 4);
+        return 0;
+    case 0x32F:
+        func_800A1D38(func_800ABB24() << 4);
+        return 0;
+    case 0x31F:
+        func_800A4494(func_800ABB24());
+        return 0;
+    case 0x329:
+        func_800A44A4(func_800ABB24());
+        return 0;
+    case 0x32A:
+        func_800A44B4(func_800ABB24());
+        return 0;
+    case 0x352:
+        func_800A16D0(func_800ABB24());
+        return 0;
+    case 0x31D:
+        func_800B64D8(func_800ABB24());
+        return 0;
+    case 0x320:
+        func_800B075C();
+        return 0;
+    case 0x317:
+        func_800B63E0(1);
+        func_800B63F0(4);
+        func_800A3F4C(func_800ABB24());
+        return 0;
+    case 0x355:
+        func_800B77F4(func_800ABB24());
+        return 0;
+    case 0x32B:
+        func_800B7C6C(func_800ABB24());
+        return 0;
+    case 0x318:
+        a = func_800ABB24();
+        func_800A3EC8((func_800ABB24() << 8) | a);
+        return 0;
+    case 0x33D:
+        ((void (*)(s32))func_800A3E9C)(func_800ABB24());
+        return 0;
+    case 0x319:
+        func_800A40B8(func_800ABB24());
+        return 0;
+    case 0x305:
+        ((WmScrEnt *)D_8010ADE4)->f56 = func_800ABB24();
+        break;
+    case 0x331:
+        func_800BBC4C();
+        return 0;
+    case 0x33C:
+        func_800A3DFC();
+        return 0;
+    case 0x335:
+        func_800A8D58();
+        return 0;
+    case 0x354:
+        if (func_800ABB24() != 0) {
+            ((WmScrEnt *)D_8010AD3C)->f51 &= 0xEF;
+        } else {
+            ((WmScrEnt *)D_8010AD3C)->f51 |= 0x10;
+        }
+        break;
+    case 0x332:
+        ((WmScrEnt *)D_8010AD3C)->f51 |= 0x10;
+        func_800B2F94(3);
+        return 0;
+    case 0x337:
+        func_800BC1BC(func_800ABB24());
+        return 0;
+    case 0x34B:
+        v = func_800ABB24();
+        func_800A45E4(v);
+        func_800B624C(0x13, (s16)v);
+        return 0;
+    case 0x34C:
+        func_800B624C(0xD, (s16)(func_800ABB24() + 5));
+        return 0;
+    case 0x321:
+        if (D_8010AD3C != 0) {
+            func_800AF1A8(func_800ABB24(), -1);
+            func_800AA098(&pos);
+            h = func_800AF9A0(&pos);
+            ((WmScrEnt *)D_8010AD3C)->f3C = h;
+            ((WmScrEnt *)D_8010AD3C)->f40 = h;
+            ((WmScrEnt *)D_8010AD3C)->f4C = h;
+            ((WmScrEnt *)D_8010AD3C)->f3E = 0;
+            break;
+        }
+        return 0;
+    case 0x349:
+        func_800A8888(func_800ABB24());
+        return 0;
+    case 0x34A:
+        func_800B5314((WmObj *)D_8010AD3C, func_800ABB24());
+        return 0;
+    case 0x34D:
+        c = func_800ABB24();
+        a = func_800ABB24();
+        v = func_800ABB24();
+        if (D_8010AD3C != 0) {
+            ((void (*)(s32, s32, s32, s32))func_800B579C)(v, ((WmScrEnt *)D_8010AD3C)->f50, a, c);
+            return 0;
+        }
+        break;
+    case 0x34E:
+        func_800B57C0(func_800ABB24());
+        return 0;
+    case 0x350:
+        func_800AF0A0(func_800ABB24());
+        return 0;
+    case 0x33E:
+        func_800B63E0(1);
+        v = func_800ABB24();
+        func_800B63F0(v);
+        if (v != 0) {
+            func_800B63E0(0);
+        }
+        return 0;
+    case 0x351:
+        func_800B6570(func_800ABB24());
+        return 0;
+    case 0x324:
+        rect.pad = func_800ABB24();
+        rect.vz = func_800ABB24();
+        rect.vy = func_800ABB24();
+        rect.vx = func_800ABB24();
+        func_800B86E8(&rect);
+        return 0;
+    case 0x32C:
+        a = func_800ABB24();
+        ((void (*)(s32, s32))func_800B8720)(func_800ABB24(), a);
+        return 0;
+    case 0x325:
+        func_800B84D8((s16)func_800ABB24());
+        return 0;
+    case 0x326:
+        c = func_800ABB24();
+        a = func_800ABB24();
+        func_800B851C((s16)func_800ABB24(), a, c);
+        return 0;
+    case 0x327:
+        if (func_800B86C4() < 0 && D_8010ADEC == 0) {
+            ((WmScrEnt *)D_8010AD3C)->f46--;
+            return 1;
+        }
+        return 0;
+    case 0x32D:
+        if (D_8010ADEC == 0) {
+            v = func_800B858C();
+            ((WmScrEnt *)D_8010AD3C)->f46 -= v;
+            return v;
+        }
+        return 0;
+    case 0x32E:
+        if (D_8010ADEC == 0) {
+            v = func_800B857C();
+            ((WmScrEnt *)D_8010AD3C)->f46 -= v;
+            return v;
+        }
+        return 0;
+    case 0x334:
+        if (D_8010ADEC == 0) {
+            a = D_8010AD3C;
+            func_800A993C(((WmScrEnt *)D_8010ADE4)->f52);
+            v = ((WmScrEnt *)D_8010AD3C)->f57 != 0;
+            D_8010AD3C = a;
+            ((WmScrEnt *)a)->f46 -= v;
+            return v;
+        }
+        return 0;
+    case 0x33F:
+        func_800A82DC();
+        return 0;
+    case 0x341:
+        if (D_8010ADEC == 0) {
+            v = func_800B2FA4() == 0;
+            ((WmScrEnt *)D_8010ADE4)->f46 -= v;
+            return v;
+        }
+        break;
+    case 0x340:
+        func_800B271C(func_800ABB24());
+        return 0;
+    case 0x342:
+        if (D_8010ADEC == 0) {
+            v = func_800B2FD0();
+            ((WmScrEnt *)D_8010ADE4)->f46 -= v;
+            return v;
+        }
+        return 0;
+    case 0x306:
+        if (D_8010ADE8 != 0) {
+            ((WmScrEnt *)D_8010ADE4)->f46--;
+            return 1;
+        }
+        if (--((WmScrEnt *)D_8010ADE4)->f56 != 0) {
+            ((WmScrEnt *)D_8010ADE4)->f46--;
+        } else {
+            D_8010ADE8 = 1;
+        }
+        dir.vx = dir.vy = 0;
+        n = ((WmScrEnt *)D_8010AD3C)->f55;
+        if (((WmScrEnt *)D_8010AD3C)->f51 & 0x40) {
+            n <<= 4;
+        }
+        dir.vz = n;
+        func_800AE0BC(&dir, ((WmScrEnt *)D_8010AD3C)->f4C);
+        func_800AA7DC(dir.vx, dir.vz);
+        ((WmScrEnt *)D_8010AD3C)->f44 -= (s8)((WmScrEnt *)D_8010AD3C)->f5C;
+        ((WmScrEnt *)D_8010AD3C)->a.b = ((WmScrEnt *)D_8010AD3C)->f5F + ((WmScrEnt *)D_8010AD3C)->a.b;
+        return ((WmScrEnt *)D_8010ADE4)->f56 != 0;
+    }
+    return 0;
+}
 
 void func_800AD63C(u8 *arg0) {
     s32 done;

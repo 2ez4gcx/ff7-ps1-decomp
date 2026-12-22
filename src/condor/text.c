@@ -6730,7 +6730,587 @@ INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BADD8);
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BAF80);
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BB4EC);
+static inline void CondorHudTiles(CondorWin *w, u8 *g, CondorTag *ot) {
+    CondorTile *tile;
+    s32 x;
+    s32 y;
+
+    gte_use(w);
+    gte_use(w);
+    tile = (CondorTile *)(w->idx * 0x10 + (s32)(g + 0x4070));
+    y = 0;
+    if (w->rows != 0) {
+        do {
+            x = 0;
+            if (w->cols != 0) {
+                do {
+                    gte_use(x);
+                    tile->x = w->x + x - D_8012C434;
+                    x += 0x10;
+                    tile->y = w->y + y - D_8012C438;
+                    tile->tag.addr = ot->addr;
+                    ot->addr = (u32)tile;
+                    tile++;
+                } while (x < w->cols * 0x10);
+            }
+            y += 0x10;
+        } while (y < w->rows * 0x10);
+    }
+}
+
+static inline void CondorHudDrawIn(CondorWin *w, u8 *g) {
+    CondorTag *ot;
+    CondorTile *tile;
+    s32 x;
+    s32 y;
+
+    tile = (CondorTile *)(w->idx * 0x10 + (s32)(g + 0x4070));
+    y = 0;
+    ot = (CondorTag *)(g + 0x70);
+    if (w->rows != 0) {
+        do {
+            x = 0;
+            if (w->cols != 0) {
+                do {
+                    gte_use(x);
+                    tile->x = w->x + x - D_8012C434;
+                    x += 0x10;
+                    tile->y = w->y + y - D_8012C438;
+                    tile->tag.addr = ot->addr;
+                    ot->addr = (u32)tile;
+                    tile++;
+                } while (x < w->cols * 0x10);
+            }
+            y += 0x10;
+        } while (y < w->rows * 0x10);
+    }
+    func_80046794(ot, (u8 *)w + 0x10);
+}
+
+static inline void CondorHudDrawOt(CondorWin *w, u8 *g, CondorTag *ot) {
+    CondorTile *tile;
+    s32 x;
+    s32 y;
+
+    tile = (CondorTile *)(w->idx * 0x10 + (s32)(g + 0x4070));
+    y = 0;
+    if (w->rows != 0) {
+        do {
+            x = 0;
+            if (w->cols != 0) {
+                do {
+                    gte_use(x);
+                    tile->x = w->x + x - D_8012C434;
+                    x += 0x10;
+                    tile->y = w->y + y - D_8012C438;
+                    tile->tag.addr = ot->addr;
+                    ot->addr = (u32)tile;
+                    tile++;
+                } while (x < w->cols * 0x10);
+            }
+            y += 0x10;
+        } while (y < w->rows * 0x10);
+    }
+    func_80046794(ot, (u8 *)w + 0x10);
+}
+
+static inline void CondorHudDraw(CondorWin *w, u8 *g, CondorTag *ot) {
+    CondorHudTiles(w, g, ot);
+    func_80046794(ot, (u8 *)w + 0x10);
+}
+
+static inline void CondorHudPut(CondorWin *w, u16 *p, u16 dy, u16 dx) {
+    u8 *g;
+    CondorTag *ot;
+    u16 *par;
+
+    g = (u8 *)D_80129F34;
+    w->x = dx;
+    w->y = dy;
+    ot = (CondorTag *)(g + 0x70);
+    par = w->par;
+    if (par != 0) {
+        w->x = par[0] + dx;
+        do {
+            w->y = par[1] + dy;
+        } while (0);
+    }
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    CondorHudDraw(w, g, ot);
+}
+
+static inline void CondorHudPutFar(CondorWin *w, u16 *p, u16 dy, u16 dx) {
+    u8 *g;
+    CondorTag *ot;
+    u16 *par;
+
+    g = (u8 *)D_80129F34;
+    w->x = dx;
+    w->y = dy;
+    ot = (CondorTag *)(g + 0x70);
+    par = w->par;
+    if (par != 0) {
+        w->x = par[0] + dx;
+        do {
+            w->y = par[1] + dy;
+        } while (0);
+    }
+    gte_use(p);
+    gte_use(p);
+    CondorHudDraw(w, g, ot);
+}
+
+static inline void CondorHudPutWith(CondorWin *w, u8 *g, u16 dy, u16 dx) {
+    CondorTag *ot;
+    u16 *par;
+
+    w->x = dx;
+    w->y = dy;
+    ot = (CondorTag *)(g + 0x70);
+    par = w->par;
+    if (par != 0) {
+        w->x = par[0] + dx;
+        do {
+            w->y = par[1] + dy;
+        } while (0);
+    }
+    CondorHudDraw(w, g, ot);
+}
+
+static inline void CondorHudStay(CondorWin *win) {
+    u8 *g;
+    CondorTag *ot;
+    CondorWin *w;
+
+    g = (u8 *)D_80129F34;
+    ot = (CondorTag *)(g + 0x70);
+    w = win;
+    if (w->par != 0) {
+        w->x += w->par[0];
+        w->y += w->par[1];
+    }
+    CondorHudDraw(w, g, ot);
+}
+
+static inline void CondorHudAt(CondorWin *w, u16 *p, u16 ox, u16 oy) {
+    CondorTile *tile;
+    s32 x;
+    s32 y;
+    u8 *g;
+    CondorTag *ot;
+    u16 *par;
+    u16 xo;
+    u16 yo;
+    s32 xa;
+    s32 ya;
+
+    xo = D_8012C434;
+    yo = D_8012C438;
+    g = (u8 *)D_80129F34;
+    xa = xo + ox;
+    ya = yo + oy;
+    gte_use(ya);
+    w->x = xa;
+    w->y = ya;
+    ot = (CondorTag *)(g + 0x70);
+    par = w->par;
+    if (par != 0) {
+        w->x = xa + par[0];
+        w->y = ya + par[1];
+    }
+    gte_use(w);
+    gte_use(w);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    tile = (CondorTile *)(w->idx * 0x10 + (s32)(g + 0x4070));
+    y = 0;
+    if (w->rows != 0) {
+        do {
+            x = 0;
+            if (w->cols != 0) {
+                do {
+                    gte_use(x);
+                    gte_use(yo);
+                    gte_use(xo);
+                    tile->x = w->x + x - xo;
+                    x += 0x10;
+                    tile->y = w->y + y - yo;
+                    tile->tag.addr = ot->addr;
+                    ot->addr = (u32)tile;
+                    tile++;
+                } while (x < w->cols * 0x10);
+            }
+            y += 0x10;
+        } while (y < w->rows * 0x10);
+    }
+    func_80046794(ot, (u8 *)w + 0x10);
+}
+
+static inline void CondorHudUv(CondorWin *w, u16 idx, u8 u0, u8 v0) {
+    CondorBCell *pa;
+    CondorWin *p;
+    CondorBCell *pb;
+    s32 i;
+    s32 j;
+    s32 off;
+    s8 sa;
+    s8 sb;
+
+    i = idx * 0x10;
+    pa = (CondorBCell *)(D_80120C2C + i);
+    pb = (CondorBCell *)(D_80120C2C + 0x69BC + i);
+    p = w;
+    off = 0;
+    if (w->rows != 0) {
+        do {
+            j = 0;
+            if (p->cols != 0) {
+                do {
+                    sa = v0 + off;
+                } while (0);
+                do {
+                    gte_use(j);
+                    sb = u0 + j;
+                    pb->u = sb;
+                    pa->u = sb;
+                    pb->v = sa;
+                    pa->v = sa;
+                    pa++;
+                    pb++;
+                    j += 0x10;
+                } while (j < p->cols * 0x10);
+            }
+            off += 0x10;
+        } while (off < p->rows * 0x10);
+    }
+}
+
+static inline void CondorHudUvHeld(CondorWin *w, u16 idx, u8 u0, s32 v0) {
+    CondorBCell *pa;
+    u8 vc;
+    CondorWin *p;
+    CondorBCell *pb;
+    s32 i;
+    s32 j;
+    s32 off;
+    s8 sa;
+    s8 sb;
+
+    i = idx * 0x10;
+    pa = (CondorBCell *)(D_80120C2C + i);
+    pb = (CondorBCell *)(D_80120C2C + 0x69BC + i);
+    p = w;
+    off = 0;
+    if (w->rows != 0) {
+        vc = v0;
+        do {
+            j = 0;
+            if (p->cols != 0) {
+                do {
+                    sa = vc + off;
+                } while (0);
+                do {
+                    gte_use(j);
+                    sb = u0 + j;
+                    pb->u = sb;
+                    pa->u = sb;
+                    pb->v = sa;
+                    pa->v = sa;
+                    pa++;
+                    pb++;
+                    j += 0x10;
+                } while (j < p->cols * 0x10);
+            }
+            off += 0x10;
+        } while (off < p->rows * 0x10);
+    }
+}
+
+void func_800BB4EC(void) {
+    u8 pad[0x1B0];
+    u8 *p;
+    CondorWin *w;
+    CondorWin *w2;
+    s32 cnt;
+    s32 lim;
+    s32 n;
+    s32 a;
+    s32 v;
+    u8 *g_A;
+    CondorTag *ot_A;
+    s32 x_A;
+    s32 yy_A;
+    u8 *g_B;
+    CondorWin *w_B;
+    u8 *g_C;
+    CondorTag *ot_C;
+    u16 xo_C;
+    u16 yo_C;
+    u8 *g_D;
+    CondorWin *w_D;
+    u8 *q10;
+    u8 *q11;
+    u8 *q12;
+    u8 *q13;
+    u8 *q14;
+    CondorWin *w20;
+    CondorWin *w21;
+    u16 xa;
+    u16 ya;
+    u32 t;
+    u8 *p1;
+    CondorWin *w101;
+    u8 *p2;
+    CondorWin *w102;
+    u8 *p3;
+    CondorWin *w103;
+    u8 *p4;
+    CondorWin *w104;
+    u8 *p5;
+    CondorWin *w105;
+    u8 *p6;
+    CondorWin *w106;
+    u8 *p7;
+    CondorWin *w107;
+    u8 *p8;
+    CondorWin *w108;
+    u8 *p9;
+    CondorWin *w109;
+    u8 *p10;
+    CondorWin *w110;
+    u8 *p11;
+    CondorWin *w111;
+    u8 *p12;
+    CondorWin *w112;
+    s32 kv;
+
+    if (D_8012C404 != 1 && D_8012C3EC != 0xE) {
+        if (D_8012C52C >= 0x58 && D_8012C414 == 0 && (D_8012C514 & 8)) {
+            if (!(D_8012C514 & 7)) {
+                D_8009A000 = 0x28;
+                D_8009A004 = 0x40;
+                D_8009A008 = 0xDE;
+                func_8002DA7C();
+            }
+            p1 = (u8 *)&D_8010BEE2;
+            w101 = (CondorWin *)(p1 - 6);
+            CondorHudAt(w101, (u16 *)p1, 0xC, 0x53);
+        }
+        p2 = (u8 *)&D_8010BE8E;
+        w102 = (CondorWin *)(p2 - 6);
+        CondorHudAt(w102, (u16 *)p2, 0xC, 0x50);
+        p3 = (u8 *)&D_8010BEAA;
+        w103 = (CondorWin *)(p3 - 6);
+        CondorHudAt(w103, (u16 *)p3, 0x10, 0x42);
+        p4 = (u8 *)&D_8010BEC6;
+        w104 = (CondorWin *)(p4 - 6);
+        CondorHudAt(w104, (u16 *)p4, 0x10, 0xB5);
+        p = (u8 *)&D_8010BEFE;
+        cnt = *(u16 *)((u8 *)&D_8012C528 + 4);
+        gte_use(cnt);
+        lim = *(s16 *)&D_8012C52C;
+        D_8010BF8A = D_8010BF6E = D_8010BF52 = D_8010BF36 = D_8010BF1A = *(u16 *)p = D_8012C434 + 0xC;
+        if (lim >= 0x10) {
+            w = (CondorWin *)(p - 6);
+            CondorHudUv(w, D_8010BEF8.idx, 0x10, 0x20);
+            func_800BAC4C(0x1F, 0xA3);
+            CondorHudUv(&D_8010BF84, D_8010BF84.idx, 0x10, 0x10);
+            func_800BAC4C(0x24, 0xB3 - cnt);
+        } else {
+            if (lim >= 2) {
+                w = (CondorWin *)(p - 6);
+                CondorHudUv(w, D_8010BEF8.idx, 0x10, 0x2F);
+                func_800BAC4C(0x1F, 0xB2);
+            }
+            CondorHudUvHeld(&D_8010BF84, D_8010BF84.idx, 0x10, cnt);
+            func_800BAC4C(0x24, 0xA3);
+        }
+        cnt -= 0x10;
+        if ((s16)cnt >= 0x10) {
+            func_800BAC4C(0x20, 0xB3 - cnt);
+        }
+        n = cnt - 0x10;
+        if ((s16)n >= 0x10) {
+            func_800BAC4C(0x21, 0xB3 - n);
+        }
+        n = cnt - 0x20;
+        if ((s16)n >= 0x10) {
+            func_800BAC4C(0x22, 0xB3 - n);
+        }
+        n = cnt - 0x30;
+        if ((s16)n >= 0x10) {
+            func_800BAC4C(0x23, 0xB3 - n);
+        }
+        if (*(s16 *)&D_8012C5D4 >= 2) {
+            CondorClutFillWith(D_8010C160.idx, D_8010C160.cols * D_8010C160.rows, 0xF0);
+        } else {
+            CondorClutFillWith(D_8010C160.idx, D_8010C160.cols * D_8010C160.rows, 0xF2);
+        }
+        if (*(s16 *)&D_8012C5D4 >= 3) {
+            CondorClutFillWith(D_8010C17C.idx, D_8010C17C.cols * D_8010C17C.rows, 0xF0);
+        } else {
+            CondorClutFillWith(D_8010C17C.idx, D_8010C17C.cols * D_8010C17C.rows, 0xF2);
+        }
+        if (*(s16 *)&D_8012C5D4 >= 4) {
+            CondorClutFillWith(D_8010C198.idx, D_8010C198.cols * D_8010C198.rows, 0xF0);
+        } else {
+            CondorClutFillWith(D_8010C198.idx, D_8010C198.cols * D_8010C198.rows, 0xF2);
+        }
+        func_800BADD8(0x38, 0x118, 0x88);
+        func_800BADD8(0x34, 0x120, 0xB0);
+        func_800BADD8(0x35, 0x120, 0xA8);
+        func_800BADD8(0x36, 0x120, 0xA0);
+        func_800BADD8(0x37, 0x120, 0x98);
+        func_800BADD8(0x39, 0x118, 0xB8);
+    }
+    if (D_8012C5CC != 0) {
+        if (D_8012C42C == 0) {
+            D_8012C42C++;
+            if (D_80121EF0[D_8012C3F0].f < 0x51) {
+                D_8012C488 = 3;
+            } else {
+                D_8012C488 = 1;
+            }
+            D_8012C47C = 2;
+            D_8012C484 = 1;
+            D_8012C480 = 1;
+        }
+        if (D_8012C3EC != 0x11) {
+            func_800BAF80(0x3F);
+        }
+        q10 = (u8 *)&D_8010BDAE;
+        w20 = (CondorWin *)(q10 + 0x16);
+        x_A = D_8012C434 + 0x20;
+        yy_A = D_8012C438 + *(u16 *)&D_8012C4B8;
+        g_A = (u8 *)D_80129F34;
+        gte_use(g_A);
+        gte_use(q10);
+        gte_use(q10);
+        gte_use(q10);
+        gte_use(q10);
+        *(u16 *)q10 = x_A;
+        D_8010BDA8.y = yy_A - 0x18;
+        CondorHudPutWith(w20, g_A, yy_A - 0x15, x_A);
+        CondorHudStay(&D_8010BDA8);
+        func_800BA804(0x30);
+        D_8012C5D0++;
+        if (D_8012C5D0 >= 0x1E0) {
+            D_8012C47C = 1;
+            D_8012C484 = 1;
+            D_8012C480 = 1;
+            a = D_8012C41C;
+            v = *(s16 *)(D_800BE8C6 + a * 0x78);
+            D_8012C5CC = 0;
+            D_8012C42C = 0;
+            func_800A2FD4(v, a);
+        }
+    }
+    if (D_8012C3EC == 7) {
+        q11 = (u8 *)&D_8010BD76;
+        w = (CondorWin *)(q11 - 6);
+        w2 = &D_8010BD8C;
+        w->cols = 7;
+        w->rows = 2;
+        w2->cols = 5;
+        w2->rows = 2;
+        xa = D_8012C434;
+        ya = D_8012C438;
+        *(u16 *)q11 = xa + 0x68;
+        w->y = ya + 0x10;
+        w2->x = xa + 0x88;
+        w2->y = ya + 0x15;
+        CondorHudUv(w, D_8010BD70.idx, 0, 0xC8);
+        CondorHudUv(&D_8010BD8C, D_8010BD8C.idx, 0x80, 0xC0);
+        CondorHudStay(&D_8010BD8C);
+        CondorHudStay(&D_8010BD70);
+        p5 = (u8 *)&D_8010BDCA;
+        w105 = (CondorWin *)(p5 - 6);
+        CondorHudPut(w105, (u16 *)p5, D_8012C438 + 0x8D, D_8012C434 + 0x40);
+        p6 = (u8 *)&D_8010BFDE;
+        w106 = (CondorWin *)(p6 - 6);
+        CondorHudPutFar(w106, (u16 *)p6, D_8012C438 + 0x9F, D_8012C434 - D_8012C4AC + 0x84);
+        p7 = (u8 *)&D_8010BFFA;
+        w107 = (CondorWin *)(p7 - 6);
+        CondorHudPutFar(w107, (u16 *)p7, D_8012C438 + 0xAC, D_8012C434 - D_8012C4B0 + 0x88);
+        p8 = (u8 *)&D_8010C016;
+        w108 = (CondorWin *)(p8 - 6);
+        CondorHudPut(w108, (u16 *)p8, D_8012C438 + 0xB9, D_8012C434 + 0x84);
+        p9 = (u8 *)&D_8010C0DA;
+        w109 = (CondorWin *)(p9 - 6);
+        CondorHudPut(w109, (u16 *)p9, D_8012C438 + 0xAA, D_8012C434 + 0xA6);
+        p10 = (u8 *)&D_8010BFA6;
+        w110 = (CondorWin *)(p10 - 6);
+        CondorHudPut(w110, (u16 *)p10, D_8012C438 + 0x88, D_8012C434 + 0x40);
+        p11 = (u8 *)&D_8010BFC2;
+        w111 = (CondorWin *)(p11 - 6);
+        CondorHudPut(w111, (u16 *)p11, D_8012C438 + 0xA8, D_8012C434 + 0x40);
+        t = (D_8012C5BC >> 3) & 3;
+        cnt = t;
+        if (t == 3) {
+            cnt = 1;
+        }
+        kv = cnt * 0x20 | 0x10;
+        gte_use(kv);
+        CondorHudUvHeld(&D_8010C1EC, D_8010C1EC.idx, 0x60, kv);
+        t = 0; /* keeps t the register the compare above reads */
+        p12 = (u8 *)&D_8010C1F2;
+        w112 = (CondorWin *)(p12 - 6);
+        CondorHudPut(w112, (u16 *)p12, D_8012C438 + 0x64, D_8012C434 + 0x90);
+    } else if (D_8012C404 == 1) {
+        if (D_8012C3EC == 0xA) {
+            q12 = (u8 *)&D_8010BC48;
+            g_B = (u8 *)D_80129F34;
+            ot_A = (CondorTag *)(g_B + 0x70);
+            w_B = (CondorWin *)(q12 - 0xC);
+            w_B->par = 0;
+            CondorHudDrawOt(w_B, g_B, ot_A);
+            q13 = (u8 *)&D_8010BC48;
+            w21 = (CondorWin *)(q13 + 0x3E4);
+            xo_C = D_8012C434;
+            yo_C = D_8012C438;
+            g_C = (u8 *)D_80129F34;
+            ((CondorWin *)(q13 - 0xC))->par = (u16 *)D_8012C3BC;
+            w21->x = xo_C + 0x38;
+            w21->y = yo_C + 0x4B;
+            D_8010C048.x = xo_C + 0x40;
+            D_8010C048.y = yo_C + 0x59;
+            ot_C = (CondorTag *)(g_C + 0x70);
+            if (w21->par != 0) {
+                w21->x += w21->par[0];
+                w21->y += w21->par[1];
+            }
+            CondorHudDraw(w21, g_C, ot_C);
+            CondorHudStay(&D_8010C048);
+            q14 = (u8 *)&D_8010C0F6;
+            w_D = (CondorWin *)(q14 - 6);
+            g_D = (u8 *)D_80129F34;
+            w_D->par = 0;
+            *(u16 *)q14 = D_8012C434 + 0x1C;
+            w_D->y = D_8012C438 + 0x40;
+            CondorHudDrawIn(w_D, g_D);
+            func_800BA804(0x30);
+        } else {
+            func_800BAF80(0xC0);
+            if (D_8012C464 != 0 && D_8012C3EC == 7) {
+                return;
+            }
+            func_800BA804(0xB0);
+        }
+        D_8012C4B8 = D_8012C4DC;
+    }
+}
 
 void func_800BDA24(void) {
     s32 i;

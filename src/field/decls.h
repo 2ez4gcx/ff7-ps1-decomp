@@ -462,7 +462,7 @@ extern s32 D_800DA5C0[];
 typedef struct { u32 addr : 24; u32 len : 8; } FdTag;
 extern u32 D_800E41C8[][7];
 void func_8004418C(void *, s32);
-void func_800D8710(s16);
+void func_800D8710(s16 arg0);
 void func_800D85FC(FdTag *arg0);
 s32 func_800D195C(void);
 typedef struct { s16 x; s16 y; s16 z; s16 pad; } FdSVec;
@@ -860,5 +860,8 @@ typedef struct { u8 flag; u8 idx; u8 pad2[0x1E]; } FdLitEnt;
 typedef struct { u8 pad0[3]; u8 cnt; u8 pad4[0x14]; u16 f18; s32 f1C; u8 *f20; } FdSkH;
 typedef struct { u8 f0; u8 f1; u8 pad2[0x1E]; } FdSkRec;
 typedef struct { s16 m[9]; s16 pad; s32 t[3]; } FdSkMat;
+typedef struct { FdTag tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; u32 pad; } FdLineF3;
+typedef struct { FdTag tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; s16 w; s16 h; } FdTile;
+void func_800D9C04(s16 arg0, s16 arg1, FdWinE *arg2, s32 arg3, s32 arg4);
 
 #endif /* FIELD_DECLS_H */

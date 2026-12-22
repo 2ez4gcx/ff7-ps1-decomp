@@ -1619,7 +1619,140 @@ void func_800D85FC(FdTag *arg0) {
     arg0->addr = (u32)D_800E41C8[(s16)D_800E1024];
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text5", func_800D8710);
+void func_800D8710(s16 arg0) {
+    s16 i;
+    s16 yy;
+
+    if (D_800E41BC < 0x18) {
+        i = 0;
+        for (yy = D_800E0748[arg0].y + 2; yy < D_800E0748[arg0].y + D_800E0748[arg0].h - 8; yy += 10) {
+            func_800D9C04(arg0, i, &D_800E0748[arg0].e[i], D_800E0748[arg0].x + 2, yy);
+            i++;
+        }
+        if (D_800E0748[arg0].xE != 0) {
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x0 = D_800E0748[arg0].x + 2;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y0 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10 + 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x1 = D_800E0748[arg0].x + (s16)(D_800E0748[arg0].w - 2);
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y1 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10 + 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x2 = D_800E0748[arg0].x + (s16)(D_800E0748[arg0].w - 2);
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y2 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = D_800E0748[arg0].c8 | 0x3F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = D_800E0748[arg0].c9 >> 1;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = D_800E0748[arg0].cA;
+            ((FdTag *)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC];
+            D_800E41BC++;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x0 = D_800E0748[arg0].x + 2;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y0 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10 + 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x1 = D_800E0748[arg0].x + 2;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y1 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x2 = D_800E0748[arg0].x + (s16)(D_800E0748[arg0].w - 2);
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y2 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = (D_800E0748[arg0].c8 * 4) | 0x7F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = D_800E0748[arg0].c9 | 0x3F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = (D_800E0748[arg0].cA * 2) | 0x3F;
+            ((FdTag *)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC];
+            D_800E41BC++;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].x0 = D_800E0748[arg0].x + 2;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].y0 = D_800E0748[arg0].y + (D_800E0748[arg0].xE - 1) * 10;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].w = D_800E0748[arg0].w - 4;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].h = 10;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].r0 = (D_800E0748[arg0].c8 * 2) | 0x7F;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].g0 = D_800E0748[arg0].c9 >> 1;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].b0 = D_800E0748[arg0].cA | 0x3F;
+            ((FdTag *)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0];
+            D_800E41C0++;
+        } else {
+            if (D_800E0748[arg0].line != 0) {
+                i = D_800E0748[arg0].line - 1;
+            } else {
+                i = (D_800E0748[arg0].h + 2) / 10 - 1;
+            }
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x0 = D_800E0748[arg0].x + 2;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y0 = D_800E0748[arg0].y + i * 10 + 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x1 = D_800E0748[arg0].x + (s16)(D_800E0748[arg0].w - 2);
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y1 = D_800E0748[arg0].y + i * 10 + 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x2 = D_800E0748[arg0].x + (s16)(D_800E0748[arg0].w - 2);
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y2 = D_800E0748[arg0].y + i * 10;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = (D_800E0748[arg0].c8 >> 1) | 0x3F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = (D_800E0748[arg0].c9 * 4) | 0x7F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = D_800E0748[arg0].cA | 0x3F;
+            ((FdTag *)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC];
+            D_800E41BC++;
+        }
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x0 = D_800E0748[arg0].x;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y0 = D_800E0748[arg0].y + D_800E0748[arg0].h;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x1 = D_800E0748[arg0].x + D_800E0748[arg0].w;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y1 = D_800E0748[arg0].y + D_800E0748[arg0].h;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x2 = D_800E0748[arg0].x + D_800E0748[arg0].w;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y2 = D_800E0748[arg0].y;
+        if (arg0 == (u8)D_80071C08) {
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = D_800E0748[arg0].c8 >> 1;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = D_800E0748[arg0].c9 >> 1;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = D_800E0748[arg0].cA >> 1;
+        } else {
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = D_800E0748[arg0].c8;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = D_800E0748[arg0].c9;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = D_800E0748[arg0].cA;
+        }
+        ((FdTag *)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+        ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC];
+        D_800E41BC++;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x0 = D_800E0748[arg0].x;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y0 = D_800E0748[arg0].y + D_800E0748[arg0].h;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x1 = D_800E0748[arg0].x;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y1 = D_800E0748[arg0].y;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].x2 = D_800E0748[arg0].x + D_800E0748[arg0].w;
+        ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].y2 = D_800E0748[arg0].y;
+        if (arg0 == (u8)D_80071C08) {
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = (D_800E0748[arg0].c8 * 4) | 0x7F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = (D_800E0748[arg0].c9 * 4) | 0x7F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = (D_800E0748[arg0].cA * 4) | 0x7F;
+        } else {
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].r0 = (D_800E0748[arg0].c8 * 2) | 0x3F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].g0 = (D_800E0748[arg0].c9 * 2) | 0x3F;
+            ((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC].b0 = (D_800E0748[arg0].cA * 2) | 0x3F;
+        }
+        ((FdTag *)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+        ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdLineF3 (*)[0x18])D_800E3B28)[(s16)D_800E1024][D_800E41BC];
+        D_800E41BC++;
+        ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].x0 = D_800E0748[arg0].x;
+        ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].y0 = D_800E0748[arg0].y;
+        ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].w = D_800E0748[arg0].w;
+        ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].h = D_800E0748[arg0].h;
+        if (arg0 == (u8)D_80071C08) {
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].r0 = D_800E0748[arg0].c8 * 2;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].g0 = D_800E0748[arg0].c9 * 2;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].b0 = D_800E0748[arg0].cA * 2;
+        } else {
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].r0 = D_800E0748[arg0].c8;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].g0 = D_800E0748[arg0].c9;
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].b0 = D_800E0748[arg0].cA;
+        }
+        switch ((s16)D_800E4210) {
+        case 1:
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].code |= 2;
+            ((FdTag *)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0];
+            D_800E41C0++;
+            break;
+        case 2:
+            ((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0].code &= 0xFD;
+            ((FdTag *)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+            ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdTile (*)[0xC])D_800E3FA8)[(s16)D_800E1024][D_800E41C0];
+            D_800E41C0++;
+            break;
+        case 3:
+            break;
+        }
+        ((FdTag *)&((FdE0C (*)[6])D_800E4128)[(s16)D_800E1024][D_800E41C4])->addr = ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr;
+        ((FdTag *)&D_800E41C8[(s16)D_800E1024][arg0])->addr = (u32)&((FdE0C (*)[6])D_800E4128)[(s16)D_800E1024][D_800E41C4];
+        D_800E41C4++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text5", func_800D9C04);
 

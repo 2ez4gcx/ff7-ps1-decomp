@@ -745,7 +745,7 @@ extern s32 D_800E581C;
 void func_800A53A8(s32 arg0, s32 arg1);
 void func_800ABFC0(u16 arg0);
 s32 func_800AC484(u16 arg0);
-s32 func_800AC700(u16);
+s32 func_800AC700(u16 arg0);
 void func_800A57C8(void);
 extern u8 D_800C7114[][0x20];
 extern s8 D_80115A00;
@@ -1037,5 +1037,6 @@ extern s32 D_800C84C8;
 extern s16 D_800C84CC;
 extern s16 D_800C84D0;
 s32 func_8001C8D4(void);
+typedef struct { u8 pad0[8]; void *link8; WQuad32 a; WQuad32 b; u8 pad2C[0x10]; s16 f3C; s16 f3E; s16 f40; u8 pad42[2]; u16 f44; u16 f46; u8 pad48[4]; s16 f4C; u8 pad4E[2]; u8 f50; u8 f51; u8 f52; u8 f53; u8 pad54; u8 f55; u8 f56; u8 f57; u8 pad58[4]; u8 f5C; u8 f5D; u8 pad5E; s8 f5F; } WmScrEnt;
 
 #endif /* WORLD_DECLS_H */
