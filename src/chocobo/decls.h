@@ -232,5 +232,14 @@ typedef struct { u8 pad0[5]; u8 r; u8 g; u8 b; s32 f8; s32 fC; s32 f10; u8 pad14
 extern s32 D_800F5078[];
 extern ChoPrimB *D_800F50A0[];
 void func_800AF11C(ChoPrimB *, ChoMat *, s32, s32);
+void func_800A34A8(void);
+typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[8]; ChoSVec p10; u8 pad18[0x10]; ChoSVec p28; s16 f30; s16 f32; s16 f34; u8 pad36[2]; s16 f38; s16 f3A; s16 f3C; u8 pad3E[2]; ChoSVec p40; u8 pad48[4]; s16 f4C; s16 f4E; u8 pad50[2]; s16 f52; u8 pad54[2]; s16 f56; s16 f58; u8 pad5A[2]; s16 f5C; s16 f5E; s16 f60; s16 f62; s16 f64; s16 f66; s32 f68; s32 f6C; s16 f70; s16 f72; u8 pad74[2]; s16 f76; u8 pad78[4]; s16 f7C; s16 f7E; s16 f80; s16 f82; s16 f84; s16 f86; u8 f88[7]; u8 pad8F; s16 f90; s16 f92; u8 pad94[2]; s16 f96; s16 f98; s16 f9A; s16 f9C; s16 f9E; s16 fA0; s16 fA2; } ChoRcr;
+typedef struct { s16 a; s16 b; s16 c; s16 d; } ChoStat;
+extern u8 D_8009D492[];
+extern u8 D_8009D498;
+extern u16 D_8009D48C;
+extern ChoStat D_800B12E8[];
+extern u8 D_800B256C[][8];
+extern u8 D_800B22C8[];
 
 #endif /* CHOCOBO_DECLS_H */
