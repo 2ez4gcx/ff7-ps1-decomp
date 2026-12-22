@@ -189,9 +189,294 @@ void func_801B07B4(MgRing *r, s32 val) {
     r->count = count;
 }
 
-INCLUDE_ASM("../asm/us/magic_sldfang/nonmatchings/text", func_801B0828);
+void func_801B0828(void) {
+    MgTask *task;
+    MgRing *ring;
+    MgSVec *pts;
+    s32 s2;
+    s32 y;
+    SfTbl *tb;
+    s32 s0;
+    s32 fp;
+    s32 i;
+    s32 l18;
+    s32 l20;
+    s32 l28;
+    s32 l30;
+    s32 x;
+    s32 z;
+    u16 *pp;
+    MgSVec *a100;
+    MgSVec *v10;
+    MgSVec *a30;
+    MgSVec *a38;
+    MgMat *m108;
+    u8 *sp;
 
-INCLUDE_ASM("../asm/us/magic_sldfang/nonmatchings/text", func_801B0F9C);
+    sp = (u8 *)0x1F800000;
+    task = &D_80162978[D_8015169C];
+    ring = &D_801D62AC[task->unk14];
+    pts = (MgSVec *)&D_801D6534[task->unk14];
+    if (D_80062D98 == 0) {
+        v10 = (MgSVec *)0x1F800010;
+        func_800D3994(D_801D4DD4, D_80151919[D_801D4DD4][0], (void *)0x1F800010);
+        v10->vy = -0x17C;
+        s2 = ring->head - 1;
+        if (s2 < 0) {
+            s2 = 0x17;
+        }
+        *(MgB8 *)0x1F800018 = *(MgB8 *)&pts[s2];
+        if (task->unk2 < 10) {
+            pts[ring->head].vx = (v10->vx + ((MgSVec *)0x1F800018)->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (v10->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+        } else {
+            x = (v10->vx + ((MgSVec *)0x1F800018)->vx) >> 1;
+            z = (v10->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+            ((MgSVec *)(sp + 0x20))->vy = -0x17C;
+            ((MgSVec *)(sp + 0x20))->vx = x;
+            ((MgSVec *)(sp + 0x20))->vz = z;
+            pts[ring->head].vx = (x + ((MgSVec *)0x1F800018)->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (((MgSVec *)(sp + 0x20))->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+            func_801B07B4(ring, (s32)&pts[ring->head]);
+            *(MgB8 *)&pts[ring->head] = *(MgB8 *)0x1F800020;
+            func_801B07B4(ring, (s32)&pts[ring->head]);
+            pts[ring->head].vx = (((MgSVec *)(sp + 0x20))->vx + v10->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (((MgSVec *)(sp + 0x20))->vz + v10->vz) >> 1;
+        }
+        func_801B07B4(ring, (s32)&pts[ring->head]);
+        do {
+            *(MgB8 *)&pts[ring->head] = *(MgB8 *)(sp + 0x10);
+        } while (0);
+        func_801B07B4(ring, (s32)&pts[ring->head]);
+    }
+    l28 = task->unkC + task->unk2 * D_801D69BC;
+    l30 = D_801D69C0;
+    y = (s16)D_80151A46[D_801D4DD4][0];
+    *(s16 *)(sp + 0x100) = 0;
+    *(s16 *)(sp + 0x104) = 0;
+    *(s16 *)(sp + 0x102) = y;
+    func_8003C21C((MgSVec *)(sp + 0x100), (MgMat *)(sp + 0x108));
+    func_8003AB84((MgMat *)(sp + 0x108), &D_801BCC4C, (MgVec *)(sp + 0x128));
+    func_8003B48C(&D_800FA63C);
+    func_8003B51C(&D_800FA63C);
+    func_8003B69C(D_801D69B4, D_801D69B5, D_801D69B6);
+    ((SfW *)(sp + 0xE4))->w = ((SfW *)(sp + 0xE8))->w = *(s32 *)&D_801D69B8;
+    fp = ring->count - 1;
+    l18 = task->unk10;
+    l20 = task->unk12;
+    s2 = ring->head - 1;
+    if (s2 < 0) {
+        s2 = 0x17;
+    }
+    *(MgB8 *)(sp + 0x30) = *(MgB8 *)ring->v[s2];
+    *(u16 *)(sp + 0x30) += (l20 * *(s32 *)(sp + 0x128)) >> 12;
+    *(u16 *)(sp + 0x32) += (l20 * *(s32 *)(sp + 0x12C)) >> 12;
+    *(u16 *)(sp + 0x34) += (l20 * *(s32 *)(sp + 0x130)) >> 12;
+    func_801B05DC((void *)sp, (M2C_UNK)(sp + 0x30), (M2C_UNK)(sp + 0x30));
+    i = 1;
+    if (fp > 0) {
+        a100 = (MgSVec *)(sp + 0x100);
+        m108 = (MgMat *)(sp + 0x108);
+        a30 = (MgSVec *)(sp + 0x30);
+        a38 = (MgSVec *)(sp + 0x38);
+        tb = D_801BCC74;
+        do {
+            if (s2 < 0) {
+                s2 = 0x17;
+            }
+            s0 = s2 - 1;
+            if (s0 < 0) {
+                s0 = 0x17;
+            }
+            l28 += l30;
+            *(s16 *)(sp + 0x30) = 0;
+            *(s16 *)(sp + 0x32) = -(D_801BCC70[i].v + l18);
+            *(s16 *)(sp + 0x34) = l20;
+            *(s16 *)(sp + 0x104) = l28 - tb->v;
+            func_8003C21C(a100, m108);
+            func_8003B2CC(m108, a30, a38);
+            *(s16 *)(sp + 0x104) = l28 + tb->v;
+            func_8003C21C(a100, m108);
+            func_8003B2CC(m108, a30, a30);
+            pp = (u16 *)ring->v[s0];
+            *(u16 *)(sp + 0x30) += pp[0];
+            s2--;
+            *(u16 *)(sp + 0x32) += pp[1];
+            *(u16 *)(sp + 0x34) += pp[2];
+            *(u16 *)(sp + 0x38) += pp[0];
+            *(u16 *)(sp + 0x3A) += pp[1];
+            *(u16 *)(sp + 0x3C) += pp[2];
+            ((SfW *)(sp + 0x90))->w = *(s32 *)(sp + 0x40);
+            ((SfW *)(sp + 0x94))->w = *(s32 *)(sp + 0x44);
+            ((SfW *)(sp + 0xE0))->w = *(s32 *)(sp + 0x8);
+            ((SfW *)(sp + 0xEC))->w = *(s32 *)(sp + 0xE8);
+            func_8003B48C(&D_800FA63C);
+            func_8003B51C(&D_800FA63C);
+            func_801B05DC((void *)sp, (M2C_UNK)a30, (M2C_UNK)a38);
+            func_801B04BC((SfQuad *)sp, fp - i, fp);
+            tb++;
+            i++;
+        } while (i <= fp);
+    }
+    if (task->unk2 >= 0x18) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (task->unk2 >= 0x10) {
+            ring->count -= 2;
+        }
+        task->unk2 += 1;
+    }
+}
+
+void func_801B0F9C(void) {
+    MgTask *task;
+    MgRing *ring;
+    MgSVec *pts;
+    s32 s2;
+    s32 y;
+    SfTbl *tb;
+    s32 s0;
+    s32 fp;
+    s32 i;
+    s32 l18;
+    s32 l20;
+    s32 l28;
+    s32 l30;
+    s32 x;
+    s32 z;
+    u16 *pp;
+    MgSVec *a100;
+    MgSVec *v10;
+    MgSVec *a30;
+    MgSVec *a38;
+    MgMat *m108;
+    u8 *sp;
+
+    sp = (u8 *)0x1F800000;
+    task = &D_80162978[D_8015169C];
+    ring = &D_801D62AC[task->unk14];
+    pts = (MgSVec *)&D_801D6534[task->unk14];
+    if (D_80062D98 == 0) {
+        v10 = (MgSVec *)0x1F800010;
+        func_800D3994(D_801D4DD4, D_80151919[D_801D4DD4][0], (void *)0x1F800010);
+        v10->vy = -0x17C;
+        s2 = ring->head - 1;
+        if (s2 < 0) {
+            s2 = 0x17;
+        }
+        *(MgB8 *)0x1F800018 = *(MgB8 *)&pts[s2];
+        if (task->unk2 < 2) {
+            pts[ring->head].vx = (v10->vx + ((MgSVec *)0x1F800018)->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (v10->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+        } else {
+            x = (v10->vx + ((MgSVec *)0x1F800018)->vx) >> 1;
+            z = (v10->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+            ((MgSVec *)(sp + 0x20))->vy = -0x17C;
+            ((MgSVec *)(sp + 0x20))->vx = x;
+            ((MgSVec *)(sp + 0x20))->vz = z;
+            pts[ring->head].vx = (x + ((MgSVec *)0x1F800018)->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (((MgSVec *)(sp + 0x20))->vz + ((MgSVec *)0x1F800018)->vz) >> 1;
+            func_801B07B4(ring, (s32)&pts[ring->head]);
+            *(MgB8 *)&pts[ring->head] = *(MgB8 *)0x1F800020;
+            func_801B07B4(ring, (s32)&pts[ring->head]);
+            pts[ring->head].vx = (((MgSVec *)(sp + 0x20))->vx + v10->vx) >> 1;
+            pts[ring->head].vy = -0x17C;
+            pts[ring->head].vz = (((MgSVec *)(sp + 0x20))->vz + v10->vz) >> 1;
+        }
+        func_801B07B4(ring, (s32)&pts[ring->head]);
+        *(MgB8 *)&pts[ring->head] = *(MgB8 *)(sp + 0x10);
+        func_801B07B4(ring, (s32)&pts[ring->head]);
+    }
+    l28 = task->unkC + task->unk2 * D_801D69CC;
+    l30 = D_801D69D0;
+    y = (s16)D_80151A46[D_801D4DD4][0];
+    *(s16 *)(sp + 0x100) = 0;
+    *(s16 *)(sp + 0x104) = 0;
+    *(s16 *)(sp + 0x102) = y;
+    func_8003C21C((MgSVec *)(sp + 0x100), (MgMat *)(sp + 0x108));
+    func_8003AB84((MgMat *)(sp + 0x108), &D_801BCC4C, (MgVec *)(sp + 0x128));
+    func_8003B48C(&D_800FA63C);
+    func_8003B51C(&D_800FA63C);
+    func_8003B69C(D_801D69C4, D_801D69C5, D_801D69C6);
+    ((SfW *)(sp + 0xE4))->w = ((SfW *)(sp + 0xE8))->w = *(s32 *)&D_801D69C8;
+    fp = ring->count - 1;
+    l18 = task->unk10;
+    l20 = task->unk12;
+    if (fp >= 0x10) {
+        fp = 0xF;
+    }
+    s2 = ring->head - 1;
+    if (s2 < 0) {
+        s2 = 0x17;
+    }
+    *(MgB8 *)(sp + 0x30) = *(MgB8 *)ring->v[s2];
+    *(u16 *)(sp + 0x30) += (l20 * *(s32 *)(sp + 0x128)) >> 12;
+    *(u16 *)(sp + 0x32) += (l20 * *(s32 *)(sp + 0x12C)) >> 12;
+    *(u16 *)(sp + 0x34) += (l20 * *(s32 *)(sp + 0x130)) >> 12;
+    func_801B05DC((void *)sp, (M2C_UNK)(sp + 0x30), (M2C_UNK)(sp + 0x30));
+    i = 1;
+    if (fp > 0) {
+        a100 = (MgSVec *)(sp + 0x100);
+        m108 = (MgMat *)(sp + 0x108);
+        a30 = (MgSVec *)(sp + 0x30);
+        a38 = (MgSVec *)(sp + 0x38);
+        tb = D_801BCD34;
+        do {
+            do {
+                if (s2 < 0) {
+                    s2 = 0x17;
+                }
+            } while (0);
+            s0 = s2 - 1;
+            if (s0 < 0) {
+                s0 = 0x17;
+            }
+            l28 += l30;
+            *(s16 *)(sp + 0x30) = 0;
+            *(s16 *)(sp + 0x32) = -(D_801BCD30[i].v + l18);
+            *(s16 *)(sp + 0x34) = l20;
+            *(s16 *)(sp + 0x104) = l28 - tb->v;
+            func_8003C21C(a100, m108);
+            func_8003B2CC(m108, a30, a38);
+            *(s16 *)(sp + 0x104) = l28 + tb->v;
+            func_8003C21C(a100, m108);
+            func_8003B2CC(m108, a30, a30);
+            pp = (u16 *)ring->v[s0];
+            *(u16 *)(sp + 0x30) += pp[0];
+            s2--;
+            *(u16 *)(sp + 0x32) += pp[1];
+            *(u16 *)(sp + 0x34) += pp[2];
+            *(u16 *)(sp + 0x38) += pp[0];
+            *(u16 *)(sp + 0x3A) += pp[1];
+            *(u16 *)(sp + 0x3C) += pp[2];
+            ((SfW *)(sp + 0x90))->w = *(s32 *)(sp + 0x40);
+            ((SfW *)(sp + 0x94))->w = *(s32 *)(sp + 0x44);
+            ((SfW *)(sp + 0xE0))->w = *(s32 *)(sp + 0x8);
+            ((SfW *)(sp + 0xEC))->w = *(s32 *)(sp + 0xE8);
+            func_8003B48C(&D_800FA63C);
+            func_8003B51C(&D_800FA63C);
+            func_801B05DC((void *)sp, (M2C_UNK)a30, (M2C_UNK)a38);
+            func_801B04BC((SfQuad *)sp, fp - i, fp);
+            tb++;
+            i++;
+        } while (i <= fp);
+    }
+    if (task->unk2 >= 0x10) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (task->unk2 >= 7) {
+            ring->count -= 2;
+        }
+        task->unk2 += 1;
+    }
+}
 
 void func_801B1720(void) {
     MgSVec rot;

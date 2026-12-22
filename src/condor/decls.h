@@ -402,7 +402,7 @@ M2C_UNK func_800A2B40(u16, s32, s32);
 extern u8 D_8010BB9A[];
 extern u8 D_8010BB9C[];
 s32 func_800B5678(CondorActor *arg0);
-s16 func_800B4EFC(CondorActor *);
+s16 func_800B4EFC(CondorActor *arg0);
 void func_800A1A80(void);
 extern s16 D_8012C498;
 s32 func_800AF278(CondorAct *arg0);
@@ -422,7 +422,7 @@ M2C_UNK func_800A115C(u8 *, s32);
 M2C_UNK func_800A46E4(u8 *);
 M2C_UNK func_800B0D50();
 M2C_UNK func_800B7EC0(M2C_UNK, M2C_UNK);
-M2C_UNK func_800B8954();
+s32 func_800B8954(void);
 M2C_UNK func_800BA804(s16);
 M2C_UNK func_800BAF80(M2C_UNK);
 M2C_UNK func_800BB4EC();
@@ -446,5 +446,16 @@ typedef struct { CondorTag tag; u32 rgbc; s16 x; s16 y; u16 w; u16 h; } CondorTi
 typedef struct { u8 pad0[0xC]; s16 x; s16 y; } CondorTailPrim;
 typedef struct { u8 pad0[0x6608]; CondorTailPrim pr[6]; } CondorTailGfx;
 extern CondorXY D_8012C3BC[];
+extern CondorLink D_8012B860[];
+extern s16 D_8012B960;
+extern CondorLink D_8012B964[];
+extern s16 D_8012BA64;
+extern CondorWin D_8010BC3C;
+extern CondorWin D_8010BCC8;
+extern CondorWin D_8010BCE4;
+extern CondorWin D_8010BD00;
+extern CondorWin D_8010BD1C;
+extern CondorWin D_8010BD38;
+extern CondorWin D_8010BD54;
 
 #endif /* CONDOR_DECLS_H */

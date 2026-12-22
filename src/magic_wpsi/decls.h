@@ -107,6 +107,11 @@ void func_801B1834(void);
 extern MgSVec D_801D2C3C;
 typedef struct { u8 c0[3]; u8 pad3; u8 c1[3]; u8 pad7; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; s32 unk1C; s32 unk20; s32 unk24; s32 unk28; s32 unk2C; s32 unk30; } WpsiTrail;
 extern WpsiTrail D_801D2EA4[];
-extern M2C_UNK func_801B0B00;
+void func_801B0B00(void);
+typedef struct { u8 b[8]; } MgB8;
+extern MgSVec D_801D2D24[][24];
+void func_8003C21C(MgSVec *, MgMat *);
+void func_8003B2CC(MgMat *, MgSVec *, MgSVec *);
+typedef struct { s32 w; } WpW;
 
 #endif /* MAGIC_WPSI_DECLS_H */

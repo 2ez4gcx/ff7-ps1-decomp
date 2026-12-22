@@ -32,10 +32,10 @@ executable is split into source files by how its parts were compiled. Progress, 
 | Battle (`src/battle/`, `brom/`, `batini/`, `batres/`) | 4 | 752 of 839 (90%) | 66% |
 | World map (`src/world/`) | 1 | 436 of 459 (95%) | 66% |
 | Menus (`src/*menu/`) | 13 | 243 of 243 (100%) | 100% |
-| Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1133 of 1317 (86%) | 57% |
+| Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1135 of 1317 (86%) | 58% |
 | Ending, disc change (`src/ending/`, `dschange/`) | 2 | 58 of 64 (91%) | 60% |
-| Spell effects (`src/magic_*/`) | 290 | 3800 of 3997 (95%) | 87% |
-| **All** | **319** | **7674 of 8426 (91%)** | **77%** |
+| Spell effects (`src/magic_*/`) | 290 | 3803 of 3997 (95%) | 88% |
+| **All** | **319** | **7679 of 8426 (91%)** | **77%** |
 
 The main executable's files: `text.c` … `text5.c` are the game's code
 (0x800110B8–0x80029A4F), `akao.c` the AKAO sound driver, CD and movie code
