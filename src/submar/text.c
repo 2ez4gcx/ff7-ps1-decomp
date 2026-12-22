@@ -1136,7 +1136,199 @@ INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A8124);
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A832C);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A8944);
+void func_800A8944(void) {
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 i;
+    s32 a;
+    s32 a3;
+    s32 b3;
+    s32 b;
+    s32 tx;
+    s32 ty;
+    u16 flags;
+    SubTileM *t;
+    SubTileM *u;
+    SubGridPt *p;
+    SubGridPt *p1;
+    SubGridScr *sc;
+
+    sc = (SubGridScr *)0x1F800000;
+    ty = D_800AE8D0[0];
+    tx = D_800AE8D4;
+    sc->px = ty;
+    ty = D_800AE8D8;
+    ((SubGridScr *)0x1F800000)->py = tx;
+    tx = D_800AE8F0;
+    ((SubGridScr *)0x1F800000)->pz = ty;
+    ty = *(s32 *)D_800AE8EC;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v1x = ty;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v1z = tx;
+    tx = D_800AE8F8;
+    ty = D_800AE8F4;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v2x = ty;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v2z = tx;
+    tx = D_800AE900;
+    dz = ((SubGridScr *)0x1F800000)->v2z;
+    ty = *(s32 *)D_800AE8FC;
+    dx = ((SubGridScr *)0x1F800000)->v2x;
+    dy = ((SubGridScr *)0x1F800000)->v2y;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v3x = ty;
+    *(s32 *)&((SubGridScr *)0x1F800000)->v3z = tx;
+    ((SubGridScr *)0x1F800000)->hit = 0;
+    ((SubGridScr *)0x1F800000)->k = D_800AE97C;
+    z = ((SubGridScr *)0x1F800000)->v3z;
+    x = ((SubGridScr *)0x1F800000)->v3x;
+    y = ((SubGridScr *)0x1F800000)->v3y;
+    ((SubGridScr *)0x1F800000)->e[0].x = x + dx;
+    ((SubGridScr *)0x1F800000)->e[0].y = y + dy;
+    ((SubGridScr *)0x1F800000)->e[0].z = z + dz;
+    ((SubGridScr *)0x1F800000)->e[1].x = x - dx;
+    ((SubGridScr *)0x1F800000)->e[1].y = y - dy;
+    ((SubGridScr *)0x1F800000)->e[1].z = z - dz;
+    ((SubGridScr *)0x1F800000)->e[2].x = -x - dx;
+    ((SubGridScr *)0x1F800000)->e[2].y = -y - dy;
+    ((SubGridScr *)0x1F800000)->e[2].z = -z - dz;
+    ((SubGridScr *)0x1F800000)->e[3].x = -x + dx;
+    ((SubGridScr *)0x1F800000)->e[3].y = -y + dy;
+    ((SubGridScr *)0x1F800000)->e[3].z = -z + dz;
+    ((SubGridScr *)0x1F800000)->e[4].x = x;
+    ((SubGridScr *)0x1F800000)->e[4].y = y;
+    ((SubGridScr *)0x1F800000)->e[4].z = z;
+    ((SubGridScr *)0x1F800000)->e[5].x = x * 2;
+    ((SubGridScr *)0x1F800000)->e[5].y = y * 2;
+    ((SubGridScr *)0x1F800000)->e[5].z = z * 2;
+    ((SubGridScr *)0x1F800000)->e[6].x = -x;
+    ((SubGridScr *)0x1F800000)->e[6].y = -y;
+    ((SubGridScr *)0x1F800000)->e[6].z = -z;
+    ((SubGridScr *)0x1F800000)->e[7].x = -x * 2;
+    ((SubGridScr *)0x1F800000)->e[7].y = -y * 2;
+    ((SubGridScr *)0x1F800000)->e[7].z = -z * 2;
+    dx = ((SubGridScr *)0x1F800000)->v1x;
+    dy = ((SubGridScr *)0x1F800000)->v1y;
+    dz = ((SubGridScr *)0x1F800000)->v1z;
+    ((SubGridScr *)0x1F800000)->e[8].x = x + dx;
+    ((SubGridScr *)0x1F800000)->e[8].y = y + dy;
+    ((SubGridScr *)0x1F800000)->e[8].z = z + dz;
+    ((SubGridScr *)0x1F800000)->e[9].x = x - dx;
+    ((SubGridScr *)0x1F800000)->e[9].y = y - dy;
+    ((SubGridScr *)0x1F800000)->e[9].z = z - dz;
+    ((SubGridScr *)0x1F800000)->e[10].x = -x + dx;
+    ((SubGridScr *)0x1F800000)->e[10].y = -y + dy;
+    ((SubGridScr *)0x1F800000)->e[10].z = -z + dz;
+    ((SubGridScr *)0x1F800000)->e[11].x = -x - dx;
+    ((SubGridScr *)0x1F800000)->e[11].y = -y - dy;
+    ((SubGridScr *)0x1F800000)->e[11].z = -z - dz;
+    if (D_800AE97C >= 0) {
+        sc->e[12].x = x << 5;
+        sc->e[12].y = y << 5;
+        sc->e[12].z = z << 5;
+        sc->e[13].x = (x + dx) << 5;
+        sc->e[13].y = (y + dy) << 5;
+        sc->e[13].z = (z + dz) << 5;
+        sc->e[14].x = (x - dx) << 5;
+        sc->e[14].y = (y - dy) << 5;
+        sc->e[14].z = (z - dz) << 5;
+    } else {
+        sc->e[12].x = -(x << 5);
+        sc->e[12].y = -(y << 5);
+        sc->e[12].z = -(z << 5);
+        sc->e[13].x = -((x + dx) << 5);
+        sc->e[13].y = -((y + dy) << 5);
+        sc->e[13].z = -((z + dz) << 5);
+        sc->e[14].x = -((x - dx) << 5);
+        sc->e[14].y = -((y - dy) << 5);
+        sc->e[14].z = -((z - dz) << 5);
+    }
+    sc->e[0].flag = sc->e[1].flag = sc->e[2].flag = sc->e[3].flag = 0x400;
+    sc->e[4].flag = sc->e[5].flag = sc->e[6].flag = sc->e[7].flag = sc->e[8].flag = sc->e[9].flag = sc->e[10].flag = sc->e[11].flag = 0x500;
+    sc->e[15].flag = sc->e[12].flag = 1;
+    sc->e[16].flag = sc->e[13].flag = 8;
+    sc->e[17].flag = sc->e[14].flag = 4;
+    sc->e[15].x = (x * D_800AE97C) >> 12;
+    sc->e[15].y = (y * D_800AE97C) >> 12;
+    sc->e[15].z = (z * D_800AE97C) >> 12;
+    sc->e[16].x = ((x + dx) * D_800AE97C) >> 12;
+    sc->e[16].y = ((y + dy) * D_800AE97C) >> 12;
+    sc->e[16].z = ((z + dz) * D_800AE97C) >> 12;
+    sc->e[17].x = ((x - dx) * D_800AE97C) >> 12;
+    sc->e[17].y = ((y - dy) * D_800AE97C) >> 12;
+    sc->e[17].z = ((z - dz) * D_800AE97C) >> 12;
+    p1 = &sc->e[0];
+    do {
+        a = ((p1->x << 6) + sc->px) >> 12;
+        b = ((p1->z << 6) + sc->pz) >> 12;
+        a = (a + 0x800) / 64;
+        a = a < 0 ? 0 : a;
+        tx = 0x3F;
+        if (a < 0x40) {
+            tx = a;
+        }
+        a = tx;
+        b = (0x800 - b) / 64;
+        b = b < 0 ? 0 : b;
+        tx = 0x3F;
+        if (b < 0x40) {
+            tx = b;
+        }
+        p1->idx = (tx << 6) + a;
+        p1->sy = ((p1->y << 6) + sc->py) >> 12;
+        p1++;
+    } while (p1 <= &sc->e[11]);
+    p = &sc->e[0];
+    do {
+        t = &D_800B5F4C[p->idx];
+        flags = t->flags;
+        if (flags & 0x2000) {
+            if (flags & 0x1000) {
+                if (!(flags & 0x8000)) {
+                    if ((u32)(p->sy - (u16)t->fC + 0x3F) < 0x3F) {
+                        sc->hit |= p->flag & 0x400;
+                    }
+                }
+            }
+        }
+        u = &D_800B5F4C[p->idx];
+        if ((u16)u->fE < p->sy) {
+            sc->hit |= p->flag & 0x100;
+        }
+        p++;
+    } while (p <= &sc->e[11]);
+    p = &sc->e[12];
+    do {
+        a3 = (p->x + sc->px) >> 12;
+        b3 = (p->z + sc->pz) >> 12;
+        a3 = (a3 + 0x800) / 64;
+        if (a3 < 0) {
+            a3 = 0;
+            sc->hit |= p->flag;
+        }
+        if (a3 >= 0x40) {
+            a3 = 0x3F;
+            sc->hit |= p->flag;
+        }
+        b3 = (0x800 - b3) / 64;
+        if (b3 < 0) {
+            b3 = 0;
+            sc->hit |= p->flag;
+        }
+        if (b3 >= 0x40) {
+            b3 = 0x3F;
+            sc->hit |= p->flag;
+        }
+        p->idx = (b3 << 6) + a3;
+        p->sy = (p->y + sc->py) >> 12;
+        if ((u16)D_800B5F4C[p->idx].fE < p->sy && (u16)D_800B5F4C[p->idx].fE < (sc->py >> 12)) {
+            sc->hit |= p->flag;
+        }
+        p++;
+    } while (p <= &sc->e[17]);
+    D_800AE96C |= sc->hit;
+}
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A9130);
 

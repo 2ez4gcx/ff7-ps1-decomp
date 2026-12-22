@@ -241,5 +241,11 @@ extern u16 D_8009D48C;
 extern ChoStat D_800B12E8[];
 extern u8 D_800B256C[][8];
 extern u8 D_800B22C8[];
+void func_800A500C(s16 arg0);
+typedef struct { s16 x0; s16 y0; s16 z0; s16 pad6; s16 x1; s16 y1; s16 z1; s16 fE; s8 f10; u8 pad11[2]; s8 f13; u8 pad14[4]; } ChoSeg;
+typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[2]; s16 fA; u8 padC[4]; ChoSVec p10; s32 f18; u8 pad1C[4]; s32 f20; u8 pad24[4]; ChoSVec p28; s16 f30; s16 f32; u8 pad34[6]; s16 f3A; u8 pad3C[4]; ChoSVec p40; s16 f48; s16 f4A; s16 f4C; s16 f4E; s16 f50; s16 f52; s16 f54; s16 f56; s16 f58; s16 f5A; u8 pad5C[2]; s16 f5E; s16 f60; s16 f62; u8 pad64[2]; s16 f66; s32 f68; s32 f6C; s16 f70; s16 f72; u8 pad74[8]; s16 f7C; s16 f7E; s16 f80; s16 f82; s16 f84; s16 f86; u8 pad88[0xE]; s16 f96; s16 f98; s16 f9A; u8 pad9C[4]; s16 fA0; s16 fA2; } ChoHorse;
+s32 func_80039A74(s16);
+s32 func_80039B40(s16);
+void func_8002DA7C();
 
 #endif /* CHOCOBO_DECLS_H */

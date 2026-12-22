@@ -1031,5 +1031,11 @@ void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3);
 typedef struct { u8 pad0[3]; u8 cnt; u8 pad4[0x14]; u16 f18; s32 f1C; u8 *f20; } WmSkH;
 typedef struct { u8 f0; u8 f1; u8 pad2[0x1E]; } WmSkRec;
 typedef struct { s16 m[9]; s16 pad; s32 t[3]; } WmSkMat;
+void func_800A21B4(void);
+extern s32 D_800C84C4;
+extern s32 D_800C84C8;
+extern s16 D_800C84CC;
+extern s16 D_800C84D0;
+s32 func_8001C8D4(void);
 
 #endif /* WORLD_DECLS_H */

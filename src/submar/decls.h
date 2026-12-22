@@ -203,5 +203,13 @@ void func_80042DB8(s32);
 typedef struct { s16 x; s16 y; s16 z; s16 pad; u32 c; } SubClipV;
 typedef struct { u32 tag; u32 f4; s32 f8; s32 fC; s32 f10; s32 f14; s32 f18; } SubClipPrim;
 void func_800ACCA8(SubClipV *arg0, SubClipV *arg1, SubClipV *arg2);
+void func_800A8944(void);
+typedef struct { s32 x; s32 y; s32 z; s32 pad0C; s32 sy; s32 idx; s32 flag; s32 pad1C; } SubGridPt;
+typedef struct { s32 px; s32 py; s32 pz; s32 pad0C; s16 v1x; s16 v1y; s16 v1z; s16 v1pad; s16 v2x; s16 v2y; s16 v2z; s16 v2pad; s16 v3x; s16 v3y; s16 v3z; s16 v3pad; s32 k; s32 hit; SubGridPt e[18]; } SubGridScr;
+extern s32 D_800AE8F0;
+extern s32 D_800AE8F4;
+extern s32 D_800AE8F8;
+extern s32 D_800AE900;
+extern s32 D_800AE97C;
 
 #endif /* SUBMAR_DECLS_H */
