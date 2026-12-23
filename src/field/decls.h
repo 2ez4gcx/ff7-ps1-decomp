@@ -955,5 +955,8 @@ extern s16 D_80071A4C;
 extern s16 D_80071A4E;
 extern s16 D_80071A50;
 extern s16 D_80071A52;
+void func_800A364C(FdBuf *arg0);
+typedef struct { u8 pad[0xE55C]; s16 x; s16 y; } FdEnt;
+extern struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } fdCam_80071A48;
 
 #endif /* FIELD_DECLS_H */

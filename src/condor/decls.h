@@ -509,5 +509,18 @@ extern u16 D_8010BC48;
 extern u16 D_8010C0F6;
 extern u16 D_8012C4AC;
 extern u16 D_8012C4B0;
+void func_800AE384(void);
+M2C_UNK func_800A3A98(u8);
+extern s16 D_800C0722;
+extern s16 D_800C079A;
+extern s16 D_800C0812;
+extern s16 D_8012C46C;
+extern s16 D_8012C478;
+extern u16 D_8012C49C;
+extern u16 D_8012C4A0;
+extern u16 D_8012C4EC;
+extern s16 D_8012C504;
+extern u8 D_8012C580[];
+extern u16 D_8012C72E[];
 
 #endif /* CONDOR_DECLS_H */

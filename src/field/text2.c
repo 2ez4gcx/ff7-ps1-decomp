@@ -10,6 +10,8 @@ extern u16 D_8009AC9C;
 extern u16 D_8009AC9E;
 extern u16 D_8009ACA0;
 extern u8 D_80100860[];
+extern u16 D_8009ACA2[];
+extern u16 D_8009ACA4[];
 
 INCLUDE_RODATA("../asm/us/field/nonmatchings/text2", D_800A0024);
 
@@ -429,7 +431,264 @@ void func_800A3020(FdPrim10 *arg0, FdPrim14 *arg1, u8 *arg2, FdObj12 *arg3) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800A364C);
+void func_800A364C(FdBuf *arg0) {
+    FdMdlHdr *h;
+    s16 *p;
+    u16 i;
+    s16 n;
+    s32 j1;
+    s32 j2;
+    s32 j3;
+    s32 j4;
+    s32 m2;
+    s32 m3;
+    s32 m4;
+    s16 v;
+    s32 t2;
+    s16 v3x;
+    s16 v3y;
+    s16 v4x;
+    s16 v4y;
+    FdTag *slot;
+    FdEnt *e3;
+    FdEnt *e4;
+    FdEnt *e5;
+    s32 t;
+
+    h = *D_8009D848;
+    p = (s16 *)(h + 1);
+    while (1) {
+        if (p[0] == 0x7FFF) {
+            p++;
+            break;
+        }
+        if (p[0] == 0x7FFE) {
+            ((FdTag *)((s32)arg0 + p[1] * 0xC + 0x124DC))->addr = ((FdTag *)((u8 *)arg0 + 0x3FFC))->addr;
+            ((FdTag *)((u8 *)arg0 + 0x3FFC))->addr = (u32)((u8 *)arg0 + (p[1] * 0xC + 0x124DC));
+        } else if (fdCam_80071A48.b - 0x100 < p[0] && p[0] < fdCam_80071A48.b) {
+            i = p[1];
+            n = p[2];
+            if (n != 0) {
+                do {
+                    j1 = (s16)i;
+                    v = arg0->spr[j1].x;
+                    i++;
+                    if (fdCam_80071A48.a - 0x150 < v && v < fdCam_80071A48.a) {
+                        ((FdTag *)(&arg0->spr[j1]))->addr = ((FdTag *)(&arg0->ot[0xFFF]))->addr;
+                        ((FdTag *)(&arg0->ot[0xFFF]))->addr = (u32)((u8 *)arg0 + (j1 * 0x10 + 0x4914));
+                    }
+                    n--;
+                } while (n != 0);
+            }
+        }
+        p += 3;
+    }
+    while (1) {
+        if (p[0] == 0x7FFF) {
+            p++;
+            break;
+        }
+        if (fdCam_80071A48.b - 0x100 < p[0] && p[0] < fdCam_80071A48.b) {
+            n = p[2];
+            i = p[1];
+            if (n != 0) {
+                do {
+                    do {
+                        j2 = (s16)i;
+                        v = arg0->spr[j2].x;
+                    } while (0);
+                    if (fdCam_80071A48.a - 0x150 < v && v < fdCam_80071A48.a) {
+                        m2 = arg0->attr[j2][0] & 0x3F;
+                        if (m2 == 0 || (t2 = arg0->attr[j2][1], D_8009ACE6[m2] & t2) != 0) {
+                            gte_use(arg0);
+                            t2 = arg0->spr[j2].b4 + (arg0->spr[j2].b5 << 8);
+                            slot = (FdTag *)(t2 * 4 + (s32)arg0);
+                            do {
+                                do {
+                                    do {
+                                        gte_use(arg0);
+                                        ((FdTag *)(&arg0->spr[j2]))->addr = ((FdTag *)(slot))->addr;
+                                    } while (0);
+                                } while (0);
+                                ((FdTag *)(slot))->addr = (u32)((u8 *)arg0 + (j2 * 0x10 + 0x4914));
+                                t = (j2 - (s16)D_8011448C) * 0xC;
+                                ((FdTag *)(t + (s32)arg0 + 0x124DC))->addr = ((FdTag *)(slot))->addr;
+                                ((FdTag *)(slot))->addr = (u32)((u8 *)arg0 + (t + 0x124DC));
+                            } while (0);
+                        }
+                    }
+                    n--;
+                    i++;
+                } while (n != 0);
+            }
+        }
+        p += 3;
+    }
+    ((FdTag *)((u8 *)arg0 + 0x4294))->addr = ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr;
+    ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr = (u32)((u8 *)arg0 + 0x4294);
+    while (1) {
+        if (p[0] == 0x7FFF) {
+            ((FdTag *)((u8 *)arg0 + 0x4214))->addr = ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr;
+            ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr = (u32)((u8 *)arg0 + 0x4214);
+            p++;
+            break;
+        }
+        if (p[0] == 0x7FFE) {
+            ((FdTag *)((s32)arg0 + (p[1] + (s16)D_801144D0) * 0xC + 0x124DC))->addr = ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr;
+            ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr = (u32)((u8 *)arg0 + ((p[1] + (s16)D_801144D0) * 0xC + 0x124DC));
+        } else {
+            i = p[1];
+            n = p[2];
+            if (n != 0) {
+                do {
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    e3 = (FdEnt *)((u8 *)arg0 + (s16)i * 0x14);
+                    v3x = e3->x;
+                    if (!(v3x > fdCam_80071A48.c - 0x160 && v3x < fdCam_80071A48.c)) {
+                        if (v3x < fdCam_80071A48.c - 0xA0) {
+                            e3->x = v3x + *(u16 *)(D_800716C4 + 0x18);
+                        } else {
+                            e3->x = v3x - *(u16 *)(D_800716C4 + 0x18);
+                        }
+                    }
+                    e3 = (FdEnt *)((u8 *)arg0 + (s16)i * 0x14);
+                    v3y = e3->y;
+                    if (!(v3y > fdCam_80071A48.d - 0x100 && v3y < fdCam_80071A48.d)) {
+                        if (v3y < fdCam_80071A48.d - 0x70) {
+                            e3->y = v3y + *(u16 *)(D_800716C4 + 0x1A);
+                        } else {
+                            e3->y = v3y - *(u16 *)(D_800716C4 + 0x1A);
+                        }
+                    }
+                    j3 = (s16)i;
+                    m3 = arg0->attr[j3 + (s16)D_801144C8][0];
+                    do {
+                        m3 = m3 & 0x3F;
+                        if (m3 == 0 || (t2 = arg0->attr[j3 + (s16)D_801144C8][1], D_8009ACE6[m3] & t2) != 0) {
+                            do {
+                                do {
+                                    ((FdTag *)((s32)arg0 + j3 * 0x14 + 0xE554))->addr = ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr;
+                                    ((FdTag *)(&arg0->ot[D_8009ACA4[0]]))->addr = (u32)((u8 *)arg0 + (j3 * 0x14 + 0xE554));
+                                } while (0);
+                            } while (0);
+                        }
+                    } while (0);
+                    n--;
+                    i++;
+                } while (n != 0);
+            }
+        }
+        p += 3;
+    }
+    ((FdTag *)((u8 *)arg0 + 0x42D4))->addr = ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr;
+    ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr = (u32)((u8 *)arg0 + 0x42D4);
+    while (1) {
+        if (p[0] == 0x7FFF) {
+            ((FdTag *)((u8 *)arg0 + 0x4254))->addr = ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr;
+            ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr = (u32)((u8 *)arg0 + 0x4254);
+            return;
+        }
+        if (p[0] == 0x7FFE) {
+            ((FdTag *)((s32)arg0 + (p[1] + (s16)D_801144D0) * 0xC + 0x124DC))->addr = ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr;
+            ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr = (u32)((u8 *)arg0 + ((p[1] + (s16)D_801144D0) * 0xC + 0x124DC));
+        } else {
+            i = p[1];
+            n = p[2];
+            if (n != 0) {
+                do {
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    gte_use(arg0);
+                    e4 = (FdEnt *)((u8 *)arg0 + (s16)i * 0x14);
+                    v4x = e4->x;
+                    if (!(v4x > fdCam_80071A48.e - 0x160 && v4x < fdCam_80071A48.e)) {
+                        if (v4x < fdCam_80071A48.e - 0xA0) {
+                            e4->x = v4x + *(u16 *)(D_800716C4 + 0x1C);
+                        } else {
+                            e4->x = v4x - *(u16 *)(D_800716C4 + 0x1C);
+                        }
+                    }
+                    e4 = (FdEnt *)((u8 *)arg0 + (s16)i * 0x14);
+                    v4y = e4->y;
+                    if (!(v4y > fdCam_80071A48.f - 0x100 && v4y < fdCam_80071A48.f)) {
+                        if (v4y < fdCam_80071A48.f - 0x70) {
+                            e4->y = v4y + *(u16 *)(D_800716C4 + 0x1E);
+                        } else {
+                            e4->y = v4y - *(u16 *)(D_800716C4 + 0x1E);
+                        }
+                    }
+                    j4 = (s16)i;
+                    e5 = (FdEnt *)((u8 *)arg0 + j4 * 0x14);
+                    v = e5->x;
+                    if (fdCam_80071A48.e - 0x160 < v && v < fdCam_80071A48.e) {
+                        m4 = arg0->attr[j4 + (s16)D_801144C8][0] & 0x3F;
+                        if (m4 == 0 || (t2 = arg0->attr[j4 + (s16)D_801144C8][1], D_8009ACE6[m4] & t2) != 0) {
+                            do {
+                                do {
+                                    do {
+                                        ((FdTag *)((s32)arg0 + j4 * 0x14 + 0xE554))->addr = ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr;
+                                        ((FdTag *)(&arg0->ot[D_8009ACA2[0]]))->addr = (u32)((u8 *)arg0 + (j4 * 0x14 + 0xE554));
+                                    } while (0);
+                                } while (0);
+                            } while (0);
+                        }
+                    }
+                    n--;
+                    i++;
+                } while (n != 0);
+            }
+        }
+        p += 3;
+    }
+}
 
 s32 func_800A4094(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_a1;

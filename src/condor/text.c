@@ -3216,7 +3216,180 @@ s32 func_800AE0D0(u8 arg0) {
     return 0;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800AE384);
+static inline s16 CondorSeg(s16 a) {
+    s16 r;
+    s16 b;
+
+    b = a;
+    if (a == 0) {
+        r = 0;
+    } else {
+        r = a / D_8012C504;
+    }
+    if (b == D_8012C500) {
+        r = 0;
+    }
+    return r;
+}
+
+void func_800AE384(void) {
+    CondorObj *p;
+    s16 i;
+    s16 pos;
+    s16 cur;
+    s16 np;
+    s16 nxt;
+    s32 keys;
+    s16 d;
+    s16 s;
+    u16 t;
+    s16 v;
+    s32 c;
+    s16 n;
+    s16 k;
+    s32 j;
+    s32 m;
+
+    p = &D_800BE8C0[0x34];
+    i = 0;
+    k = 0x34;
+    D_8012C4A0 += 0x10;
+    t = D_8012C49C + 0x20;
+    D_8012C49C = t;
+    n = D_8012C500;
+    if (n > 0) {
+        do {
+            M2C_FIELD(p, u16 *, 0x62) = t;
+            i += 1;
+            p += 1;
+        } while (i < n);
+    }
+    keys = D_8012C390;
+    v = -(s16)D_8012C4A0;
+    D_800C0812 = v;
+    D_800C079A = v;
+    D_800C0722 = v;
+    if (keys & 0x8000) {
+        D_8012C46C = -0x30;
+    }
+    if (keys & 0x2000) {
+        D_8012C46C = 0x30;
+    }
+    if (D_8012C46C != 0) {
+        if (!(keys & 0xA000)) {
+            if (D_8012C46C > 0) {
+                pos = D_8012C468 << 4;
+                pos = (u16)pos >> 4;
+                cur = CondorSeg(pos);
+                np = (pos + (u16)D_8012C46C) & 0xFFF;
+                nxt = CondorSeg(np);
+                if (cur != nxt) {
+                    D_8012C46C = (cur + 1) * D_8012C504 - pos;
+                    D_8012C468 += D_8012C46C;
+                    D_8012C72E[0] += D_8012C46C;
+                    D_8012C46C = 0;
+                } else {
+                    goto same;
+                }
+            } else {
+                pos = D_8012C468 << 4;
+                pos = (u16)pos >> 4;
+                cur = CondorSeg(pos);
+                np = (pos + (u16)D_8012C46C) & 0xFFF;
+                nxt = CondorSeg(np);
+                if (cur == nxt) {
+same:
+                    D_8012C468 += D_8012C46C;
+                    D_8012C72E[0] += D_8012C46C;
+                } else {
+                    if (cur != 0) {
+                        D_8012C46C = -(pos % D_8012C504);
+                        D_8012C468 += D_8012C46C;
+                        D_8012C72E[0] += D_8012C46C;
+                    } else {
+                        D_8012C468 = 0;
+                        D_8012C72E[0] = 0;
+                    }
+                    D_8012C46C = 0;
+                }
+            }
+        } else {
+            d = D_8012C72E[0] + D_8012C46C;
+            D_8012C468 += D_8012C46C;
+            D_8012C72E[0] = d;
+        }
+    }
+    s = (D_8012C468 & 0xFFF) / D_8012C504;
+    if (s == D_8012C500) {
+        s = 0;
+    }
+    if (s != D_8012C470) {
+        D_8009A000 = 0x28;
+        D_8009A004 = 0x40;
+        D_8012C470 = s;
+        D_8009A008 = 1;
+        func_8002DA7C();
+        s += D_8012C4EC;
+        if (s >= D_8012C500) {
+            s -= D_8012C500;
+        }
+        func_800A2FD4(D_8012C580[s], D_8012C474 + 1);
+        func_800A3A98(D_8012C580[s]);
+    }
+    if (!(D_8012C390 & 0xA000) && (M2C_FIELD(&D_800BE8C0[s + k], u16 *, 0x62) = 0, c = D_8012C580[s], c < 5) && c >= 2) {
+        D_8012C478 = D_8012C580[s] - 1;
+    } else {
+        D_8012C478 = 0;
+    }
+    if (D_8012C39C & 0x20) {
+        if (D_8012C580[s] != 9 && D_8012C538 >= D_8012C534) {
+            p = &D_800BE8C0[0x34];
+            j = 0;
+            if (j < D_8012C500) {
+                m = D_8012C500;
+                do {
+                    p->flags = 0;
+                    j += 1;
+                    p += 1;
+                } while (j < m);
+            }
+            if (D_8012C404 == 1) {
+                D_8012AF58 = 0xC;
+            }
+            func_800AE0D0(D_8012C580[s]);
+            func_800A2D68();
+        } else {
+            D_8009A000 = 0x2B;
+            D_8009A004 = 0x40;
+            D_8009A008 = 3;
+            func_8002DA7C();
+        }
+    }
+    if (D_8012C39C & 0x40) {
+        D_8009A000 = 0x2B;
+        D_8009A004 = 0x40;
+        D_8009A008 = 4;
+        func_8002DA7C();
+        p = &D_800BE8C0[0x34];
+        j = 0;
+        if (j < D_8012C500) {
+            m = D_8012C500;
+            do {
+                p->flags = 0;
+                j += 1;
+                p += 1;
+            } while (j < m);
+        }
+        if (D_8012C404 == 1) {
+            D_8012AF58 = 0xC;
+        }
+        D_8012C47C = 1;
+        D_8012C484 = 1;
+        D_8012C480 = 1;
+        D_8012C42C = 0;
+        D_8012C3EC = 0;
+    }
+}
 
 void func_800AEB90(void) {
     CondorObjD *p;
