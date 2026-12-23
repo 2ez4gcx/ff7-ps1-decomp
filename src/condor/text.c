@@ -3335,7 +3335,219 @@ void func_800AD578(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800AD73C);
+INCLUDE_RODATA("../asm/us/condor/nonmatchings/text", D_800A01BC);
+
+INCLUDE_RODATA("../asm/us/condor/nonmatchings/text", D_800A01C8);
+
+INCLUDE_RODATA("../asm/us/condor/nonmatchings/text", D_800A01D4);
+
+INCLUDE_RODATA("../asm/us/condor/nonmatchings/text", D_800A01E0);
+
+static inline s16 CondorCheck(s32 id) {
+    u8 *base = (u8 *)(D_80180000 + 0x80180000);
+
+    if (D_8012C538 < *(u16 *)(base + (id << 5))) {
+        return 1;
+    }
+    return 0;
+}
+
+static inline s16 CondorIsLow(u32 a, u32 b) {
+    if (a < b) {
+        return 1;
+    }
+    return 0;
+}
+
+s16 func_800AD73C() {
+    s16 sp[3];
+    CondorSeq a0 = D_800A01BC;
+    CondorSeq a1 = D_800A01C8;
+    CondorSeq a2 = D_800A01D4;
+    CondorSeq a3 = D_800A01E0;
+    u8 *src;
+    s16 i;
+    s16 m;
+    s16 r;
+    s32 k;
+    u16 n;
+    s32 d;
+    CondorObjX *p;
+    CondorObj *o;
+    CondorObj *b;
+    u16 cnt;
+
+    switch (D_8012C418 & 3) {
+    case 0:
+        src = a0.b;
+        D_8012C500 = 8;
+        D_8012C504 = 0x200;
+        break;
+    case 1:
+        src = a1.b;
+        D_8012C500 = 9;
+        D_8012C504 = 0x1C7;
+        break;
+    case 2:
+        src = a2.b;
+        D_8012C500 = 9;
+        D_8012C504 = 0x1C7;
+        break;
+    default:
+        src = a3.b;
+        D_8012C500 = 10;
+        D_8012C504 = 0x199;
+        break;
+    }
+    for (i = 0; i < 11; i++) {
+        D_8012C580[i] = *src++;
+    }
+    D_8012C42C = 1;
+    if (D_80121EF0[D_8012C3F0].f > 0x50) {
+        D_8012C488 = 1;
+    } else {
+        D_8012C488 = 3;
+    }
+    k = 0;
+    n = 0x34;
+    D_8012C47C = 2;
+    D_8012C484 = 1;
+    D_8012C480 = 1;
+    D_8012C72C = 0xB8;
+    D_8012C73C = D_8012C388 * 2;
+    D_8012C470 = 0;
+    D_8012C468 = 0;
+    D_8012C46C = 0;
+    D_8012C4A0 = 0;
+    D_8012C49C = 0;
+    D_8012C478 = 0;
+    D_8012C724 = 0;
+    D_8012C726 = 0;
+    D_8012C728 = 0;
+    D_8012C734 = 0;
+    D_8012C738 = 0;
+    D_8012C72E[0] = 0;
+    D_8012C730 = 0;
+    D_8012C744 = D_8012C388;
+    D_8012C748 = D_8012C388;
+    D_8012C74C = D_8012C388;
+    D_800BE8BC->b0 = D_8012C580[(s16)D_8012C4EC];
+    D_800BE8BC->b3 = 0;
+    *(s16 *)((u8 *)D_800BE8BC + 4) = 0;
+    b = D_800BE8C0;
+    p = (CondorObjX *)&b[0x34];
+    sp[0] = D_8012C3A4;
+    sp[1] = 0x400 - D_8012C3A6;
+    sp[2] = -0x28;
+    r = func_800AC72C((CondorObj *)p, D_800BE8BC, 0xB4, sp);
+    if (r == 1) {
+        D_8009A000 = 0x2B;
+        D_8009A004 = 0x40;
+        D_8009A008 = 3;
+        func_8002DA7C();
+        b[0x34].flags = 0;
+        return 1;
+    }
+    D_8009A000 = 0x2B;
+    D_8009A004 = 0x40;
+    D_8009A008 = 1;
+    func_8002DA7C();
+    D_800C017A = 0;
+    D_800C0178 = 0;
+    D_800C0184 = 0;
+    D_800C0180 = 0;
+    D_800C014B = 0;
+    D_8012C4C8 = CondorCheck(D_800BE8BC->b0);
+    func_800ABE54(p);
+    D_8012C754.vx = p->w50;
+    D_8012C754.vy = p->w52;
+    D_8012C4C8 = 0;
+    D_8012C754.vz = p->w54 - 0x118;
+    func_800B02E0(-(k * (u16)D_8012C504) & 0xFFF, 0x8C);
+    n++;
+    D_8012C3EC = 7;
+    p->w52 = 0;
+    p->w50 = D_8012C544;
+    p->w54 = -D_8012C548;
+    func_800A2FD4(D_800BE8BC->b0, D_8012C474 + 1);
+    i = 1;
+    k++;
+    func_800A3A98(D_800BE8BC->b0);
+    p++;
+    cnt = D_8012C500;
+    if (i < D_8012C500) {
+        do {
+            gte_use(i);
+            m = i + D_8012C4EC;
+            if (m >= (s16)cnt) {
+                m -= cnt;
+            }
+            D_800BE8BC->b0 = D_8012C580[m];
+            func_800AC72C((CondorObj *)p, D_800BE8BC, n, sp);
+            p->b2B = 0;
+            p->w5A = 0;
+            p->w58 = 0;
+            p->w64 = 0;
+            p->w60 = 0;
+            D_8012C4C8 = CondorCheck(D_800BE8BC->b0);
+            func_800ABE54(p);
+            D_8012C4C8 = 0;
+            func_800B02E0(-(k++ * (u16)D_8012C504) & 0xFFF, 0x8C);
+            p->w50 = D_8012C544;
+            p->w52 = 0;
+            p->w54 = -D_8012C548;
+            p++;
+            n++;
+            i++;
+            cnt = D_8012C500;
+        } while (i < D_8012C500);
+    }
+    o = D_800BE8C0;
+    D_800BE8BC->b0 = 0x11;
+    func_800AC72C((CondorObj *)&o[0x42], D_800BE8BC, 0x42, sp);
+    d = D_8012C388 / (u16)D_8012C448;
+    D_800C0802 = 0x18;
+    D_800C0804 = -0x40;
+    D_800C080A = 0;
+    D_800C0808 = 0;
+    D_800C0814 = 0;
+    D_800C0810 = 0;
+    D_800C07DB = 0;
+    D_800C0800 = 0xC;
+    D_800C0820 = d / 2;
+    D_800C081C = d / 2;
+    D_800C0818 = d / 2;
+    D_800BE8BC->b0 = 0x12;
+    func_800AC72C((CondorObj *)&o[0x41], D_800BE8BC, 0x41, sp);
+    d = D_8012C388 / (u16)D_8012C448;
+    D_800C078A = 0x18;
+    D_800C078C = -0x40;
+    D_800C0792 = 0;
+    D_800C0790 = 0;
+    D_800C079C = 0;
+    D_800C0798 = 0;
+    D_800C0763 = 0;
+    D_800C0788 = 0x22;
+    D_800C07A8 = d / 2;
+    D_800C07A4 = d / 2;
+    D_800C07A0 = d / 2;
+    D_800BE8BC->b0 = 0x13;
+    func_800AC72C((CondorObj *)&o[0x40], D_800BE8BC, 0x40, sp);
+    d = D_8012C388 / (u16)D_8012C448;
+    D_800C0710 = 0x38;
+    D_800C0712 = 0x18;
+    D_800C0714 = -0x40;
+    D_800C071A = 0;
+    D_800C0718 = 0;
+    D_800C0724 = 0;
+    D_800C0720 = 0;
+    D_800C06EB = 0;
+    D_8012C3EC = 7;
+    D_800C0730 = d / 2;
+    D_800C072C = d / 2;
+    D_800C0728 = d / 2;
+    return 0;
+}
 
 s32 func_800AE0D0(u8 arg0) {
     s16 sp[8];

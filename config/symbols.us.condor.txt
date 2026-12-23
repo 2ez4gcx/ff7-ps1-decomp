@@ -2,3 +2,7 @@
 D_800A02EC = 0x800A02EC; // force_not_migration:True
 D_800A01EC = 0x800A01EC; // force_not_migration:True
 D_800A0234 = 0x800A0234; // force_not_migration:True
+D_800A01BC = 0x800A01BC; // force_not_migration:True
+D_800A01C8 = 0x800A01C8; // force_not_migration:True
+D_800A01D4 = 0x800A01D4; // force_not_migration:True
+D_800A01E0 = 0x800A01E0; // force_not_migration:True
