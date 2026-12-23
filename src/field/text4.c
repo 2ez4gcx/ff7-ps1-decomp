@@ -1,6 +1,9 @@
 #include "common.h"
 #include "field/decls.h"
 
+/* Declared here otherwise than in the other files (tools/work.py). */
+extern u16 D_8009AC1E;
+
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800AE23C);
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800AE4DC);
