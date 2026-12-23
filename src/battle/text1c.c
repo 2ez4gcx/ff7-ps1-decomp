@@ -3209,7 +3209,6 @@ void func_800ABB0C(s32 arg0, s32 arg1) {
     s32 y;
     s32 w;
     s32 a;
-    s32 b;
     s32 i;
     s32 j;
     u32 f228;
