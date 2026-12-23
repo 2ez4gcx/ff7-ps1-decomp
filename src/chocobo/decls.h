@@ -247,5 +247,28 @@ typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; u8 pad8[2]; s16 fA; u8 padC[4];
 s32 func_80039A74(s16);
 s32 func_80039B40(s16);
 void func_8002DA7C();
+void func_800A8AE8(void);
+typedef struct { s32 id; s32 key; } ChoPair;
+typedef struct { u8 pad0[0x10]; u16 f10; u8 pad12[2]; u16 f14; u8 pad16[0x52]; s32 f68; s32 f6C; s16 f70; u8 pad72[0xC]; s16 f7E; s16 f80; s16 f82; u8 pad84[0xE]; s16 f92; u8 pad94[0x10]; } ChoRacerW;
+typedef struct { ChoTag tag; u32 rgbc; s16 x; s16 y; u8 u; u8 v; s16 clut; s16 w; s16 h; } ChoSpt;
+typedef struct { u8 pad0[0x4010]; ChoSpt q; } ChoRowQ;
+typedef struct { s32 w[10]; } ChoT40;
+typedef struct { ChoT40 q; } ChoRowY;
+typedef struct { u8 pad0[0x4010]; ChoRowY r[1]; } ChoBufY;
+typedef struct { ChoSpt q; u8 pad[0x14]; } ChoRowZ;
+typedef struct { u8 pad0[0x4010]; ChoRowZ r[1]; } ChoBufZ;
+typedef struct { ChoTag tag; u8 r; u8 g; u8 b; u8 code; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; s16 x3; s16 y3; } ChoQ;
+typedef struct { u8 pad0[0x1C6B0]; ChoQ q; } ChoRowF;
+extern ChoSpt D_800B7354[];
+extern ChoSpt D_800B73CC[];
+extern u8 D_800B13A0;
+extern u8 D_800B13B4;
+extern ChoSpt D_800B13D0;
+extern ChoSpt D_800B13E4;
+extern ChoT40 D_800B13F8;
+extern ChoT40 D_800B1420;
+extern s32 D_800B1448[];
+extern s16 D_800B7614;
+extern s16 D_800B762C;
 
 #endif /* CHOCOBO_DECLS_H */

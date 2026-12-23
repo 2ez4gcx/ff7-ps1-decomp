@@ -958,5 +958,14 @@ extern s16 D_80071A52;
 void func_800A364C(FdBuf *arg0);
 typedef struct { u8 pad[0xE55C]; s16 x; s16 y; } FdEnt;
 extern struct { s16 a; s16 b; s16 c; s16 d; s16 e; s16 f; } fdCam_80071A48;
+typedef struct { u8 pad0[0xC]; s32 x; s32 y; s32 z; u8 pad18[0x1E]; u8 ang; u8 pad37[0x26]; u8 f5D; u8 f5E; u8 pad5F; u16 f60; u8 pad62[0xA]; u16 f6C; u8 pad6E[2]; u16 f70; u16 f72; u8 pad74[0x10]; } FdObj8;
+extern FdObj8 fdObj_80074EA4[];
+extern s32 D_1F800040[];
+extern u8 D_8009AC2A;
+extern s16 D_8009AC22;
+extern s16 D_8009AC24;
+void func_8003BA68();
+void func_8003A08C();
+s32 func_8003A59C(s32);
 
 #endif /* FIELD_DECLS_H */

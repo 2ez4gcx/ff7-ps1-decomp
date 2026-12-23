@@ -172,7 +172,289 @@ s32 func_800A8A18(ChoSVec *arg0, ChoSVec *arg1) {
     return r & 0xFFF;
 }
 
-INCLUDE_ASM("../asm/us/chocobo/nonmatchings/text3", func_800A8AE8);
+static inline void ChoLink(u8 *buf, s32 idx, s32 ot) {
+    ((ChoRowT *)(buf + idx * 0x28))->tag.addr = ((ChoTag *)(buf + ot))->addr;
+    ((ChoTag *)(buf + ot))->addr = (u32)(buf + (idx * 0x28 + 0x4010));
+}
+
+static inline void ChoLinkP(u8 *ot, u8 *p) {
+    ((ChoTag *)p)->addr = ((ChoTag *)ot)->addr;
+    ((ChoTag *)ot)->addr = (u32)p;
+}
+
+static inline void ChoLinkM(u8 *buf, s32 idx, s32 ot, u32 mk, u32 hi) {
+    *(u32 *)(buf + idx * 0x28 + 0x4010) = (*(u32 *)(buf + idx * 0x28 + 0x4010) & hi) | (*(u32 *)(buf + ot) & mk);
+    *(u32 *)(buf + ot) = (*(u32 *)(buf + ot) & hi) | ((u32)(buf + (idx * 0x28 + 0x4010)) & mk);
+}
+
+static inline void ChoLinkN(u8 *ot, u8 *p, u8 *q, u32 mk, u32 hi) {
+    *(u32 *)p = (*(u32 *)p & hi) | (*(u32 *)ot & mk);
+    *(u32 *)ot = (*(u32 *)ot & hi) | ((u32)q & mk);
+}
+
+void func_800A8AE8(void) {
+    ChoPair a[6];
+    ChoPair t;
+    ChoRacerW *rw;
+    ChoRacerW *rw3;
+    ChoRacerW *r;
+    ChoRacerW *rp;
+    u32 i;
+    u32 j;
+    s32 idx0;
+    u8 *buf;
+    u8 *buf0;
+    u8 *bufa;
+    u8 *bufb;
+    s32 *pi;
+    s32 *pi2;
+    u8 **pb;
+    u8 **pb2;
+    ChoSpt *sa;
+    ChoSpt *sb;
+    u32 *w1;
+    u32 *w2;
+    s32 off;
+    u8 *sc;
+    s32 m;
+    s32 kk;
+    u32 mk;
+    u32 hi;
+    s32 kq;
+    s32 kr;
+    s32 vf;
+    u32 cw;
+    s32 kw;
+    s32 kb;
+    s32 kt;
+    s16 h;
+    ChoRacer *rr;
+    s32 va;
+    s32 vb;
+    s32 vt;
+    ChoQ *q1;
+    ChoQ *q2;
+    ChoQ *q3;
+    ChoRowF *f;
+    s8 *c1;
+    s8 *c2;
+    s32 idx1;
+    s32 idx2;
+    s32 idx3;
+    s32 idx4;
+    s32 idx5;
+    s32 idx6;
+    u8 *buf1;
+    u8 *buf2;
+    u8 *buf3;
+    u8 *buf4;
+    u8 *buf5;
+    u8 *buf6;
+    ChoRowQ *rq1;
+    ChoRowQ *rq2;
+
+    if (!(D_800B7538 & 0xF)) {
+        rw = (ChoRacerW *)D_800B75CC;
+        for (i = 0; i < 6; i++) {
+            if (rw[i].f7E != 0) {
+                a[i].key = rw[i].f70;
+            } else {
+                a[i].key = rw[i].f82 + 10;
+            }
+            a[i].id = i;
+        }
+        for (i = 0; i < 6; i++) {
+            for (j = 0; j < 5; j++) {
+                if (a[j].key > a[j + 1].key) {
+                    t = a[j];
+                    a[j] = a[j + 1];
+                    a[j + 1] = t;
+                }
+            }
+        }
+        i = 0;
+        rw3 = (ChoRacerW *)D_800B75CC;
+        cw = 0x64808080;
+        sa = D_800B7354;
+        sb = D_800B73CC;
+        w1 = &sa[0].rgbc;
+        w2 = &sb[0].rgbc;
+        for (; i < 6; i++) {
+            off = i * 0x14;
+            sc = 0;
+            rp = (ChoRacerW *)(a[i].id * 0xA4 + (s32)rw3);
+            if (D_800B7A48 != 0) {
+                sa[i].x = i * 0x28 + 8;
+                sb[i].x = i * 0x28 + 0x10;
+                va = D_800B1448[i];
+                sb[i].y = va;
+                sa[i].y = va + 0x16;
+            } else {
+                sa[i].x = i * 0x32 + 0x10;
+                sb[i].x = i * 0x32 + 0x18;
+                vb = D_800B1448[i];
+                sb[i].y = vb + 0x8C;
+                sa[i].y = vb + 0xA2;
+            }
+            vf = rp->f92;
+            sb[i].v = 0xC7;
+            sb[i].u = vf * 0x18 + 0x30;
+            if (rp->f7E != 0) {
+                vt = *(s32 *)(&D_800B13B4 + rp->f70 * 4);
+            } else {
+                vt = *(s32 *)(&D_800B13A0 + rp->f80 * 4);
+            }
+            do {
+                sc = (u8 *)(off + (s32)sa);
+                sc[0xC] = vt << 5;
+            } while (0);
+            gte_use(i);
+            sa[i].v = 0xDF;
+            sb[i].clut = 0x3D67;
+            sa[i].clut = (((u16)rp->f92 + 0xFA) << 6) | 0x27;
+            sb[i].w = sb[i].h = 0x18;
+            sa[i].w = sa[i].h = 0x20;
+            *w2 = cw;
+            *w1 = cw;
+            w1 += 5;
+            w2 += 5;
+            sb[i].tag.len = 4;
+            sa[i].tag.len = 4;
+        }
+    }
+    if (D_800B7A48 != 0) {
+        if (D_800B762C != 0) {
+            ((ChoBufY *)D_800F5074)->r[D_800F5034].q = D_800B13F8;
+        } else {
+            ((ChoBufY *)D_800F5074)->r[D_800F5034].q = D_800B1420;
+        }
+        pi2 = &D_800F5034;
+        idx0 = *pi2;
+        buf0 = D_800F5074;
+        ChoLink(buf0, idx0, 8);
+        *pi2 = idx0 + 1;
+    }
+    m = 0;
+    pb = &D_800F5074;
+    pi = &D_800F5034;
+    mk = 0xFFFFFF;
+    hi = 0xFF000000;
+    kk = 0x1C6B0;
+    for (; m < 6; m++) {
+        if (D_800B7478 != 0) {
+            kw = D_800B7538;
+            ((ChoBufZ *)*pb)->r[*pi].q = D_800B13D0;
+            kb = kw & 8;
+            if (kb) {
+                ((ChoBufZ *)*pb)->r[*pi].q.clut = 0x3CE7;
+            } else {
+                ((ChoBufZ *)*pb)->r[*pi].q.clut = 0x3D27;
+            }
+            if (D_800B7A48 == 0) {
+                buf1 = *pb;
+                idx1 = *pi;
+                rq1 = (ChoRowQ *)(buf1 + idx1 * 0x28);
+                rq1->q.y += 0x8C;
+                rq1->q.x += 8;
+            }
+            buf2 = *pb;
+            idx2 = *pi;
+            ChoLinkM(buf2, idx2, 0xC, mk, hi);
+            *pi = idx2 + 1;
+            ((ChoBufZ *)buf2)->r[*pi].q = D_800B13E4;
+            if (kb) {
+                ((ChoBufZ *)*pb)->r[*pi].q.clut = 0x3CE7;
+            } else {
+                ((ChoBufZ *)*pb)->r[*pi].q.clut = 0x3D27;
+            }
+            if (D_800B7A48 == 0) {
+                buf3 = *pb;
+                idx3 = *pi;
+                rq2 = (ChoRowQ *)(buf3 + idx3 * 0x28);
+                rq2->q.y += 0x8C;
+                rq2->q.x += 0x12;
+            }
+            buf4 = *pb;
+            idx4 = *pi;
+            ChoLinkM(buf4, idx4, 0xC, mk, hi);
+            *pi = idx4 + 1;
+        }
+        if (D_800B7A64 != 0) {
+            ((ChoBufZ *)*pb)->r[*pi].q = D_800B73CC[m];
+            buf5 = *pb;
+            idx5 = *pi;
+            ChoLinkM(buf5, idx5, 0xC, mk, hi);
+            *pi = idx5 + 1;
+            ((ChoBufZ *)buf5)->r[*pi].q = D_800B7354[m];
+            buf6 = *pb;
+            idx6 = *pi;
+            ChoLinkM(buf6, idx6, 0xC, mk, hi);
+            *pi = idx6 + 1;
+        }
+        r = (ChoRacerW *)&D_800B75CC[m];
+        if (r->f7E == 0) {
+            kq = (s16)r->f10;
+            kq = kq / 650;
+            f = (ChoRowF *)(*pb + m * 0x18);
+            f->q.x0 = f->q.x2 = kq + 0x11A;
+            f->q.x1 = f->q.x3 = kq + 0x11D;
+            kr = (s16)r->f14;
+            kr = kr / 610;
+            f->q.y0 = f->q.y1 = kr + 0x28;
+            f->q.y2 = f->q.y3 = kr + 0x2B;
+            if ((m == D_800B753C) && (D_800B7538 & 8)) {
+                c1 = D_800B1370.b + m * 4;
+                f->q.r = c1[0];
+                ((ChoRowF *)(*pb + m * 0x18))->q.g = c1[1];
+                ((ChoRowF *)(*pb + m * 0x18))->q.b = c1[2];
+            } else {
+                c2 = D_800B1370.b + m * 4;
+                q1 = (ChoQ *)(m * 0x18 + (s32)*pb + kk);
+                q1->r = (u8)c2[0] >> 1;
+                q2 = (ChoQ *)(m * 0x18 + (s32)*pb + kk);
+                q2->g = (u8)c2[1] >> 1;
+                q3 = (ChoQ *)(m * 0x18 + (s32)*pb + kk);
+                q3->b = (u8)c2[2] >> 1;
+            }
+            if (m == D_800B753C) {
+                ChoLinkN(*pb + 4, *pb + m * 0x18 + kk, *pb + (m * 0x18 + kk), mk, hi);
+            } else {
+                ChoLinkN(*pb + 8, *pb + m * 0x18 + kk, *pb + (m * 0x18 + kk), mk, hi);
+            }
+        }
+    }
+    gte_use(mk);
+    buf = D_800F5074;
+    rr = D_800B75CC;
+    ChoLinkP(buf + 0xC, buf + 0x1C740);
+    kt = D_800B7A48;
+    if (kt != 0) {
+        gte_copy(rr, rr);
+        gte_use(rr);
+        gte_use(rr);
+        gte_use(rr);
+        if ((D_800B7614 != 0) && (D_800B7538 & 4)) {
+            *(s16 *)(buf + 0x1C7CE) = 0x3CA7;
+        } else {
+            *(s16 *)(D_800F5074 + 0x1C7CE) = 0x2064;
+        }
+        pb2 = &D_800F5074;
+        bufa = *pb2;
+        ChoLinkP(bufa + 8, bufa + 0x1C7C0);
+        m = 0xD0 - (rr->f68 * 0x44) / rr->f6C;
+        if (m >= 0xD2) {
+            m = 0xD1;
+        }
+        h = m;
+        *(s16 *)(bufa + 0x1C78E) = h;
+        *(s16 *)(bufa + 0x1C78A) = h;
+        *(u8 *)(bufa + 0x1C784) = 0xFF;
+        *(u8 *)(*pb2 + 0x1C785) = 0x14;
+        *(u8 *)(*pb2 + 0x1C786) = 0x14;
+        bufb = *pb2;
+        ChoLinkP(bufb + 0xC, bufb + 0x1C780);
+    }
+}
 
 INCLUDE_RODATA("../asm/us/chocobo/nonmatchings/text3", D_800A00C0);
 

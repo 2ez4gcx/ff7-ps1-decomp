@@ -1855,7 +1855,209 @@ s32 func_800A8E34(FdVec *a, FdVec *b, FdVec *c, s16 *d) {
     return (n[0] * a->x + n[1] * a->y + n[2] * a->z - n[0] * c->x - n[1] * c->y) / n[2];
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800A8F88);
+s32 func_800A8F88(arg0) {
+    s16 a0x;
+    u16 tri;
+    s32 f20;
+    s32 f28;
+    s32 f30;
+    s32 ax;
+    s32 ay;
+    s32 *pa;
+    s32 *sp;
+    s32 *v;
+    u32 i;
+    s16 id;
+    s32 fp;
+    s32 s4;
+    s32 s5;
+    s32 s6;
+    s32 q;
+    s32 d;
+    s32 f;
+    s16 *e;
+    s16 *p;
+    s32 *s2;
+    u8 w;
+    s16 j;
+    s32 off;
+    s32 qa;
+    s16 k;
+    s32 o;
+    u8 *ent;
+
+    a0x = arg0;
+    tri = fdObj_80074EA4[a0x].f72;
+    sp = (s32 *)0x1F800040;
+    v = (s32 *)0x1F800060;
+    e = (s16 *)(tri * 0x18 + D_800E4274);
+    sp[0] = e[4] - e[0];
+    D_1F800040[1] = e[5] - e[1];
+    D_1F800040[2] = e[6] - e[2];
+    D_1F800040[4] = e[8] - e[4];
+    D_1F800040[5] = e[9] - e[5];
+    D_1F800040[6] = e[10] - e[6];
+    func_8003BA68(0x1F800040, 0x1F800050, 0x1F800060);
+    *v = *v / 256;
+    D_1F800040[9] = D_1F800040[9] / 256;
+    D_1F800040[10] = D_1F800040[10] / 256;
+    func_8003A08C(0x1F800060, 0x1F800060);
+    *v = (D_1F800040[10] << 12) / func_8003A59C(*v * *v / 4096 + D_1F800040[10] * D_1F800040[10] / 4096);
+    q = (D_1F800040[10] << 12) / func_8003A59C(D_1F800040[9] * D_1F800040[9] / 4096 + D_1F800040[10] * D_1F800040[10] / 4096);
+    D_1F800040[9] = q;
+    if (*v >= 0x1001) {
+        *v = 0x1000;
+    }
+    if (*v < -0x1000) {
+        *v = -0x1000;
+    }
+    if (q >= 0x1001) {
+        D_1F800040[9] = 0x1000;
+    }
+    if (sp[9] < -0x1000) {
+        sp[9] = -0x1000;
+    }
+    if (sp[10] >= 0x1001) {
+        sp[10] = 0x1000;
+    }
+    if (sp[10] < -0x1000) {
+        sp[10] = -0x1000;
+    }
+    ax = sp[8];
+    if (ax < 0) {
+        ax = -ax;
+    }
+    ay = sp[9];
+    if (ay < 0) {
+        ay = -ay;
+    }
+    i = 0;
+    s2 = sp + 0x10;
+    id = a0x;
+    while (1) {
+        i++;
+        if (id == D_800965E0 && (u8)D_80071C0C == 1) {
+            if (i >= 3) {
+                D_80071C0C = 0;
+                break;
+            }
+        } else if (i >= 0x11) {
+            break;
+        }
+        sp[12] = func_800A8600(fdObj_80074EA4[id].ang) * ax / 4096;
+        sp[13] = -(func_800A8620(fdObj_80074EA4[id].ang) * ay) / 4096;
+        sp[12] = fdObj_80074EA4[id].f70 * sp[12] / 256;
+        sp[13] = fdObj_80074EA4[id].f70 * sp[13] / 256;
+        sp[12] = fdObj_80074EA4[id].x + sp[12];
+        sp[13] = fdObj_80074EA4[id].y + sp[13];
+        sp[14] = fdObj_80074EA4[id].z;
+        sp[20] = func_800A8600((fdObj_80074EA4[id].ang + 0x20) & 0xFF) * fdObj_80074EA4[id].f6C;
+        sp[21] = -func_800A8620((fdObj_80074EA4[id].ang + 0x20) & 0xFF) * fdObj_80074EA4[id].f6C;
+        sp[16] = sp[12] + sp[20];
+        sp[17] = sp[13] + sp[21];
+        sp[18] = sp[14];
+        pa = sp + 0x14;
+        f20 = func_800A8968(&tri, s2, pa, sp + 4);
+        f28 = func_800A9B64(id, (FdVec *)s2) != 0;
+        tri = fdObj_80074EA4[id].f72;
+        sp[20] = func_800A8600((fdObj_80074EA4[id].ang - 0x20) & 0xFF) * fdObj_80074EA4[id].f6C;
+        sp[21] = -func_800A8620((fdObj_80074EA4[id].ang - 0x20) & 0xFF) * fdObj_80074EA4[id].f6C;
+        sp[16] = sp[12] + sp[20];
+        sp[17] = sp[13] + sp[21];
+        sp[18] = sp[14];
+        fp = func_800A8968(&tri, s2, pa, sp + 8);
+        s6 = func_800A9B64(id, (FdVec *)s2) != 0;
+        tri = fdObj_80074EA4[id].f72;
+        sp[20] = func_800A8600(fdObj_80074EA4[id].ang) * fdObj_80074EA4[id].f6C;
+        sp[21] = -func_800A8620(fdObj_80074EA4[id].ang) * fdObj_80074EA4[id].f6C;
+        sp[16] = sp[12] + sp[20];
+        sp[17] = sp[13] + sp[21];
+        sp[18] = sp[14];
+        s4 = 0;
+        s5 = func_800A8968(&tri, s2, pa, sp);
+        if (func_800A9B64(id, (FdVec *)s2) != 0) {
+            s4 = (s5 == 0) * 8;
+        }
+        if (s5 == 0 && f20 == 0 && fp == 0 && s4 == 0 && f28 == 0 && s6 == 0) {
+            break;
+        }
+        if (id == D_800965E0 && D_8009AC26 == 0) {
+            if (s4 != 0 || f28 != 0 || s6 != 0) {
+                break;
+            }
+        } else {
+            if (s5 != 0 && f20 == 0 && fp == 0) {
+                fdObj_80074EA4[id].ang = fdObj_80074EA4[id].ang - s5;
+            } else if (s4 != 0 && f28 == 0 && s6 == 0) {
+                fdObj_80074EA4[id].ang = fdObj_80074EA4[id].ang - s4;
+            }
+        }
+        if (f20 != 0) {
+            if (fp != 0) {
+                break;
+            }
+            goto add;
+        }
+        if (f28 != 0) {
+add:
+            fdObj_80074EA4[id].ang = fdObj_80074EA4[id].ang + 0xF8;
+            continue;
+        }
+        if (fp != 0 || s6 != 0) {
+            fdObj_80074EA4[id].ang = fdObj_80074EA4[id].ang + 8;
+        }
+    }
+    gte_use(i);
+    gte_use(s6);
+    gte_use(s2);
+    j = a0x;
+    off = j * 0x84;
+    f30 = func_800A8968((u16 *)((u8 *)D_80074F16 + off), sp + 12, sp + 20, sp);
+    if (j == D_800965E0 && D_8009AC26 == 0) {
+        qa = (s32)D_80074F16 - 0x72;
+        ent = (u8 *)(off + qa);
+        D_80071C0C = func_800A9EEC(ent, (FdGateT *)D_8007E7AC, sp + 12);
+        if (D_8009AC2A == 0) {
+            func_800AA348(ent, (FdGate18 *)(D_800716C4 + 0x38), sp + 12);
+        }
+        ((void (*)(u8 *, u8 *, s32 *))func_800AA5E4)(ent, D_800716C4 + 0x158, sp + 12);
+    }
+    do {
+        if (s5 != 0 || f20 != 0 || fp != 0 || s4 != 0 || f28 != 0 || s6 != 0 || f30 != 0) {
+            return 0;
+        }
+        k = a0x;
+        gte_use(k);
+        o = k * 0x84;
+        *(s32 *)((u8 *)fdObj_80074EA4 + o + 0xC) = sp[12];
+    } while (0);
+    *(s32 *)((u8 *)fdObj_80074EA4 + o + 0x10) = sp[13];
+    *(s32 *)((u8 *)fdObj_80074EA4 + o + 0x14) = sp[14] << 12;
+    if (*((u8 *)fdObj_80074EA4 + o + 0x5D) != 0) {
+        return 1;
+    }
+    if (k != D_800965E0) {
+        return 1;
+    }
+    f = D_80114454;
+    *(u16 *)((u8 *)fdObj_80074EA4 + o + 0x60) = 0x10;
+    if (f & 0x40) {
+        do {
+            d = a0x * 8 + D_8008357C;
+        } while (0);
+        p = &D_8009AC24;
+    } else {
+        q = D_8008357C;
+        d = a0x * 8 + q;
+        p = &D_8009AC22;
+    }
+    w = 0;
+    if (((u8 *)((*(u8 *)(d + 4) * 0x24) + (s32)D_8004A62C[1]))[4] > *p) {
+        w = (u8)*p;
+    }
+    *((u8 *)fdObj_80074EA4 + o + 0x5E) = w;
+    return 1;
+}
 
 s32 func_800A9B64(s16 arg0, FdVec *arg1) {
     s16 i;
