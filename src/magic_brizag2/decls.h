@@ -121,5 +121,11 @@ typedef struct { u8 pad0[4]; BzTag *ot; s32 shift; BzPolyG3 *prim; u8 pad10[8]; 
 BzG3Ent *func_801B2548(BzTCtx *arg0, u8 *arg1, s32 *arg2);
 typedef struct { u8 pad0[4]; BzTag *ot; s32 shift; BzPolyG4 *prim; u8 pad10[8]; s32 area; u8 pad1C[4]; s32 otz; s32 flag; u8 pad28[4]; BzRec *rec; u8 pad30[4]; MgMat m34; MgMat m54; u8 pad74[0x48]; MgSVec vBC; MgSVec vC4; MgSVec vCC; MgSVec vD4; MgSVec vDC; } BzTCtxG4;
 BzG4Ent *func_801B29DC(BzTCtxG4 *arg0, u8 *arg1, s32 *arg2);
+typedef struct { u16 a; u16 b; u16 c; u16 pad[5]; } BzIdx;
+typedef struct { u16 cnt; u16 pad; BzIdx e[1]; } BzList;
+BzIdx *func_801B0F78(BzCtx *ctx, u8 *verts, BzList *list);
+typedef struct { u16 a; u16 b; u16 c; u16 pad[7]; } BzIdxT3;
+typedef struct { u16 cnt; u16 pad; BzIdxT3 e[1]; } BzListT3;
+BzIdxT3 *func_801B1524(BzCtx *ctx, u8 *verts, BzListT3 *list);
 
 #endif /* MAGIC_BRIZAG2_DECLS_H */

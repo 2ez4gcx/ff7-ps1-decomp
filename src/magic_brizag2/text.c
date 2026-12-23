@@ -273,7 +273,74 @@ BzG4Ent *func_801B0C04(BzG4Ctx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
 
 INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B0EB4);
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B0F78);
+BzIdx *func_801B0F78(BzCtx *ctx, u8 *verts, BzList *list) {
+    BzRec *r;
+    BzIdx *l;
+    MgSVec *va;
+    s32 cx;
+    s32 cy;
+    s32 cz;
+    s32 cnt;
+    s32 i;
+    s32 k;
+    s32 t;
+    s32 len;
+    s32 ux;
+    s32 uy;
+    s32 uz;
+    s32 w;
+
+    l = list->e;
+    cnt = list->cnt;
+    r = ctx->unk2C;
+    for (i = 0; i < cnt; i++, l++, r++) {
+        va = (MgSVec *)(verts + l->a);
+        cx = va->vx;
+        cy = va->vy;
+        cz = va->vz;
+        va = (MgSVec *)(verts + l->b);
+        cx += va->vx;
+        cy += va->vy;
+        cz += va->vz;
+        va = (MgSVec *)(verts + l->c);
+        cx += va->vx;
+        cy += va->vy;
+        cz += va->vz;
+        ux = cx / 3;
+        cx = ux;
+        uy = cy / 3;
+        cy = uy;
+        uz = cz / 3;
+        cz = uz;
+        r->unk0 = cx;
+        r->unk8 = r->unkA = r->unkC = r->unkE = 0;
+        r->unk2 = cy;
+        r->unk4 = cz;
+        t = func_80042DA8();
+        r->unk10 = (t & 7) << 4;
+        r->unk14 = t * 2 & 0x70;
+        if (t & 0x800) {
+            k = r->unk10;
+            r->unk10 = -k;
+        }
+        if (t & 0x204080) {
+            k = r->unk14;
+            r->unk14 = -k;
+        }
+        r->unk18 = r->unk1A = r->unk1C = 0;
+        ctx->n.vx = cx - ctx->c.vx;
+        ctx->n.vy = cy - ctx->c.vy;
+        ctx->n.vz = cz - ctx->c.vz;
+        len = func_8003A08C(&ctx->n, &ctx->n) >> 12;
+        len = (w = len + 0x84) + func_80042DA8() % 160;
+        r->unk20 = len * ctx->n.vx >> 12;
+        r->unk22 = len * ctx->n.vy >> 12;
+        r->unk24 = len * ctx->n.vz >> 12;
+        r->unk26 = func_80042DA8() % 100 + 0x48;
+    }
+    ctx->unk2C = r;
+    return l;
+}
 
 BzIdx4 *func_801B123C(BzCtx *ctx, u8 *verts, BzList4 *list) {
     BzRec *r;
@@ -342,7 +409,74 @@ BzIdx4 *func_801B123C(BzCtx *ctx, u8 *verts, BzList4 *list) {
     return l;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B1524);
+BzIdxT3 *func_801B1524(BzCtx *ctx, u8 *verts, BzListT3 *list) {
+    BzRec *r;
+    BzIdxT3 *l;
+    MgSVec *va;
+    s32 cx;
+    s32 cy;
+    s32 cz;
+    s32 cnt;
+    s32 i;
+    s32 k;
+    s32 t;
+    s32 len;
+    s32 ux;
+    s32 uy;
+    s32 uz;
+    s32 w;
+
+    l = list->e;
+    cnt = list->cnt;
+    r = ctx->unk2C;
+    for (i = 0; i < cnt; i++, l++, r++) {
+        va = (MgSVec *)(verts + l->a);
+        cx = va->vx;
+        cy = va->vy;
+        cz = va->vz;
+        va = (MgSVec *)(verts + l->b);
+        cx += va->vx;
+        cy += va->vy;
+        cz += va->vz;
+        va = (MgSVec *)(verts + l->c);
+        cx += va->vx;
+        cy += va->vy;
+        cz += va->vz;
+        ux = cx / 3;
+        cx = ux;
+        uy = cy / 3;
+        cy = uy;
+        uz = cz / 3;
+        cz = uz;
+        r->unk0 = cx;
+        r->unk8 = r->unkA = r->unkC = r->unkE = 0;
+        r->unk2 = cy;
+        r->unk4 = cz;
+        t = func_80042DA8();
+        r->unk10 = (t & 7) << 4;
+        r->unk14 = t * 2 & 0x70;
+        if (t & 0x800) {
+            k = r->unk10;
+            r->unk10 = -k;
+        }
+        if (t & 0x204080) {
+            k = r->unk14;
+            r->unk14 = -k;
+        }
+        r->unk18 = r->unk1A = r->unk1C = 0;
+        ctx->n.vx = cx - ctx->c.vx;
+        ctx->n.vy = cy - ctx->c.vy;
+        ctx->n.vz = cz - ctx->c.vz;
+        len = func_8003A08C(&ctx->n, &ctx->n) >> 12;
+        len = (w = len + 0x84) + func_80042DA8() % 160;
+        r->unk20 = len * ctx->n.vx >> 12;
+        r->unk22 = len * ctx->n.vy >> 12;
+        r->unk24 = len * ctx->n.vz >> 12;
+        r->unk26 = func_80042DA8() % 100 + 0x48;
+    }
+    ctx->unk2C = r;
+    return l;
+}
 
 BzIdx4b *func_801B17E8(BzCtx *ctx, u8 *verts, BzList4b *list) {
     BzRec *r;
