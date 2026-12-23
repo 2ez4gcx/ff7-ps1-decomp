@@ -1865,5 +1865,12 @@ extern u16 D_800F5E74[][0x1A];
 extern u16 D_800F5E76[][0x1A];
 extern u8 D_800F83F7[];
 extern s32 D_800A03A0[];
+void func_800CEB48(void);
+extern u8 D_800FA9C0;
+extern s8 D_801636F9;
+extern s8 D_80163799[];
+void func_800AABBC(void);
+typedef struct { s32 w[0x40]; } BtlWk;
+extern u16 D_800F4924[];
 
 #endif /* BATTLE_DECLS_H */
