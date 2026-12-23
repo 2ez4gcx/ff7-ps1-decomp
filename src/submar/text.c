@@ -652,7 +652,230 @@ void func_800A4BBC(SubSelIn *in) {
     } while (p < &D_800B08EC[12]);
 }
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A4D90);
+void func_800A4D90(void) {
+    s32 i;
+    s32 clut3;
+    u32 tag;
+    u32 tag2;
+    SubSprt2 *e;
+    SubSprt2 *f;
+    u16 clut;
+    s32 tp;
+    u16 *pc;
+    s32 n;
+    s32 u0;
+    s32 u1;
+    SubImg *img;
+    SubSprt2 *r;
+    SubSprt2 *q1;
+    SubSprt2 *q2;
+    SubSprt2 *q3;
+    SubSprt2 *q4;
+    SubSprt2 *p14;
+    SubSprt2 *p16;
+    SubSprt2 *p8;
+    SubSprt2 *p4;
+    SubSprt2 *p7;
+    SubSprt2 *p9;
+    SubSprt2 *p10;
+
+    pc = &D_800AD91A;
+    clut = *pc;
+    func_8004418C(D_801BCF08, 0x14);
+    func_8004418C(&D_801BCF58, 8);
+    i = 0;
+    img = (SubImg *)((u8 *)pc - 0x16);
+    for (; i < 4; i++) {
+        func_80044A68(&((SubDmSp *)&D_800AD97C)[i].m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((img->pmode & 3) << 9) | ((1 & 3) << 7) | ((img->py & 0x300) >> 3) | ((img->px & 0x3FF) >> 6)) : (((img->pmode & 3) << 7) | ((1 & 3) << 5) | ((img->py & 0x100) >> 4) | ((img->px & 0x3FF) >> 6) | ((img->py & 0x200) << 2)), 0);
+        ((SubDmSp *)&D_800AD97C)[i].s.clut = clut + 3;
+        func_80046A9C(&((SubDmSp *)&D_800AD97C)[i].m, &((SubDmSp *)&D_800AD97C)[i].s);
+    }
+    D_800AD996 = clut + 1;
+    D_800AD9B6 = clut + 1;
+    func_80044A68(&D_800AD9FC.a.m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((1 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((1 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    D_800ADA16 = clut;
+    func_80046A9C(&D_800AD9FC.a.m, &D_800AD9FC.a.s);
+    func_80044A68(&D_800ADA1C.m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((0 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((0 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    D_800ADA1C.m.addr = (u32)D_800ADA1C.s;
+    for (i = 0; i < 6; i++) {
+        ((SubWin *)((u8 *)&D_800ADA1C - 0x20))->s[i].clut = clut;
+        ((SubWin *)((u8 *)&D_800ADA1C - 0x20))->s[i + 1].clut = clut;
+        (D_800ADA1C.s + i)->addr = (u32)&D_800ADA1C.s[i + 1];
+    }
+    D_800AD9FC.a.m.addr = (u32)&D_800AD9FC.m;
+    func_80044A68(&D_800ADAB4.a.m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((1 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((1 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    D_800ADACE = clut;
+    func_80046A9C(&D_800ADAB4.a.m, &D_800ADAB4.a.s);
+    func_80044A68(&D_800ADAD4.m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((0 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((0 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    D_800ADAD4.m.addr = (u32)D_800ADAD4.s;
+    for (i = 0; i < 6; i++) {
+        ((SubWin *)((u8 *)&D_800ADAD4 - 0x20))->s[i].clut = clut;
+        ((SubWin *)((u8 *)&D_800ADAD4 - 0x20))->s[i + 1].clut = clut;
+        (D_800ADAD4.s + i)->addr = (u32)&D_800ADAD4.s[i + 1];
+    }
+    D_800ADAB4.a.m.addr = (u32)&D_800ADAB4.m;
+    D_800ADB6C[0].addr = (u32)&D_800ADB6C[1];
+    D_800ADB6C[1].addr = (u32)&D_800ADB6C[2];
+    D_800ADB6C[2].addr = (u32)&D_800ADB6C[3];
+    D_800ADB6C[3].addr = 0xFFFFFF;
+    D_800ADBBC[0].addr = (u32)&D_800ADBBC[1];
+    D_800ADB7A = clut;
+    D_800ADB8E = clut;
+    D_800ADBA2 = clut;
+    D_800ADBB6 = clut;
+    D_800ADBCA = clut;
+    r = &D_800ADBBC[1];
+    for (i = 0; i < 3; i++) {
+        e = &D_800ADBBC[i];
+        e[1].clut = clut;
+        r[i].addr = (u32)&D_800ADBBC[i + 2];
+    }
+    D_800ADC1A = clut;
+    D_800ADC2E = clut;
+    tag = D_800ADC0C;
+    tag |= 0xFFFFFF;
+    D_800ADC0C = tag;
+    D_800ADC20[0].addr = (u32)&D_800ADC20[1];
+    r = &D_800ADC20[1];
+    for (i = 0; i < 3; i++) {
+        f = &D_800ADC20[i];
+        f[1].clut = clut;
+        r[i].addr = (u32)&D_800ADC20[i + 2];
+    }
+    D_800ADC7E = clut;
+    D_800ADC92 = clut;
+    D_800ADCA6 = clut;
+    D_800ADCBA = clut;
+    tag2 = D_800ADC70;
+    tag2 |= 0xFFFFFF;
+    D_800ADC70 = tag2;
+    D_800ADC84[0].addr = (u32)&D_800ADC84[2];
+    D_800ADC84[1].addr = (u32)&D_800ADC84[2];
+    D_800ADC84[2].addr = 0xFFFFFF;
+    func_80044A68(&D_800ADCC0.m0, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((1 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((1 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    func_80044A68(&D_800ADCC0.m1, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((0 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((0 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2)), 0);
+    D_800ADD0A = clut;
+    func_80046A9C(&D_800ADCC0.m0, &D_800ADCC0.g);
+    func_80046A9C(&D_800ADCC0.m1, &D_800ADCC0.s);
+    D_800ADCC0.m0.addr = (u32)&D_800ADCC0.m1;
+    D_800ADCC0.m1.addr = 0xFFFFFF;
+    tp = (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((0 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((0 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2));
+    D_800ADD5E = tp;
+    D_800ADD2A = clut + 2;
+    D_800ADD3E = clut;
+    D_800ADD52 = clut + 1;
+    func_80046A9C(&D_800ADD1C.s0, &D_800ADD1C.s1);
+    D_800ADD1C.s0.addr = (u32)&D_800ADD1C.g;
+    D_800ADD1C.g.addr = 0xFFFFFF;
+    tp = (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD904)->pmode & 3) << 9) | ((0 & 3) << 7) | ((((SubImg *)&D_800AD904)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD904)->pmode & 3) << 7) | ((0 & 3) << 5) | ((((SubImg *)&D_800AD904)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD904)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD904)->py & 0x200) << 2));
+    D_800ADDCE = tp;
+    D_800ADD9A = clut + 2;
+    D_800ADDAE = clut;
+    D_800ADDC2 = clut + 1;
+    D_800ADDF6 = clut;
+    func_80046A9C(&D_800ADD8C.s0, &D_800ADD8C.s1);
+    D_800ADD8C.s0.addr = (u32)&D_800ADD8C.g;
+    D_800ADD8C.g.addr = (u32)&D_800ADD8C.s2;
+    D_800ADD8C.s2.addr = 0xFFFFFF;
+    D_800ADE0A = clut;
+    D_800ADE1E = clut;
+    func_80046A9C(&D_800ADDFC.s0, &D_800ADDFC.s1);
+    D_800ADDFC.s0.addr = 0xFFFFFF;
+    D_800ADE32 = clut;
+    D_800ADE46 = clut;
+    func_80046A9C(&D_800ADE24.s0, &D_800ADE24.s1);
+    D_800ADE24.s0.addr = 0xFFFFFF;
+    D_800ADE5A = clut;
+    D_800ADE6E = clut;
+    func_80046A9C(&D_800ADE4C.s0, &D_800ADE4C.s1);
+    D_800ADE4C.s0.addr = 0xFFFFFF;
+    q1 = &D_800ADE74[3];
+    for (i = 3; i >= 0; i--, q1--) {
+        q1->clut = clut;
+    }
+    i = 4;
+    clut3 = clut + 3;
+    for (q2 = &D_800ADE74[4]; i < 8; i++, q2++) {
+        q2->clut = clut3;
+    }
+    q3 = D_800ADE74;
+    for (i = 0; i < 7; i++) {
+        q3[i].addr = (u32)&D_800ADE74[i + 1];
+    }
+    D_800ADF22 = clut + 4;
+    D_800ADF20 = 0;
+    D_800ADF21 = 0x60;
+    ((SubDrM *)&D_800ADF00)->addr = 0xFFFFFF;
+    ((SubDrM *)&D_800ADF14)->addr = 0xFFFFFF;
+    q4 = D_800AE284;
+    for (i = 0; i < 5; i++) {
+        q4[i].clut = clut + 7;
+        q4[i].addr = (u32)&D_800AE284[i + 1];
+    }
+    D_800AE2F6 = clut + 7;
+    D_800AE2E8 |= 0xFFFFFF;
+    func_80044A68(&D_800ADF28, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD91C)->pmode & 3) << 9) | ((1 & 3) << 7) | ((((SubImg *)&D_800AD91C)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD91C)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD91C)->pmode & 3) << 7) | ((1 & 3) << 5) | ((((SubImg *)&D_800AD91C)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD91C)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD91C)->py & 0x200) << 2)), 0);
+    D_800ADF28.addr = ((SubDrM *)&D_801BCF40)->addr;
+    ((SubDrM *)&D_801BCF40)->addr = (u32)&D_800ADF28;
+    func_80044A68(&D_800ADF34.m, 0, 0, (((s32 (*)(void))func_80043CC0)() == 1 || ((s32 (*)(void))func_80043CC0)() == 2) ? (((((SubImg *)&D_800AD91C)->pmode & 3) << 9) | ((1 & 3) << 7) | ((((SubImg *)&D_800AD91C)->py & 0x300) >> 3) | ((((SubImg *)&D_800AD91C)->px & 0x3FF) >> 6)) : (((((SubImg *)&D_800AD91C)->pmode & 3) << 7) | ((1 & 3) << 5) | ((((SubImg *)&D_800AD91C)->py & 0x100) >> 4) | ((((SubImg *)&D_800AD91C)->px & 0x3FF) >> 6) | ((((SubImg *)&D_800AD91C)->py & 0x200) << 2)), 0);
+    func_80046A9C(&D_800ADF34.m, &D_800ADF34.t);
+    D_800ADF34.m.addr = 0xFFFFFF;
+    p14 = D_800ADF50;
+    for (i = 0; i < 14; i++) {
+        p14[i].clut = clut + 5;
+        p14[i].addr = (u32)&D_800ADF50[i + 1];
+    }
+    D_800AE076 = clut + 5;
+    D_800AE068 |= 0xFFFFFF;
+    p16 = D_800AE07C;
+    for (i = 0; i < 16; i++) {
+        p16[i].clut = clut + 5;
+        p16[i].addr = (u32)&D_800AE07C[i + 1];
+    }
+    D_800AE1CA = clut + 5;
+    D_800AE1BC |= 0xFFFFFF;
+    p8 = D_800AE1D0;
+    for (i = 0; i < 8; i++) {
+        p8[i].clut = clut + 5;
+        p8[i].addr = (u32)&D_800AE1D0[i + 1];
+    }
+    D_800AE27E = clut + 5;
+    D_800AE270 |= 0xFFFFFF;
+    p4 = D_800AE2FC;
+    for (i = 0; i < 4; i++) {
+        p4[i].clut = clut + 5;
+        p4[i].addr = (u32)&D_800AE2FC[i + 1];
+    }
+    D_800AE35A = clut + 5;
+    D_800AE34C |= 0xFFFFFF;
+    p7 = D_800AE360;
+    for (i = 0; i < 7; i++) {
+        p7[i].clut = clut + 5;
+        p7[i].addr = (u32)&D_800AE360[i + 1];
+    }
+    D_800AE3FA = clut + 5;
+    D_800AE3EC |= 0xFFFFFF;
+    p9 = D_800AE4DC;
+    for (i = 0; i < 9; i++) {
+        p9[i].clut = clut + 5;
+        p9[i].addr = (u32)&D_800AE4DC[i + 1];
+    }
+    D_800AE59E = clut + 5;
+    D_800AE590 |= 0xFFFFFF;
+    p10 = D_800AE400;
+    for (i = 0; i < 10; i++) {
+        p10[i].clut = clut + 5;
+        p10[i].addr = (u32)&D_800AE400[i + 1];
+    }
+    D_800AE4D6 = clut + 5;
+    D_800AE4C8 |= 0xFFFFFF;
+    n = D_800AD8DC[0] / 10;
+    u0 = n * 0x10;
+    n = D_800AD8DC[0] % 10;
+    u1 = n * 0x10;
+    D_800AE4C0 = u0;
+    D_800AE4D4 = u1;
+}
 
 void func_800A6158(void) {
     s32 s;
