@@ -85,9 +85,18 @@ extern MgSVec D_801DF498;
 extern s32 D_801DF4A8;
 extern s32 D_801DF4AC[];
 extern s32 D_801DF4B4;
-extern M2C_UNK func_801B0F00;
+void func_801B0F00(void);
 typedef struct { s32 v; } MgWord;
 extern MgWord D_801DF4B0;
 void func_800D54EC(s32, void *);
+extern s16 D_801DF49A[];
+extern s16 D_801DF49C;
+extern u16 D_801DF4A0[];
+extern u16 D_801DF4A4;
+extern u16 D_80153D18;
+extern u16 D_80153D1C;
+extern CfB8 D_80153D20;
+extern u16 D_800D3544;
+s32 func_80039F5C(s32);
 
 #endif /* MAGIC_CONF_DECLS_H */

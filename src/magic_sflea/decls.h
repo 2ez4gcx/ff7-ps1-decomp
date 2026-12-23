@@ -74,5 +74,14 @@ extern M2C_UNK D_801B1E10;
 extern MgObj20 *D_801EBD54;
 extern u8 D_801EBD5F;
 void func_801B1938(void);
+s32 func_80042DA8();
+void func_8003B2CC(MgMat *, MgSVec *, MgSVec *);
+MgTask *func_800D4FA8(s32);
+extern u16 D_801D3C90[];
+extern u16 D_801D3CF0[];
+extern s16 D_800F836C;
+extern u8 D_801EBD5C[];
+typedef struct { s16 v; } MgHalf;
+extern MgHalf D_801EBD60;
 
 #endif /* MAGIC_SFLEA_DECLS_H */

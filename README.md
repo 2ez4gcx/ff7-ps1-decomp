@@ -27,15 +27,15 @@ executable is split into source files by how its parts were compiled. Progress, 
 
 | Part | Executables | Functions in C | Code in C |
 |---|---|---|---|
-| Main executable (`src/main/`: game code, AKAO sound driver, PSY-Q libraries) | 1 | 860 of 1072 (80%) | 71% |
+| Main executable (`src/main/`: game code, AKAO sound driver, PSY-Q libraries) | 1 | 862 of 1072 (80%) | 71% |
 | Field (`src/field/`) | 1 | 403 of 435 (93%) | 77% |
 | Battle (`src/battle/`, `brom/`, `batini/`, `batres/`) | 4 | 757 of 839 (90%) | 69% |
 | World map (`src/world/`) | 1 | 439 of 459 (96%) | 73% |
 | Menus (`src/*menu/`) | 13 | 243 of 243 (100%) | 100% |
-| Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1152 of 1317 (87%) | 69% |
+| Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1153 of 1317 (88%) | 69% |
 | Ending, disc change (`src/ending/`, `dschange/`) | 2 | 58 of 64 (91%) | 60% |
-| Spell effects (`src/magic_*/`) | 290 | 3812 of 3997 (95%) | 90% |
-| **All** | **319** | **7724 of 8426 (92%)** | **82%** |
+| Spell effects (`src/magic_*/`) | 290 | 3816 of 3997 (95%) | 90% |
+| **All** | **319** | **7731 of 8426 (92%)** | **82%** |
 
 The main executable's files: `text.c` … `text5.c` are the game's code
 (0x800110B8–0x80029A4F), `akao.c` the AKAO sound driver, CD and movie code

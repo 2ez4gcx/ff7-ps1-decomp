@@ -208,7 +208,7 @@ extern s16 D_8012AF3E;
 extern s16 D_8012AF40;
 extern s16 D_8012AF42;
 M2C_UNK func_800A8D08();
-s32 func_800AD32C(void *);
+s32 func_800AD32C(void *arg0);
 extern s16 D_8012C010;
 extern u8 D_8012C420;
 typedef struct { u16 flags; u8 b02; u8 b03; u8 b04; u8 pad05[0x21]; u16 w26; u16 w28; u8 pad2A[3]; u8 b2D; u8 b2E; u8 b2F; u8 pad30[0x10]; u8 b40; u8 b41; u8 pad42[0x36]; } CondorObjA;
@@ -603,5 +603,6 @@ extern u8 D_800C06EB;
 extern s32 D_800C0730;
 extern s32 D_800C072C;
 extern s32 D_800C0728;
+typedef struct { u8 pad00[0x26]; u16 w26; u16 w28; u8 pad2A[0x1E]; s16 x; s16 y; u8 pad4C[0xC]; u16 w58; u16 w5A; } CondorActM;
 
 #endif /* CONDOR_DECLS_H */

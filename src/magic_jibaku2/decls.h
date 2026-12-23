@@ -78,5 +78,10 @@ extern u8 D_801D2515;
 extern u8 D_801D2516;
 extern u8 D_801D2517;
 extern u16 D_801D2518;
+s32 func_80039A74(s32);
+s32 func_80039B40(s32);
+void func_8003BADC(MgSVec *, MgSVec *, s32 *);
+s32 func_800BC04C(void (*)());
+void func_800D5774(s32);
 
 #endif /* MAGIC_JIBAKU2_DECLS_H */

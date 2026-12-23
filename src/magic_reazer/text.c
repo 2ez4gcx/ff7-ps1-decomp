@@ -93,7 +93,232 @@ void func_801B04C0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_reazer/nonmatchings/text", func_801B058C);
+void func_801B058C(void) {
+    MgSVec d;
+    u8 pad1[8];
+    MgSVec e;
+    u8 pad2[8];
+    MgVec v;
+    u8 pad3[0x10];
+    MgMat m;
+    MgTask *p;
+    MgTask *q;
+    RzBoltU *b;
+    RzObj *sc;
+    s32 f;
+    s32 a;
+    s32 st;
+    s32 n;
+    s32 k;
+    s32 i;
+    s32 t;
+
+    p = &D_80162978[D_8015169C];
+    b = (RzBoltU *)&D_801D26AC[p->unk4];
+    sc = (RzObj *)0x1F800000;
+    gte_use(sc);
+    t = (u16)p->unk2;
+    if (D_80062D98 != 0) {
+        st = 0x63;
+    } else {
+        st = *(u16 *)&b->unk0;
+    }
+    f = 0;
+    switch ((s16)st) {
+    case 0:
+        b->unk0 = 1;
+        i = (s16)D_801D269C;
+        b->unk4 = i / 8;
+        b->unk8 = i + (i >> 1);
+    case 1:
+        d.vx = (b->unk4 * b->vb.vx) >> 12;
+        d.vy = (b->unk4 * b->vb.vy) >> 12;
+        d.vz = (b->unk4 * b->vb.vz) >> 12;
+        b->org.vx += d.vx;
+        b->org.vy += d.vy;
+        b->org.vz += d.vz;
+        k = (func_80039A74(((s16)t + 1) << 8) * b->unk8) >> 12;
+        e.vx = b->org.vx + ((k * -b->va.vx) >> 12);
+        e.vy = b->org.vy + ((k * -b->va.vy) >> 12);
+        f = 1;
+        e.vz = b->org.vz + ((k * -b->va.vz) >> 12);
+        if ((s16)t == 7) {
+            b->unk0 = 2;
+        }
+        break;
+    case 2:
+        b->unk0 = 3;
+        b->unk4 = 0x1FB;
+        b->unkC = func_80042DA8() % 14 + 0xC;
+        b->unk10 = func_80042DA8() % 8 + 8;
+        b->unk18 = 0;
+        b->d.vx = b->pos.vx - b->org.vx;
+        b->d.vy = b->pos.vy - b->org.vy;
+        b->d.vz = b->pos.vz - b->org.vz;
+        b->unk14 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&b->d, &b->d);
+        n = func_801B00A8(&b->va, &b->d, &v);
+        func_801B0184(n, &m, &v);
+        func_8003AB84(&m, &b->vb, &b->vb);
+        b->unk8 = n * 2 + (n >> 1) + func_80042DA8() % 64;
+        b->va.pad = b->vb.pad = 0x1000 / (func_80042DA8() % 8 + 0xA);
+        b->d.pad = func_80042DA8() % 8 + 4;
+    case 3:
+        d.vx = (b->unk4 * b->d.vx) >> 12;
+        d.vy = (b->unk4 * b->d.vy) >> 12;
+        d.vz = (b->unk4 * b->d.vz) >> 12;
+        b->org.vx += d.vx;
+        b->org.vy += d.vy;
+        b->org.vz += d.vz;
+        k = (func_80039A74(b->va.pad) * b->unk8) >> 12;
+        e.vx = b->org.vx + ((k * b->vb.vx) >> 12);
+        e.vy = b->org.vy + ((k * b->vb.vy) >> 12);
+        f = 1;
+        e.vz = b->org.vz + ((k * b->vb.vz) >> 12);
+        b->unk4 += b->unkC;
+        b->unk8 += b->unk10;
+        b->va.pad += b->vb.pad;
+        b->vb.pad -= b->d.pad;
+        if (b->unk18 != 0) {
+            b->unk18++;
+            if (b->unk18 >= 0xC) {
+                b->unk0 = 4;
+            }
+        } else {
+            v.vx = b->pos.vx - b->org.vx;
+            v.vy = b->pos.vy - b->org.vy;
+            v.vz = b->pos.vz - b->org.vz;
+            n = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&v, &v);
+            if (n < b->unk6C || b->unk14 < n) {
+                D_801D26A4++;
+                if (D_801D26A8 < 4) {
+                    if (D_801D2688 == D_801D268C) {
+                        k = func_80042DA8() % 4;
+                        D_801D26A8 = 0;
+                    } else {
+                        k = func_80042DA8() % 16;
+                    }
+                    if (k == 2) {
+                        b->unk18 = 1;
+                        D_801D26A8++;
+                        b->unkC *= 2;
+                        break;
+                    }
+                }
+                b->unk0 = 4;
+                b->dir = e;
+            }
+            b->unk14 = n;
+        }
+        break;
+    case 4:
+        b->unk0 = 5;
+        b->unk4 = (s16)t;
+        if (b->unk18 == 0) {
+            q = &D_80162978[func_800BBEAC(&func_801B04C0)];
+            *(MgSVec *)&q->unk4 = b->dir;
+            q->unkC = (b->pos.pad << 12) / 300;
+            if ((s16)(D_801D26A4 % 3) == 1) {
+                func_800D55F4(0x29, func_800D56A8(&q->unk4), 0xFA);
+            }
+        }
+    case 5:
+        k = b->unk74;
+        b->trail[k].b = 0;
+        k++;
+        if (k >= 0x18) {
+            k = 0;
+        }
+        if (k == b->unk70) {
+            b->unk0 = 6;
+        }
+        b->unk74 = k;
+        break;
+    case 6:
+        p->unk0 = -1;
+        break;
+    }
+    if (f != 0) {
+        n = b->unk70;
+        k = b->unk74;
+        *(MgSVec *)&((RzPt *)((u8 *)b + 0x78))[n] = e;
+        ((RzPt *)((u8 *)b + 0x78))[n].f = 1;
+        n++;
+        if (n >= 0x18) {
+            n = 0;
+        }
+        if (n == k) {
+            b->trail[n].b = 0;
+            k = n + 1;
+            if (k >= 0x18) {
+                k = 0;
+            }
+        }
+        b->unk70 = n;
+        b->unk74 = k;
+    }
+    t = b->unk74;
+    sc->p1 = *(MgSVec *)&((RzPt *)((u8 *)b + 0x78))[t];
+    sc->p0 = sc->p1;
+    n = t;
+    sc->unk64 = sc->unk68 = 0x10;
+    sc->p0.vx -= 0x64;
+    sc->p0.vy -= 0x64;
+    sc->p0.vz -= 0x64;
+    func_801B11C0(sc, 0xC, 0);
+    f = 0;
+    while (1) {
+        if (n >= 0x18) {
+            n = 0;
+        }
+        k = n + 1;
+        if (k >= 0x18) {
+            k = 0;
+        }
+        a = k * 8;
+        if (*(s16 *)((u8 *)b + a + 0x7E) == 0) {
+            break;
+        }
+        n++;
+        f++;
+    }
+    n = t;
+    t = 1;
+    while (1) {
+        if (n >= 0x18) {
+            n = 0;
+        }
+        k = n + 1;
+        if (k >= 0x18) {
+            k = 0;
+        }
+        a = k * 8;
+        if (*(s16 *)((u8 *)b + a + 0x7E) == 0) {
+            break;
+        }
+        sc->p0 = *(MgSVec *)&((RzPt *)((u8 *)b + 0x78))[n];
+        sc->p1 = *(MgSVec *)((u8 *)b + a + 0x78);
+        for (i = 0; i < 4; i++) {
+            sc->b[i] = sc->a[i];
+        }
+        sc->unk60 = sc->otz;
+        sc->unk6C = sc->unk68;
+        func_801B11C0(sc, 0x30, 0);
+        func_801B102C(sc, t, f, 0);
+        if (t == f) {
+            for (i = 0; i < 4; i++) {
+                sc->b[i] = sc->a[i];
+            }
+            sc->unk60 = sc->otz;
+            func_801B11C0(sc, 0x1A, 1);
+            func_801B102C(sc, t, f, 1);
+        }
+        n++;
+        t++;
+    }
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B102C(RzObj *sc, s32 arg1, s32 arg2, s32 arg3) {
     RzPolyG4 *p;

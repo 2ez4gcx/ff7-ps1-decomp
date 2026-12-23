@@ -1066,9 +1066,57 @@ void func_80039850(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_800398EC);
+void func_800398EC(s32 arg0, s32 arg1, s32 arg2) {
+    volatile s32 i;
+    volatile s32 a;
+    volatile u16 *p;
+    s32 flag;
+    s32 idx;
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_800399D0);
+    flag = 0x100;
+    idx = arg0 * 8;
+    switch (arg2) {
+    case 1:
+        flag = 0;
+        break;
+    case 5:
+        flag = 0x200;
+        break;
+    case 7:
+        flag = 0x300;
+        break;
+    }
+    p = D_8004AAF4 + idx;
+    arg0 = *(u16 *)&p[5];
+    arg0 &= 0x3F;
+    arg0 = arg0 | ((arg1 | flag) << 6);
+    p[5] = arg0;
+    a = 1;
+    for (i = 0; i < 2; i++) {
+        a *= 0xD;
+    }
+}
+
+void func_800399D0(s32 arg0, s32 arg1, s32 arg2) {
+    volatile s32 i;
+    volatile s32 a;
+    volatile u16 *p;
+    s32 flag;
+
+    flag = 0;
+    if (arg2 != 3) {
+        flag = (arg2 == 7) << 5;
+    }
+    p = D_8004AAF4 + (arg0 * 8);
+    arg0 = *(u16 *)&p[5];
+    arg0 &= 0xFFC0;
+    arg0 = arg0 | (arg1 | flag);
+    p[5] = arg0;
+    a = 1;
+    for (i = 0; i < 2; i++) {
+        a *= 0xD;
+    }
+}
 
 s32 func_80039A74(s32 arg0) {
     s32 r;
