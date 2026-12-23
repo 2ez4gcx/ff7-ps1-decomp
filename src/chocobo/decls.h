@@ -270,5 +270,16 @@ extern ChoT40 D_800B1420;
 extern s32 D_800B1448[];
 extern s16 D_800B7614;
 extern s16 D_800B762C;
+void func_800ABABC(s32 arg0);
+typedef struct { u8 pad0[0x1E368]; ChoFT4 q; } ChoCellA;
+typedef struct { u8 pad0[0x1E5C0]; ChoFT4 q; } ChoCellB;
+typedef struct { u8 pad0[0x1E818]; ChoFT4 q; } ChoCellC;
+typedef struct { s16 a; s16 b; u8 pad4[4]; } ChoCell8;
+typedef struct { s16 f0; u8 f2; u8 f3; u8 f4; u8 f5; u8 f6; u8 f7; } ChoSlotU;
+extern ChoCell8 D_800B14E4[];
+extern s32 D_800B7468;
+extern s32 D_800B746C;
+extern s32 D_800B7470;
+extern s32 D_800B7474;
 
 #endif /* CHOCOBO_DECLS_H */

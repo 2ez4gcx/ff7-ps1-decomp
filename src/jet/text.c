@@ -1335,7 +1335,1066 @@ void func_800A4650(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     func_800A40F4(p, 0, arg2, arg3);
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A46E8);
+INCLUDE_RODATA("../asm/us/jet/nonmatchings/text", D_800A0008);
+
+static inline void JetSpawnAt(s32 x, s32 y, s32 z, s32 type, s32 arg) {
+    s32 *q = &D_800D1CAC;
+
+    D_800D1C84.x = (s16) x;
+    D_800D1C88 = (s16) y;
+    D_800D1C8C = (s16) z;
+    *q = type;
+    D_800D1CBC = 1;
+    D_800D1CB4 = arg;
+    D_800D1CB0 = 0;
+    D_800D1D2C = 0;
+    func_800A40F4(q - 10, 0);
+}
+
+static inline void JetSetAnim(JetObjA *obj, s32 n) {
+    s32 *a = &D_800D1C08[n];
+    s32 e = D_800D1C04[n];
+    u32 b = D_800D1C00;
+    u32 d = b + e;
+    s32 c = *a;
+
+    obj->fCC = d;
+    obj->fC8 = c;
+    D_800A8984 = c;
+    D_800A8954 = d;
+}
+
+static inline void JetSfx(s32 id) {
+    if (id != 0) {
+        func_800A29AC(id);
+    }
+}
+
+static inline void JetKill(JetObjA *obj) {
+    if (obj->unkD8 != -1) {
+        D_800EE42C--;
+        func_800A8204(obj->node);
+        func_800A442C(obj->unkD8);
+        obj->unkD8 = -1;
+        obj->unkDA = 0;
+    }
+}
+
+static inline void JetSpawnSym(s32 x, s32 y, s32 z, s32 type, s32 arg) {
+    D_800D1C84.x = (s16) x;
+    D_800D1C88 = (s16) y;
+    D_800D1C8C = (s16) z;
+    D_800D1CAC = type;
+    D_800D1CBC = 1;
+    D_800D1CB4 = arg;
+    D_800D1CB0 = 0;
+    D_800D1D2C = 0;
+    func_800A40F4(&D_800D1C84.x, 0);
+}
+
+void func_800A46E8(s32 arg0) {
+    JetV3 sp18[4];
+    JetV3 sp48;
+    u16 sp58[4];
+    s32 ctx;
+    s32 dx;
+    s32 dy;
+    s32 dz;
+    s32 i;
+    s32 c;
+    s32 n;
+    u8 flag;
+    u16 depth;
+    JetObjA *obj;
+    JetSt *st;
+    s32 *p;
+    s32 *lim;
+    s32 *cam;
+    JetPolyG4 *g4;
+    JetPolyFT4 *ft4;
+    u32 ot;
+
+    ctx = arg0;
+    func_800A4458();
+    func_800A3D50((JetDrawCtx2 *) ctx);
+    func_800A3E58();
+    for (i = 0; i < 0x64; i++) {
+        depth = 0;
+        {
+            JetObj *tbl = D_800D1DC0;
+
+            obj = (JetObjA *) &tbl[i];
+        }
+        st = &obj->st;
+        if (obj->unkDA != 0) {
+            flag = 0;
+            do {
+            } while (0);
+            switch ((u32) st->type) {
+            case 0x64:
+                if (st->f38 == 1) {
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                    st->fA0 = 1;
+                    st->f50 = 0;
+                    st->f54 = obj->x;
+                    st->f58 = obj->y;
+                    st->f5C = obj->z;
+                    st->f78 = 0;
+                } else {
+                    st->f3C++;
+                    st->f50++;
+                }
+                if (st->f34 != 0) {
+                    s32 t = st->f50;
+                    s32 x;
+                    s32 y;
+                    s32 z;
+
+                    cam = &D_800D1C54;
+                    func_800A16A4(*cam + 0x2FFFD, -0x64, &sp48.x, sp58);
+                    x = st->f54;
+                    x += (t * (sp48.x - st->f54)) >> 7;
+                    y = st->f58;
+                    y += (t * (sp48.y - st->f58)) >> 7;
+                    z = st->f5C;
+                    z += (t * (sp48.z - st->f5C)) >> 7;
+                    obj->x = x;
+                    obj->y = y;
+                    obj->z = z;
+                    func_800A16A4(*cam + 0x3FFFC, -0x64, &sp48.x, sp58);
+                    dx = obj->x - sp48.x;
+                    dy = obj->y - sp48.y;
+                    dz = obj->z - sp48.z;
+                    func_80039F5C(dx * dx + dy * dy + dz * dz);
+                    if (st->f3C >= 0x81) {
+                        s32 *gp = &D_800D16D8;
+
+                        if (*gp >= 6) {
+                            *gp -= 5;
+                        } else {
+                            *gp = 0;
+                        }
+                        st->f34 = 0;
+                    }
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x11:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                    st->f50 = 0;
+                    st->f54 = (obj->fC8 - 2) << 0x10;
+                } else {
+                    st->f3C++;
+                }
+                lim = &D_800D16E0;
+                if (st->f84 < *lim) {
+                    st->f50 += st->f44;
+                }
+                if (st->f80 < *lim) {
+                    st->f34 = 0;
+                }
+                if (st->f34 != 0) {
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                    if (st->f50 < st->f54) {
+                        func_800A3C04(st->f50, obj->fCC, (JetV3 *) obj, 0);
+                        obj->rx = 0;
+                        obj->ry = 0;
+                        obj->rz = 0;
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x0:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                    st->f50 = 0;
+                    st->f54 = (obj->fC8 - 1) << 0x10;
+                } else {
+                    st->f3C++;
+                }
+                st->f50 += st->f44;
+                if (st->f7C == 1) {
+                    st->f50 %= st->f54;
+                }
+                if (st->f50 > st->f54) {
+                    st->f34 = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                if (st->f34 != 0) {
+                    func_800A3C04(st->f50, obj->fCC, (JetV3 *) obj, 0);
+                    {
+                        s32 v = st->f84;
+
+                        obj->rx += v;
+                    }
+                    {
+                        s32 v = st->f88;
+
+                        obj->ry += v;
+                    }
+                    {
+                        s32 v = st->f8C;
+
+                        obj->rz += v;
+                    }
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x1:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                    st->f50 = 0;
+                    st->f54 = (obj->fC8 - 1) << 0x10;
+                } else {
+                    st->f3C++;
+                }
+                st->f50 += st->f44;
+                if (st->f7C == 1) {
+                    st->f50 %= st->f54;
+                }
+                if (st->f50 > st->f54) {
+                    st->f34 = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                if (st->f34 != 0) {
+                    func_800A3C04(st->f50, obj->fCC, (JetV3 *) obj, 0);
+                    func_800A3C04((st->f50 + 0x10000) % ((obj->fC8 - 1) << 0x10), obj->fCC, sp18, 0);
+                    dx = sp18[0].x - obj->x;
+                    dz = sp18[0].z - obj->z;
+                    dy = sp18[0].y - obj->y;
+                    obj->rx = func_8003CC1C(dy, func_80039F5C(dx * dx + dz * dz));
+                    obj->ry = -func_8003CC1C(dz, dx) - 0x400;
+                    obj->rz = 0;
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0xA:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    {
+                        s32 *a = (s32 *) D_800D1BEC;
+                        s32 e = *(s32 *) D_800D1BE8;
+                        u32 b = D_800D1BE4;
+                        u32 d = b + e;
+                        s32 c = *a;
+
+                        obj->fCC = d;
+                        obj->fC8 = c;
+                        D_800A8984 = c;
+                        D_800A8954 = d;
+                    }
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                    st->f50 = 0;
+                    st->f54 = (obj->fC8 - 1) << 0x10;
+                } else {
+                    st->f3C++;
+                }
+                st->f50 += st->f44;
+                if (st->f7C == 1) {
+                    st->f50 %= st->f54;
+                }
+                if (st->f50 > st->f54) {
+                    st->f34 = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                if (st->f34 != 0) {
+                    func_800A16A4(D_800D1C54 + 0x3FFFC, 0xA, (s32 *) obj, &obj->rx);
+                    flag = 1;
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x4:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f2C = 0;
+                    func_800A3C04(0, obj->fCC, (JetV3 *) obj, 0);
+                }
+                lim = &D_800D16E0;
+                if (st->f80 < *lim) {
+                    st->f34 = 0;
+                }
+                if (st->f84 < *lim) {
+                    st->f54 += 4;
+                }
+                if (st->f34 != 0) {
+                    obj->y += st->f54;
+                    if (obj->y > 0) {
+                        st->f34 = 0;
+                    }
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x5:
+                if (st->f38 == 1) {
+                    JetSfx(st->fBC);
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f2C = 0;
+                    st->f50 = 0;
+                    st->f54 = (obj->fC8 - 1) << 0x10;
+                    {
+                        s32 v = st->f84;
+
+                        obj->rx = v;
+                    }
+                    {
+                        s32 v = st->f88;
+
+                        obj->ry = v;
+                    }
+                    {
+                        s32 v = st->f8C;
+
+                        obj->rz = v;
+                    }
+                }
+                st->f50 += st->f44;
+                if (st->f7C == 1) {
+                    st->f50 %= st->f54;
+                }
+                if (st->f50 > st->f54) {
+                    st->f34 = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                {
+                    s32 v = st->f90;
+
+                    obj->rx += v;
+                }
+                {
+                    s32 v = st->f94;
+
+                    obj->ry += v;
+                }
+                {
+                    s32 v = st->f98;
+
+                    obj->rz += v;
+                }
+                if (st->fA0 == 5) {
+                    *(s32 *) obj->node = D_800D189C[st->fB0];
+                }
+                if (st->fB0 == 1) {
+                    st->fB0 = 0;
+                }
+                if (st->f34 != 0) {
+                    func_800A3C04(st->f50, obj->fCC, (JetV3 *) obj, 0);
+                    if (st->f2C != 0) {
+                        if (st->fA0 != 5 || D_800A897C < 0x4015) {
+                            func_800A6B08((JetSpawn *) obj);
+                        }
+                        if (st->fA0 == 5) {
+                            st->fB0 = 1;
+                        }
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x2:
+                if (st->f38 == 1) {
+                    u32 d;
+                    s32 rnd;
+                    s32 cnt;
+
+                    JetSfx(st->fBC);
+                    {
+                        s32 k = st->f40;
+                        s32 *a = &D_800D1C08[k];
+                        s32 e = D_800D1C04[k];
+
+                        {
+                            u32 b = D_800D1C00;
+
+                            d = b + e;
+                        }
+                        cnt = *a;
+                    }
+                    D_800A8984 = cnt;
+                    D_800A8954 = d;
+                    obj->fCC = d;
+                    obj->fC8 = cnt;
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f2C = 0;
+                    rnd = func_80042DA8() % st->f84;
+                    st->f50 = rnd * 2 - st->f84 - 1;
+                    st->f54 = 0;
+                    st->f58 = 0;
+                    st->f5C = (obj->fC8 - 1) << 0x10;
+                    obj->rx = 0;
+                    obj->ry = 0;
+                    obj->rz = 0;
+                    func_800A3C04(0, obj->fCC, (JetV3 *) obj, 0);
+                }
+                st->f58 += st->f44;
+                if (st->f5C < st->f58) {
+                    st->f34 = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                if (st->f54 > st->f50) {
+                    st->f54 -= 5;
+                }
+                if (st->f54 < st->f50) {
+                    st->f54 += 5;
+                }
+                {
+                    s32 v = st->f54;
+
+                    obj->rx = v;
+                }
+                {
+                    s32 v = st->f88;
+
+                    obj->ry += v;
+                }
+                if (st->f34 != 0) {
+                    func_800A3C04(st->f58, obj->fCC, (JetV3 *) obj, 0);
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0xE6:
+                if (st->f38 == 1) {
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f2C = 0;
+                }
+                if (st->f80 < D_800D16E0) {
+                    st->f34 = 0;
+                }
+                if (st->f34 != 0) {
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0x7:
+            case 0xD:
+                if (st->f38 == 1) {
+                    JetSetAnim(obj, st->f40);
+                    st->f38 = 0;
+                    st->f34 = 1;
+                    st->f2C = 0;
+                    {
+                        s32 v = st->f84;
+
+                        obj->rx = v;
+                    }
+                    {
+                        s32 v = st->f88;
+
+                        obj->ry = v;
+                    }
+                    obj->rz = 0;
+                    func_800A3C04(0, obj->fCC, (JetV3 *) obj, 0);
+                    st->f50 = 0;
+                }
+                lim = &D_800D16E0;
+                if (st->f80 < *lim) {
+                    st->f34 = 0;
+                }
+                if (st->f8C < *lim) {
+                    if (st->f50++ < st->f94) {
+                        {
+                            s32 v = st->f90;
+
+                            obj->rx += v;
+                        }
+                    }
+                }
+                if (st->f34 != 0) {
+                    if (st->f2C != 0) {
+                        func_800A6B08((JetSpawn *) obj);
+                    }
+                } else {
+                    JetKill(obj);
+                }
+                break;
+            case 0xB:
+                {
+                    s32 *pa;
+
+                    func_800A29AC(0x8E);
+                    n = 0;
+                    if (n < st->f84) {
+                        pa = &D_800D1C84.x;
+                        do {
+                            /* A dead store: it keeps loop.c's hoisting as the game's. */
+                            dx = n + 0x12345;
+                            pa[0] = 0x3446;
+                            pa[1] = -0x2710;
+                            pa[2] = 0x20CB;
+                            pa[10] = 0xC;
+                            pa[14] = 1;
+                            pa[12] = 0x2A;
+                            D_800D1CB0 = 0;
+                            D_800D1D2C = 0;
+                            func_800A40F4(pa, 0);
+                        } while (++n < st->f84);
+                    }
+                }
+                JetKill(obj);
+            case 0xC:
+                if (st->f38 == 1) {
+                    st->f2C = 0;
+                    st->f34 = 0x64;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = func_80042DA8() % 60 - 0x1E;
+                    st->f54 = -func_80042DA8() % 200;
+                    st->f58 = func_80042DA8() % 60 - 0x1E;
+                } else {
+                    st->f3C++;
+                }
+                st->f54++;
+                obj->x += st->f50;
+                obj->y += st->f54;
+                obj->z += st->f58;
+                obj->rx += 0xA;
+                obj->ry += 0x190;
+                obj->rz += 0xC8;
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0x8:
+                {
+                    s32 *pc;
+
+                    if (st->f38 == 1) {
+                        JetSetAnim(obj, st->f40);
+                        st->f38 = 0;
+                        st->f34 = 1;
+                        st->f2C = 0;
+                        st->f50 = 0;
+                        func_800A3C04(0, obj->fCC, (JetV3 *) obj, 0);
+                    }
+                    if (st->f80 < D_800D16E0) {
+                        st->f34 = 0;
+                    }
+                    if (st->f34 != 0) {
+                        obj->y -= st->f84;
+                        st->f84 -= st->f88;
+                        if (st->f84 < 0) {
+                            func_800A29AC(0x98);
+                            for (n = 0; n < 0x14; n++) {
+                                s32 x;
+                                s32 y;
+                                s32 z;
+                                s32 r;
+
+                                do {
+                                    pc = &D_800D1CAC;
+                                } while (0);
+                                x = obj->x;
+                                y = obj->y;
+                                z = obj->z;
+                                r = func_80042DA8();
+                                *pc = 9;
+                                pc[4] = 1;
+                                D_800D1CB0 = 0;
+                                D_800D1D2C = 0;
+                                D_800D1C84.x = (s16) x;
+                                D_800D1C88 = (s16) y;
+                                D_800D1C8C = (s16) z;
+                                D_800D1CB4 = (s16) (r % 3 + 0x44);
+                                func_800A40F4(pc - 10, 0, r / 3);
+                            }
+                            st->f34 = 0;
+                        }
+                    } else {
+                        JetKill(obj);
+                    }
+                }
+                break;
+            case 0x9:
+                if (st->f38 == 1) {
+                    st->f2C = 0;
+                    st->f34 = 0x64;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = func_80042DA8() % 60 - 0x1E;
+                    st->f54 = func_80042DA8() % 60 - 0x1E;
+                    st->f58 = func_80042DA8() % 60 - 0x1E;
+                } else {
+                    st->f3C++;
+                }
+                obj->x += st->f50;
+                obj->y += st->f54;
+                obj->z += st->f58;
+                obj->rx += 0xA;
+                obj->ry += 0x190;
+                obj->rz += 0xC8;
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xE:
+                {
+                    s32 *pe;
+
+                    if (st->f38 == 1) {
+                        func_800A29AC(0xA);
+                        JetSetAnim(obj, st->f40);
+                        st->f38 = 0;
+                        st->f34 = 1;
+                        st->f2C = 0;
+                        st->f3C = 0;
+                        st->f50 = -0x46;
+                        func_800A3C04(0, obj->fCC, (JetV3 *) obj, 0);
+                    }
+                    st->f50++;
+                    if (++st->f3C == 5) {
+                        n = 0;
+                        if (n < st->f84) {
+                            do {
+                                s32 r;
+                                s32 r2;
+                                s32 x;
+                                s32 y;
+                                s32 z;
+
+                                n++;
+                                r = func_80042DA8();
+                                y = obj->y;
+                                y += 0x1F4;
+                                x = obj->x;
+                                x += r % 100;
+                                x -= 0x32;
+                                pe = &D_800D1CAC;
+                                do {
+                                } while (0);
+                                r2 = func_80042DA8();
+                                z = obj->z;
+                                D_800D1C84.x = (s16) x;
+                                D_800D1C88 = (s16) y;
+                                *pe = 0xF;
+                                pe[2] = 0x2A;
+                                pe[4] = 1;
+                                D_800D1CB0 = 0;
+                                D_800D1D2C = 0;
+                                z += r2 % 100;
+                                z -= 0x32;
+                                D_800D1C8C = (s16) z;
+                                func_800A40F4(pe - 10, 0);
+                            } while (n < st->f84);
+                        }
+                        JetSpawnAt(obj->x, obj->y, obj->z, 0x10, 0x29);
+                    }
+                    if (st->f50 < 0) {
+                        obj->ry += 0x14;
+                    }
+                    if (st->f50 == 0x50) {
+                        st->f34 = 0;
+                    }
+                    obj->y += st->f50;
+                    if (st->f80 < D_800D16E0) {
+                        st->f34 = 0;
+                    }
+                    if (st->f34 != 0) {
+                        if (st->f2C != 0) {
+                            func_800A6B08((JetSpawn *) obj);
+                        }
+                    } else {
+                        JetKill(obj);
+                    }
+                }
+                break;
+            case 0xF:
+                if (st->f38 == 1) {
+                    st->f2C = 0;
+                    st->f34 = 0xC8;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = func_80042DA8() % 80 - 0x28;
+                    st->f54 = func_80042DA8() % 80 - 0x28;
+                    st->f58 = -(func_80042DA8() % 40 + 0x28);
+                } else {
+                    st->f3C++;
+                }
+                st->f58++;
+                obj->rx += 0x1E0;
+                obj->ry += 0x28;
+                obj->rz += 0x262;
+                obj->x += st->f50;
+                obj->y += st->f58;
+                obj->z += st->f54;
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0x10:
+                if (st->f38 == 1) {
+                    st->f34 = 0xC8;
+                    st->f2C = 0;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = -0x3C;
+                } else {
+                    st->f3C++;
+                }
+                if (st->f3C >= 0x15) {
+                    obj->y += st->f50;
+                    st->f50++;
+                }
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0x3:
+                obj->x = ((JetV3 *) &D_800A83B8)->x;
+                obj->y = ((JetV3 *) &D_800A83B8)->y - 0x9C4;
+                obj->z = ((JetV3 *) &D_800A83B8)->z;
+                depth = 0x3E8;
+                obj->rx = 0;
+                obj->ry = 0;
+                obj->rz = 0;
+                break;
+            case 0xC9:
+                if (st->f38 == 1) {
+                    st->f34 = 0x14;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f2C = 0;
+                } else {
+                    st->f3C++;
+                }
+                JetSpawnAt(obj->x, obj->y, obj->z, 0xCA, 0x2A);
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xCA:
+                if (st->f38 == 1) {
+                    st->f2C = 0;
+                    st->f34 = 0x32;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = func_80042DA8() % 20 - 0xA;
+                    st->f54 = func_80042DA8() % 40 - 0x14;
+                    st->f58 = func_80042DA8() % 20 - 0xA;
+                } else {
+                    st->f3C++;
+                }
+                obj->x += st->f50;
+                obj->y += st->f54;
+                obj->z += st->f58;
+                obj->rx += 0xA;
+                obj->ry += 0x64;
+                obj->rz += 0x14;
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xCB:
+                if (st->f38 == 1) {
+                    st->f2C = 0;
+                    st->f34 = 0x32;
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = func_80042DA8() % 200 - 0x64;
+                    st->f54 = func_80042DA8() % 200 - 0x64;
+                    st->f58 = func_80042DA8() % 200 - 0x64;
+                } else {
+                    st->f3C++;
+                }
+                obj->x += st->f50;
+                obj->y += st->f54;
+                obj->z += st->f58;
+                obj->rx = obj->rx;
+                obj->ry += 0x12C;
+                obj->rz = obj->rz;
+                if (--st->f34 == 0) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xFF:
+                if (st->f38 == 1) {
+                    st->f38 = 0;
+                    st->f3C = 0;
+                } else {
+                    st->f3C++;
+                }
+                {
+                    s32 *fade = &D_800A897C;
+
+                    if (*fade > st->f80) {
+                        *fade -= st->f78;
+                    }
+                    if (*fade < 0) {
+                        *fade = 0;
+                        JetSpawnAt(0, 0, 0, 0xFD, 0x1D);
+                    }
+                }
+                if (st->f3C > st->f7C) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xFE:
+                if (st->f38 == 1) {
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    st->f50 = 0;
+                    st->f54 = func_8003CEDC(-1);
+                    st->f58 = 0;
+                } else {
+                    st->f3C++;
+                }
+                if (st->f50 == 0) {
+                    D_800A897C = 0;
+                }
+                if (st->f50 == 1) {
+                    s32 *fade = &D_800A897C;
+
+                    *fade += st->f7C;
+                    st->f58++;
+                }
+                if (st->f78 < func_8003CEDC(-1) - st->f54) {
+                    st->f50 = 1;
+                }
+                if (st->f58 > st->f80) {
+                    JetKill(obj);
+                }
+                break;
+            case 0xFC:
+                if (st->f38 == 1) {
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    p = &D_800D1CAC;
+                    D_800D1C84.x = 0;
+                    D_800D1C88 = 0;
+                    D_800D1C8C = 0;
+                    *p = 3;
+                    D_800A897C = 0;
+                    D_800E25F4 = 1;
+                    D_800D1CBC = 1;
+                    D_800D1CB4 = 0x3B;
+                    D_800D1CB0 = 0;
+                    D_800D1D2C = 0;
+                    func_800A40F4(p - 10, 0);
+                } else {
+                    st->f3C++;
+                }
+                {
+                    c = ~(st->f3C * 2);
+                    g4 = (JetPolyG4 *) ((JetDrawCtx *) ctx)->prim;
+                    g4->x0 = 0;
+                    g4->y0 = 0;
+                    g4->x1 = 0x140;
+                    g4->y1 = 0;
+                    g4->x2 = 0;
+                    g4->y2 = 0xF0;
+                    g4->x3 = 0x140;
+                    g4->y3 = 0xF0;
+                    g4->r0 = c;
+                    g4->g0 = c;
+                    g4->b0 = c;
+                    g4->r1 = c;
+                    g4->g1 = c;
+                    g4->b1 = c;
+                    g4->r2 = c;
+                    g4->g2 = c;
+                    g4->b2 = c;
+                    g4->r3 = c;
+                    g4->g3 = c;
+                    g4->b3 = c;
+                    func_80046848(g4, 1);
+                    g4->tag.addr = ((JetTag *) (ctx + 0x4098))->addr;
+                    ot = *(u32 *) (ctx + 0x4098);
+                    *(u32 *) (ctx + 0x4098) = (ot & 0xFF000000) | ((u32) g4 & 0xFFFFFF);
+                    g4++;
+                    ((JetDrawCtx *) ctx)->prim = (u8 *) g4;
+                    ft4 = (JetPolyFT4 *) ((JetDrawCtx2 *) ctx)->prim;
+                    ft4->r0 = 0;
+                    ft4->g0 = 0;
+                    ft4->b0 = 0;
+                    ft4->x0 = 0;
+                    ft4->y0 = 0;
+                    ft4->x1 = 0;
+                    ft4->y1 = 0;
+                    ft4->x2 = 0;
+                    ft4->y2 = 0;
+                    ft4->x3 = 0;
+                    ft4->y3 = 0;
+                    ft4->tpage = D_800AB894;
+                    ft4->clut = D_800A8A68;
+                    func_80046848(ft4, 0);
+                    ft4->tag.addr = ((JetDrawCtx *) ctx)->ot.addr;
+                    ((JetDrawCtx *) ctx)->ot.addr = (u32) ft4;
+                    ft4++;
+                    ((JetDrawCtx2 *) ctx)->prim = (u8 *) ft4;
+                }
+                if (st->f3C >= 0x7E) {
+                    JetKill(obj);
+                    D_800A897C = 0x4000;
+                }
+                break;
+            case 0xFD:
+                if (st->f38 == 1) {
+                    st->f38 = 0;
+                    st->f3C = 0;
+                    D_800A897C = 0;
+                    func_800A2938();
+                } else {
+                    st->f3C++;
+                }
+                {
+                    c = st->f3C * 2;
+                    g4 = (JetPolyG4 *) ((JetDrawCtx *) ctx)->prim;
+                    g4->x0 = 0;
+                    g4->y0 = 0;
+                    g4->x1 = 0x140;
+                    g4->y1 = 0;
+                    g4->x2 = 0;
+                    g4->y2 = 0xF0;
+                    g4->x3 = 0x140;
+                    g4->y3 = 0xF0;
+                    g4->r0 = c;
+                    g4->g0 = c;
+                    g4->b0 = c;
+                    g4->r1 = c;
+                    g4->g1 = c;
+                    g4->b1 = c;
+                    g4->r2 = c;
+                    g4->g2 = c;
+                    g4->b2 = c;
+                    g4->r3 = c;
+                    g4->g3 = c;
+                    g4->b3 = c;
+                    func_80046848(g4, 1);
+                    g4->tag.addr = ((JetTag *) (ctx + 0x4098))->addr;
+                    ot = *(u32 *) (ctx + 0x4098);
+                    *(u32 *) (ctx + 0x4098) = (ot & 0xFF000000) | ((u32) g4 & 0xFFFFFF);
+                    g4++;
+                    ((JetDrawCtx *) ctx)->prim = (u8 *) g4;
+                    ft4 = (JetPolyFT4 *) ((JetDrawCtx2 *) ctx)->prim;
+                    ft4->r0 = 0;
+                    ft4->g0 = 0;
+                    ft4->b0 = 0;
+                    ft4->x0 = 0;
+                    ft4->y0 = 0;
+                    ft4->x1 = 0;
+                    ft4->y1 = 0;
+                    ft4->x2 = 0;
+                    ft4->y2 = 0;
+                    ft4->x3 = 0;
+                    ft4->y3 = 0;
+                    ft4->tpage = D_800AB894;
+                    ft4->clut = D_800A8A68;
+                    func_80046848(ft4, 0);
+                    ft4->tag.addr = ((JetDrawCtx *) ctx)->ot.addr;
+                    ((JetDrawCtx *) ctx)->ot.addr = (u32) ft4;
+                    ft4++;
+                    ((JetDrawCtx2 *) ctx)->prim = (u8 *) ft4;
+                }
+                if (st->f3C >= 0x80) {
+                    JetKill(obj);
+                    D_800A897C = 0x4000;
+                    D_800E25F4 = 0;
+                    D_800E2600 = 1;
+                }
+                break;
+            case 0xFA:
+                if (D_800D16D8 < st->f78) {
+                    D_800D1CFC[0] = 0x12C;
+                    D_800D1CFC[1] = 0x190;
+                    D_800D1CFC[2] = 0;
+                    JetSpawnSym(obj->x, obj->y, obj->z, 0xFF, 0x1E);
+                }
+                JetKill(obj);
+                break;
+            }
+            {
+                s32 mode = D_800A0008;
+
+                *(s32 *) ((u8 *) obj->node + 0x18) = obj->x;
+                *(s32 *) ((u8 *) obj->node + 0x1C) = obj->y;
+                *(s32 *) ((u8 *) obj->node + 0x20) = obj->z;
+                if (mode == 0) {
+                    func_8003C21C((u8 *) &obj->rx, (u8 *) obj->node + 4);
+                }
+                if (mode == 1) {
+                    func_8003C4AC((u8 *) &obj->rx, (u8 *) obj->node + 4);
+                }
+                if (mode == 2) {
+                    func_8003BF8C(&obj->rx, (u8 *) obj->node + 4);
+                }
+                if (flag == 0) {
+                    func_800A0874(ctx, obj->node, depth, 0, obj);
+                }
+                if (flag == 1) {
+                    func_800A0D78(ctx, obj->node, depth, 0, obj);
+                }
+            }
+        }
+    }
+}
 
 void func_800A6B08(JetSpawn *arg0) {
     u32 v;

@@ -5,3 +5,4 @@ D_800A0410 = 0x800A0410; // force_not_migration:True
 D_800A0420 = 0x800A0420; // force_not_migration:True
 D_800A0430 = 0x800A0430; // force_not_migration:True
 D_800A0440 = 0x800A0440; // force_not_migration:True
+D_800A0008 = 0x800A0008; // force_not_migration:True

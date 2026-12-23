@@ -564,4 +564,16 @@
  * before a temporary is born: the temporary can still take a1; near45: eqipmenu func_801D6C2C) */
 #define gte_clob_a1() asm volatile("" : : : "$5")
 
+
+/* sets x without a value and without code (an empty asm with an output only): a second set of a pointer that is no longer
+   used, so that sched1 does not move its first set down to its first use (a set of a single-set register is boosted). */
+#define gte_def(x) asm("" : "=r"(x))
+
+/* an empty non-volatile asm that writes m in memory and clobbers a3, without code: a later li a3 depends on it, which raises
+   that insn's priority in sched2 by one without a barrier. */
+#define gte_clobm_a3(m) asm("" : "=m"(m) : : "$7")
+
 #endif /* GTE_H */
+
+/* the same with a live register: an empty non-volatile asm that reads and sets x and clobbers a3. */
+#define gte_copyn_a3(x) asm("" : "=r"(x) : "0"(x) : "$7")
