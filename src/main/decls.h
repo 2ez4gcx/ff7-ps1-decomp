@@ -785,7 +785,6 @@ typedef struct {
 } Unk800730DD;
 extern Unk800730DD D_800730DD[];
 void func_80021BAC(s32 arg0, s32 arg1);
-void func_8001E040(void *);
 extern u8 D_80049338[];
 u8 *func_8001C4E8(u8 *arg0);
 void func_8001F6E4(s32 arg0, s16 arg1, s16 arg2);
@@ -1893,5 +1892,6 @@ extern s32 D_8006301C;
 extern s8 D_8009A0E5;
 extern s8 D_8009A0F7;
 extern s8 D_8009A0F6[];
+extern s32 D_80062DC8;
 
 #endif /* MAIN_DECLS_H */

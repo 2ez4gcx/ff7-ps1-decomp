@@ -966,5 +966,17 @@ extern s16 D_8009AC24;
 void func_8003BA68();
 void func_8003A08C();
 s32 func_8003A59C(s32);
+void func_800AAB24(s32 arg0);
+typedef struct { u8 b0; s8 b1; u8 pad2[5]; u8 b7; s32 x; s32 y; s32 z; u8 pad14[0xC]; s32 *p20; } FdEnt24;
+void func_800AE23C(u8 *e);
+s32 func_800AFE1C(u8 *e, s32 a, u8 id, s32 m);
+typedef struct { s16 a; u8 pad[0x82]; } FdActA;
+extern FdActA actorA_80074EA4[];
+extern s32 D_80074EA8[];
+typedef struct { u8 b0; u8 b1; u8 pad2[0x82]; } FdActB;
+extern FdActB actorB_80074EAC[];
+extern s8 flag_800DF114;
+extern s32 D_800DF118;
+extern volatile u8 D_801144D8;
 
 #endif /* FIELD_DECLS_H */
