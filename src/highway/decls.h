@@ -96,7 +96,7 @@ extern s32 D_800B4240;
 extern s32 D_800B4244;
 extern s32 D_800B4248;
 extern s32 D_800B424C;
-M2C_UNK func_800A80D4(M2C_UNK);
+void func_800A80D4(s32 arg0);
 void func_800A8ADC(s32 arg0);
 extern s32 D_800B4F8C;
 extern s32 D_800B510C;
@@ -742,5 +742,6 @@ extern u16 D_80116404;
 extern u16 D_80116406;
 extern u16 D_80116408;
 extern u16 D_8011640A;
+typedef struct { s32 v; } HwW;
 
 #endif /* HIGHWAY_DECLS_H */

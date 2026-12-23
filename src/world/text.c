@@ -2599,7 +2599,352 @@ void func_800A6FC0(WmQuad30 *arg0, W4SVec *arg1, W4SVec *arg2, s32 arg3) {
     arg0[4].f26 = arg2->vy;
 }
 
-INCLUDE_ASM("../asm/us/world/nonmatchings/text", func_800A71E8);
+void func_800A71E8(WQuad32 *arg0, WQuad32 *arg1, WQuad32 *arg2, s16 arg3) {
+    WmRec recs[16];
+    WmCell *list[10];
+    W4SVec v40;
+    W4SVec v48;
+    W4SVec v50;
+    W4SVec v58;
+    W4SVec v60;
+    WQuad32 q68;
+    W4Mat m78;
+    s32 grid[5][5];
+    s16 s1000;
+    s16 s1002;
+    s16 s1004;
+    s16 s1006;
+    s16 s1008;
+    s16 s100A;
+    WmRec *s1;
+    WmTNode *s0;
+    WmTNode *s4;
+    WmTNode *tmp;
+    WmTNode *s5;
+    WQuad32 *s7;
+    WmCell **cur;
+    WmCell **end;
+    WmCell **v;
+    WmCell *t;
+    WmRec *base;
+    WmRec *bx;
+    s32 d;
+    s32 e;
+    s16 x;
+    s32 step;
+
+    s7 = NULL;
+    s5 = NULL;
+    s4 = NULL;
+    v40.vy = 0;
+    D_80109D58 = 0;
+    s0 = (WmTNode *)(arg2->a - arg0->a);
+    if ((s32)s0 < -0x24000) {
+        s0 = (WmTNode *)((s32)s0 + 0x48000);
+    } else if ((s32)s0 > 0x23FFF) {
+        s0 = (WmTNode *)((s32)s0 - 0x48000);
+    }
+    v40.vx = (s32)s0;
+    s0 = (WmTNode *)(arg2->c - arg0->c);
+    if ((s32)s0 < -0x1C000) {
+        s0 = (WmTNode *)((s32)s0 + 0x38000);
+    } else if ((s32)s0 > 0x1BFFF) {
+        s0 = (WmTNode *)((s32)s0 - 0x38000);
+    }
+    v40.vz = (s32)s0;
+    func_8003B32C(&m78, (W4Vec *)arg0);
+    v48.vz = 0;
+    v48.vx = 0;
+    func_800A6884((W4Pos *)arg1, (s16 *)&v58, &s1000, &s1002);
+    func_800A6994(arg1, 0);
+    s0 = (WmTNode *)&q68;
+    func_800A6B8C((WQuad32 *)s0);
+    func_800A6884((W4Pos *)s0, (s16 *)&v60, &s1004, &s1006);
+    e = s1004;
+    x = e;
+    e -= s1000;
+    if (e >= 0x13) {
+        s1004 = x - 0x24;
+    } else if (e < -0x12) {
+        s1004 = x + 0x24;
+    }
+    e = s1006;
+    x = e;
+    e -= s1002;
+    if (e >= 0xF) {
+        s1006 = x - 0x1C;
+    } else if (e < -0xE) {
+        s1006 = x + 0x1C;
+    }
+    if (s1004 > s1000) {
+        v60.vx = (u16)v60.vx + 0x2000;
+    } else if (s1004 < s1000) {
+        v60.vx = (u16)v60.vx - 0x2000;
+    }
+    if (s1006 > s1002) {
+        v60.vz = (u16)v60.vz + 0x2000;
+    } else if (s1006 < s1002) {
+        v60.vz = (u16)v60.vz - 0x2000;
+    }
+    v48.vy = 0;
+    func_8003B51C((s32 *)&m78);
+    s0 = (WmTNode *)0xC8;
+    if (((s32 (*)(void))func_800A9174)() == 5) {
+        s0 = (WmTNode *)0x15E;
+    }
+    d = 0;
+    if (D_80109D64 == 1 || D_80109D6C != 0) {
+        d = 1;
+    }
+    step = (0x500 << d) >> 3;
+    for (s1 = &recs[0]; s1 < &recs[8]; s1++) {
+        func_800A6FC0(s1, &v40, &v48, (s32)s0);
+        v48.vy += step;
+    }
+    v48.vy = 0;
+    for (s1 = &recs[8]; s1 < &recs[16]; s1++) {
+        func_800A6FC0(s1, &v40, &v48, (s32)s0);
+        v48.vy -= step;
+    }
+    list[0] = &recs[0].c[0];
+    end = &list[1];
+    cur = &list[0];
+    if (cur < end) {
+        do {
+            s1004 = (u16)(*cur)->f20;
+            s1006 = (u16)(*cur)->f22;
+            if (cur == &list[0]) {
+                func_800AA6A4();
+            }
+            s0 = D_80109D3C;
+            cur++;
+            s1 = NULL;
+            if ((u32)s1 < (u32)s0) {
+                while (1) {
+                    if (s0->f10 == s1004 && s0->f12 == s1006) {
+                        break;
+                    }
+                    s1 = (WmRec *)s0;
+                    s0 = s0->next;
+                    if (s0 == NULL) {
+                        break;
+                    }
+                }
+                if (s0 != NULL) {
+                    goto found;
+                }
+            }
+            func_800AA2B8();
+            goto tail;
+        found:
+            if (s1 != NULL) {
+                ((WmTNode *)s1)->next = s0->next;
+            } else {
+                D_80109D3C = s0->next;
+            }
+            s0->next = NULL;
+            if (s5 == NULL) {
+                s5 = s0;
+                gte_clob_v0();
+                s4 = s5;
+            }
+            if (s4 == NULL) {
+                func_800A0B40(0x11);
+            }
+            s4->next = s0;
+            s4 = s0;
+            func_800A63FC((W4Blk *)s4, s1000, s1002, &s1008, &s100A);
+            v50.vx = (u16)(s1008 << 13) - (u16)v60.vx;
+            v50.vy = -v60.vy;
+            v50.vz = (u16)(s100A << 13) - (u16)v60.vz;
+            func_800A1FAC((s32)&v50);
+            func_800BCA78(s4->f8, func_800A32F4());
+            func_8003AF78(&m78);
+            if (cur == &list[1]) {
+                func_800B3418(s1000, s1002);
+            }
+            t = func_800A6C3C(s4, &recs[D_800E570C * 8], s1004, s1006);
+            if (t != NULL) {
+                for (v = cur; v < end; v++) {
+                    if (*(s32 *)&(*v)->f20 == *(s32 *)&t->f20) {
+                        break;
+                    }
+                }
+                if (!(v < end)) {
+                    if (end < &list[10]) {
+                        *end = t;
+                        end++;
+                    } else {
+                        func_800A0B40(0x14);
+                    }
+                }
+            }
+            t = func_800A6C3C(s0, D_800E570C != 0 ? &recs[0] : &recs[8], s1004, s1006);
+            if (t != NULL) {
+                for (v = cur; v < end; v++) {
+                    if (*(s32 *)&(*v)->f20 == *(s32 *)&t->f20) {
+                        break;
+                    }
+                }
+                if (!(v < end)) {
+                    if (end < &list[10]) {
+                        *end = t;
+                        end++;
+                    } else {
+                        func_800A0B40(0x15);
+                    }
+                }
+            }
+            for (s1 = &recs[0]; s1 < &recs[16]; s1++) {
+                for (t = &s1->c[0]; t < &s1->c[5]; t++) {
+                    if (t->f20 == s1004 && t->f22 == s1006 && t->f24 == 1) {
+                        t->f24 = 4;
+                    }
+                }
+            }
+            func_8003B48C((s32 *)&m78);
+            func_800AA6D0((u8 *)s0);
+            func_800A1FAC((s32)&v50);
+            func_800BCB2C();
+            func_800BCBE8(s0->f4, s0->f14 * 12 + s0->f4, s0->fC, func_800A0BE4(s0->f14));
+        } while (cur < end);
+    }
+    for (s1 = &recs[D_800E570C * 8]; s1 < &recs[D_800E570C * 8] + 8; s1++) {
+        if (s1->c[0].f24 == 2 && s1->c[1].f24 == 2 && s1->c[2].f24 == 2 && s1->c[3].f24 == 2 && s1->c[4].f24 == 2) {
+            break;
+        }
+    }
+    if (s1 < &recs[D_800E570C * 8] + 8) {
+        s0 = (WmTNode *)&D_800E56FC;
+        *(WQuad32 *)s0 = *(WQuad32 *)&s1->c[0];
+        D_800E56FC.b = s1->c[0].f28;
+        s7 = (WQuad32 *)s0;
+        func_800A9A24(s1->c[0].f2A);
+        func_800A9E14((s32)s0);
+        if (D_80109D54 != 0) {
+            D_80109D54 = 0;
+            func_800B21E4(s1->c[0].f18, s1->c[0].f1C);
+        }
+        D_80109D5C = s1->c[0].f18;
+        D_80109D60 = (s32)s1->c[0].f1C;
+        D_800BD140 = s1->c[0].f1C;
+        func_800A96D0(s1->c[0].f26);
+    } else if (D_800E5710 >= 8) {
+        s1 = &recs[0];
+        bx = s1;
+        if (D_800E570C == 0) {
+            s1 = &recs[8];
+        }
+        base = bx;
+        if (D_800E570C == 0) {
+            goto test2;
+        }
+test1:
+        if (!(s1 < base + 8)) {
+            goto exit2;
+        }
+body2:
+        if (s1->c[0].f24 == 2 && s1->c[1].f24 == 2 && s1->c[2].f24 == 2 && s1->c[3].f24 == 2 && s1->c[4].f24 == 2) {
+            goto exit2;
+        }
+        s1++;
+        base = &recs[0];
+        if (D_800E570C != 0) {
+            goto test1;
+        }
+test2:
+        if (s1 < &recs[16]) {
+            goto body2;
+        }
+exit2:
+        if (D_800E570C == 0 ? s1 < &recs[16] : s1 < &recs[8]) {
+            s0 = (WmTNode *)&D_800E56FC;
+            *(WQuad32 *)s0 = *(WQuad32 *)&s1->c[0];
+            D_800E56FC.b = s1->c[0].f28;
+            s7 = (WQuad32 *)s0;
+            func_800A9A24(s1->c[0].f2A);
+            func_800A9E14((s32)s0);
+            if (D_80109D54 != 0) {
+                D_80109D54 = 0;
+                func_800B21E4(s1->c[0].f18, s1->c[0].f1C);
+            }
+            D_80109D5C = s1->c[0].f18;
+            D_80109D60 = (s32)s1->c[0].f1C;
+            D_800BD140 = s1->c[0].f1C;
+            func_800A96D0(s1->c[0].f26);
+            D_800E5710 = 0;
+            D_800E570C = D_800E570C == 0;
+        }
+    }
+    D_80109D58 = 1;
+    if (s7 != NULL) {
+        if (D_80109D64 != 0) {
+            D_80109D64 = 0;
+        }
+    } else if (D_80109D64 == 2) {
+        D_80109D64 = 1;
+    }
+    D_80109D6C -= D_80109D6C > 0;
+tail:
+    gte_clob_v0();
+    s1 = NULL;
+    if (!((u32)s1 < (u32)s7)) {
+        func_800AA238();
+        if (func_800A9A44() == 0xE) {
+            D_80109D6C = 5;
+        }
+    }
+    D_800E5710 += 1;
+    func_800A6884((W4Pos *)arg1, (s16 *)&v58, &s1004, &s1006);
+    func_800A6168((W4Pos *)arg1, arg3, grid);
+    s0 = D_80109D3C;
+    do {
+        if (s0 != NULL) {
+            do {
+                if (func_800A63FC((W4Blk *)s0, s1004, s1006, &s1008, &s100A) != 0 && grid[s100A + 2][s1008 + 2] != 0) {
+                    v50.vx = (s1008 << 13) - (u16)v60.vx;
+                    v50.vy = -v60.vy;
+                    v50.vz = (s100A << 13) - (u16)v60.vz;
+                    func_800A1FAC((s32)&v50);
+                    func_800BCA78(s0->f8, func_800A32F4());
+                    func_800AA6D0((u8 *)s0);
+                    func_800A1FAC((s32)&v50);
+                    func_800BCB2C();
+                    func_800BCBE8(s0->f4, s0->f14 * 12 + s0->f4, s0->fC, func_800A0BE4(s0->f14));
+                    if (s1 != NULL) {
+                        ((WmTNode *)s1)->next = s0->next;
+                    } else {
+                        D_80109D3C = s0->next;
+                    }
+                    s0->next = NULL;
+                    if (s5 == NULL) {
+                        s5 = s0;
+                        gte_clob_v0();
+                        s4 = s5;
+                    }
+                    if (s4 == NULL) {
+                        func_800A0B40(0x13);
+                    }
+                    s4->next = s0;
+                    s4 = s0;
+                    if (s1 != NULL) {
+                        s0 = ((WmTNode *)s1)->next;
+                    } else {
+                        s0 = D_80109D3C;
+                    }
+                } else {
+                    s1 = (WmRec *)s0;
+                    s0 = s0->next;
+                }
+            } while (s0 != NULL);
+        }
+    } while (0);
+    if (s5 != NULL && s4 != NULL) {
+        tmp = D_80109D3C;
+        D_80109D3C = s5;
+        s4->next = tmp;
+    }
+}
 
 s32 func_800A7E7C(void) {
     return D_80109D6C;

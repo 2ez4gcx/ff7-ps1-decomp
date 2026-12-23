@@ -840,7 +840,7 @@ extern s32 D_8009D264;
 void func_800A806C(s16 arg0, s32 arg1);
 void func_800A4F78(W4Pos *arg0);
 void func_800A64AC(W4Pos *pos, s16 angle);
-void func_800A71E8(WQuad32 *, WQuad32 *, WQuad32 *, s16);
+void func_800A71E8(WQuad32 *arg0, WQuad32 *arg1, WQuad32 *arg2, s16 arg3);
 extern s32 D_800BD134;
 extern s32 D_800BD138;
 s16 func_800B307C(s32 arg0, s32 arg1);
@@ -1038,5 +1038,17 @@ extern s16 D_800C84CC;
 extern s16 D_800C84D0;
 s32 func_8001C8D4(void);
 typedef struct { u8 pad0[8]; void *link8; WQuad32 a; WQuad32 b; u8 pad2C[0x10]; s16 f3C; s16 f3E; s16 f40; u8 pad42[2]; u16 f44; u16 f46; u8 pad48[4]; s16 f4C; u8 pad4E[2]; u8 f50; u8 f51; u8 f52; u8 f53; u8 pad54; u8 f55; u8 f56; u8 f57; u8 pad58[4]; u8 f5C; u8 f5D; u8 pad5E; s8 f5F; } WmScrEnt;
+typedef struct { s32 a; s32 b; s32 c; s32 d; u8 pad10[8]; s32 f18; u8 *f1C; s16 f20; s16 f22; s16 f24; s16 f26; s16 f28; s16 f2A; u8 pad2C[4]; } WmCell;
+typedef struct { WmCell c[5]; } WmRec;
+typedef struct WmTNode { struct WmTNode *next; s32 f4; s32 f8; s32 fC; s16 f10; s16 f12; s16 f14; } WmTNode;
+void func_8003AF78(W4Mat *);
+WmCell *func_800A6C3C(void *, WmRec *, s16, s16);
+void func_800BCA78(s32, s32);
+void func_800BCB2C(void);
+void func_800BCBE8(s32, s32, s32, u32);
+extern u8 *D_800BD140;
+extern WQuad32 D_800E56FC;
+extern s32 D_800E570C;
+extern s32 D_800E5710;
 
 #endif /* WORLD_DECLS_H */

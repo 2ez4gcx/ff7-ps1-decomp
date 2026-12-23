@@ -1419,7 +1419,213 @@ void func_800A8010(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800A80D4);
+void func_800A80D4(s32 arg0) {
+    HwV3L va;
+    HwV3L vb;
+    s32 *p;
+    s32 ang;
+    s32 t;
+    s32 u;
+
+    p = (s32 *)((u8 *)&D_800B4F8C + arg0 * 0x180);
+    switch (p[1]) {
+    case 0:
+        if (p[0x33] == 0) {
+            if (p[0x41] == 0) {
+                if (D_800BDFC4 == 1) {
+                    p[0x41] = 0x1D;
+                }
+                if (D_800BDFC4 == 2) {
+                    p[0x41] = -0x1D;
+                }
+            }
+            if (D_800BDFB0 == 1) {
+                ang = 0xA00;
+            }
+            if (D_800BDFB0 == 2) {
+                ang = 0xC00;
+            }
+            if (D_800BDFB0 == 3) {
+                ang = 0xE00;
+            }
+            if (D_800BDFB0 == 4) {
+                ang = 0x800;
+            }
+            if (D_800BDFB0 == 6) {
+                ang = 0;
+            }
+            if (D_800BDFB0 == 7) {
+                ang = 0x600;
+            }
+            if (D_800BDFB0 == 8) {
+                ang = 0x400;
+            }
+            if (D_800BDFB0 == 9) {
+                ang = 0x200;
+            }
+            if (p[0] == 6) {
+                D_800BC4D8 = 1;
+                if (p[6] > 0xB400) {
+                    D_800BDFB0 = 4;
+                    ang = 0x800;
+                }
+                if (p[6] <= 0xA4FF) {
+                    D_800BDFB0 = 6;
+                    ang = 0;
+                }
+            }
+            if (D_800BDFB0 != 0) {
+                p[0x29] += (func_80039B40(ang) * 1624) >> 12;
+                p[0x2B] += (func_80039A74(ang) * 1624) >> 11;
+            }
+            p[0x29] = p[0x29] * 8 / 10;
+            p[0x2B] = p[0x2B] * 8 / 10;
+            p[6] += p[0x29];
+            p[8] += p[0x2B];
+            if (D_800BDFB0 == 0) {
+                if (p[0x43] >= 0x400) {
+                    p[0x43] -= 0xC00;
+                }
+                if (p[0x43] < -0x3FF) {
+                    p[0x43] += 0xC00;
+                }
+                if (p[0x43] > -0x400 && p[0x43] < 0x400) {
+                    p[0x43] = 0;
+                }
+            } else {
+                p[0x43] += func_80039B40(ang) >> 1;
+                if (p[0x43] > 0x4400) {
+                    p[0x43] = 0x4400;
+                }
+                if (p[0x43] < -0x4400) {
+                    p[0x43] = -0x4400;
+                }
+                p[0x32] = __builtin_abs(p[0x43] >> 9);
+            }
+        } else {
+            func_800AC3C4(p[0x36], p[0x34], &va, 1);
+            func_800AC3C4(p[0x36] + 0x80000, p[0x34], &vb, 1);
+            if (p[0x11] < va.x) {
+                p[0x44] += p[0x1F] * 2;
+            }
+            if (p[0x11] > va.x) {
+                p[0x44] -= p[0x1F] * 2;
+            }
+            if (p[0x44] > 0x200) {
+                p[0x44] = 0x200;
+            }
+            if (p[0x44] < -0x200) {
+                p[0x44] = -0x200;
+            }
+            p[6] = (va.x << 7) + p[0xF];
+            p[8] = (va.z << 7) + p[0x10];
+            p[0x11] = va.x;
+            if (p[0x35] < (p[0x36] += 0x10000)) {
+                p[0x33] = 0;
+                p[0] = 0;
+                D_800B5094 = 0x49;
+                D_800B5208 = 0x31;
+                ((HwW *)((u8 *)&D_800B4F8C + 0x10))->v -= 1;
+            }
+        }
+        break;
+    case 1:
+        if (p[0x33] == 0) {
+            if (p[0x3F] != 0) {
+                p[0x1F] = 0;
+            }
+            if (p[8] > p[0xB]) {
+                p[0x3D] = 1;
+                p[0x3E] = 0xC00;
+            }
+            if (p[8] < p[0xE]) {
+                p[0x3D] = 1;
+                p[0x3E] = 0x400;
+            }
+            if (p[0x3D] == 0) {
+                if (func_80042DA8() % 0x1000 < p[0x1E]) {
+                    p[0x3D] = 10;
+                    t = func_80042DA8();
+                    p[0x3E] = t % 0x1000;
+                    p[0x29] = p[0x29] * 8 / 10;
+                    p[0x2B] = p[0x2B] * 8 / 10;
+                }
+            } else {
+                p[0x3D] -= 1;
+                p[0x29] += (func_80039B40(p[0x3E]) * p[0x1F]) >> 12;
+                p[0x2B] += (func_80039A74(p[0x3E]) * p[0x1F]) >> 11;
+                p[6] += p[0x29];
+                p[8] += p[0x2B];
+                p[0xF] = p[6];
+                p[0x10] = p[8];
+                p[0x29] = p[0x29] * 8 / 10;
+                p[0x2B] = p[0x2B] * 8 / 10;
+            }
+        } else if (p[0x33] == 1) {
+            func_800AC3C4(p[0x36], p[0x34], &va, 1);
+            p[6] = (va.x << 7) + p[0xF];
+            p[8] = (va.z << 7) + p[0x10];
+            if (p[0x35] < (p[0x36] += 0x10000)) {
+                p[0x33] = 2;
+            }
+        }
+        break;
+    case 10:
+        if (p[0x33] == 0) {
+            if (func_80042DA8() % 30 == 0) {
+                if (p[0x43] == 0) {
+                    func_800AD94C(0x12D, 2, 0);
+                }
+                p[0x43] = 3;
+            }
+            if (p[8] > p[0xB]) {
+                p[0x3E] = 1;
+                p[0x3F] = 0xC00;
+            }
+            if (p[8] < p[0xE]) {
+                p[0x3E] = 1;
+                p[0x3F] = 0x400;
+            }
+            if (p[0x3E] == 0) {
+                if (func_80042DA8() % 0x1000 < p[0x1E]) {
+                    if (func_80042DA8() % 0x1000 < p[0x20]) {
+                        p[0x3F] = ((s32 (*)(void *, void *))func_800A9DE8)(&D_800B4F4C[arg0], &D_800B4F4C[1]);
+                    } else {
+                        u = func_80042DA8();
+                        p[0x3F] = u % 0x1000;
+                    }
+                    t = func_80042DA8();
+                    p[0x3E] = t % (p[0x21] + 1);
+                }
+            } else {
+                p[0x3E] -= 1;
+                p[0x29] += (func_80039B40(p[0x3F]) * p[0x1F]) >> 12;
+                p[0x2B] += (func_80039A74(p[0x3F]) * p[0x1F]) >> 11;
+            }
+            p[0x29] = p[0x29] * 8 / 10;
+            p[0x2B] = p[0x2B] * 8 / 10;
+            p[6] += p[0x29];
+            p[8] += p[0x2B];
+            p[0xF] = p[6];
+            p[0x10] = p[8];
+        } else {
+            if (p[0x33] == 1) {
+                func_800AC3C4(p[0x36], p[0x34], &va, 1);
+                p[6] = (va.x << 7) + p[0xF];
+                p[8] = (va.z << 7) + p[0x10];
+                if (p[0x35] < (p[0x36] += 0x10000)) {
+                    p[0x33] = 2;
+                }
+            }
+            if (p[0x4B] != 0) {
+                p[0x30] = 0;
+                p[0x2F] = 1;
+                p[0x31] = (p[0x4B] >> 2) % 11;
+            }
+        }
+        break;
+    }
+}
 
 void func_800A8ADC(s32 arg0) {
     u8 pad[0x48];
