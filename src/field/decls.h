@@ -841,7 +841,6 @@ typedef struct { u8 pad0[4]; u32 f4; u32 f8; u8 padC[2]; u16 fE; u8 pad10[8]; u3
 extern u8 D_800DF520[];
 void func_800B2598(FdLitHdr2 *arg0, s32 arg1);
 typedef struct { u8 pad0[4]; u32 f4; u32 f8; u8 padC[2]; u16 fE; u8 pad10[6]; u16 f16; u32 f18; u32 f1C; } FdLitHdr;
-extern u8 D_800DF114;
 void func_800B0A48(FdLitHdr *arg0);
 typedef struct { u8 pad0[2]; u8 a; u8 cnt; u8 pad4[0x12]; s16 f16; u16 off; s32 base; s32 f20; } WmHdr3;
 typedef struct { s16 m[3][3]; s32 t[3]; } ChoMat;

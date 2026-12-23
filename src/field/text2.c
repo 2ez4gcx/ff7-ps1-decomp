@@ -12,6 +12,15 @@ extern u16 D_8009ACA0;
 extern u8 D_80100860[];
 extern u16 D_8009ACA2[];
 extern u16 D_8009ACA4[];
+extern u8 D_800DF114[];
+u8 *func_800AC35C(s32 arg0, u8 **arg1, u8 *arg2, s32 arg3);
+typedef struct { u8 pad0[2]; u16 h2; s32 w4; u8 pad8[0xA]; s8 b12; u8 pad13[4]; u8 b17; u8 pad18[6]; s8 b1E; u8 pad1F[4]; u8 b23; u8 pad24[6]; s8 b2A; u8 pad2B[4]; u8 b2F; } FdLdRec;
+typedef struct { u8 pad0[0x15]; u8 b15; u16 h16; u16 h18; u16 h1A; s32 w1C; u8 pad20[4]; } FdLdEnt24;
+typedef struct { s16 m[3][3]; s16 pad; s32 t[3]; } FdMat;
+typedef struct { u8 pad0[8]; u8 b8; u8 b9; u8 bA; u8 padB; u16 hC; u16 hE; u16 h10; u8 pad12[2]; u8 b14; u8 b15; u8 b16; u8 pad17; u16 h18; u16 h1A; u16 h1C; u8 pad1E[2]; u8 b20; u8 b21; u8 b22; u8 pad23; u16 h24; u16 h26; u16 h28; u8 pad2A[2]; u8 b2C; u8 b2D; u8 b2E; u8 pad2F; } FdLdCmd;
+s32 func_80043DD8(s32);
+void func_800AEE24(u8 *e, s32 m, s32 a, s32 b);
+extern s32 D_1F800000;
 
 INCLUDE_RODATA("../asm/us/field/nonmatchings/text2", D_800A0024);
 
@@ -2593,7 +2602,210 @@ void func_800ABFE8(u8 *arg0, s32 arg1, FdBox *arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800AC35C);
+static inline void ldCopy(s32 *src, s32 *dst, s32 n) {
+    s32 t;
+    s32 k;
+
+    t = n / 4;
+    for (k = 0; k < t; k++) {
+        dst[0] = src[0];
+        dst[1] = src[1];
+        dst[2] = src[2];
+        dst[3] = src[3];
+        dst += 4;
+        src += 4;
+    }
+    for (k = t * 4; k < n; k++) {
+        *dst++ = *src++;
+    }
+}
+
+u8 *func_800AC35C(s32 arg0, u8 **arg1, u8 *arg2, s32 arg3) {
+    FdMat m;
+    RECT16 rect;
+    u8 *tab;
+    u8 *cmds;
+    u8 *sp;
+    s32 *pp;
+    s32 *src;
+    s32 *dst;
+    s32 a1;
+    s32 a0;
+    u32 cn;
+    s32 a;
+    s32 delta;
+    s32 end;
+    u8 *hdr;
+    u8 *blk;
+    u8 *e;
+    u8 *ea;
+    u8 *r;
+    FdLdEnt24 *ent;
+    FdLdCmd *c;
+    u32 i;
+    u32 cnt;
+    u32 j;
+    u8 *fp;
+    u8 *p;
+    s32 id;
+
+    tab = (u8 *)arg0 + 4;
+    sp = (u8 *)0x1F800000;
+    pp = *(s32 **)sp;
+    end = arg3;
+    if (*arg2 != 0) {
+        func_80033E74(pp[0], pp[1], end, 0);
+        while (func_80034B44() != 0) {
+        }
+    } else {
+        ldCopy((s32 *)end, (s32 *)D_800E0204, (*(u32 *)end >> 2) + ((*(u32 *)end & 3) != 0));
+        end = D_800E0204;
+    }
+    blk = (u8 *)end + *(s32 *)((u8 *)end + 4);
+    hdr = blk + *(s32 *)(blk + 8);
+    if (*(u32 *)(hdr + 4) & ~0xFF) {
+        func_800AD858((FdLdHdr *)(hdr + ((hdr[5] << 16) | *(u16 *)(hdr + 6))));
+    }
+    func_800AD7B8(hdr);
+    func_80043DD8(0);
+    delta = end - 0x80000000;
+    cnt = *(u32 *)(blk + 4);
+    for (i = 0; i < cnt; i++) {
+        ea = tab + i * 8;
+        if (ea[5] != 0) {
+            r = blk + (i * 0x30 + 0x10);
+            ent = (FdLdEnt24 *)(ea[4] * 0x24 + (s32)arg1[1]);
+            ent->h16 = ((FdLdRec *)r)->h2;
+            p = r + ((FdLdRec *)r)->w4;
+            cn = ((FdLdRec *)r)->b17;
+            a0 = ent->w1C;
+            for (j = 0; j < cn; j++) {
+                ((s32 *)a0)[((FdLdRec *)r)->b12 + j] = *(s32 *)p;
+                p += 4;
+            }
+            cn = ((FdLdRec *)r)->b23;
+            a1 = ent->h18 + ent->w1C;
+            for (j = 0; j < cn; j++) {
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1) = *(s32 *)p;
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 4) = *(s32 *)(p + 4);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 8) = *(s32 *)(p + 8);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 12) = *(s32 *)(p + 12);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 16) = *(s32 *)(p + 16);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 20) = *(s32 *)(p + 20);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 24) = *(s32 *)(p + 24);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 28) = *(s32 *)(p + 28);
+                *(s32 *)((((FdLdRec *)r)->b1E + j) * 32 + a1 + 24) = delta + *(s32 *)(p + 24);
+                p += 32;
+            }
+            a = ent->h1A + ent->w1C;
+            cn = ((FdLdRec *)r)->b2F;
+            for (j = 0; j < cn; j++) {
+                *(s32 *)((((FdLdRec *)r)->b2A + j) * 16 + a) = *(s32 *)p;
+                *(s32 *)((((FdLdRec *)r)->b2A + j) * 16 + a + 4) = *(s32 *)(p + 4);
+                *(s32 *)((((FdLdRec *)r)->b2A + j) * 16 + a + 8) = *(s32 *)(p + 8);
+                *(s32 *)((((FdLdRec *)r)->b2A + j) * 16 + a + 12) = *(s32 *)(p + 12);
+                *(s32 *)((((FdLdRec *)r)->b2A + j) * 16 + a + 12) = delta + *(s32 *)(p + 12);
+                p += 16;
+            }
+        }
+    }
+    cmds = blk + *(s32 *)(blk + 12);
+    src = (s32 *)(blk + 0x10);
+    for (i = 0; i < cnt; i++) {
+        dst = (s32 *)cmds;
+        dst[i * 12 + 0] = src[i * 12 + 0];
+        dst[i * 12 + 1] = src[i * 12 + 1];
+        dst[i * 12 + 2] = src[i * 12 + 2];
+        dst[i * 12 + 3] = src[i * 12 + 3];
+        dst[i * 12 + 4] = src[i * 12 + 4];
+        dst[i * 12 + 5] = src[i * 12 + 5];
+        dst[i * 12 + 6] = src[i * 12 + 6];
+        dst[i * 12 + 7] = src[i * 12 + 7];
+        dst[i * 12 + 8] = src[i * 12 + 8];
+        dst[i * 12 + 9] = src[i * 12 + 9];
+        dst[i * 12 + 10] = src[i * 12 + 10];
+        dst[i * 12 + 11] = src[i * 12 + 11];
+    }
+    fp = blk;
+    for (i = 0; i < cnt; i++) {
+        c = (FdLdCmd *)(cmds + i * 0x30);
+        e = (u8 *)i;
+        e = (u8 *)((s32)e * 8 + (s32)tab);
+        if (e[5] != 0) {
+            id = e[4];
+            fp = (u8 *)func_800ACBA0((Unk800ACBA0 *)(id * 0x24 + (s32)arg1[1]), (s32)fp, id);
+            if (*(u8 *)(id * 0x24 + (s32)arg1[1] + 0x15) < 0x21U) {
+                rect.x = 0x140;
+                rect.y = id + 0x1E0;
+                rect.w = 0x10;
+                rect.h = 1;
+                func_80044000(&rect, (void *)(D_800DFCA0 + *(s32 *)(D_800DFCA0 + 0xC) + (*(u8 *)(id * 0x24 + (s32)arg1[1] + 0x15) << 5)));
+                sp[0] = 0;
+                sp[1] = 0;
+                sp[2] = 0;
+                sp[3] = id;
+                func_800B1C7C((u8 *)(id * 0x24 + (s32)arg1[1]), sp);
+            }
+            m.m[0][0] = m.m[1][1] = m.m[2][2] = 0x1000;
+            m.t[0] = m.t[1] = m.t[2] = 0;
+            m.m[0][1] = m.m[0][2] = m.m[1][0] = m.m[1][2] = m.m[2][0] = m.m[2][1] = 0;
+            D_1F800000 = 1;
+            func_800AEE24((u8 *)(id * 0x24 + (s32)arg1[1]), (s32)&m, 0, 0);
+            sp[0] = c->b8;
+            sp[1] = c->b9;
+            sp[2] = c->bA;
+            sp[3] = c->b14;
+            sp[4] = c->b15;
+            sp[5] = c->b16;
+            sp[0xC] = c->hC;
+            sp[0xD] = c->hC >> 8;
+            sp[0xE] = c->hE;
+            sp[0xF] = c->hE >> 8;
+            sp[0x10] = c->h10;
+            sp[0x11] = c->h10 >> 8;
+            sp[6] = c->b20;
+            sp[7] = c->b21;
+            sp[8] = c->b22;
+            sp[0x12] = c->h18;
+            sp[0x13] = c->h18 >> 8;
+            sp[0x14] = c->h1A;
+            sp[0x15] = c->h1A >> 8;
+            sp[0x16] = c->h1C;
+            sp[0x17] = c->h1C >> 8;
+            sp[9] = c->b2C;
+            sp[0xA] = c->b2D;
+            sp[0xB] = c->b2E;
+            sp[0x18] = c->h24;
+            sp[0x19] = c->h24 >> 8;
+            sp[0x1A] = c->h26;
+            sp[0x1B] = c->h26 >> 8;
+            sp[0x1C] = c->h28;
+            sp[0x1D] = c->h28 >> 8;
+            sp[0x1E] = 0;
+            func_800B1E40((u8 *)(id * 0x24 + (s32)arg1[1]), sp);
+            sp[0] = 0;
+            sp[1] = 0;
+            sp[2] = 0;
+            sp[3] = 0;
+            sp[4] = 0;
+            sp[5] = 0;
+            sp[6] = 1;
+            func_800B0EDC((u8 *)(id * 0x24 + (s32)arg1[1]), sp);
+            sp[0] = 0;
+            sp[1] = 0;
+            sp[2] = 0;
+            sp[3] = 0;
+            sp[4] = 0;
+            sp[5] = 0;
+            sp[6] = 1;
+            D_800DF114[0] ^= 1;
+            func_800B0EDC((u8 *)(id * 0x24 + (s32)arg1[1]), sp);
+            D_800DF114[0] ^= 1;
+        }
+    }
+    D_800E0200 = cmds;
+    return cmds;
+}
 
 s32 func_800ACBA0(Unk800ACBA0 *arg0, s32 arg1, s32 arg2) {
     s32 base;

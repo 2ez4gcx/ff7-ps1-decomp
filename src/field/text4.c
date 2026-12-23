@@ -3,6 +3,7 @@
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u16 D_8009AC1E;
+extern u8 D_800DF114;
 
 INCLUDE_ASM("../asm/us/field/nonmatchings/text4", func_800AE23C);
 
