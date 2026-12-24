@@ -80,8 +80,14 @@ void func_800DCF94(s32);
 s32 func_800B0F04(void *, s32, s32, s32);
 void func_800A4ACC(s32, s32, s32);
 s32 func_801B17CC(u8 *, u8, u8);
-void func_801B09C0(s32, s32);
+void func_801B09C0(s32 arg0, s32 arg1);
 void func_800BB944(void);
 void func_80022DE4(void);
+typedef struct { s32 w[0x21]; } BrRec84;
+typedef struct { u16 f0; u8 pad2[0x32]; } BrSlotY;
+extern u8 D_8009D58A[];
+extern BrSlotY D_800F5E68[];
+extern u8 D_80163790[];
+extern BrRec84 D_80167938;
 
 #endif /* BATRES_DECLS_H */

@@ -378,7 +378,46 @@ void func_800A1A68(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A1B08);
+static inline void sb_rot(s16 *m0, u16 *e) {
+    u16 a;
+    u16 b;
+
+    a = e[0];
+    b = e[1];
+    m0[2] = a;
+    m0[0] = b;
+    m0[6] = -a;
+    m0[1] = 0;
+    m0[3] = 0;
+    m0[4] = 0x1000;
+    m0[5] = 0;
+    m0[7] = 0;
+    m0[8] = b;
+}
+
+void func_800A1B08(s32 arg0) {
+    u16 *e;
+    u16 *f;
+    u8 *r;
+    s16 v;
+    u16 w;
+
+    r = D_800C000C + ((SbQ *)D_801028D4)->unk8[D_801027C4] * 0x374;
+    v = func_800A4818(&D_801028E4, r) & 0xFFF;
+    D_801027BC = v;
+    e = (u16 *)((v << 2) + (u8 *)D_8004BC98);
+    sb_rot((s16 *)&D_801027D0, e);
+    w = ((u16 *)((SbQ *)D_801028D4)->unk18)[D_801027C4];
+    D_80102818 = w;
+    f = (u16 *)(((w & 0xFFF) << 2) + (u8 *)D_8004BC98);
+    sb_rot((s16 *)D_80102820, f);
+    func_800A4A8C((SbCamXA *)&D_801028E4, (SbCamXB *)r, (SbCamXM *)0x1F800000);
+    if (arg0 != 0) {
+        func_800A50B4((SbCamW *)0x1F800000, arg0);
+    } else {
+        func_800A4D38((SbCamV *)0x1F800000);
+    }
+}
 
 INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A1CC0);
 
@@ -1398,7 +1437,52 @@ common:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A5508);
+static inline void sb_rot5(s16 *m0, u16 *e) {
+    u16 a;
+    u16 b;
+
+    a = e[0];
+    b = e[1];
+    m0[0] = b;
+    m0[1] = 0;
+    m0[3] = 0;
+    m0[5] = 0;
+    m0[7] = 0;
+    m0[2] = a;
+    m0[6] = -a;
+    m0[8] = b;
+    m0[4] = 0x1000;
+}
+
+void func_800A5508(u8 *arg0) {
+    u16 *e;
+    s16 id;
+    s16 n;
+    s32 k;
+    s32 w;
+    u8 *r;
+    u16 *v;
+    SbVec3 *p;
+
+    id = D_800BFE80[D_801028E0];
+    w = D_80102818;
+    e = (u16 *)&D_8004BC98[w & 0xFFF];
+    sb_rot5((s16 *)(arg0 + 0x40), e);
+    n = D_801027C8 >> 1;
+    k = (s16)(n % 6) * 2;
+    r = D_800C000C + D_800D067C[id] * 0x374;
+    v = (u16 *)(r + (*(s16 *)((u8 *)D_800BFFAC + k) * 8 + 8));
+    *(u16 *)(arg0 + 0x10) = v[0];
+    *(u16 *)(arg0 + 0x12) = v[1];
+    *(u16 *)(arg0 + 0x14) = v[2] - 0x80;
+    func_8003B27C(arg0 + 0x40, arg0 + 0x10, arg0 + 0x20);
+    p = &D_800D123C[id];
+    D_8010284C = *(s32 *)(arg0 + 0x20) + p->x;
+    D_80102850 = *(s32 *)(arg0 + 0x24) + p->y;
+    do {
+        D_80102854 = *(s32 *)(arg0 + 0x28) + p->z;
+    } while (0);
+}
 
 void func_800A56C4(u8 *p) {
     s32 k;

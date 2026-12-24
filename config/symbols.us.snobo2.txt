@@ -1,2 +1,4 @@
 // MINI/SNOBO2.BIN: name = 0xADDRESS; // type:func
 D_800A03C0 = 0x800A03C0; // force_not_migration:True
+D_800A034C = 0x800A034C; // force_not_migration:True
+D_800A0350 = 0x800A0350; // force_not_migration:True

@@ -272,7 +272,7 @@ extern u8 D_800E901C;
 extern u8 D_800E9044;
 extern u8 D_800EDFE4;
 extern u8 *D_800EE034;
-M2C_UNK func_800AB12C();
+void func_800AB12C(void);
 extern s32 D_800B428C;
 extern s32 D_800B4290;
 extern s32 D_800B42C4;
@@ -743,5 +743,8 @@ extern u16 D_80116406;
 extern u16 D_80116408;
 extern u16 D_8011640A;
 typedef struct { s32 v; } HwW;
+typedef struct { u8 *p; s32 v[10]; u8 pad[0xC]; } HwBank;
+extern HwBank D_800B4260[];
+extern u8 D_800BD554;
 
 #endif /* HIGHWAY_DECLS_H */

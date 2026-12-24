@@ -1394,5 +1394,12 @@ void func_800B0ACC(s32 arg0, s32 arg1);
 extern volatile s32 D_800FFD50;
 void func_800B0948(s32 arg0, s32 arg1);
 extern volatile s32 D_800FFD44;
+void func_800A1B08(s32 arg0);
+typedef struct { s16 m[9]; } SbM9;
+extern SbM9 D_801027D0;
+void func_800A5508(u8 *arg0);
+extern s16 D_800BFFAC[];
+extern u8 D_800D067C[];
+void func_8003B27C(void *, void *, void *);
 
 #endif /* SNOBO_DECLS_H */

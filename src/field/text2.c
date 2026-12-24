@@ -3280,7 +3280,70 @@ void func_800AD858(FdLdHdr *h) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text2", func_800ADAA4);
+u8 *func_800ADAA4(FdSHdr *h, u8 *p) {
+    u32 i;
+    FdSE *e;
+    FdOE *oe;
+    s16 t;
+    u8 pad[16];
+    FdO *o;
+
+    i = 0;
+    o = (FdO *)p;
+    e = h->e;
+    o->n = 0;
+    if (h->n != 0) {
+        do {
+            if (e[i].used != 0) {
+                e[i].id = o->n;
+                o->n++;
+            } else {
+                e[i].id = 0xFF;
+                gte_use(i);
+            }
+            i++;
+        } while (i < h->n);
+    }
+    i = 0;
+    o->h2 = 0;
+    o->b1 = 0;
+    o->e = o->ent;
+    o->w8 = 0;
+    p += o->n * 0x24 + 0xC;
+    if (h->n != 0) {
+        do {
+            if (e[i].used != 0) {
+                if ((u32)(e[i].w - 1) < 9 && e[i].z < 3) {
+                    e[i].z = 3;
+                }
+                oe = o->e + e[i].id;
+                oe->b0 = 1;
+                oe->b1 = -1;
+                oe->x = e[i].x;
+                oe->y = e[i].y;
+                oe->z = e[i].z;
+                oe->b7 = 0;
+                oe->b6 = 0;
+                oe->b5 = 0;
+                oe->w10 = 0;
+                oe->wC = 0;
+                oe->w8 = 0;
+                oe->w14 = e[i].w;
+                oe->w15 = e[i].a;
+                oe->h16 = 0x1000;
+                t = e[i].x * 4;
+                oe->h18 = t;
+                oe->h1A = t + (e[i].y << 5);
+                oe->p1C = p;
+                oe->w20 = 0;
+                p += e[i].x * 4 + (e[i].y << 5) + e[i].z * 0x10;
+            }
+            i++;
+        } while (i < h->n);
+    }
+    D_800E0204 = 0;
+    return p;
+}
 
 s32 func_800ADC90(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 saved;

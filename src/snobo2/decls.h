@@ -855,7 +855,7 @@ extern u8 D_800DF68C[];
 void func_800B31D8(void *arg0);
 s32 func_80039F5C(s32);
 u32 *func_800AB4DC(u32 *arg0, u32 arg1, u16 arg2);
-M2C_UNK func_800AB700(s32, M2C_UNK, M2C_UNK);
+s32 func_800AB700(s32 arg0, s32 arg1, s16 arg2);
 extern s32 D_8010397C;
 extern u16 D_80106B6C;
 void func_800A9C44(void *arg0, s32 arg1);
@@ -914,7 +914,6 @@ typedef struct { u16 unk0; u8 pad2[0x1A]; u16 unk1C; u8 pad1E[6]; s32 unk24; s32
 extern Sb2TmplF D_800DFAE0;
 void func_800ADE94(s16 arg0, Sb2PosE *arg1);
 typedef struct { u8 unk0; u8 pad1[3]; s16 unk4; s16 unk6; u8 pad8[0xC]; s16 unk14; s16 unk16; s16 unk18; u8 pad1A[2]; u8 unk1C; u8 unk1D; u16 unk1E; s16 unk20; u8 pad22[2]; s16 unk24; u8 pad26[2]; s32 unk28; s32 unk2C; volatile s32 unk30; u8 pad34[4]; void (*unk38)(); u8 pad3C[0x30]; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[0xC]; s16 unk84; u16 unk86; } Sb2FxH;
-void func_800B0FE4(void *);
 void func_800B0E54(Sb2FxH *p);
 typedef struct { u8 unk0; u8 unk1; u8 pad2[0x1C]; u16 unk1E; u8 pad20[4]; s16 unk24; u8 pad26[2]; s32 unk28; s32 unk2C; volatile s32 unk30; u8 pad34[4]; void (*unk38)(); u8 pad3C[0x30]; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[0xE]; u16 unk86; } Sb2FxI;
 void func_800AE9D8(Sb2FxI *p);
@@ -1143,5 +1142,18 @@ typedef struct { u32 tag; u32 w1; u32 w2; u32 w3; u32 w4; } Sb2Prim;
 typedef struct { u32 w0; u32 w1; } Sb2Glyph;
 typedef struct { s32 v[3]; } Sb2Blk12;
 extern Sb2Glyph D_800DF7C4[];
+void func_800A2794(s32 arg0);
+typedef struct { s16 m[9]; } Sb2M9;
+extern Sb2M9 D_801069D8;
+extern u8 D_800DF5AC[];
+extern u8 D_800DF5B8[];
+extern u8 D_800DF5C4[];
+extern u8 D_800DF5D0[];
+extern u8 D_800A034C[];
+extern u8 D_800A0350[];
+typedef struct { u8 unk0; u8 unk1; u8 pad2[2]; s16 unk4; s16 unk6; u8 pad8[0xC]; s16 unk14; u8 pad16[8]; s16 unk1E; u16 unk20; u8 pad22[2]; s16 unk24; u8 pad26[2]; volatile u32 unk28; s32 unk2C; volatile s32 unk30; u8 pad34[4]; void (*unk38)(); u16 unk3C; u8 pad3E[0x2E]; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[4]; s32 unk7C; s32 unk80; s16 unk84; s16 unk86; } Sb2FxK;
+typedef struct { u8 pad0[0x44]; s16 unk44; s16 unk46; s16 unk48; s16 unk4A; s16 unk4C; s16 unk4E; s16 unk50; s16 unk52; s16 unk54; u8 pad56[2]; s32 unk58; u8 pad5C[4]; s32 unk60; u8 pad64[0x340]; s16 unk3A4; u8 pad3A6[2]; s16 unk3A8; } Sb2MatDb;
+s32 func_8003B27C();
+void func_800B0FE4(Sb2FxK *p, Sb2MatDb *m);
 
 #endif /* SNOBO2_DECLS_H */

@@ -979,5 +979,15 @@ extern s8 flag_800DF114;
 extern s32 D_800DF118;
 extern volatile u8 D_801144D8;
 s32 func_800C955C(void);
+typedef struct { u8 a; u8 x; u8 y; u8 z; u8 id; u8 used; u8 pad6; u8 w; } FdSE;
+typedef struct { u16 pad0; u16 n; FdSE e[1]; } FdSHdr;
+typedef struct { s8 b0; s8 b1; u8 x; u8 y; u8 z; s8 b5; s8 b6; s8 b7; s32 w8; s32 wC; s32 w10; u8 w14; u8 w15; s16 h16; s16 h18; s16 h1A; u8 *p1C; s32 w20; } FdOE;
+typedef struct { u8 n; s8 b1; s16 h2; FdOE *e; s32 w8; FdOE ent[1]; } FdO;
+u8 *func_800ADAA4(FdSHdr *h, u8 *p);
+void func_800A14D8(u8 *p, s16 *n);
+extern volatile u16 vol_800E4D44;
+typedef struct { s16 v; } FdS16v;
+extern s32 D_800DEF80;
+extern s32 D_800DEF84;
 
 #endif /* FIELD_DECLS_H */

@@ -2330,7 +2330,73 @@ void func_800AAACC(s32 arg0, s32 arg1) {
 
 INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800AAB3C);
 
-INCLUDE_ASM("../asm/us/highway/nonmatchings/text", func_800AB12C);
+void func_800AB12C(void) {
+    u8 **p0;
+    u8 **p1;
+    u8 **q;
+    s32 sel;
+    s32 one;
+    s32 m;
+    u8 pad[8];
+    u8 *s;
+    s32 i;
+
+    if (D_800BC4D4 == 0) {
+        D_800BD57C = D_800B4260[0].p;
+        D_8010FD50[0] = D_800B4260[0].v[0];
+        D_8010FD50[1] = D_800B4260[0].v[1];
+        D_8010FD50[2] = D_800B4260[0].v[2];
+        D_8010FD50[3] = D_800B4260[0].v[3];
+        D_8010FD50[4] = D_800B4260[0].v[4];
+        D_8010FD50[5] = D_800B4260[0].v[5];
+        D_8010FD50[6] = D_800B4260[0].v[6];
+        D_8010FD50[7] = D_800B4260[0].v[7];
+        D_8010FD50[8] = D_800B4260[0].v[8];
+        D_8010FD50[9] = D_800B4260[0].v[9];
+    } else {
+        D_800BD57C = D_800B4260[1].p;
+        D_8010FD50[0] = D_800B4260[1].v[0];
+        D_8010FD50[1] = D_800B4260[1].v[1];
+        D_8010FD50[2] = D_800B4260[1].v[2];
+        D_8010FD50[3] = D_800B4260[1].v[3];
+        D_8010FD50[4] = D_800B4260[1].v[4];
+        D_8010FD50[5] = D_800B4260[1].v[5];
+        D_8010FD50[6] = D_800B4260[1].v[6];
+        D_8010FD50[7] = D_800B4260[1].v[7];
+        D_8010FD50[8] = D_800B4260[1].v[8];
+        D_8010FD50[9] = D_800B4260[1].v[9];
+    }
+    D_800BD554 = *D_800BD57C;
+    i = 0;
+    m = D_800BD554 + 1;
+    if (D_800BD554 != 0) {
+        sel = D_800BC4D4;
+        one = 1;
+        p0 = &D_800B4260[0].p;
+        p1 = p0 + 14;
+        q = D_800BDB00;
+        s = &D_800BD57C[m];
+        do {
+            if (sel == 0) {
+                *q = *p0 + s[0] + (s[1] << 8);
+            }
+            if (sel == one) {
+                *q = *p1 + s[0] + (s[1] << 8);
+            }
+            i++;
+            gte_copyn(s, s);
+            s += 2;
+            q++;
+        } while (i < D_800BD554);
+    }
+    i = 0;
+    do {
+        D_8010FD80[i] = 0;
+        D_8010FD44[i] = 1;
+        gte_use10(i);
+        i++;
+    } while (i < 10);
+}
 
 void func_800AB348(u8 arg0, u8 *arg1, u16 *arg2, u16 *arg3, u16 *arg4, u16 *arg5) {
     u8 sp18;

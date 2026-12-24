@@ -229,7 +229,72 @@ void func_801B0000(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/batres/nonmatchings/text", func_801B09C0);
+void func_801B09C0(s32 arg0, s32 arg1) {
+    u8 buf[4];
+    u32 i;
+    s32 j;
+    s32 k;
+    s32 s;
+    u8 *r;
+    s32 id;
+    s32 a;
+    s32 b;
+    BrRec84 *dst;
+    u8 by;
+    BrRec84 *src;
+
+    for (i = 0; i < 4; i++) {
+        buf[i] = D_8009D58A[i];
+    }
+    *(s32 *)buf += D_8009D7DC;
+    for (i = 0; i < 4; i++) {
+        D_8009D58A[i] = buf[i];
+    }
+    for (s = 0; s < 3; s++) {
+        a = D_800F83E0[s].exp;
+        b = D_800F83E0[s].ap;
+        id = D_80163790[s];
+        if ((D_800F7DD2 >> s) & 1) {
+            a = arg0;
+            b = arg1;
+        }
+        if (a == 0x1E61) {
+            a = 1;
+        }
+        for (j = 0; j < 9; j++) {
+            r = D_8009C738[j];
+            if (id == r[0]) {
+                *(s16 *)(r + 0x2C) = a;
+                *(u16 *)(r + 0x30) = b;
+                r[0xF] = D_800F5E68[s].f0;
+                r[0x1F] = D_800F83E0[s].flags & 0x30;
+                if (D_800F83D0 & 0x10) {
+                    if (r[0] == 0) {
+                        for (k = 0; k < 12; k++) {
+                            if (func_80015AFC(id, k) != 0x7F) {
+                                *(u16 *)(r + 0x22) |= 1 << k;
+                            }
+                        }
+                        r[0xE] = 4;
+                        r[0xF] = 0;
+                    }
+                }
+                break;
+            }
+        }
+    }
+    if (D_8016376A & 0x40) {
+        by = *(u8 *)&D_80167938;
+        for (j = 0; j < 9; j++) {
+            if (by == D_8009C738[j][0]) {
+                dst = (BrRec84 *)D_8009C738 + j;
+                src = &D_80167938;
+                *dst = *src;
+                return;
+            }
+        }
+    }
+}
 
 void func_801B0C74(BrChr *arg0, s32 arg1) {
     s32 i;
