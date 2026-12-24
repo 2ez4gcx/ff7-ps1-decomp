@@ -133,5 +133,10 @@ void func_8003B2CC(MgMat *, MgSVec *, MgSVec *);
 void func_800D55F4(s32, s32, s32);
 void func_800D5774(s32);
 MgTask *func_800D4FA8(s32);
+void func_8003BA68(MgVec *, MgVec *, MgVec *);
+extern u8 D_801F356C[];
+extern u8 D_801F3574[];
+extern MgMat D_801F357C;
+extern s16 D_801F3584;
 
 #endif /* MAGIC_RIVA_DECLS_H */

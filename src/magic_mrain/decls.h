@@ -100,5 +100,6 @@ extern u8 D_800F5B70[];
 extern u8 D_800F5B71[];
 extern u8 D_800F5B72[];
 extern s16 D_800F5B74[];
+typedef struct { u8 b[8]; } MrB8;
 
 #endif /* MAGIC_MRAIN_DECLS_H */

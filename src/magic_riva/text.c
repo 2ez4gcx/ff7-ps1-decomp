@@ -388,7 +388,64 @@ void func_801B1744(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_riva/nonmatchings/text", func_801B1C10);
+void func_801B1C10(void) {
+    MgSVec pos;
+    MgVec vel;
+    MgVec axis;
+    MgVec dir;
+    MgTask *p;
+    s16 t;
+    s32 x;
+    s32 y;
+    s32 z;
+    s32 k;
+
+    p = &D_80162978[D_8015169C];
+    if (D_80062D98 == 0) {
+        t = p->unk2 + 1;
+        p->unk2 = t;
+        if (t >= 0xF) {
+            p->unk0 = -1;
+            return;
+        }
+        p->unk4 += p->unkC;
+        p->unk6 += p->unkE;
+        p->unk8 += p->unk10;
+    }
+    vel.vx = p->unkC;
+    vel.vy = p->unkE;
+    vel.vz = p->unk10;
+    axis.vx = 0;
+    axis.vy = 0;
+    axis.vz = 0x1000;
+    func_8003BA68(&vel, &axis, &dir);
+    x = dir.vx;
+    y = dir.vy;
+    z = dir.vz;
+    while ((((x < 0 ? -x : x) >= 0x4001) | ((y < 0 ? -y : y) >= 0x4001)) | ((z < 0 ? -z : z) >= 0x4001)) {
+        k = x / 2;
+        gte_copy(x, k);
+        k = y / 2;
+        gte_copy(y, k);
+        k = z / 2;
+        z = k;
+        dir.vx = x;
+        dir.vy = y;
+        dir.vz = z;
+    }
+    func_8003A08C(&dir, &dir);
+    pos.vx = p->unk4 + (func_80039A74(p->unk2 * 0x88) * dir.vx >> 14);
+    pos.vy = p->unk6 + (func_80039A74(p->unk2 * 0x88) * dir.vy >> 14);
+    pos.vz = p->unk8 + (func_80039A74(p->unk2 * 0x88) * dir.vz >> 14);
+    D_801F3574[0] = D_801F3574[1] = D_801F3574[2] = p->unk2 < 7 ? p->unk2 * 0x12 : 0x80;
+    D_801F357C.m[0][0] = func_80039A74((p->unk2 * 0x1F4) & 0xFFC) / 16 + 0x800;
+    k = func_80039B40((p->unk2 * 0x1F4) & 0xFFC);
+    D_801F3584 = k / 16 + 0x800;
+    func_801B1348(&pos, 0, &D_801F357C);
+    func_8003B48C(&D_801F357C);
+    func_8003B51C(&D_801F357C);
+    D_80163C74 = func_800D6260(D_801F356C, D_801517C0 + 0x70, 0xC, D_80163C74);
+}
 
 void func_801B1F8C(RivaPart *p) {
     s32 t;

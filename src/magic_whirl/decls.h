@@ -22,7 +22,6 @@ extern u8 *D_801E6A80;
 extern s16 D_80162080;
 void func_800D52A0(s32, s32);
 void func_801B0910(void);
-void func_801B0398();
 extern u8 D_80062D98;
 extern s32 D_801C2ED8;
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } MgSVec;
@@ -67,5 +66,10 @@ void func_8003B2CC(MgMat *, void *, void *);
 void func_800D4368(void *, s32, s32);
 u8 *func_800D6260(void *, s32, s32, u8 *);
 void func_801B0098(WhOrb *a);
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } NtSv;
+typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; NtSv ring[8]; } TnPart;
+s32 func_8003BD7C(NtSv *, NtSv *, NtSv *, NtSv *, u8 *, u8 *, u8 *, u8 *, s32 *, s32 *);
+void func_80046794(s32, u8 *, s32);
+void func_801B0398(TnPart *q);
 
 #endif /* MAGIC_WHIRL_DECLS_H */

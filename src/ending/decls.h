@@ -138,5 +138,15 @@ typedef struct { s16 m[3][3]; s32 t[3]; } MgMat;
 void func_800A2974(MgMat *arg0, s32 arg1, MgMat *arg2);
 void func_800A2A2C(MgMat *arg0, s16 *arg1, s16 *arg2, s32 *arg3);
 void func_800A2C68(MgMat *arg0, s16 *arg1, s16 *arg2, s32 *arg3);
+s32 func_800A17C0(void);
+typedef struct { u32 tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; u8 r1; u8 g1; u8 b1; u8 pad; s16 x1; s16 y1; } EndLine;
+typedef struct { u8 pad0[0x40]; s16 x; s16 y; s16 z; u8 pad46[6]; } EndObj;
+extern EndObj D_800A767C;
+extern EndObj D_800A76C8[];
+extern s16 D_800A76BC;
+extern s16 D_800A76BE;
+extern s16 D_800A76C0;
+extern EndLine D_800AC2C8[2][0x100];
+s32 func_80042DA8();
 
 #endif /* ENDING_DECLS_H */

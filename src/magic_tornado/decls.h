@@ -22,7 +22,6 @@ extern u8 D_801C6A94[];
 extern u8 *D_801E6A94;
 void func_801B0858(void);
 void func_801B0924(void);
-void func_801B03AC();
 extern u8 D_80062D98;
 extern s32 D_801C2EEC;
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } MgSVec;
@@ -68,5 +67,10 @@ void func_8003B2CC(MgMat *, void *, void *);
 TnRes *func_800D4368(void *, s32, s32);
 u8 *func_800D6260(void *, s32, s32, u8 *);
 void func_801B0098(WhOrb *a);
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } NtSv;
+typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; NtSv ring[8]; } TnPart;
+s32 func_8003BD7C(NtSv *, NtSv *, NtSv *, NtSv *, u8 *, u8 *, u8 *, u8 *, s32 *, s32 *);
+void func_80046794(s32, u8 *, s32);
+void func_801B03AC(TnPart *q);
 
 #endif /* MAGIC_TORNADO_DECLS_H */

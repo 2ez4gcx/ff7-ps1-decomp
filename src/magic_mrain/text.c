@@ -497,7 +497,76 @@ void func_801B1B24(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_mrain/nonmatchings/text", func_801B1C14);
+void func_801B1C14(void) {
+    MgTask *b;
+    MgTask *p;
+    MgTask *q;
+    s16 w;
+    s32 t;
+
+    if (D_80062D98 == 0) {
+        b = D_80162978;
+        p = &b[D_8015169C];
+        w = p->unk1C;
+        if (w < p->unkA) {
+            p->unk1C = w + 1;
+        } else {
+            if (p->unk2 == 0) {
+                MgTask *o;
+
+                o = &b[func_800BBEAC(&func_801B0A08)];
+                *(MrB8 *)&o->unk4 = *(MrB8 *)&D_801ED830;
+                o->unkC = (p->unk4 - o->unk4) / 6;
+                o->unkE = (p->unk6 - o->unk6) / 6;
+                o->unk10 = (p->unk8 - o->unk8) / 6;
+                o->unk1C = p->unk18;
+            }
+            t = p->unk2;
+            if (t == 5) {
+                s16 *np;
+                s32 s;
+                s32 a;
+                s32 s12;
+                s32 r;
+
+                s = p->unk18 * 700 / 2560;
+                s += s >> 1;
+                q = &b[func_800BBEAC(&func_801B1238)];
+                *(MrB8 *)&q->unk4 = *(MrB8 *)&p->unk4;
+                np = &p->unk4;
+                r = func_80042DA8();
+                q->unkC = r % 4096;
+                q->unkE = func_80042DA8() % 240 + 0x12C;
+                s12 = s << 12;
+                q->unk18 = 0;
+                a = s12 / 1200;
+                q->unk1A = a;
+                q = &b[func_800BBEAC(&func_801B1420)];
+                *(MrB8 *)&q->unk4 = *(MrB8 *)&p->unk4;
+                r = func_80042DA8();
+                q->unkC = r % 4096;
+                q->unkE = -(func_80042DA8() % 240 + 0x12C);
+                q->unk18 = 0;
+                q->unk1A = a;
+                q = &b[func_800BBEAC(&func_801B1608)];
+                *(MrB8 *)&q->unk4 = *(MrB8 *)&p->unk4;
+                q->unk18 = q->unk1A = s12 / 2100;
+                func_800D55F4(0x20, func_800D56A8(np), 0xFA);
+                t = p->unk2;
+            }
+            if (t == 7) {
+                q = &D_80162978[func_800BBEAC(&func_801B0F6C)];
+                *(MrB8 *)&q->unk4 = *(MrB8 *)&p->unk4;
+                q->unk18 = p->unk18 / 2;
+                q->unk1C = p->unkC;
+            }
+            if (p->unk2 >= p->unkC * 3 + 0x14) {
+                p->unk0 = -1;
+            }
+            p->unk2++;
+        }
+    }
+}
 
 void func_801B2048(void) {
     MgTask *p;

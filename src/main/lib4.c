@@ -691,4 +691,42 @@ s32 func_80045A24(s32 (*arg0)(), s32 *arg1, s32 arg2, s32 arg3) {
     return (D_80062D04 - D_80062D08) & 0x3F;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80045D18);
+s32 func_80045D18(void) {
+    volatile s32 *p;
+    void (*f)(s32, s32);
+    s32 x;
+    s32 y;
+
+    if (*D_80062CE0 & 0x01000000) {
+        return 1;
+    }
+    D_80062D10 = ((s32 (*)(s32)) func_8003D23C)(0);
+    if (D_80062D04 != D_80062D08 && !(*D_80062CE0 & 0x01000000)) {
+        p = (volatile s32 *) &D_80062CF4;
+loop:
+        if (((D_80062D08 + 1) & 0x3F) == D_80062D04 && *(volatile s32 *) &D_80062C0C == 0) {
+            func_8003D120(2, 0);
+        }
+        if (!(*D_80062CD4 & 0x04000000)) {
+            do {
+            } while (!(*D_80062CD4 & 0x04000000));
+        }
+        f = (void (*)(s32, s32)) mainCb_8009AD40[D_80062D08].fn;
+        x = mainCb_8009AD40[D_80062D08].a;
+        y = mainCb_8009AD40[D_80062D08].b;
+        f(x, y);
+        p[0] = mainCb_8009AD40[D_80062D08].fn;
+        p[1] = mainCb_8009AD40[D_80062D08].a;
+        p[2] = mainCb_8009AD40[D_80062D08].b;
+        D_80062D08 = (D_80062D08 + 1) & 0x3F;
+        if (D_80062D04 != D_80062D08 && !(*D_80062CE0 & 0x01000000)) {
+            goto loop;
+        }
+    }
+    ((s32 (*)(s32)) func_8003D23C)(D_80062D10);
+    if (D_80062D04 == D_80062D08 && !(*D_80062CE0 & 0x01000000) && D_80062C08[0] != 0 && D_80062C0C != 0) {
+        D_80062C08[0] = 0;
+        ((void (*)()) D_80062C0C)();
+    }
+    return (D_80062D04 - D_80062D08) & 0x3F;
+}

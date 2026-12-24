@@ -30,7 +30,7 @@ extern s16 D_801BB7D0;
 void func_801B2DCC(u8 *arg0, MgSVec *arg1);
 extern u8 *D_801BC6C8;
 extern s16 D_801BC6CC;
-extern M2C_UNK func_801B2A08;
+void func_801B2A08(void);
 void func_801B7B74(void);
 typedef struct { u16 a; u16 b; u16 c; u16 d; } Lb3Quad;
 extern Lb3Quad *const D_801BC6B8;

@@ -404,7 +404,126 @@ s32 func_800B3FAC(s32 arg0) {
     return -1;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800B3FFC);
+void func_800B3FFC(void) {
+    u8 pad[8];
+    s32 i;
+    s32 *p;
+    s32 *p2;
+    s16 *r;
+    s32 v;
+    s32 t;
+    s32 a;
+    u8 *bp;
+    u8 *cp;
+    u8 *q;
+    u8 *q2;
+    s32 o1;
+    s32 o2;
+    s16 *w;
+    s16 c1;
+    s32 k;
+    s32 m;
+
+    i = 0;
+    m = -1;
+    bp = &D_800F7DF4;
+    p = (s32 *)(bp + 4);
+    cp = &D_80163626;
+    r = (s16 *)(cp - 0x1A);
+    D_80163B3C = 0;
+    *bp = 0;
+    D_800FA6D0 = *cp;
+    D_80163F30 = D_80163627;
+    do {
+        v = func_800B3FAC(i);
+        i++;
+        if (v != m) {
+            v = *r + 0x14;
+        }
+        *p = v;
+        p++;
+        r++;
+    } while (i < 3);
+    gte_use(p);
+    q = &D_800F7E04;
+    *q = 0;
+    k = -1;
+    q2 = q;
+    o1 = 0;
+    do {
+        if (*(s16 *)((u8 *)D_80163658 + o1) != k) {
+            (*q2)++;
+        }
+        o1 += 0x10;
+    } while (o1 < 0x60);
+    i = 0;
+    o2 = 0;
+    o1 = 0;
+    do {
+        *(u16 *)((u8 *)D_800F7E08 + o1) = *(u16 *)((u8 *)D_80163658 + o2);
+        *(u16 *)((u8 *)D_800F7E08 + o1 + 2) = *(u16 *)((u8 *)D_80163658 + o2 + 2);
+        *(u16 *)((u8 *)D_800F7E08 + o1 + 4) = *(u16 *)((u8 *)D_80163658 + o2 + 4);
+        i++;
+        *(u16 *)((u8 *)D_800F7E08 + o1 + 6) = *(u16 *)((u8 *)D_80163658 + o2 + 6);
+        *(s32 *)((u8 *)D_800F7E08 + o1 + 8) = *(s32 *)((u8 *)D_80163658 + o2 + 0xC);
+        o2 += 0x10;
+        o1 += 0xC;
+    } while (i < 6);
+    if (btlSlots_800F7DF8[0] == -1) {
+        w = (s16 *)(btlSlots_800F7DF8 + 4);
+        for (i = 0; i < 6; i++) {
+            c1 = *w;
+            if (c1 != -1) {
+                *w = c1 - 1;
+            }
+            w += 6;
+        }
+    }
+    i = 0;
+    p2 = &D_800F7DFC;
+    if (*p2 == -1) {
+        k = -1;
+        w = (s16 *)(p2 + 3);
+        for (i = 0; i < 6; i++) {
+            a = *w;
+            if (a != k) {
+                gte_copyn(t, a);
+                if (a != 0) {
+                    t--;
+                    *w = t;
+                }
+            }
+            w += 6;
+            gte_copyn(i, i);
+        }
+        i = 0;
+    }
+    do {
+        i++;
+        a = btlSlots_800F7DF8[0];
+        if (a == -1) {
+            t = btlSlots_800F7DF8[1];
+            o1 = btlSlots_800F7DF8[2];
+            btlSlots_800F7DF8[2] = a;
+            btlSlots_800F7DF8[0] = t;
+            btlSlots_800F7DF8[1] = o1;
+        }
+    } while (i < 3);
+    i = 0;
+    do {
+        i++;
+        if (btlSlots_800F7DF8[1] == -1) {
+            t = btlSlots_800F7DF8[2];
+            btlSlots_800F7DF8[2] = btlSlots_800F7DF8[1];
+            btlSlots_800F7DF8[1] = t;
+        }
+    } while (i < 2);
+    for (i = 0; i < 6; i++) {
+        if (D_800F7E08[i][0] != -1) {
+            D_800F7E08[i][0] += 3;
+        }
+    }
+}
 
 void func_800B430C(void) {
     s32 i;

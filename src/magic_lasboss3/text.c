@@ -715,7 +715,75 @@ void func_801B279C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_lasboss3/nonmatchings/text", func_801B2A08);
+void func_801B2A08(void) {
+    MgSVec *sc;
+    u8 *base;
+    u8 *tab;
+    u32 best;
+    s16 k;
+    s32 f;
+    s16 j;
+    MgVec *d;
+    MgSVec *sa;
+    u32 dist;
+    s16 end;
+    MgTask *p;
+    s16 idx;
+    s16 n;
+    MgSVec *a;
+    MgSVec *sb;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    if (p->unk2 == 0) {
+        n = D_801BC6CC;
+        for (j = 0; j < n; j++) {
+            D_801BC6B8[j].a = D_801BC6B8[j].b = D_801BC6B8[j].c = D_801BC6BC[j].a = D_801BC6BC[j].b = D_801BC6BC[j].c = D_801BC6C4[j] = 0;
+        }
+        p->unk2++;
+    } else {
+        sa = (MgSVec *)0x1F800008;
+        sb = (MgSVec *)0x1F800010;
+        sc = (MgSVec *)0x1F800018;
+        d = (MgVec *)0x1F800020;
+        f = p->unk2 - 1;
+        end = f * 64 + 0x40;
+        base = D_801BC6C8 + 4;
+        tab = base + *(s32 *)D_801BC6C8;
+        tab += 4;
+        if (end > D_801BC6CC) {
+            n = D_801BC6CC;
+            end = n;
+        }
+        for (j = f * 64; j < end; j++) {
+            best = -1;
+            for (k = 0; k < D_801BC6CC; k++) {
+                if (D_801BC6C4[k] == 0) {
+                    a = (MgSVec *)(base + *(s16 *)(tab + k * 16));
+                    sc->vx = (a->vx + sa->vx + sb->vx) / 3;
+                    sc->vy = (a->vy + sa->vy + sb->vy) / 3;
+                    sc->vz = (a->vz + sa->vz + sb->vz) / 3;
+                    d->vx = sc->vx - p->unk4;
+                    d->vy = sc->vy - p->unk6;
+                    d->vz = sc->vz - p->unk8;
+                    dist = d->vx * d->vx + d->vy * d->vy + d->vz * d->vz;
+                    if (dist < best) {
+                        best = dist;
+                        idx = k;
+                    }
+                }
+            }
+            D_801BC6C0[j] = idx;
+            D_801BC6C4[idx] = 1;
+        }
+        p->unk2++;
+        if (j == D_801BC6CC) {
+            for (j = 0; j < D_801BC6CC; j++) {
+                D_801BC6C4[j] = 0;
+            }
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B2DCC(u8 *arg0, MgSVec *arg1) {
     MgObj20 *p;

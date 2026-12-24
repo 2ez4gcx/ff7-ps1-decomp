@@ -489,7 +489,58 @@ s32 func_800A16E4(void) {
     return 1;
 }
 
-INCLUDE_ASM("../asm/us/ending/nonmatchings/text", func_800A17C0);
+s32 func_800A17C0(void) {
+    s32 i;
+    s32 x;
+    s32 y;
+    s32 t;
+    EndObj *p;
+    s16 *w;
+    EndLine *b;
+    u8 *q;
+
+    func_80042DB8(func_8003CEDC(1));
+    func_800A2934(0, &D_800A767C);
+    i = 0;
+    x = -0x2000;
+    y = -0x3ED;
+    D_800A76BC = 0;
+    D_800A76BE = 0;
+    D_800A76C0 = -0x400;
+    do {
+        p = &D_800A76C8[i];
+        func_800A2934(&D_800A767C, p);
+        t = func_80042DA8() / 2 + 0x4000;
+        w = &D_800A76C8[i].x;
+        w[1] = y;
+        w[2] = t;
+        w[0] = x;
+        x += 0x400;
+        if (x >= 0x2000) {
+            x = -0x2000;
+            y += 0x100;
+        }
+        i++;
+    } while (i < 0x100);
+    for (x = 0; x < 2; x++) {
+        for (i = 0; i < 0x100; i++) {
+            D_800AC2C8[x][i].r1 = 0xA0;
+            D_800AC2C8[x][i].g1 = 0xDC;
+            D_800AC2C8[x][i].b1 = 0xFA;
+            D_800AC2C8[x][i].r0 = 0x10;
+            D_800AC2C8[x][i].g0 = 0x10;
+            D_800AC2C8[x][i].b0 = 0x10;
+            b = D_800AC2C8[0];
+            q = (u8 *)((x * 0x1400 + i * 0x14) + (s32)b);
+            q[6] = 0;
+            q[5] = 0;
+            D_800AC2C8[x][i].r0 = 0;
+            func_800469D8((u8 *)(x * 0x1400 + (s32)&b[i]));
+        }
+    }
+    func_80043D3C(1);
+    return 1;
+}
 
 INCLUDE_ASM("../asm/us/ending/nonmatchings/text", func_800A19A4);
 

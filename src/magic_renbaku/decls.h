@@ -33,5 +33,18 @@ s32 func_80039F5C(s32);
 s32 func_8003A08C(void *, void *);
 void func_800D4368(void *, s32, s32);
 s32 func_800D4D90(void *, s32, s32, s32);
+void func_801B02D0(void);
+s32 func_80042DA8();
+s32 func_80039A74();
+s32 func_800D56A8(void *);
+void func_800D55F4(s32, s32, s32);
+void func_800D5774(s32);
+extern u16 D_801D9B3C;
+extern u16 D_801D9B3E;
+extern u16 D_801D9B40;
+extern s32 D_801D9B54;
+extern s32 D_801D9B5C;
+extern u16 D_801D9B64;
+extern u16 D_801D9B6C;
 
 #endif /* MAGIC_RENBAKU_DECLS_H */

@@ -1939,5 +1939,7 @@ extern s16 D_800F2C9A;
 extern s16 D_800F2CAC;
 extern u8 D_800F3168[];
 extern BtlX240 D_800F910E[];
+extern s32 btlSlots_800F7DF8[];
+extern u8 D_80163627;
 
 #endif /* BATTLE_DECLS_H */

@@ -93,7 +93,114 @@ void func_801B0098(WhOrb *a) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tornado/nonmatchings/text", func_801B03AC);
+void func_801B03AC(TnPart *q) {
+    s32 i;
+    NtSv *v;
+    NtSv *rot;
+    NtSv *a;
+    NtSv *b;
+    NtSv *c;
+    NtSv *d;
+    MgMat *mm;
+    u8 *pk;
+    u8 *pk2;
+    s32 col;
+    s16 t6;
+    s16 u4;
+    s32 w4;
+    s32 tk;
+    s32 n;
+    s32 idx;
+    s32 idx2;
+    s32 k;
+    s32 r;
+    s32 ext;
+    s32 flag;
+
+    v = (NtSv *)0x1F800000;
+    rot = (NtSv *)0x1F800008;
+    a = (NtSv *)0x1F800010;
+    b = (NtSv *)0x1F800018;
+    c = (NtSv *)0x1F800020;
+    d = (NtSv *)0x1F800028;
+    mm = (MgMat *)0x1F800030;
+    col = 0x3A000000;
+    if (D_80062D98 == 0) {
+        for (i = 0; i < 3; i++) {
+            q->unk8 += 0x25000 / q->unk4;
+            t6 = q->unk6 - 0x3A98 / (q->unk4 - 0x12C);
+            q->unk6 = t6;
+            w4 = q->unk4;
+            if (t6 >> 3 >= -0x6D) {
+                u4 = w4 - (0x64 + (t6 >> 4));
+            } else {
+                u4 = w4 + 0xA;
+            }
+            q->unk4 = u4;
+            if (u4 < 0x190) {
+                q->unk4 = 0x190;
+            }
+            v->vx = q->unk4;
+            v->vy = q->unk6;
+            v->vz = 0;
+            rot->vx = 0;
+            rot->vz = 0;
+            rot->vy = q->unk8;
+            func_8003C21C(rot, mm);
+            func_8003B2CC(mm, v, v);
+            q->ring[q->unkA].vx = v->vx + D_801C2F28.vx;
+            q->ring[q->unkA].vy = v->vy;
+            q->ring[q->unkA].vz = v->vz + D_801C2F28.vz;
+            q->unkA = (q->unkA + 1) & 7;
+        }
+    }
+    func_8003B48C(&D_800FA63C);
+    func_8003B51C(&D_800FA63C);
+    n = q->unk2;
+    i = 1;
+    if (n >= 9) {
+        n = 8;
+    }
+    idx = (q->unkA - n) & 7;
+    for (; i < n; i++) {
+        a->vx = b->vx = q->ring[idx].vx;
+        a->vy = q->ring[idx].vy - 0x19;
+        b->vy = q->ring[idx].vy + 0x19;
+        a->vz = b->vz = q->ring[idx].vz;
+        idx2 = (idx + 1) & 7;
+        c->vx = d->vx = q->ring[idx2].vx;
+        c->vy = q->ring[idx2].vy - 0x19;
+        pk = D_801E6A94;
+        d->vy = q->ring[idx2].vy + 0x19;
+        c->vz = d->vz = q->ring[idx2].vz;
+        r = func_8003BD7C(a, b, c, d, pk + 8, pk + 0x10, pk + 0x18, pk + 0x20, &ext, &flag);
+        if (!(flag & 0x60000)) {
+            *(s32 *)pk = 0x08000000;
+            *(s32 *)(pk + 0xC) = col;
+            *(s32 *)(pk + 4) = col;
+            if (i == n - 1) {
+                col = 0x3A000000;
+            } else {
+                k = D_801C2F30 * 0x10 >> 12;
+                col += k << 16 | k << 8 | k;
+            }
+            gte_copy(pk2, pk);
+            *(s32 *)(pk + 0x1C) = col;
+            *(s32 *)(pk + 0x14) = col;
+            tk = (r >> 2) * 4;
+            tk += 0x70;
+            tk += D_801517C0;
+            func_80046794(tk, pk2, r);
+            D_801E6A94 = pk + 0x24;
+        }
+        idx = idx2;
+    }
+    if (D_80062D98 == 0) {
+        if (++q->unk2 >= 0x33) {
+            q->unk0 = -1;
+        }
+    }
+}
 
 MgObj4C *func_801B07E0(void) {
     s32 i;

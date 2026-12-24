@@ -52,7 +52,71 @@ void func_801B0074(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_renbaku/nonmatchings/text", func_801B02D0);
+void func_801B02D0(void) {
+    MgTask *b;
+    MgTask *p;
+    u16 *s;
+    s32 i;
+    s32 k;
+    s32 o;
+    s32 u;
+    s32 r;
+    s32 t;
+    u8 pad[0x28];
+
+    if (D_80062D98 == 0) {
+        b = D_80162978;
+        p = &b[D_8015169C];
+        if ((u16)(p->unk2 - 2) < 0x21U) {
+            k = D_801D9178;
+            i = 0;
+            b[func_800BBEAC(func_801B0074)].unk18 = k;
+            do {
+                o = k * 8;
+                r = func_80042DA8();
+                t = r % 0x1000;
+                u = t + 0x800;
+                *(u16 *)(D_801D917C + o) = (u16)p->unk4 + func_80042DA8() % p->unk12 - (u16)p->unk10;
+                *(u16 *)(D_801D917C + 2 + o) = (u16)p->unk6 + func_80042DA8() % p->unk12 - (u16)p->unk10;
+                *(u16 *)(D_801D9180 + o) = (u16)p->unk8 + func_80042DA8() % p->unk12 - (u16)p->unk10;
+                *(u16 *)(D_801D9182 + o) = p->unk14 * u >> 12;
+                k++;
+                if (k >= 0x137) {
+                    k = 0;
+                }
+                i++;
+            } while (i < 4);
+            D_801D9178 = k;
+            if (((u16)p->unk2 & 3) == 0) {
+                func_800D55F4(0x20, func_800D56A8(&p->unk4), 0x7C);
+            }
+        }
+        if (p->unk2 == 0x25) {
+            i = 0;
+            do {
+                if ((1 << i) & D_801D9174) {
+                    func_800D5774(i);
+                }
+                i++;
+            } while (i < 10);
+        }
+        if (p->unk2 >= 0x2B) {
+            p->unk0 = -1;
+        }
+        s = &D_801D9B3C;
+        ((MgSVec *)s)->vy = 0;
+        ((MgSVec *)s)->vx += D_801D9B64;
+        ((MgSVec *)s)->vz += D_801D9B6C;
+        r = func_80039A74(p->unkC);
+        k = p->unk18 << 3;
+        u = k * r >> 12;
+        *(s16 *)((u8 *)p + 0xC) += p->unkE;
+        *(s16 *)((u8 *)p + 4) = (u * D_801D9B54 >> 12) + *s;
+        p->unk8 = (u * D_801D9B5C >> 12) + D_801D9B40;
+        D_801D9B34 = *(MgSVec *)&p->unk4;
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_renbaku/nonmatchings/text", func_801B067C);
 

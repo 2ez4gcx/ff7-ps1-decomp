@@ -257,5 +257,7 @@ typedef struct { MgSVec v0; MgSVec v1; MgSVec v2; MgSVec v3; MgSVec c; s32 otz; 
 extern VhSc *D_801EEE68;
 extern u8 D_801CD0F4[];
 typedef struct { u8 head[0x188]; MgSVec v[24]; } VhTbl;
+extern s32 D_801CD0F0;
+typedef struct { s16 a0; s16 a2; s16 x; s16 y; s16 z; s16 a0A; s16 vx; s16 vy; s16 w; s16 a12; s16 a14; s16 a16; s16 a18; s16 a1A; } Vh2Chip;
 
 #endif /* MAGIC_VAHAMUT2_DECLS_H */

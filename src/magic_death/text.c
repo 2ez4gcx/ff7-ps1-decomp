@@ -423,9 +423,202 @@ void func_801B2478(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B278C);
+void func_801B278C(void) {
+    MgTask *p;
+    MgTask *q;
+    M2C_UNK *f;
+    s32 i;
+    s32 k;
+    s32 o;
+    s32 s;
+    s32 m;
+    s16 c;
+    s32 u;
+    s32 t;
+    u8 pad[8];
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B2E14);
+    if (D_80062D98 == 0) {
+        p = &D_80162978[D_8015169C];
+        if (p->unk2 == 0x1E) {
+            f = (M2C_UNK *)func_801B1AF4;
+            if (p->unk18 != 0) {
+                f = (M2C_UNK *)func_801B1D20;
+            }
+            q = &D_80162978[func_800BBEAC(f)];
+            *(MgB8 *)&q->unk4 = *(MgB8 *)&p->unk4;
+            q->unkC = p->unkC;
+        }
+        if ((u32)((u16)p->unk2 - 1) < 0x10) {
+            k = D_801D687C;
+            m = 0x12AA;
+            D_80162978[func_800BBEAC((M2C_UNK *)func_801B2478)].unk18 = k;
+            i = 0;
+            o = k << 3;
+            do {
+                s = func_80042DA8() % 0x1000 + 0x800;
+                *(s16 *)(D_801D6880 + o) = p->unk4 + func_80042DA8() % 1800 - 0x384;
+                *(s16 *)(D_801D6880 + o + 2) = p->unk6 - 0xA5A;
+                k++;
+                *(s16 *)(D_801D6880 + o + 4) = p->unk8 + func_80042DA8() % 1800 - 0x384;
+                *(s16 *)(D_801D6880 + o + 6) = (m * s) >> 12;
+                o += 8;
+                if (k >= 0x90) {
+                    o = 0;
+                    k = 0;
+                }
+                i++;
+            } while (i < 4);
+            D_801D687C = k;
+        }
+        if ((u32)((u16)p->unk2 - 6) < 0x15) {
+            m = 0x12AA;
+            i = 0;
+            do {
+                s = func_80042DA8() % 0x800 + 0x700;
+                q = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B2228)];
+                *(MgB8 *)&q->unk4 = *(MgB8 *)&p->unk4;
+                q->unk6 = q->unk6 - 0x9F6;
+                u = (i + D_801D687C) & 0xFFF;
+                q->unkC = u << 6;
+                q->unkE = func_80042DA8() % 28 + 0x20;
+                q->unk10 = (m * s) >> 12;
+                q->unk12 = func_80042DA8() % 30 + 0x1C;
+                q->unk14 = func_80042DA8() % 60 + 0xDC;
+                q->unk16 = func_80042DA8() % 15 + 0x14;
+                i++;
+            } while (i < 5);
+        }
+        if ((u32)((u16)p->unk2 - 0x15) < 0x4B) {
+            k = D_801D687C;
+            m = 0x12AA;
+            D_80162978[func_800BBEAC((M2C_UNK *)func_801B1F14)].unk18 = k;
+            p->unk12++;
+            if (p->unk12 >= 5) {
+                p->unk12 = 5;
+            }
+            i = 0;
+            if (p->unk12 > 0) {
+                do {
+                    o = k << 3;
+                    s = func_80042DA8() % 0xC00 + 0x700;
+                    *(s16 *)(D_801D6880 + o) = p->unk4 + func_80042DA8() % 1100 - 0x226;
+                    *(s16 *)(D_801D6880 + o + 2) = p->unk6;
+                    *(s16 *)(D_801D6880 + o + 4) = p->unk8 + func_80042DA8() % 1100 - 0x226;
+                    *(s16 *)(D_801D6880 + o + 6) = (m * s) >> 12;
+                    k++;
+                    if (k >= 0x90) {
+                        k = 0;
+                    }
+                    i++;
+                } while (i < p->unk12);
+            }
+            D_801D687C = k;
+        }
+        t = p->unk2;
+        if (t < 10) {
+            D_800F5B70[2] = 0;
+            D_800F5B70[1] = 0;
+            D_800F5B70[0] = 0;
+            c = p->unk2 * 204;
+            goto join;
+        }
+        if (t >= 0x5F) {
+            t -= 0x5F;
+            t <<= 8;
+            c = 0x800 - t;
+            if (c >= 0) {
+                goto join;
+            }
+            c = 0;
+            goto join;
+        }
+        c = 0x800;
+    join:
+        if (p->unk2 >= 0x67) {
+            c = 0;
+            p->unk0 = -1;
+        }
+        D_800F5B74.v = c;
+        p->unk2++;
+    }
+}
+
+void func_801B2E14(void) {
+    MgSVec rot;
+    MgSVec ofs;
+    MgMat m;
+    MgVec w;
+    MgTask *q;
+    MgTask *base;
+    s32 i;
+    s32 n;
+    s32 first;
+    s32 t;
+    s32 ang;
+
+    i = 0;
+    n = 0;
+    for (; i < 10; i++) {
+        if (1 << i & D_801D6660) {
+            n++;
+            if (n == 1) {
+                first = i;
+            }
+        }
+    }
+    D_80162978[D_8015169C].unk0 = -1;
+    base = D_80162978;
+    gte_use(base);
+    gte_use(base);
+    if (n == 1 && D_80151907[D_801D6664][0] != 0x14) {
+        q = &base[func_800BBEAC(&func_801B278C)];
+        func_800D3994(first, D_80151919[first][0], &q->unk4);
+        t = D_801518F6[first][0] + 0xE0;
+        if (t >= 0x76D) {
+            t = 0x76C;
+        }
+        q->unkC = D_80151A46[first][0];
+        q->unk10 = t;
+        q->unk12 = 0;
+        q->unk18 = 0;
+    } else {
+        q = &D_80162978[func_800BBEAC(&func_801B278C)];
+        func_800D3994(D_801D6664, D_80151919[D_801D6664][0], &q->unk4);
+        t = D_801518F6[D_801D6664][0] + 0x1C0;
+        if (t >= 0x76D) {
+            t = 0x76C;
+        }
+        q->unk10 = t;
+        q->unk12 = 0;
+        q->unk18 = 1;
+        func_800D54EC(D_801D6660, &D_801D6D10);
+        D_801D6D00.vx = D_801D6D10.vx - q->unk4;
+        D_801D6D00.vy = 0;
+        D_801D6D00.vz = D_801D6D10.vz - q->unk8;
+        func_8003A08C(&D_801D6D00, &D_801D6D00);
+        ang = func_801B007C(&D_801BE624, &D_801D6D00, &w);
+        q->unkC = ang;
+        if (w.vy < 0) {
+            q->unkC = -ang;
+        }
+    }
+    rot.vx = 0;
+    rot.vy = q->unkC;
+    rot.vz = 0;
+    func_8003BF8C(&rot, &m);
+    ofs.vx = 0;
+    ofs.vy = 0;
+    ofs.vz = -t;
+    func_8003B2CC(&m, &ofs, &ofs);
+    q->unk4 += ofs.vx;
+    q->unk6 += 0x12C + ofs.vy;
+    q->unk8 += ofs.vz;
+    if (q->unk6 > 0) {
+        q->unk6 = 0;
+    }
+    D_801D6668 = *(MgSVec *)&q->unk4;
+    func_800D55F4(0x28, func_800D56A8(&q->unk4), 0x1A5);
+}
 
 INCLUDE_RODATA("../asm/us/magic_death/nonmatchings/text", D_801B0000);
 

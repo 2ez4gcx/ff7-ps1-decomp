@@ -818,7 +818,75 @@ void func_801B2A1C(void) {
     func_801B0C44(&m, &D_801EF154);
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B2AAC);
+void func_801B2AAC(void) {
+    Vh2Chip *o;
+    s16 *f;
+    s16 *a;
+    s16 *b;
+    s16 *c;
+    s16 *d;
+    s32 base;
+    s32 n;
+    u8 pad[16];
+    s32 i;
+    s32 k;
+
+    base = (s32)D_801CD0F4;
+    o = (Vh2Chip *)D_801F1B14;
+    i = 0;
+    f = (s16 *)(D_801CD0F0 + base);
+    n = f[0];
+    f += 2;
+    if (n > 0) {
+        do {
+            a = (s16 *)(base + f[0]);
+            b = (s16 *)(base + f[1]);
+            c = (s16 *)(base + f[2]);
+            o->x = (a[0] + b[0] + c[0]) / 3;
+            o->y = (a[1] + b[1] + c[1]) / 3;
+            o->z = (a[2] + b[2] + c[2]) / 3;
+            k = func_80042DA8() % 256 + 0x200;
+            o->vx = o->x * k >> 12;
+            o->vy = (o->y - 0x3E8) * k >> 12;
+            o->w = func_80042DA8() % 100;
+            o->a0 = (o->z + 0x1194) / 200;
+            o->a2 = 0;
+            o->a14 = 0;
+            o->a16 = 0;
+            o->a18 = 0;
+            o++;
+            f += 8;
+            i++;
+        } while (i < n);
+    }
+    gte_use(i);
+    n = f[0];
+    f += 2;
+    i = 0;
+    if (n > 0) {
+        do {
+            a = (s16 *)(base + f[0]);
+            b = (s16 *)(base + f[1]);
+            c = (s16 *)(base + f[2]);
+            d = (s16 *)(base + f[3]);
+            o->x = (a[0] + b[0] + c[0] + d[0]) / 4;
+            o->y = (a[1] + b[1] + c[1] + d[1]) / 4;
+            o->z = (a[2] + b[2] + c[2] + d[2]) / 4;
+            k = func_80042DA8() % 256 + 0x200;
+            o->vx = o->x * k >> 12;
+            o->vy = (o->y - 0x3E8) * k >> 12;
+            o->w = func_80042DA8() % 100;
+            o->a0 = (o->z + 0x1194) / 200;
+            o->a2 = 0;
+            o->a14 = 0;
+            o->a16 = 0;
+            o->a18 = 0;
+            o++;
+            f += 10;
+            i++;
+        } while (i < n);
+    }
+}
 
 void func_801B2E54(MgMat *arg0) {
     s32 i;
