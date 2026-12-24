@@ -978,5 +978,6 @@ extern FdActB actorB_80074EAC[];
 extern s8 flag_800DF114;
 extern s32 D_800DF118;
 extern volatile u8 D_801144D8;
+s32 func_800C955C(void);
 
 #endif /* FIELD_DECLS_H */

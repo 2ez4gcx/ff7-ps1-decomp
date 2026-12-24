@@ -3,6 +3,7 @@
 
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u16 D_800F7DE8;
+extern u16 D_800F7DDE[];
 
 s32 func_800A3828(void) {
     s32 r;

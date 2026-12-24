@@ -2650,7 +2650,91 @@ INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E2098);
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E2C6C);
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E3088);
+void func_800E3088(void) {
+    MainBox box;
+    T240 *p;
+    BtlInvSlot *tab;
+    BtlInvSlot *q;
+    u16 fp;
+    s16 off;
+    s16 i;
+    s16 start;
+    s32 n;
+    s32 f;
+    s32 g;
+    s32 a1;
+    s32 base;
+    s32 y;
+    s32 z;
+    s32 t;
+    s32 m;
+    s32 a0;
+    s32 col;
+
+    tab = D_801671B8;
+    p = &D_800F90C6[D_800F38A0];
+    if (D_80166F74 >= 4) {
+        box.f0 = 3;
+        box.f2 = D_80166F74 * 2;
+        box.f4 = p->x2;
+        box.x = 0x133;
+        box.w = 0xA;
+        box.y = 3;
+        box.h = 0x32;
+        func_80028484(&box);
+    }
+    f = (s8)p->xF;
+    gte_copyn(g, f);
+    a1 = g * 4;
+    off = f * 4;
+    gte_use(a1);
+    fp = p->x2;
+    do {
+    } while (0);
+    n = 3;
+    if (a1 != 0) {
+        n = 4;
+    }
+    start = fp;
+    {
+        for (i = 0; i < n; i++) {
+            a0 = start + i;
+            base = a1;
+            if (D_800F389D == 3 || D_800F389D == 0xA) {
+                m = tab[a0].c & 2;
+            } else {
+                m = tab[a0].c & 8;
+            }
+            col = -(m == 0) & 7;
+            q = (BtlInvSlot *)(a0 * sizeof(BtlInvSlot) + (s32)tab);
+            if (q->a != 0xFFFF) {
+                y = i * 0x10;
+                t = y + 4;
+                ((void (*)(s32, s32, s32, s32))func_800E1938)(0x2F, base + t, q->a, 0);
+                y = base + 8 + y;
+                ((void (*)(s32, s32, s32, s32))func_8002708C)(0xB7, y, 0xD5, col);
+                func_80028E00(0xBD, y, q->qty, 2, col);
+            }
+        }
+    }
+    func_80026A34(0, 1, 0x3F, 0);
+    ((void (*)(s32))func_80026B5C)(8);
+    {
+        for (i = 0; i < (s16)n; i++) {
+            a0 = (s16)fp + i;
+            if (D_800F389D == 3 || D_800F389D == 0xA) {
+                m = tab[a0].c & 2;
+            } else {
+                m = tab[a0].c & 8;
+            }
+            col = -(m == 0) & 7;
+            if (tab[a0].a != 0xFFFF) {
+                func_80026F44(0x41, off + (z = i * 0x10 + 6), func_80015248(4, tab[a0].a, 8), col);
+            }
+        }
+    }
+    func_800D9BF4(5);
+}
 
 void func_800E33A0(void) {
     s16 rect[4];

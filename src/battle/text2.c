@@ -36,6 +36,7 @@ extern u8 D_800F8248[];
 extern s16 D_800F8252;
 extern s32 D_801590EC;
 extern void *D_8016209C;
+M2C_UNK func_801B0050(s16, u8);
 
 void func_800B30E4(void) {
     s32 i;
