@@ -115,7 +115,86 @@ void func_801B085C(s32 arg0) {
 
 INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B08C0);
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B0F08);
+void func_801B0F08(void) {
+    s32 i;
+    s32 j;
+    s32 off;
+    s32 s5;
+    s32 s6;
+    s32 s7;
+    s32 id;
+    BiChar *c;
+    BiAct *a;
+    BiForm *f;
+    BiP *p2;
+    volatile BiR *p3;
+    u8 *base;
+    u8 *u;
+    BiDst *qq;
+
+    base = (u8 *)D_800F5BB8;
+    i = 0;
+    p3 = (BiR *)(base + 0x344);
+    s7 = 0;
+    s6 = 0;
+    s5 = 0;
+    p2 = (BiP *)base;
+    do {
+        u = base + 0x2A8;
+        off = s5;
+        qq = (BiDst *)(off + (s32)u);
+        c = (BiChar *)((u8 *)D_8009D84C + s6);
+        a = (BiAct *)((u8 *)D_800F83E0 + s7);
+        id = D_8009CBDC[i];
+        gte_copyn(p2, p2);
+        if (id != 0xFF) {
+            j = 0;
+            off = 0;
+            while (1) {
+                f = (BiForm *)((u8 *)D_8009C738 + off);
+                j++;
+                if (f->id == id) {
+                    a->b9 = f->b1;
+                    a->w2C = f->h2C;
+                    a->h28 = f->h30;
+                    p2->h3C = a->w2C;
+                    p2->h3E = a->h28;
+                    func_801B18F8((BiSrc *)c, qq, a);
+                    p2->w34 = c->w48;
+                    p3->hE = c->h418 | c->h3C;
+                    p3->w14 = c->w44;
+                    p3->b3 = c->b410;
+                    p3->b0 = c->b408;
+                    p2->b29 &= 0xFD;
+                    if (c->b23 & 4) {
+                        p3->b0 &= 0xDF;
+                    }
+                    if (!(p3->b0 & 0x20)) {
+                        p2->b29 |= 2;
+                    }
+                    func_801B1598(i, f->b1E);
+                    func_801B11BC(i);
+                    func_800A4BA4(i);
+                    if (func_801B1734(i) == 0) {
+                        func_800B108C(i);
+                    }
+                    goto skip;
+                }
+                off += 0x84;
+                if (j >= 9) {
+                    goto skip;
+                }
+            }
+        }
+skip:
+        p3++;
+        s7 += 0x68;
+        s6 += 0x440;
+        s5 += 0x34;
+        i++;
+        p2++;
+    } while (i < 3);
+}
 
 void func_801B1120(void) {
     s32 i;
@@ -302,7 +381,42 @@ void func_801B1598(s32 arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/batini/nonmatchings/text", func_801B1734);
+INCLUDE_RODATA("../asm/us/batini/nonmatchings/text", D_801B001C);
+
+INCLUDE_RODATA("../asm/us/batini/nonmatchings/text", D_801B002C);
+
+s32 func_801B1734(s32 arg0) {
+    u32 mask;
+    u32 x;
+    s32 i;
+    s32 ret;
+    s32 off;
+
+    off = arg0 * 0x44;
+    x = D_800F83E0[arg0].a;
+    mask = *(volatile u32 *)((u8 *)D_800F5BEC + off);
+    D_800F83E0[arg0].a = x & 0xFFDFFFFF;
+    ret = 0;
+    if (*(volatile u8 *)((u8 *)D_800F5BE1 + off) & 8) {
+        mask |= 0x800;
+        gte_use(mask);
+    }
+    if (D_800F9DA0 & 0x10) {
+        D_800F840C[arg0][0] += D_800F8410[arg0][0] >> 1;
+        if (D_800F8410[arg0][0] < D_800F840C[arg0][0]) {
+            D_800F840C[arg0][0] = D_800F8410[arg0][0];
+        }
+        func_800A7254(2, arg0, 0x17, 0);
+    }
+    for (i = 0; i < 4; i++) {
+        if ((D_800F9DA0 >> i) & 1) {
+            D_800F83E0[arg0].a |= D_801B001C[i] & ~mask;
+            func_800A7254(2, arg0, 0x17, D_801B002C[i]);
+            gte_copy(ret, 1);
+        }
+    }
+    return ret;
+}
 
 void func_801B18F8(BiSrc *arg0, BiDst *arg1, BiAct *arg2) {
     arg2->b14 = arg0->b6;

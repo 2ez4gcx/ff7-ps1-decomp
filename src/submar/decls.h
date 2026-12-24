@@ -305,5 +305,22 @@ extern u8 D_800AE4D4;
 extern u16 D_800AE4D6;
 extern u32 D_800AE590;
 extern u16 D_800AE59E;
+void func_800A7060(void);
+typedef struct { s16 sin; s16 cos; } SubSinTbl;
+extern s32 D_800AD95C[];
+extern u16 D_800AD960;
+extern u16 D_800AD962;
+extern s32 D_800AD964;
+extern s32 D_800AD968;
+extern u16 D_800AD96C;
+extern u16 D_800AD96E;
+extern u16 D_800AD970;
+extern u16 D_800AD972;
+extern s32 D_800AD974;
+extern struct { s16 x; s16 y; } D_800AD978;
+void func_800A435C(void);
+extern s32 D_800B0920;
+extern s32 D_800B0924;
+extern s32 D_800B0928;
 
 #endif /* SUBMAR_DECLS_H */

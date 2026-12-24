@@ -1753,7 +1753,76 @@ void func_801B5BD8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B5D80);
+void func_801B5D80(void) {
+    MgTask *p;
+    MgTask *q;
+    s32 t;
+    s32 v;
+    s32 r;
+    s32 a;
+    s32 b;
+    s32 i;
+    s32 u;
+    s32 s;
+    s16 x;
+    s32 dx;
+
+    p = &D_80162978[D_8015169C];
+    t = p->unk2;
+    if (t < 4) {
+        u = (t << 12) / 4;
+        s = u * 0x7B0C >> 12;
+        D_801EF434 = -(s << 12) / 9000;
+        i = ((t << 9) & 0xFF) + 0x200;
+        if (D_80062D98 == 0) {
+            x = s - 0x1F4;
+            dx = 0xF61;
+            while (i >= 0x100) {
+                i -= 0x100;
+                q = &D_80162978[func_800BBEAC(func_801B5BD8)];
+                q->unk4 = 0;
+                q->unk6 = 0;
+                q->unk8 = x;
+                q->unkC = 0;
+                q->unkE = 0;
+                q->unk10 = func_80042DA8() & 0xFFF;
+                x -= dx;
+            }
+        }
+        a = 0xC;
+        b = D_801517C0 + 0x70;
+    } else if ((t -= 4) < 0x23) {
+        a = 0xC;
+        b = D_801517C0 + 0x70;
+    } else if ((t -= 0x23) < 0x28) {
+        r = func_801B16E4((t << 12) / 40, 0x180);
+        a = 0;
+        u = r;
+        gte_copyn(u, u);
+        v = (u * 0x2B00 >> 12) + 0x500;
+        D_801EF42C = v;
+        D_801EF424 = -v;
+        b = D_801517C0 + 0x78;
+    } else {
+        a = 0;
+        if ((t -= 0x28) >= 0x1E) {
+            p->unk0 = -1;
+            return;
+        }
+        b = D_801517C0 + 0x78;
+    }
+    func_8003A63C((MgMat *)&D_801F1AE0, &D_801EF424, D_801EF444);
+    D_801EF444->t[0] += D_801EEDF8.vx;
+    D_801EF444->t[1] += 0x5DC + D_801EEDF8.vy;
+    D_801EF444->t[2] += 0x1D4C + D_801EEDF8.vz;
+    func_8003A63C(&D_801F1AC0, D_801EF444, D_801EF444);
+    func_8003B48C(D_801EF444);
+    func_8003B51C(D_801EF444);
+    D_80163C74 = func_800D29D4(D_801EF414, b, a, D_80163C74);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B606C(void) {
     Vh2Task2 *p;

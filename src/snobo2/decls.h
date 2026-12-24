@@ -848,7 +848,7 @@ extern s32 D_800E0AA8;
 extern s32 D_800E0AB4;
 extern u32 D_80106B30;
 void func_800AB8D8(s32 arg0, s16 arg1, s16 arg2);
-void func_800AC42C();
+void func_800AC42C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3);
 extern u8 D_800DF5DC[];
 typedef struct { u32 addr : 24; u32 len : 8; } Sb2Tag;
 extern u8 D_800DF68C[];
@@ -1140,5 +1140,8 @@ extern Sb2Bytes8 D_800E1918[];
 typedef struct { s16 v; s16 pad[3]; } Sb2Half8;
 extern Sb2Half8 D_800E191A[];
 typedef struct { u32 tag; u32 w1; u32 w2; u32 w3; u32 w4; } Sb2Prim;
+typedef struct { u32 w0; u32 w1; } Sb2Glyph;
+typedef struct { s32 v[3]; } Sb2Blk12;
+extern Sb2Glyph D_800DF7C4[];
 
 #endif /* SNOBO2_DECLS_H */

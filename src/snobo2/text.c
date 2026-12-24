@@ -4017,7 +4017,46 @@ void func_800AC1C8(s32 arg0, s32 arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800AC42C);
+void func_800AC42C(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+    u32 *p;
+    Sb2Glyph *g;
+    s32 x;
+    u8 c;
+    s32 i;
+    u32 w;
+
+    x = arg1;
+    c = *arg0++;
+    p = (u32 *)D_8010538C;
+    if (c != 0) {
+        do {
+            if (c == 0x20) {
+                x += 4;
+            } else {
+                w = 0x04000000;
+                *p = w;
+                i = c;
+                i -= 0x10;
+                g = &D_800DF7C4[i];
+                p[1] = arg3 | 0x64000000;
+                w = (arg2 << 0x10) | (x & 0xFFFF);
+                p[2] = w;
+                p[3] = g->w0;
+                p[4] = g->w1;
+                ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+                ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+                p += 5;
+                x = x + (u8)g->w1 - 1;
+            }
+            c = *arg0++;
+        } while (c != 0);
+    }
+    *(Sb2Blk12 *)p = *(Sb2Blk12 *)&D_80103E60;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+    p += 3;
+    D_8010538C = (u8 *)p;
+}
 
 INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800AC580);
 

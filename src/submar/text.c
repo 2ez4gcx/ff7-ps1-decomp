@@ -549,7 +549,60 @@ s32 func_800A35F4(s32 *arg0) {
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A36F4);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A435C);
+void func_800A435C(void) {
+    SubSel *p;
+    SubSel *sel;
+    s32 best;
+
+    p = D_800B08EC;
+    if (D_800B0924 & 0x800) {
+        if (!(D_800B0920 & 0x10)) {
+            D_800B0924 = 0;
+            D_800B0928 = 0;
+            goto find;
+        }
+chk:
+        if (p->flags & 4) {
+            return;
+        }
+        p->state = 0x200;
+        p->f3C = 0x2D;
+        goto find;
+    }
+loop:
+    p++;
+    if (p < &D_800B08EC[12]) {
+        if (p->state & 0x800) {
+            if (p->flags & 0x10) {
+                goto chk;
+            }
+            p->state = 0;
+            p->f3C = 0;
+        } else {
+            goto loop;
+        }
+    }
+find:
+    best = 0x7FFFFFFF;
+    sel = NULL;
+    gte_use10(p);
+    gte_use(p);
+    gte_use(p);
+    p = D_800B08EC;
+    do {
+        if ((p->flags & 0x14) == 0x14 && (p->state & 0x400)) {
+            if (p->f40 < best) {
+                best = p->f40;
+                sel = p;
+            }
+        }
+        p++;
+    } while (p < &D_800B08EC[12]);
+    if (sel != NULL) {
+        sel->state = 0x800;
+        sel->f3C = 0x2D;
+    }
+}
 
 void func_800A44A4(void) {
     SubSel *e;
@@ -1119,7 +1172,40 @@ void func_800A65D0(void) {
 
 INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A6778);
 
-INCLUDE_ASM("../asm/us/submar/nonmatchings/text", func_800A7060);
+void func_800A7060(void) {
+    s32 d;
+    s32 t;
+    s32 next;
+    s32 v;
+    s32 w;
+
+    v = D_800AD95C[0] != 0;
+    if (v) {
+        if (D_800AD95C[6] == 0) {
+            D_800AD96E = D_800AD960;
+            D_800AD972 = D_800AD962;
+        }
+        D_800AD95C[0] = 0;
+        D_800AD95C[6] = D_800AD964;
+    } else {
+        D_800AD96E = (D_800AD96E + D_800AD96C) & 0xFFF;
+        D_800AD972 = (D_800AD972 + D_800AD970) & 0xFFF;
+    }
+    d = D_800AD974;
+    t = ((s16 *)D_8004BC98)[((s16)D_800AD96E) * 2];
+    v = d * t;
+    v = v / 0x1000;
+    D_800AD978.x = v >> 8;
+    t = ((SubSinTbl *)D_8004BC98)[(s16)D_800AD972].sin;
+    w = d * t;
+    w = w / 0x1000;
+    D_800AD978.y = w >> 8;
+    next = D_800AD974 + D_800AD968;
+    D_800AD974 = next;
+    if (next < 0) {
+        D_800AD974 = 0;
+    }
+}
 
 void func_800A71B4(void) {
     s32 n;

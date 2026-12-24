@@ -274,9 +274,99 @@ s16 func_800A224C(CondorEnt *e, s32 arg1, s32 arg2) {
     return found;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A2414);
+static inline s16 CondorNearX2(CondorEnt3 *a, CondorEnt3 *b, s32 d) {
+    s16 r;
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A254C);
+    r = 0;
+    if (b->x < a->x) {
+        r = b->x >= a->x - d;
+    } else if (a->x >= b->x - d) {
+        do {
+            do {
+                r = 1;
+            } while (0);
+        } while (0);
+    }
+    do {
+        do {
+            return r;
+        } while (0);
+    } while (0);
+}
+
+static inline s16 CondorNearY2(CondorEnt3 *a, CondorEnt3 *b, s32 d) {
+    s16 r;
+
+    r = 0;
+    if (b->y < a->y) {
+        r = b->y >= a->y - d;
+    } else if (a->y >= b->y - b->b23) {
+        r = 1;
+    }
+    return r;
+}
+
+void func_800A2414(CondorEnt3 *a, s32 arg1, s32 end) {
+    CondorEnt3 *b;
+    s32 hw;
+    s16 idx;
+
+    D_8012B85C = 0;
+    b = (CondorEnt3 *)&D_800BE8C0[(s16)arg1];
+    idx = arg1;
+    if (idx < (s16)end) do {
+        if (b->flags != 0) {
+            hw = (b->b22 + 0x1C) >> 1;
+            if (CondorNearX2(a, b, hw) && CondorNearY2(a, b, 0x16) && b != a) {
+                D_8012B85C++;
+            }
+        }
+        b++;
+        idx++;
+    } while (idx < (s16)end);
+}
+
+static inline s16 CondorNearX(CondorEnt3 *a, CondorEnt3 *b, s32 d) {
+    s16 r;
+
+    r = 0;
+    if (b->x < a->x) {
+        r = b->x >= a->x - d;
+    } else if (a->x >= b->x - d) {
+        r = 1;
+    }
+    do {
+        return r;
+    } while (0);
+}
+
+static inline s16 CondorNearY(CondorEnt3 *a, CondorEnt3 *b) {
+    s16 r;
+
+    r = 0;
+    if (b->y < a->y) {
+        r = b->y >= a->y - a->b23;
+    } else if (a->y >= b->y - b->b23) {
+        r = 1;
+    }
+    return r;
+}
+
+s16 func_800A254C(CondorEnt3 *a, s16 idx) {
+    CondorEnt3 *b;
+    s16 r;
+    s32 hw;
+
+    b = (CondorEnt3 *)&D_800BE8C0[idx];
+    r = -1;
+    if (b->flags != 0) {
+        hw = (b->b22 + a->b22) >> 1;
+        if (CondorNearX(a, b, hw) && CondorNearY(a, b) && b != a) {
+            r = idx;
+        }
+    }
+    return r;
+}
 
 void func_800A2640(void) {
     s32 i;
@@ -325,7 +415,53 @@ INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A2798);
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A28E4);
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A2B40);
+void func_800A2B40(u16 arg0, u16 arg1, u16 arg2) {
+    CondorAnim *anim;
+    CondorTag *ot;
+    CondorSprt *prim;
+    s32 col;
+    s32 row;
+    u16 *off;
+    s32 t;
+    u16 dx;
+    u16 dy;
+    u8 pad[16];
+
+    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+    anim = &D_8010BB94[arg0];
+    if (arg1 != 0xFFFF) {
+        M2C_FIELD(anim, u16 *, 6) = arg1;
+        M2C_FIELD(anim, u16 *, 8) = arg2;
+    }
+    off = M2C_FIELD(anim, u16 **, 0xC);
+    row = 0;
+    if (off != NULL) {
+        M2C_FIELD(anim, u16 *, 6) += off[0];
+        M2C_FIELD(anim, u16 *, 8) += off[1];
+    }
+    t = (anim->a << 4) + 0x4070;
+    col = t + (u32)D_80129F34;
+    prim = (CondorSprt *)col;
+    if (anim->h != 0) {
+        dx = D_8012C434;
+        dy = D_8012C438;
+        do {
+            col = 0;
+            if (anim->w != 0) {
+                do {
+                    prim->x = M2C_FIELD(anim, u16 *, 6) + col - dx;
+                    col += 0x10;
+                    prim->y = M2C_FIELD(anim, u16 *, 8) + row - dy;
+                    prim->tag.addr = ot->addr;
+                    ot->addr = (u32)prim;
+                    prim++;
+                } while (col < anim->w * 0x10);
+            }
+            row += 0x10;
+        } while (row < anim->h * 0x10);
+    }
+    func_80046794(ot, (u8 *)anim + 0x10);
+}
 
 void func_800A2CB4(u16 arg0, u16 arg1) {
     CondorAnim *a;
@@ -1749,7 +1885,64 @@ void func_800A73AC(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800A7584);
+s16 func_800A7584(u16 *arg0) {
+    s32 t;
+    s32 ax;
+    s32 ay;
+    s32 fx;
+    s32 fy;
+    u8 pad[16];
+
+    fy = 0;
+    t = ((s16 *)arg0)[0];
+    fx = 0;
+    ax = (s16)t;
+    if (t < 0) {
+        ax = -ax;
+        fx = 1;
+    }
+    t = ((s16 *)arg0)[1];
+    ay = (s16)t;
+    if (t < 0) {
+        ay = -ay;
+        fy = 2;
+    }
+    t = fx | fy;
+    switch ((s16)t) {
+    case 0:
+        if ((s16)ax == 0x100) {
+            fx = ay * 2 + 0xC00;
+        } else {
+            fx = 0x1000 - ax * 2;
+        }
+        break;
+    case 1:
+        if ((s16)ay == 0x100) {
+            fx = ax * 2;
+        } else {
+            fx = 0x400 - ay * 2;
+        }
+        break;
+    case 2:
+        if ((s16)ay == 0x100) {
+            fx = ax * 2 + 0x800;
+        } else {
+            fx = 0xC00 - ay * 2;
+        }
+        break;
+    case 3:
+        if ((s16)ax == 0x100) {
+            fx = ay * 2 + 0x400;
+        } else {
+            fx = 0x800 - ax * 2;
+        }
+        break;
+    default:
+        fx = 0;
+        break;
+    }
+    return fx;
+}
 
 void func_800A76BC(s32 arg0) {
     u32 t;
@@ -5719,7 +5912,38 @@ void func_800B3494(u16 *arg0, s32 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B34F8);
+void func_800B34F8(CondorEnt *arg0, s32 arg1) {
+    s32 r;
+
+    if (func_800A254C((CondorEnt3 *)arg0, M2C_FIELD(arg0, u8 *, 0x41)) != -1) {
+        if (M2C_FIELD(arg0, u8 *, 0x2D) == 0) {
+            if (D_800BE8ED[D_800BE901[arg1 * 0x78] * 0x78] == 0) {
+                M2C_FIELD(arg0, u8 *, 0x2D) = 1;
+            }
+        } else if (D_8012C3EC == 0) {
+            r = (s16)func_800A698C(arg1, D_800BE901[arg1 * 0x78]);
+            if (r == 1) {
+                M2C_FIELD(arg0, u8 *, 0x2D) = 0;
+                M2C_FIELD(arg0, u8 *, 0x2E) = 0x78;
+            }
+        }
+    } else {
+        arg0->flags = 1;
+        M2C_FIELD(arg0, u8 *, 0x41) = 0xFF;
+        M2C_FIELD(arg0, u8 *, 0x2D) = 0;
+        M2C_FIELD(arg0, u8 *, 0x2E) = 0;
+        M2C_FIELD(arg0, u8 *, 0x2F) = 0;
+        if (arg0->w06 < 0x10) {
+            M2C_FIELD(arg0, u16 *, 0x34) = 0;
+            return;
+        }
+        r = M2C_FIELD(arg0, u16 *, 0x24);
+        if (r & 0xFF) {
+            M2C_FIELD(arg0, u16 *, 0x24) = r - 1;
+        }
+        func_800AC1A8((CondorActor *)arg0);
+    }
+}
 
 s32 func_800B3644(CondorObj *arg0) {
     u16 t;
@@ -5863,7 +6087,47 @@ void func_800B37B8(CondorActor *arg0) {
     arg0->flags &= 0xF7;
 }
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B3A48);
+void func_800B3A48(CondorEntX *p, s32 arg1) {
+    u8 pad[16];
+    u8 fy;
+
+    D_8012C58C.fx = M2C_FIELD(p, u8 *, 0x3A);
+    fy = p->fy;
+    D_8012C58C.x = p->x;
+    D_8012C58C.y = p->y;
+    D_8012C58C.z = p->w4C;
+    D_8012C58C.x2 = M2C_FIELD(p, u16 *, 0x50);
+    D_8012C58C.y2 = M2C_FIELD(p, u16 *, 0x52);
+    D_8012C590 = fy;
+    D_8012C58C.z2 = p->w54;
+    if (p->b41 == 0xFF) {
+        switch (p->kind) {
+        case 0:
+            break;
+        case 1:
+            func_800B5E38(p);
+            break;
+        case 2:
+            func_800B6688(p);
+            break;
+        case 3:
+        case 4:
+            func_800B5A50(p);
+            break;
+        case 5:
+            func_800B6900(p);
+            break;
+        case 6:
+            func_800B69C4(p);
+            break;
+        case 7:
+            func_800B5678(p);
+            break;
+        }
+    } else {
+        p->b04 &= 0xFD;
+    }
+}
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800B3B84);
 
@@ -8255,7 +8519,50 @@ done:
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BA804);
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BAC4C);
+void func_800BAC4C(s32 arg0, s16 arg1) {
+    CondorAnim *anim;
+    CondorTag *ot;
+    CondorSprt *prim;
+    s32 col;
+    s32 row;
+    u16 *off;
+    s32 t;
+    u16 dx;
+    u16 dy;
+    u8 pad[16];
+
+    *(s16 *)&D_8010BB9C[(s16)arg0 * 0x1C] = D_8012C438 + arg1;
+    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+    anim = &D_8010BB94[(u16)arg0];
+    off = M2C_FIELD(anim, u16 **, 0xC);
+    if (off != NULL) {
+        M2C_FIELD(anim, u16 *, 6) += off[0];
+        M2C_FIELD(anim, u16 *, 8) += off[1];
+    }
+    row = 0;
+    t = (anim->a << 4) + 0x4070;
+    col = t + (u32)D_80129F34;
+    prim = (CondorSprt *)col;
+    if (anim->h != 0) {
+        dx = D_8012C434;
+        dy = D_8012C438;
+        do {
+            col = 0;
+            if (anim->w != 0) {
+                do {
+                    prim->x = M2C_FIELD(anim, u16 *, 6) + col - dx;
+                    col += 0x10;
+                    prim->y = M2C_FIELD(anim, u16 *, 8) + row - dy;
+                    prim->tag.addr = ot->addr;
+                    ot->addr = (u32)prim;
+                    prim++;
+                } while (col < anim->w * 0x10);
+            }
+            row += 0x10;
+        } while (row < anim->h * 0x10);
+    }
+    func_80046794(ot, (u8 *)anim + 0x10);
+}
 
 void func_800BADD8(s16 arg0, s32 arg1, s32 arg2) {
     CondorTag *ot;

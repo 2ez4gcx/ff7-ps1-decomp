@@ -341,7 +341,27 @@ void func_800A0CAC(void) {
     D_800A6394 = 1;
 }
 
-INCLUDE_ASM("../asm/us/ending/nonmatchings/text", func_800A0E68);
+void func_800A0E68(void) {
+    s32 i;
+    s16 y;
+    EndActor *p;
+
+    func_80046794(D_800AF3E8, (s32)(D_800AF408 * 0x10 + (u8 *)D_800A763C));
+    func_80046794(D_800AF3E8, (s32)(D_800AF408 * 0x10 + (u8 *)D_800A765C));
+    for (i = 0; i < 0x20; i++) {
+        if (D_800A652C[i].flags & 1) {
+            y = D_800A652C[i].y - 1;
+            p = &D_800A652C[i];
+            p->y = y;
+            if (D_800A652C[i].y == -0x10) {
+                D_800A652C[i].flags = 0;
+            }
+            func_800A34C4(p);
+            func_800A343C((EndFade *)p);
+            D_800AF3FC = func_800A358C(D_800AF3E8, 0, D_800AF3FC, p);
+        }
+    }
+}
 
 s32 func_800A0F90(void) {
     s32 i;
