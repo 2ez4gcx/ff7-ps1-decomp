@@ -3938,7 +3938,57 @@ void func_80033818(u8 **pp, AkaoSong *song) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_80033894);
+s32 func_80033894(arg0, arg1, arg2) {
+    AkaoChannel *ch = (AkaoChannel *) arg0;
+    AkaoSong *song = (AkaoSong *) arg1;
+    s32 inv;
+    s32 v;
+    s32 m;
+    u16 i;
+    AkaoChannel *c;
+    u32 *p;
+
+    if (ch->unk54 == 0) {
+        inv = arg2 ^ 0xFFFFFF;
+        v = inv & song->active;
+        song->active = v;
+        if (v == 0) {
+            song->id = 0;
+        }
+        song->unk2C = inv & song->unk2C;
+        song->unk30 = inv & song->unk30;
+        song->unk34 = inv & song->unk34;
+        if (ch->unk38 & 0x100) {
+            i = M2C_SFIELD(ch, u16 *, 0x24);
+            if (D_80062F04 != 0) {
+                i -= 0x18;
+            }
+            song->unk24 = ~(1 << i) & song->unk24;
+        }
+        if (ch->unk38 & 0x200) {
+            song->unk28 = ~(1 << M2C_SFIELD(ch, s32 *, 0x28)) & song->unk28;
+        }
+    } else {
+        inv = arg2 ^ 0xFF0000;
+        p = &D_80099FCC;
+        *p &= inv;
+        D_80099FEC &= inv;
+        D_80099FF0 &= inv;
+        D_80099FF4 &= inv;
+        m = ~arg2;
+        D_8009A10C &= m;
+        D_8009A110 &= m;
+        D_8009A114 &= m;
+        c = &D_80096608[*(s32 *) ((u8 *) ch + 0x28)];
+        c->unkE0 |= 0x1FF80;
+    }
+    ch->unk38 = 0;
+    do { } while (0);
+    D_8009A13C |= 0x10;
+    func_8002FF4C();
+    func_80030038();
+    func_80030148();
+}
 
 void func_80033A70(void) {
     func_80033894();

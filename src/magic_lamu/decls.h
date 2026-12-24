@@ -102,7 +102,7 @@ extern MgSVec D_801E7AD8;
 extern u8 D_801E7AEC[];
 extern u8 D_801E7BB0[];
 extern u8 D_801B3A9C[];
-extern s32 func_801B3214;
+void func_801B3214(void);
 s32 func_800D2980(void *, s32, s32, s32);
 void func_800D54EC(s32, void *);
 void func_801B1C24(void);
@@ -140,5 +140,16 @@ typedef struct { s32 v; } LamW;
 typedef struct { s32 tag; s32 c; s32 xy0; s32 u0; s32 xy1; s32 u1; s32 xy2; } LamPkt;
 s32 func_8003BBDC(void *, void *, s32 *, s32 *);
 void func_80046794(s32, void *);
+extern u8 D_800F5B70;
+extern u8 D_800F5B71;
+extern u8 D_800F5B72;
+void func_800D52A0(s32, s32);
+void func_800D55F4(s32, s32, s32, s32, s32);
+void func_800D5138(s32);
+void func_800D51D4(s32);
+void func_800D5774(s32);
+MgTask *func_800D4FA8(s32);
+extern u8 D_8015190F[][0xB9C];
+extern u8 D_8016297C[];
 
 #endif /* MAGIC_LAMU_DECLS_H */

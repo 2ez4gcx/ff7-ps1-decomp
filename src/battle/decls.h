@@ -892,7 +892,7 @@ extern struct { Q8 e[0x251]; u8 pad[6]; u16 mask; } D_800F6B34;
 MgMat *func_800D4284(MgSVec *arg0, s32 arg1, MgMat *arg2);
 void func_800B8EE4(void);
 void func_800C2000(u8 arg0, s16 arg1);
-u8 *func_800C1D8C(s32, u16 *, u8, s16);
+u8 *func_800C1D8C(s32 arg0, u16 *arg1, s32 arg2, s32 arg3);
 extern u8 D_800EA1E8[];
 extern u16 D_800EA1EC;
 extern u16 *D_800F4B04;
@@ -1941,5 +1941,9 @@ extern u8 D_800F3168[];
 extern BtlX240 D_800F910E[];
 extern s32 btlSlots_800F7DF8[];
 extern u8 D_80163627;
+extern s32 D_800E7C7C[];
+extern u8 D_800E7CBC[];
+extern u8 D_800E7CDC[];
+extern V8 D_800EA1C8[];
 
 #endif /* BATTLE_DECLS_H */

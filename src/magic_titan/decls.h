@@ -150,5 +150,12 @@ typedef struct { s16 vi[3]; s16 pad6; u32 c0; u32 c1; u32 c2; } TiG3;
 typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } TiG4;
 typedef struct { u32 addr : 24; u32 len : 8; } TiTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[4]; u16 fC; } TiModel;
+extern MgSVec D_801D395C;
+extern MgMat D_801D3964;
+extern u8 D_801D393C[];
+extern u8 D_801D394C[];
+extern s16 D_801D3956;
+void func_801B3C2C(void);
+s32 func_801B0E64(void *, s32, s32, s32, MgMat *, TiPart *);
 
 #endif /* MAGIC_TITAN_DECLS_H */

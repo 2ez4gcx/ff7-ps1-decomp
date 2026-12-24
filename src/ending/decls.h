@@ -76,7 +76,6 @@ extern s32 D_800AF3E8;
 extern s32 D_800AF3FC;
 void func_800A3368(EndActor *p);
 void func_800A34C4(EndActor *p);
-s32 func_800A358C(s32, s32, s32, EndActor *);
 s32 func_800A22E4(void);
 void func_800A1E20(void);
 extern s32 D_800A6394;
@@ -148,5 +147,11 @@ extern s16 D_800A76BE;
 extern s16 D_800A76C0;
 extern EndLine D_800AC2C8[2][0x100];
 s32 func_80042DA8();
+typedef struct { u8 x; u8 y; u8 u; u8 v; u16 w; u16 h; u16 tpage; u16 clut; } EndSpr;
+typedef struct { u8 pad0[4]; u16 yo; u16 xo; } EndSprHdr;
+typedef struct { u32 tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; u16 pad; s16 x3; s16 y3; u8 u3; u8 v3; u16 pad2; } EndPoly;
+typedef struct { u16 flags; u16 timer; s16 f4; u16 f6; u16 f8; u8 padA[2]; u16 *anim; u8 r; u8 g; u8 b; u8 pad13[0x49]; u16 x; u16 y; } EndSprActor;
+extern EndSpr *D_80036240;
+s32 func_800A358C(s32 ot, s32 arg1, EndPoly *pkt, void *arg3);
 
 #endif /* ENDING_DECLS_H */

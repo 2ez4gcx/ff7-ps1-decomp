@@ -1144,7 +1144,71 @@ void func_800A34C4(EndActor *p) {
     }
 }
 
-INCLUDE_ASM("../asm/us/ending/nonmatchings/text", func_800A358C);
+s32 func_800A358C(s32 ot, s32 arg1, EndPoly *pkt, void *arg3) {
+    EndSprActor *a;
+    u32 i;
+    u32 n;
+    EndSpr *e;
+    EndSprHdr *h;
+    s16 w;
+    s16 x;
+    s16 y;
+    s16 hh;
+    s32 c;
+    s32 slot[4];  /* only slot[0] is used: the size gives the frame */
+    s32 tx;
+    s32 ty;
+
+    a = (EndSprActor *)arg3;
+    slot[0] = ot;
+    i = 0;
+    n = func_80036244(a->anim, a->f8);
+    e = D_80036240;
+    h = (EndSprHdr *)D_8003623C;
+    if (n != 0) {
+        c = 0xFFFF;
+        do {
+            tx = e->x - h->xo + a->x;
+            x = tx;
+            ty = e->y - h->yo + a->y;
+            y = ty;
+            w = e->w + c;
+            hh = e->h + c;
+            pkt->r0 = a->r;
+            pkt->g0 = a->g;
+            pkt->b0 = a->b;
+            pkt->x0 = x;
+            pkt->y0 = y;
+            pkt->x1 = x + w;
+            pkt->y1 = y;
+            pkt->x2 = x;
+            pkt->y2 = y + hh;
+            pkt->x3 = x + w;
+            pkt->y3 = y + hh;
+            pkt->u0 = e->u;
+            pkt->v0 = e->v;
+            pkt->u1 = e->u + w;
+            pkt->v1 = e->v;
+            pkt->u2 = e->u;
+            pkt->v2 = e->v + hh;
+            pkt->u3 = e->u + w;
+            pkt->v3 = e->v + hh;
+            pkt->tpage = e->tpage;
+            pkt->clut = e->clut;
+            func_800468FC(pkt);
+            if (a->flags & 0x8000) {
+                func_80046848(pkt, 1);
+                pkt->tpage |= (a->flags & 0x6000) >> 8;
+            }
+            func_80046794(slot[0], pkt);
+            do { } while (0);
+            pkt++;
+            e++;
+            i++;
+        } while (i < n);
+    }
+    return (s32)pkt;
+}
 
 s32 func_800A379C(EndModel *m, s32 *tgt, s32 *d, s32 scale) {
     s32 v[3];

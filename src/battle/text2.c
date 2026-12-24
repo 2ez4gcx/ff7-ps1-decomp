@@ -3766,7 +3766,81 @@ void func_800C1908(u8 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C1D8C);
+u8 *func_800C1D8C(s32 arg0, u16 *arg1, s32 arg2, s32 arg3) {
+    u8 *q;
+    s32 u;
+    s32 v;
+    MgMat *m;
+    s32 n;
+    s32 t1;
+    s32 t2;
+    s32 t3;
+    s32 a;
+    s32 c;
+    BtlTag **ot;
+
+    q = D_80163C74;
+    u = arg2;
+    v = arg3;
+    func_800468FC(q);
+    *(s16 *)(q + 0x16) = 0x3F;
+    *(s16 *)(q + 0xE) = func_80046634(0x100, 0x1E1);
+    q[4] = 0x80;
+    q[5] = 0x80;
+    q[6] = 0x80;
+    func_8003BC6C((MgSVec *)arg1, &D_800E7D44, (s32 *)0x1F800008);
+    m = (MgMat *)((u8 *)&D_800E7D44 - 0x14);
+    func_8003B48C(m);
+    func_8003B51C(m);
+    *(s32 *)0x1F800010 = *(s32 *)0x1F800014 = 0;
+    n = func_8003BD7C(&D_800EA1C8[0], &D_800EA1C8[1], &D_800EA1C8[2], &D_800EA1C8[3], q + 8, q + 0x10, q + 0x18, q + 0x20, (s32 *)0x1F800000, (s32 *)0x1F800008);
+    t1 = *(s16 *)(q + 0x10) - *(s16 *)(q + 8);
+    *(s32 *)0x1F800000 = t1;
+    if (t1 < 0x10) {
+        t2 = *(u16 *)(q + 0x10) - 0xF;
+        t3 = *(u16 *)(q + 0x20) - 0xF;
+        *(s16 *)(q + 8) = t2;
+        *(s16 *)(q + 0x18) = t3;
+        *(s32 *)0x1F800010 = 1;
+    }
+    t2 = *(s16 *)(q + 0x1A) - *(s16 *)(q + 0xA);
+    *(s32 *)0x1F800000 = t2;
+    if (t2 < 0x10) {
+        c = *(u16 *)(q + 0x1A) - 0x10;
+        *(s16 *)(q + 0x12) = c;
+        *(s16 *)(q + 0xA) = c;
+        *(s32 *)0x1F800014 = 1;
+    }
+    if (*(s32 *)0x1F800010 == 1 && *(s32 *)0x1F800014 == 1) {
+        c = u;
+        gte_copyn(c, c);
+        q[0xC] = u;
+        q[0xD] = v;
+        q[0x14] = c + 15;
+        q[0x15] = v;
+        q[0x1C] = c;
+        q[0x1D] = v + 16;
+        q[0x24] = c + 15;
+        q[0x25] = v + 16;
+    } else {
+        c = u;
+        gte_copyn(c, c);
+        q[0xC] = u;
+        q[0xD] = v;
+        q[0x14] = c + 15;
+        q[0x15] = v;
+        q[0x1C] = c;
+        q[0x1D] = v + 15;
+        q[0x24] = c + 15;
+        q[0x25] = v + 15;
+    }
+    n >>= 2;
+    a = n < 2 ? 2 : (n > 0x1000 ? 0x1000 : n);
+    ot = (BtlTag **)arg0;
+    ((BtlTag *)q)->addr = ot[a]->addr;
+    ot[a]->addr = (u32)q;
+    return q + 0x28;
+}
 
 void func_800C2000(u8 arg0, s16 arg1) {
     u16 *p;

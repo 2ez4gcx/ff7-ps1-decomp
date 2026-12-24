@@ -2921,7 +2921,79 @@ skip:
     func_80028CA0((s16)(arg0 + 0x15), (s16)(arg1 + 0x12), 0xD8, 0, 4, 8, 1, 0);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E3B64);
+void func_800E3B64(void) {
+    MainBox box;
+    MainBox *bx;
+    u16 o30;
+    u16 start;
+    u8 *e;
+    T240 *p;
+    u8 *q;
+    u8 *r;
+    s32 f;
+    s32 n;
+    s32 j;
+    s32 off;
+    s32 z2;
+    s32 t;
+    u16 x2;
+    s32 y;
+    s32 z;
+    s32 k3;
+    s16 i;
+    s16 w;
+
+    bx = &box;
+    gte_copyn(bx, bx);
+    n = 3;
+    box.f0 = 3;
+    box.f2 = 0x12;
+    p = &D_800F90D8[D_800F38A0];
+    x2 = p->x2;
+    box.x = 0xEE;
+    box.w = 0xA;
+    box.h = 0x32;
+    e = D_8009D954 + D_800F38A0 * 0x440;
+    box.y = 3;
+    box.f4 = x2;
+    func_80028484(bx);
+    f = (s8)p->xF;
+    o30 = f * 4;
+    w = p->x2 * 3;
+    start = w;
+    ((void (*)(s32))func_80026B5C)(4);
+    gte_copyn(f, f);
+    z2 = f * 4;
+    if (z2 != 0) {
+        n = 4;
+    }
+    for (i = 0; i < n; i++) {
+        j = 0;
+        k3 = i * 3;
+        y = i * 0x10 + 6;
+        for (; j < 3; j++) {
+            q = (u8 *)((k3 + (j + w)) * 8 + (s32)e);
+            gte_copyn(off, z2);
+            if (q[0] != 0xFF) {
+                t = func_80015248(0, q[0], 8);
+                func_80026F44(j * 0x4E + 0x15, off + y, (void *)t, -((q[6] & 2) == 0) & 7);
+            }
+        }
+    }
+    for (i = 0; i < n; i++) {
+        z = i * 0x10 + 8;
+        for (j = 0; j < 3; j++) {
+            r = (u8 *)((i * 3 + (j + (s16)start)) * 8 + (s32)e);
+            if (r[0] != 0xFF) {
+                if (r[6] & 0x10) {
+                    func_80028CA0((s16)(j * 0x4E + 0x49), (s16)(o30 + z), 0x80, 8, 8, 8, 2, 0);
+                }
+            }
+        }
+    }
+    func_800E368C(0x108, 0, 0);
+    func_800D9BF4(6);
+}
 
 void func_800E3E10(void) {
     MainBox box;

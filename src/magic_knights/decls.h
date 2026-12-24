@@ -213,7 +213,7 @@ extern u8 D_801ECEBA;
 extern u16 D_801ECEAC[];
 extern s32 D_801ECEC0;
 s32 func_801BAD78(void);
-void func_801B56D4(s32);
+void func_801B56D4(s32 arg0);
 extern u8 D_801ECE08[];
 void func_801BAB58(void);
 typedef struct { u8 b[8]; } MgB8;
@@ -465,5 +465,10 @@ extern u8 D_801EC9F8[];
 extern u16 D_801ECA00;
 extern KnRig4 *D_801ECA04;
 extern s32 D_801EE9C8;
+typedef struct { MgMat m; MgSVec rot; s16 x; s16 y; s16 z; s16 pad2E; MgMat *parent; } KnEnt2;
+void func_8003B05C(MgMat *, MgMat *);
+void func_800D44E8(MgSVec *, MgMat *);
+extern u16 D_801EC922;
+extern KnRig5 *D_801EC928;
 
 #endif /* MAGIC_KNIGHTS_DECLS_H */

@@ -236,7 +236,7 @@ void func_80029F44(void);
 void func_8002A43C(void);
 void func_80029A50(void);
 void func_80038FEC(s32 arg0);
-M2C_UNK func_80033894();
+s32 func_80033894();
 s32 func_80034350(void);
 M2C_UNK func_80041F14(M2C_UNK);
 void func_800362B8(s32 arg0);

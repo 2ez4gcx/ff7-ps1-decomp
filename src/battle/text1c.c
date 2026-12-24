@@ -4,6 +4,7 @@
 /* Declared here otherwise than in the other files (tools/work.py). */
 extern u16 D_800F7DE8;
 extern u16 D_800F7DDE[];
+s32 func_800AF65C(void);
 
 s32 func_800A3828(void) {
     s32 r;
@@ -4784,7 +4785,69 @@ void func_800AF63C(void) {
     func_800B108C();
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800AF65C);
+s32 func_800AF65C(void) {
+    s32 i;
+    s32 b;
+    s32 bit;
+    s32 cur;
+    u32 prev;
+    s32 diff;
+    s32 mask;
+    s32 m;
+    s32 t;
+    u8 idx;
+    s32 ret;
+    T68 *p;
+    u32 *q;
+    s32 off;
+
+    ret = 0;
+    for (i = 0; i < 10; i++) {
+        if (D_800F83E0[i].a & 1) {
+            D_800F83E0[i].a &= D_800F5BEC[i].a | 0x80001801;
+        }
+    }
+    i = 0;
+    p = D_800F83E0;
+    q = (u32 *)&D_800F83E0->pad[0x40];
+    off = 0;
+    for (; i < 10; i++) {
+        cur = p->a;
+        prev = *q;
+        *q = cur;
+        mask = 0;
+        if (*(s8 *)((u8 *)D_800F83E8 + off) != -1) {
+            if (prev != cur) {
+                bit = 1;
+                diff = prev ^ cur;
+                for (b = 0; b < 0x20; b++, bit <<= 1) {
+                    if (bit & diff) {
+                        t = (bit & cur) != 0;
+                        if (t != 0) {
+                            idx = D_800E7CBC[b];
+                        } else {
+                            idx = D_800E7CDC[b];
+                        }
+                        if (idx != 0xFF) {
+                            m = (1 << idx) & ~0x6000;
+                            if (!(mask & m)) {
+                                mask |= m;
+                                ((void (**)(s32, s32, s32))D_800E7C7C)[idx](i, b, t);
+                            }
+                        }
+                    }
+                }
+            }
+            if (*q != p->a) {
+                ret = 1;
+            }
+        }
+        p++;
+        q = (u32 *)((u8 *)q + 0x68);
+        off += 0x68;
+    }
+    return ret;
+}
 
 s32 func_800AF834(s32 arg0) {
     s32 r;

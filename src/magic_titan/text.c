@@ -894,7 +894,124 @@ void func_801B40A0(void) {
     p->unk0 = -1;
 }
 
-INCLUDE_ASM("../asm/us/magic_titan/nonmatchings/text", func_801B4244);
+void func_801B4244(void) {
+    MgMat *lw;
+    MgVec *vec;
+    MgMat *m;
+    s32 *flag;
+    MgTask *p;
+    MgTask *q;
+    s32 k;
+    s32 i;
+    u8 *base;
+
+    lw = (MgMat *)0x1F800020;
+    vec = (MgVec *)0x1F800040;
+    flag = (s32 *)0x1F800050;
+    m = (MgMat *)0x1F800000;
+    p = (MgTask *)&D_80162978[D_8015169C];
+    k = p->unk2;
+    if (k < 10) {
+        if (k == 0) {
+            q = (MgTask *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B40A0)];
+            *(MgB8 *)&q->unk4 = *(MgB8 *)&p->unk4;
+        }
+        D_801D395C.vx = -((k + 1) * 0xB0 / 10);
+        func_801B3E80(&D_801D395C, 0);
+        D_801D395C.vx = -(k * 0xB0 / 10);
+    } else {
+        k -= 10;
+        if (k < 0x14) {
+            D_801D395C.vx = -0xB0;
+            func_801B3E80(&D_801D395C, 0);
+        } else {
+            k -= 0x14;
+            if (k < 0x23) {
+                D_801D395C.vx = -((k + 1) * (k + 1) * 3 / 2 + 0xB0);
+                func_801B3E80(&D_801D395C, k);
+                D_801D395C.vx = -(k * k * 3 / 2 + 0xB0);
+            } else {
+                k -= 0x23;
+                if (k == 0) {
+                    q = (MgTask *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B391C)];
+                    *(MgB8 *)&q->unk4 = *(MgB8 *)&p->unk4;
+                }
+            }
+        }
+    }
+    func_8003BF8C(&D_801D395C, m);
+    D_801D3964.t[0] = m->t[0] = p->unk4;
+    D_801D3964.t[1] = m->t[1] = p->unk6;
+    D_801D3964.t[2] = m->t[2] = p->unk8;
+    func_8003A63C(&D_801D3D8C, m, m);
+    func_8003A63C(&D_800FA63C, m, lw);
+    k = p->unk2;
+    if (k < 0x41) {
+        func_8003B48C(lw);
+        func_8003B51C(lw);
+        D_80163C74 = func_800D29D4(D_801D393C, D_801517C0 + 0xB0, 0xC, D_80163C74);
+        D_801D3956 = 0;
+    } else {
+        k -= 0x41;
+        if (k < 0xF) {
+            func_8003B69C(0, 0, 0);
+            D_80163C74 = func_801B0E64(D_801D393C, D_801517C0 + 0x70, 0xC, D_80163C74, lw, D_801D5624);
+            D_801D3956 = (k << 12) / 15;
+        } else {
+            p->unk0 = -1;
+        }
+    }
+    func_8003A63C(&D_801D3D8C, &D_801D3964, lw);
+    func_8003A63C(&D_800FA63C, lw, lw);
+    func_8003B48C(lw);
+    func_8003B51C(lw);
+    D_80163C74 = func_800D29D4(D_801D394C, D_801517C0 + 0x406C, 0, D_80163C74);
+    func_800D4484(D_801517C0 + 0x406C, 0x40);
+    if (D_80062D98 == 0) {
+        k = p->unk2;
+        if (k < 0x40) {
+            func_8003B48C(m);
+            func_8003B51C(m);
+            base = D_801BF658;
+            i = 0;
+            do {
+                i++;
+                q = (MgTask *)&D_80162978[func_800BBEAC((M2C_UNK *)func_801B3C2C)];
+                func_8003BC6C((MgSVec *)(base + func_80042DA8() % 108 * 8), vec, flag);
+                q->unk4 = *(u16 *)&vec->vx;
+                q->unk6 = *(u16 *)&vec->vy;
+                q->unk8 = *(u16 *)&vec->vz;
+                q->unkC = 0;
+                q->unkE = 0;
+                q->unk10 = 0;
+                *((u8 *)q + 0x18) = func_80042DA8();
+                *((u8 *)q + 0x19) = func_80042DA8();
+                *((u8 *)q + 0x1A) = func_80042DA8();
+                *((u8 *)q + 0x1C) = func_80042DA8() & 0xF;
+                *((u8 *)q + 0x1D) = func_80042DA8() & 0xF;
+                *((u8 *)q + 0x1E) = func_80042DA8() & 0xF;
+                q->unk14 = func_80042DA8() % 0xC00 + 0x400;
+            } while (i < 2);
+        } else {
+            k -= 0x40;
+            if (k < 0xF) {
+                for (i = 0; i < 0xCC; i++) {
+                    D_801D5624[i].unk4 += D_801D5624[i].unkC;
+                    D_801D5624[i].unk6 += D_801D5624[i].unkE;
+                    D_801D5624[i].unk8 += D_801D5624[i].unk10;
+                    D_801D5624[i].unkC = D_801D5624[i].unkC * 15 >> 4;
+                    D_801D5624[i].unkE = D_801D5624[i].unkE * 15 >> 4;
+                    D_801D5624[i].unk10 = D_801D5624[i].unk10 * 15 >> 4;
+                    D_801D5624[i].unk14 += D_801D5624[i].unk1C;
+                    D_801D5624[i].unk16 += D_801D5624[i].unk1E;
+                    D_801D5624[i].unk18 += D_801D5624[i].unk20;
+                    D_801D5624[i].unk0 += 0x111;
+                }
+            }
+        }
+        p->unk2++;
+    }
+}
 
 void func_801B4910(void) {
     MgTask *p;
