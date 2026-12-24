@@ -8257,7 +8257,39 @@ INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BA804);
 
 INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BAC4C);
 
-INCLUDE_ASM("../asm/us/condor/nonmatchings/text", func_800BADD8);
+void func_800BADD8(s16 arg0, s32 arg1, s32 arg2) {
+    CondorTag *ot;
+    s32 x;
+    CondorXY *par;
+    s32 j;
+    s32 y;
+    CondorAnimX *a;
+    s32 i;
+    CondorTile *p;
+
+    x = D_8012C434;
+    y = D_8012C438;
+    *(u16 *)(D_8010BB9A + arg0 * 0x1C) = x + arg1;
+    *(u16 *)(D_8010BB9C + arg0 * 0x1C) = y + arg2;
+    a = (CondorAnimX *)D_8010BB94 + (u16)arg0;
+    ot = (CondorTag *)((u8 *)D_80129F34 + 0x70);
+    par = a->par;
+    if (par != 0) {
+        a->x += par->x;
+        a->y += par->y;
+    }
+    p = (CondorTile *)((u8 *)D_80129F34 + 0x4070) + a->a;
+    for (j = 0; j < a->h * 0x10; j += 0x10) {
+        for (i = 0; i < a->w * 0x10; i += 0x10) {
+            p->x = a->x + i - D_8012C434;
+            p->y = a->y + j - D_8012C438;
+            p->tag.addr = ot->addr;
+            ot->addr = (u32)p;
+            p++;
+        }
+    }
+    func_80046794(ot, (u8 *)a + 0x10);
+}
 
 void func_800BAF80(s32 arg0) {
     s16 *px;

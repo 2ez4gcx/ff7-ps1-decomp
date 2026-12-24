@@ -1893,5 +1893,6 @@ extern s8 D_8009A0E5;
 extern s8 D_8009A0F7;
 extern s8 D_8009A0F6[];
 extern s32 D_80062DC8;
+void func_80032614(AkaoChannel *arg0);
 
 #endif /* MAIN_DECLS_H */

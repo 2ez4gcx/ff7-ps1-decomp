@@ -4464,7 +4464,53 @@ found:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800AD70C);
+void func_800AD70C(SbObjR *p) {
+    s16 t;
+    s32 v;
+    s16 a2;
+
+    t = p->unk84--;
+    if (t == 0) {
+        if (p->unk86 != 0) {
+            p->unk0 = 0;
+            return;
+        }
+        p->unk14 = 0;
+        p->unk84 = (func_80042DA8() & 0x1F) + 8;
+        p->unk38 = func_800BCE0C;
+        p->unk8A = -1;
+        return;
+    }
+    if (t < 0x10) {
+        p->unk8A++;
+    }
+    if (p->unk1 != 0) {
+        p->unk1 = 0;
+        p->unk14 = 0;
+        p->unk86 = 1;
+        func_800A1300(2, 0xF0, 0);
+    }
+    p->unk24[0] = 0;
+    p->unk28 += p->unk6C;
+    p->unk30 += p->unk74;
+    p->unk2C[0] += p->unk70;
+    p->unk70 += 0x1000;
+    p->unk22 += -p->unk6C >> 11;
+    if (p->unk2C[0] > p->unk34) {
+        p->unk2C[0] = p->unk34;
+        p->unk70 = -p->unk70 >> 1;
+        t = p->unk88++;
+        if (t < 3) {
+            v = 7 - (p->unk2 - (u16)D_8010281C);
+            a2 = 8 * (v * 2);
+            if (a2 >= D_800DBEA2 || (s16)D_80102958 - D_800DBEA0 >= 0xB) {
+                D_800DBEA2 = v * 16;
+                D_800DBEA0 = D_80102958;
+                func_800A1300(4, 0x1AB, a2);
+            }
+        }
+    }
+}
 
 void func_800AD8F0(s16 arg0, s32 arg1, s16 arg2, SbVec3 *arg3) {
     SbSlotA *p;

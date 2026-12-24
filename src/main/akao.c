@@ -3234,7 +3234,42 @@ void func_800325E8(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0xCE) = (u16) ((s8) *temp_v1 + M2C_FIELD(arg0, u16 *, 0xCE));
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_80032614);
+void func_80032614(AkaoChannel *arg0) {
+    AkaoChannel *ch;
+    u8 b;
+    u8 c;
+    s32 hi;
+    s32 lo;
+    s32 a;
+    u8 *p;
+
+    ch = arg0;
+    ch->unk38 |= 1;
+    if (ch->unk54 != 0) {
+        p = ch->addr;
+        M2C_SFIELD(ch, u16 *, 0x72) = 0;
+        ch->addr = p + 1;
+        b = *p;
+        if (b != 0) {
+            ch->unk7E = b << 8;
+        }
+    } else {
+        M2C_SFIELD(ch, u16 *, 0x72) = *ch->addr++;
+    }
+    c = *ch->addr++;
+    M2C_SFIELD(ch, s16 *, 0x76) = c;
+    if (c == 0) {
+        M2C_SFIELD(ch, s16 *, 0x76) = 0x100;
+    }
+    a = M2C_SFIELD(ch, u16 *, 0x30);
+    M2C_SFIELD(ch, u16 *, 0x7A) = *ch->addr++;
+    hi = (ch->unk7E & 0x7F00) >> 8;
+    lo = (hi * ((ch->unk7E & 0x8000) ? a : ((a * 15) >> 8))) >> 7;
+    M2C_SFIELD(ch, s16 *, 0x7C) = lo;
+    M2C_SFIELD(ch, s32 *, 0x18) = D_8004A5CC[M2C_SFIELD(ch, u16 *, 0x7A)];
+    M2C_SFIELD(ch, u16 *, 0x74) = M2C_SFIELD(ch, u16 *, 0x72);
+    M2C_SFIELD(ch, s16 *, 0x78) = 1;
+}
 
 void func_80032718(AkaoChannel *ch) {
     s32 a;

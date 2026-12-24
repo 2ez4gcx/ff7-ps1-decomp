@@ -3683,7 +3683,121 @@ void func_800C2150(u8 arg0, u8 arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C223C);
+u8 *func_800C223C(s32 arg0, u16 *arg1, u8 arg2, u8 arg3) {
+    u8 *pk[2];
+    s32 i;
+    s32 n;
+    s32 d;
+    s32 e;
+    s32 k;
+    s32 c;
+    s16 y;
+    u8 *q2;
+    u8 *q3;
+    u8 *q4;
+    u8 *q5;
+    MgMat *m;
+
+    pk[0] = D_80163C74;
+    pk[1] = D_80163C74 + 0x640;
+    for (i = 0; i < 2; i++) {
+        func_800468FC(pk[i]);
+        *(s16 *)(pk[i] + 0x16) = 0x3F;
+        *(s16 *)(pk[i] + 0xE) = func_80046634(0x100, 0x1E7);
+        pk[i][4] = 0x80;
+        pk[i][5] = 0x80;
+        pk[i][6] = 0x80;
+    }
+    func_8003BC6C((MgSVec *)arg1, &D_800E7D44, (s32 *)0x1F800008);
+    m = (MgMat *)((u8 *)&D_800E7D44 - 0x14);
+    func_8003B48C(m);
+    func_8003B51C(m);
+    i = 0;
+    *(s32 *)0x1F800014 = 0;
+    *(s32 *)0x1F800010 = 0;
+    do {
+        n = func_8003BD7C(D_800EA1F0 + i * 0x20, D_800EA1F0 + 8 + i * 0x20, D_800EA1F0 + 0x10 + i * 0x20, D_800EA1F0 + 0x18 + i * 0x20, pk[i] + 8, pk[i] + 0x10, pk[i] + 0x18, pk[i] + 0x20, (s32 *)0x1F800000, (s32 *)0x1F800008);
+        d = *(s16 *)(pk[i] + 0x10) - *(s16 *)(pk[i] + 8);
+        *(s32 *)0x1F800000 = d;
+        if (d < 8) {
+            if (i == 0) {
+                *(s16 *)(pk[0] + 8) = (s16)*(u16 *)(pk[0] + 0x10) - 7;
+                *(s16 *)(pk[0] + 0x18) = (s16)*(u16 *)(pk[0] + 0x20) - 7;
+            } else {
+                q2 = pk[i];
+                *(s16 *)(q2 + 0x10) = *(u16 *)(q2 + 8) + 7;
+                q3 = pk[i];
+                *(s16 *)(q3 + 0x20) = *(u16 *)(q3 + 0x18) + 7;
+            }
+            *(s32 *)0x1F800010 = 1;
+        }
+        q4 = pk[i];
+        e = *(s16 *)(q4 + 0x1A) - *(s16 *)(q4 + 0xA);
+        *(s32 *)0x1F800000 = e;
+        if (e < 8) {
+            q5 = pk[i];
+            y = *(u16 *)(q5 + 0x1A) - 8;
+            *(s32 *)0x1F800014 = 1;
+            *(s16 *)(q5 + 0x12) = y;
+            *(s16 *)(q5 + 0xA) = y;
+        }
+        i++;
+    } while (i < 2);
+    if (*(s32 *)0x1F800010 == 1 && *(s32 *)0x1F800014 == 1) {
+        c = ((arg2 & 0xFF) + 0x11) * 8;
+        pk[0][0xC] = c;
+        pk[0][0xD] = 0;
+        pk[0][0x14] = c + 7;
+        pk[0][0x15] = 0;
+        pk[0][0x1C] = c;
+        pk[0][0x1D] = 8;
+        pk[0][0x24] = c + 7;
+        pk[0][0x25] = 8;
+        c = ((arg3 & 0xFF) + 0x11) * 8;
+        pk[1][0xC] = c;
+        pk[1][0xD] = 0;
+        pk[1][0x14] = c + 7;
+        pk[1][0x15] = 0;
+        pk[1][0x1C] = c;
+        pk[1][0x1D] = 8;
+        pk[1][0x24] = c + 7;
+        pk[1][0x25] = 8;
+    } else {
+        c = ((arg2 & 0xFF) + 0x11) * 8;
+        pk[0][0xC] = c;
+        pk[0][0xD] = 0;
+        pk[0][0x14] = c + 7;
+        pk[0][0x15] = 0;
+        pk[0][0x1C] = c;
+        pk[0][0x1D] = 7;
+        pk[0][0x24] = c + 7;
+        pk[0][0x25] = 7;
+        c = ((arg3 & 0xFF) + 0x11) * 8;
+        pk[1][0xC] = c;
+        pk[1][0xD] = 0;
+        pk[1][0x14] = c + 7;
+        pk[1][0x15] = 0;
+        pk[1][0x1C] = c;
+        pk[1][0x1D] = 7;
+        pk[1][0x24] = c + 7;
+        pk[1][0x25] = 7;
+    }
+    n >>= 2;
+    if (n >= 2) {
+        k = n;
+        if (k > 0x1000) {
+            k = 0x1000;
+        }
+    } else {
+        k = 2;
+    }
+    ((BtlTag *)pk[1])->addr = ((BtlTag **)arg0)[k]->addr;
+    ((BtlTag **)arg0)[k]->addr = (u32)pk[1];
+    ((BtlTag *)pk[0])->addr = ((BtlTag **)arg0)[k]->addr;
+    ((BtlTag **)arg0)[k]->addr = (u32)pk[0];
+    pk[1] += 0x28;
+    return pk[1];
+}
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2", func_800C2704);
 

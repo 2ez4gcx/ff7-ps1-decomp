@@ -469,7 +469,7 @@ typedef struct { u8 pad00[6]; s16 w06; u8 pad08[0x40]; s16 x; s16 y; u8 pad4C[0x
 typedef struct { s16 x; s16 y; } CondorScrPos;
 extern u8 D_800BE8C4[];
 M2C_UNK func_800BAC4C(M2C_UNK, s16);
-M2C_UNK func_800BADD8(M2C_UNK, M2C_UNK, M2C_UNK);
+void func_800BADD8(s16 arg0, s32 arg1, s32 arg2);
 extern CondorWin D_8010BD70;
 extern CondorWin D_8010C048;
 extern u16 D_8010BD76;
@@ -658,5 +658,6 @@ extern s16 D_8012C710;
 extern s32 D_8012C714;
 extern s32 D_8012C718;
 extern s32 D_8012C71C;
+typedef struct { u16 a; u16 w; u16 h; u16 x; u16 y; u16 pad; CondorXY *par; u8 pad2[0xC]; } CondorAnimX;
 
 #endif /* CONDOR_DECLS_H */

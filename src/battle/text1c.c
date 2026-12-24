@@ -4446,7 +4446,41 @@ void func_800AE764(s32 arg0, s32 arg1, s32 arg2) {
     D_800F83B2 = mask;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800AE82C);
+void func_800AE82C(void) {
+    s32 buf[16];
+    s32 mask;
+    s32 a;
+    s32 g;
+    s32 m;
+    s32 a0;
+    s32 i;
+
+    mask = 0;
+    a = 0;
+    a0 = M2C_FIELD(D_80063014, s32 *, 0x44);
+    for (i = 0; i < 3; i++) {
+        a |= M2C_FIELD(D_80063014, s32 *, 0x80 + i * 4);
+    }
+    g = D_80063014;
+    m = M2C_FIELD(g, s32 *, 0x84) & 1;
+    func_800AE42C(a0, a, M2C_FIELD(g, s32 *, 0x208), buf, M2C_FIELD(g, s32 *, 0xC) != 4, m);
+    if (M2C_FIELD(D_80063014, s32 *, 0x48) != 0) {
+        if (buf[13] != 0) {
+            buf[13] = 0;
+        }
+    }
+    i = 0;
+    do {
+        if (buf[i] != 0) {
+            mask |= 1 << (i % 8);
+        }
+        i++;
+    } while (i < 16);
+    M2C_FIELD(D_80063014, s32 *, 0x230) = mask & 0xFFFF;
+    if (!(M2C_FIELD(D_80063014, s32 *, 0x6C) & 0x80)) {
+        M2C_FIELD(D_80063014, s32 *, 0x230) = 0;
+    }
+}
 
 void func_800AE954(arg0) {
     s32 a;
@@ -5561,7 +5595,31 @@ void func_800B141C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text1c", func_800B153C);
+s32 func_800B153C(s32 arg0, s32 arg1, s32 arg2) {
+    u8 *buf;
+    s32 pos;
+    s32 r;
+    u8 *p;
+
+    pos = func_800B13B0(arg0, arg2, &buf);
+    switch (arg1) {
+    case 0:
+        p = buf;
+        r = (p[pos >> 3] >> (pos & 7)) & 1;
+        break;
+    case 1:
+        p = buf;
+        r = p[pos >> 3];
+        break;
+    case 2:
+        r = ((u16 *)buf)[pos >> 4];
+        break;
+    case 3:
+        r = ((u32 *)buf)[pos >> 5];
+        break;
+    }
+    return r;
+}
 
 void func_800B1624(s32 arg0, u32 v) {
     switch (arg0) {
