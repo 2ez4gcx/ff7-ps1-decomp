@@ -1371,7 +1371,29 @@ void func_800DE2B4(void) {
     func_800DDFEC();
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800DE3CC);
+void func_800DE3CC(void) {
+    s8 one;
+
+    one = 1;
+    D_800F92E6 = 1;
+    D_800F92EF = 3;
+    D_800F38A4 = 0;
+    D_800F92EC = 0;
+    D_800F92ED = 0;
+    *(s16 *)&D_800F92E2 = 0;
+    D_800F92E4 = 0;
+    D_800F92EE = one;
+    D_800F92E8 = 3;
+    D_800F92F2 = 0;
+    D_800F92F3 = one;
+    D_800F92F0 = 0;
+    D_800F92F1 = 0;
+    D_800F92EA = 0;
+    D_800F389D = 0;
+    D_800F38A5 = one;
+    D_800F977C = 0;
+    gte_copy(one, one);
+}
 
 void func_800DE46C(void) {
     u8 *p;
@@ -2069,7 +2091,46 @@ void func_800DFE34(void) {
 void func_800DFFDC(void) {
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800DFFE4);
+void func_800DFFE4(void) {
+    BtlX240 *p;
+    s32 c;
+    s32 t;
+    s32 id;
+    s32 sel;
+
+    id = D_800F38A0;
+    sel = D_800F38A1;
+    do {
+    } while (0);
+    c = D_8009D8FE[id * 0x440];
+    D_80162970 = c;
+    p = &D_800F910E[id];
+    if (D_8009CBDC[sel] == 0xFF) {
+        D_80162970 = 1;
+    }
+    t = c - 1;
+    D_800F2C9A = D_800F3168[t];
+    D_800F2CAC = D_800F3168[t] - 3;
+    if (D_800F57CC == 0) {
+        p->bA = 0;
+        p->bB = 0;
+        p->w0 = 0;
+        p->w2 = 0;
+    }
+    p->bC = 1;
+    p->bD = D_80162970;
+    p->w4 = 1;
+    p->w6 = D_80162970;
+    p->b10 = 0;
+    if (D_80162970 == 1) {
+        p->b11 = 0;
+    } else {
+        p->b11 = 1;
+    }
+    p->bE = 0;
+    p->bF = 0;
+    p->w8 = 0;
+}
 
 void func_800E010C(void) {
     BtlX440 *p;
@@ -2946,7 +3007,40 @@ void func_800E4180(void) {
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E4394);
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E4A64);
+void func_800E4A64(void) {
+    u8 pad[16];
+    s32 sel;
+    s16 *tbl;
+    T6 *p;
+    s32 n;
+    s32 off;
+    s16 i;
+    s32 top;
+    s32 row;
+    s32 count;
+
+    sel = D_800F92F1;
+    p = (T6 *)(D_80166F78 + D_80158CFC * 0x60);
+    ((void (*)(s32))func_80026B5C)(9);
+    tbl = (s16 *)&D_800F92E2;
+    off = sel << 2;
+    gte_use(off);
+    n = 3;
+    if (off != 0) {
+        n = 4;
+    }
+    i = 0;
+    if (n != 0) {
+        top = off;
+        count = n;
+        do {
+            func_80026F44(8, top + (row = i * 0x10 + 6), func_80015248(9, p[tbl[1] + i].a, 8), 7);
+            i++;
+        } while (i < count);
+    }
+    func_80026A34(0, 1, 0x3E, 0);
+    func_800D9BF4(0x13);
+}
 
 void func_800E4B88(void) {
     s32 var_v1;

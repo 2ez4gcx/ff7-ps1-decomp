@@ -1372,5 +1372,10 @@ typedef union { s32 w; u8 b[4]; } SbIdx4;
 typedef struct { u8 pad0[8]; SbSV8 v[0x49]; u8 pad250[4]; SbIdx4 tri[0x48]; } SbWorld;
 typedef struct { u8 pad0[0x3E]; s16 lim; } SbWorldL;
 typedef struct { u8 pad0[0xC]; s32 cross; u8 pad10[0x50]; SbIdx4 idx; } SbHit;
+typedef struct { u8 pad0[4]; u16 unk4; } SbCamXA;
+typedef struct { u8 pad0[4]; s16 unk4; s16 unk6; u8 pad8[0x18]; u16 unk20; u8 pad22[0x14]; s16 unk36; } SbCamXB;
+typedef struct { u8 pad0[0x10]; s16 unk10; s16 unk12; u16 unk14; u8 pad16[0x2A]; s16 unk40; s16 unk42; s16 unk44; s16 unk46; s16 unk48; s16 unk4A; s16 unk4C; s16 unk4E; s16 unk50; } SbCamXM;
+extern u8 D_800C0014[];
+void func_800A4A8C(SbCamXA *arg0, SbCamXB *arg1, SbCamXM *arg2);
 
 #endif /* SNOBO_DECLS_H */

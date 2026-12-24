@@ -1147,7 +1147,69 @@ void func_800A4930(s32 arg0, s32 arg1, void *arg2, void *arg3) {
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800A4A8C);
+void func_800A4A8C(SbCamXA *arg0, SbCamXB *arg1, SbCamXM *arg2) {
+    SbTbl *e;
+    u8 *rec;
+    s32 t;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 s;
+    s32 r;
+    s16 *p;
+    u16 x;
+    u16 y;
+
+    s = arg1->unk4;
+    t = *(s32 *)(M2C_FIELD(D_801028D4, u8 **, 0x1C) + D_801027C4 * 12 + 4);
+    rec = D_800C0014 + M2C_FIELD(D_801028D4, u8 **, 8)[D_801027C4] * 0x374;
+    a = ((t + (t + *(s16 *)(rec + 0x32))) >> 1) - D_80102850;
+    d = t + *(s16 *)(rec + 0x182);
+    b = ((t + *(s16 *)(rec + 0x152) + d) >> 1) - D_80102850;
+    if (s != 0) {
+        arg2->unk12 = 0;
+        arg2->unk14 = 0;
+        c = D_801028DC;
+        e = &D_8004BC98[c & 0xFFF];
+        x = e->a;
+        y = e->b;
+        arg2->unk42 = 0;
+        arg2->unk46 = 0;
+        arg2->unk48 = 0x1000;
+        arg2->unk4A = 0;
+        arg2->unk4E = 0;
+        arg2->unk44 = x;
+        arg2->unk40 = y;
+        arg2->unk50 = y;
+        arg2->unk4C = -x;
+        p = &arg2->unk40;
+        if (s > 0) {
+            arg2->unk10 = s + arg1->unk20;
+            func_8003B2CC(p, &arg2->unk10, &arg2->unk10, arg0);
+            arg2->unk10 -= s;
+        } else {
+            s = (s16)arg1->unk20 - s;
+            arg2->unk10 = -s;
+            func_8003B2CC(p, &arg2->unk10, &arg2->unk10, arg0);
+            arg2->unk10 += s + arg1->unk20;
+        }
+        c = D_801028DC;
+        a += (b - a) * abs(c) / arg1->unk6;
+    } else {
+        arg2->unk10 = arg1->unk20;
+        arg2->unk14 = arg0->unk4;
+        a += (b - a) * (s16)arg0->unk4 / arg1->unk36;
+    }
+    r = a;
+    b = (D_800DB1FC >> 0xC) - D_80102850 + 0x40;
+    if (b < r) {
+        r = b;
+    }
+    D_800FFAFC.y = r;
+    D_800FFAFC.x = (D_800DB1F8.v[0] >> 0xC) - (u16)D_8010284C;
+    D_800FFAFC.z = (D_800DB200 >> 0xC) - (u16)D_80102854;
+}
 
 void func_800A4D38(SbCamV *arg0) {
     s16 *cam;

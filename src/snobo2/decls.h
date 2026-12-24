@@ -751,7 +751,7 @@ extern s32 D_80103968;
 extern s16 D_80105392;
 void func_800A13C8(void);
 s32 func_80042B10(s32);
-M2C_UNK func_800A19C4();
+void func_800A19C4(void);
 void func_800A2664(void);
 s32 func_800A2AE8();
 M2C_UNK func_800A32C8(M2C_UNK, s32);
@@ -1129,5 +1129,15 @@ typedef union { s32 w; u8 b[4]; } SbIdx4;
 typedef struct { u8 pad0[8]; SbSV8 v[0x49]; u8 pad250[4]; SbIdx4 tri[0x48]; } SbWorld;
 typedef struct { u8 pad0[0x3E]; s16 lim; } SbWorldL;
 typedef struct { u8 pad0[0xC]; s32 cross; u8 pad10[0x50]; SbIdx4 idx; } SbHit;
+typedef struct { u8 pad0[4]; u16 unk4; } Sb2CamA;
+typedef struct { u8 pad0[4]; s16 unk4; s16 unk6; u8 pad8[0x18]; u16 unk20; u8 pad22[0x14]; s16 unk36; } Sb2CamB;
+typedef struct { u8 pad0[0x10]; s16 unk10; s16 unk12; u16 unk14; u8 pad16[0x2A]; s16 unk40; s16 unk42; s16 unk44; s16 unk46; s16 unk48; s16 unk4A; s16 unk4C; s16 unk4E; s16 unk50; } Sb2CamM;
+extern u8 D_800B85E0[];
+void func_800A5C54(Sb2CamA *arg0, Sb2CamB *arg1, Sb2CamM *arg2);
+extern u8 D_800DDED0;
+extern u8 *D_800E1930;
+extern Sb2Bytes8 D_800E1918[];
+typedef struct { s16 v; s16 pad[3]; } Sb2Half8;
+extern Sb2Half8 D_800E191A[];
 
 #endif /* SNOBO2_DECLS_H */
