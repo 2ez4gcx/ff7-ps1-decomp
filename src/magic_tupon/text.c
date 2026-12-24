@@ -985,7 +985,49 @@ void func_801B2F4C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tupon/nonmatchings/text", func_801B30D8);
+void func_801B30D8(void) {
+    MgTask *p;
+    s32 *frame;
+    s32 t;
+    s32 q;
+    s32 k;
+    s32 h;
+
+    p = &D_80162978[D_8015169C];
+    t = p->unk2;
+    if (t < 0x10) {
+        t <<= 12;
+        if (t < 0) {
+            t += 15;
+        }
+        q = t >> 4;
+        D_801EDB50->vx = p->unk4 + (p->unkC * q >> 12);
+        gte_use(q);
+        gte_use(q);
+        gte_use(q);
+        D_801EDB50->vy = p->unk6 + (p->unkE * q >> 12);
+        t = (u32)t >> 31;
+        h = t;
+        t = q + h;
+        t >>= 1;
+        D_801EDB50->vz = p->unk8 + (p->unk10 * q >> 12);
+        k = func_80039A74(t);
+        D_801EDB50->vy += (p->unk10 * k >> 12) * 5 >> 5;
+        k = func_80039A74(t);
+        D_801EDB50->vz -= (p->unkE * k >> 12) * 5 >> 5;
+        q = q >> 8;
+    } else {
+        p->unk0 = -1;
+        return;
+    }
+    func_801B1FB0(D_801EDB50, p->unk18, 0);
+    frame = &D_801EDB44;
+    *frame = D_801EDB04[q];
+    D_80163C74 = func_800D4D90(frame, D_801517C0 + 0x70, 0xC, D_80163C74);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B32B8(void) {
     MgTask *p;
@@ -1662,7 +1704,38 @@ void func_801B57A8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tupon/nonmatchings/text", func_801B592C);
+void func_801B592C(void) {
+    u8 *ot;
+    TuActor *b;
+    MgMat *m;
+    s32 i;
+    u8 pad[8];
+
+    ot = D_801B6660 + (D_801EDC68 << 14);
+    func_80044244(ot, 0x1000);
+    i = 0;
+    b = &D_80153BB8;
+    if (D_80153BC8.n > 0) {
+        do {
+            gte_use(i);
+            m = (MgMat *)((u8 *)b + 0x174 + i * 0x34);
+            func_8003C21C((MgSVec *)((u8 *)m + 0x20), D_801EDC6C);
+            D_801EDC6C->t[0] = b->e[i].px;
+            D_801EDC6C->t[1] = b->e[i].py;
+            D_801EDC6C->t[2] = b->e[i].pz;
+            func_8003A63C(b->e[i].parent, D_801EDC6C, m);
+            func_8003B48C(m);
+            func_8003B51C(m);
+            D_801EDC58[0] = b->w[i];
+            if (D_801EDC58[0] != 0) {
+                D_80163C74 = func_800D29D4(D_801EDC58, (s32)ot, 0xC, D_80163C74);
+            }
+            i++;
+        } while (i < b->n);
+    }
+    func_800467D0((MainTag *)(D_801517C0 + 0x4084), (u32)(ot + 0x3FFC), (MainTag *)ot);
+    D_801EDC68 ^= 1;
+}
 
 void func_801B5AB0(void) {
     MgTask *p;

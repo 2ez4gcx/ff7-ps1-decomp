@@ -2966,7 +2966,60 @@ void func_800E3E10(void) {
     func_800D9BF4(7);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800E3FB4);
+void func_800E3FB4(void) {
+    MainBox box;
+    T240 *p;
+    BtlX440 *e;
+    s32 k;
+    u8 *q;
+    s16 off;
+    u16 n;
+    s32 y;
+    s32 t;
+    s16 i;
+    s32 start;
+    s16 fp;
+    s32 f;
+    s32 w;
+    s32 j;
+
+    box.f0 = 3;
+    box.f2 = 0xC;
+    p = &D_800F90FC[D_800F38A0];
+    box.f4 = p->x2;
+    box.x = 0xEE;
+    box.w = 0xA;
+    box.h = 0x32;
+    e = &D_8009DB94[D_800F38A0];
+    box.y = 3;
+    func_80028484(&box);
+    f = (s8)p->xF;
+    start = p->x2;
+    off = f * 4;
+    n = off != 0 ? 4 : 3;
+    fp = start * 2;
+    i = 0;
+    if (n != 0) {
+        do {
+            j = 0;
+            k = i;
+            y = k * 0x10 + 6;
+            for (; j < 2; j++) {
+                w = k << 1;
+                w += j + fp;
+                q = (u8 *)(w * 8 + (s32)e);
+                if (q[0] != 0xFF) {
+                    t = func_80015248(2, q[0], 8);
+                    func_80026F44(0x18 + j * 0x78, off + y, (void *)t, -((q[6] & 2) == 0) & 7);
+                }
+            }
+            i++;
+        } while (i < n);
+    }
+    func_80026A34(0, 1, 0x3E, 0);
+    func_800E368C(0x108, 0, 2);
+    func_800D9BF4(4);
+}
 
 void func_800E4180(void) {
     s16 rect[4];

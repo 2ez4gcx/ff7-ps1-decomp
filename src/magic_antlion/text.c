@@ -633,7 +633,44 @@ void func_801B1F10(void) {
 
 INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B1FA0);
 
-INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B22D4);
+void func_801B22D4(s32 arg0, s32 arg1, s32 arg2) {
+    s32 i;
+    s32 j;
+    s32 a;
+    s32 v;
+    s32 t;
+    s32 w;
+    s32 n;
+    s32 k;
+    s32 off;
+    u8 *tab;
+
+    n = (arg0 << 12) / 1000;
+    i = 0;
+    k = 0x1000;
+    do {
+        a = func_801B0D60((i << 12) / 15, -0x3FF);
+        gte_use(a);
+        v = (arg0 * (k - a)) >> 12;
+        j = 0;
+        tab = D_801E3FC8;
+        do {
+            off = (i << 7) + j * 8;
+            *(s16 *)(tab + off + 2) = v;
+            j++;
+        } while (j < 0x10);
+        t = arg2 - arg1;
+        t *= (n * a) >> 12;
+        a = i * 4;
+        a += (s32)D_801E3FC8;
+        off = 0x3C000000;
+        t >>= 12;
+        w = t;
+        t = arg1 + w;
+        *(s32 *)(a + 0x15080) = t | ((t << 8) | off) | (t << 16);
+        i++;
+    } while (i < 0x10);
+}
 
 INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B241C);
 

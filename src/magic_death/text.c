@@ -311,11 +311,117 @@ void func_801B1D20(void) {
     p->unk2++;
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B1F14);
+void func_801B1F14(void) {
+    MgVec d;
+    MgTask *p;
+    MgSVec *q;
+    DtRes *r;
+    DtDot *dot;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 t;
+
+    i = 0;
+    p = &D_80162978[D_8015169C];
+    D_801BE63C.v = p->unk2;
+    k = p->unk18;
+    q = &D_801D6668;
+    j = k * 8;
+    do {
+        if (D_80062D98 == 0) {
+            d.vx = *(s16 *)(D_801D6880 + j) - q->vx;
+            d.vy = *(s16 *)(D_801D6880 + 2 + j) - q->vy;
+            d.vz = *(s16 *)(D_801D6884 + j) - q->vz;
+            t = func_80039F5C(((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&d, &d)) >> 5;
+            *(s16 *)(D_801D6880 + j) += (t * d.vx) >> 12;
+            *(s16 *)(D_801D6880 + 2 + j) += (t * d.vy) >> 12;
+            *(s16 *)(D_801D6884 + j) += (t * d.vz) >> 12;
+        }
+        r = func_800D4368(D_801D6880 + j, *(s16 *)(D_801D6886 + j), 0);
+        j += 8;
+        if (r->depth > 0) {
+            dot = (DtDot *)D_801D6658;
+            func_80044A68(dot, 0, 1, 0x20, 0);
+            dot->tag.addr = (((MgTag *)D_801517C0 + (r->depth >> 4)) + 0x1C)->addr;
+            (((MgTag *)D_801517C0 + (r->depth >> 4)) + 0x1C)->addr = (u32)dot;
+            dot++;
+            D_801D6658 = (MgLineG2 *)dot;
+        }
+        do {
+            D_801D6658 = func_800D4D90(D_801BE634, D_801517C0 + 0x70, 0xC, D_801D6658);
+            k++;
+        } while (0);
+        i++;
+        if (k >= 0x90) {
+            j = 0;
+            k = 0;
+        }
+    } while (i < 4);
+    if (p->unk2 >= 0xB) {
+        p->unk0 = -1;
+    }
+    if (*(u8 *)0x80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B2228);
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B2478);
+void func_801B2478(void) {
+    MgVec d;
+    MgTask *p;
+    MgSVec *q;
+    DtRes *r;
+    DtDot *dot;
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 t;
+
+    i = 0;
+    p = &D_80162978[D_8015169C];
+    D_801BE654.v = p->unk2;
+    k = p->unk18;
+    q = &D_801D6668;
+    j = k * 8;
+    do {
+        if (D_80062D98 == 0) {
+            d.vx = q->vx - *(s16 *)(D_801D6880 + j);
+            d.vy = q->vy - *(s16 *)(D_801D6880 + 2 + j);
+            d.vz = q->vz - *(s16 *)(D_801D6884 + j);
+            t = func_80039F5C(((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&d, &d)) >> 6;
+            *(s16 *)(D_801D6880 + j) += (t * d.vx) >> 12;
+            *(s16 *)(D_801D6880 + 2 + j) += (t * d.vy) >> 12;
+            *(s16 *)(D_801D6884 + j) += (t * d.vz) >> 12;
+        }
+        r = func_800D4368(D_801D6880 + j, *(s16 *)(D_801D6886 + j), 0);
+        j += 8;
+        if (r->depth > 0) {
+            dot = (DtDot *)D_801D6658;
+            func_80044A68(dot, 0, 1, 0x20, 0);
+            dot->tag.addr = (((MgTag *)D_801517C0 + (r->depth >> 4)) + 0x1C)->addr;
+            (((MgTag *)D_801517C0 + (r->depth >> 4)) + 0x1C)->addr = (u32)dot;
+            dot++;
+            D_801D6658 = (MgLineG2 *)dot;
+        }
+        do {
+            D_801D6658 = func_800D4D90(D_801BE64C, D_801517C0 + 0x70, 0xC, D_801D6658);
+            k++;
+        } while (0);
+        i++;
+        if (k >= 0x90) {
+            j = 0;
+            k = 0;
+        }
+    } while (i < 4);
+    if (p->unk2 >= 0xB) {
+        p->unk0 = -1;
+    }
+    if (*(u8 *)0x80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B278C);
 

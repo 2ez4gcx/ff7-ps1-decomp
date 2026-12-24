@@ -250,5 +250,10 @@ MgPolyT *func_801B2DB8(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
 typedef struct { s32 *model; u32 f4; u8 pad8[4]; u16 tpage; } KjObj;
 typedef struct { u32 addr : 24; u32 len : 8; } KjTag;
 extern u8 D_801EFD00[];
+void func_801B7668(void);
+extern u8 D_801F0380[];
+extern s16 D_800F5B74;
+extern s32 D_801F037C;
+extern s32 *D_801F0384;
 
 #endif /* MAGIC_KUJATA_DECLS_H */

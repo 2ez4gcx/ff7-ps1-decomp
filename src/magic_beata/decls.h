@@ -63,5 +63,7 @@ typedef struct { u32 addr : 24; u32 len : 8; } BtTag;
 typedef struct { BtTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 xy1; s32 xy2; s32 xy3; } BtPolyF4;
 typedef struct { BtTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; u8 r1; u8 g1; u8 b1; u8 pad; s32 xy1; u8 r2; u8 g2; u8 b2; u8 pad2; s32 xy2; } BtPolyG3;
 typedef struct { BtTag *ot; s32 shift; BtPolyF4 *prim; u8 padC[8]; s32 otz; s32 flag; u8 pad1C[0x40]; s32 sxy5C; s32 sxy60; } BtCtx;
+typedef struct { s32 ot; s32 n; s32 pkt; u8 pad[0x10]; MgMat m; } BtScr;
+typedef struct { s32 a; s32 b; } BtW2;
 
 #endif /* MAGIC_BEATA_DECLS_H */

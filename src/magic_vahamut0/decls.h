@@ -210,7 +210,7 @@ void func_801B38D0(void);
 void func_801B42F0(void);
 void func_801B4470(void);
 void func_801B4D20(void);
-extern void func_801B5094(void);
+void func_801B5094(void);
 void func_801B5884(void);
 extern s32 D_801FD104;
 typedef struct { MgMat m; s32 v0; s32 v4; s32 v8; s32 padC; s32 otz; s32 ext; s32 flag; } Vh0Rec;
@@ -270,5 +270,10 @@ extern MgSVec D_801FCF00;
 extern MgSVec D_801FCF20;
 extern Vh0Eff *D_801FCF40;
 MgPolyT *func_801B1410(void *, s32, s32, MgPolyT *, s32, s32);
+typedef struct { MgSVec rot; MgVec scale; MgMat m; } MgVhState;
+extern MgVhState *D_801FCF54;
+typedef struct { MgVhState *v; } VhPtr;
+extern s32 *D_801FCF44[];
+extern s32 D_801C168C[];
 
 #endif /* MAGIC_VAHAMUT0_DECLS_H */

@@ -2813,7 +2813,99 @@ void func_80031820(AkaoChannel *ch, u16 arg1) {
     M2C_SFIELD(ch, u16 *, 0x102) = v;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/akao", func_800318BC);
+u8 func_800318BC(u8 *ch) {
+    u8 *p;
+    u16 k;
+    u8 op;
+    u8 len;
+    u8 hi;
+    u8 hi2;
+    u8 a;
+
+    p = *((u8 **)ch);
+    k = *((u16 *)(ch + 0xB8));
+    while (1) {
+        op = *p;
+        if (op < 0x9A) {
+            if (op >= 0x8F) {
+                *((s16 *)(ch + 0x6C)) = 0;
+                *((u16 *)(ch + 0x6E)) &= 0xFFFA;
+            }
+            return *p;
+        }
+        if (op < 0xA0) {
+            return 0xA0;
+        }
+        len = D_800498A8[op];
+        if (len != 0) {
+            p += len;
+            continue;
+        }
+        switch (op) {
+        case 0xC9:
+            p++;
+            if ((*p) == ((*((u16 *)((ch + 0xBA) + ((k & 0xFFFF) * 2)))) + 1)) {
+                p++;
+                k--;
+                k &= 3;
+            } else {
+                p = *((u8 **)((ch + ((k & 0xFFFF) * 4)) + 4));
+            }
+            continue;
+        case 0xCA:
+            p = *((u8 **)((ch + (k * 4)) + 4));
+            continue;
+        case 0xF0:
+        case 0xF1:
+            p++;
+            if ((*p) == ((*((u16 *)((ch + 0xBA) + (k * 2)))) + 1)) {
+                p++;
+                a = *p;
+                p++;
+                hi = *p;
+                p++;
+                k--;
+                k &= 3;
+                p += (s16)(a + (hi << 8));
+                continue;
+            }
+            p += 3;
+            continue;
+        case 0xCB:
+        case 0xCD:
+        case 0xD1:
+        case 0xDB:
+            p++;
+            *((s16 *)(ch + 0x6C)) = 0;
+            *((u16 *)(ch + 0x6E)) &= 0xFFFA;
+            continue;
+        case 0xEE:
+            p++;
+            goto fetch;
+        case 0xEF:
+            p++;
+            a = *p;
+            p++;
+            if (((u16)D_8009A152) < a) {
+                goto skip;
+            }
+            fetch:
+            a = *p;
+            p++;
+            hi2 = *p;
+            p++;
+            p += (s16)(a + (hi2 << 8));
+            continue;
+            skip:
+            p += 2;
+            continue;
+        default:
+            *((s16 *)(ch + 0x6C)) = 0;
+            *((u16 *)(ch + 0x6E)) &= 0xFFFA;
+            return 0xA0;
+        }
+    }
+}
 
 s32 func_80031A70(u8 **arg0) {
     s32 ret;

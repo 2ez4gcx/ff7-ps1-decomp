@@ -265,7 +265,45 @@ void func_801B0A04(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_beata/nonmatchings/text", func_801B0C90);
+void func_801B0C90(void) {
+    MgTask *p;
+    MgMat *src;
+    MgMat *dst;
+    s32 i;
+    s32 t;
+    s32 u;
+
+    ((BtScr *)0x1F800000)->n = 2;
+    u = D_801517C0 + 0x70;
+    ((BtScr *)0x1F800000)->ot = u;
+    ((BtScr *)0x1F800000)->pkt = D_801DAD30;
+    gte_use(u);
+    src = &D_800FA63C;
+    gte_copy(src, src);
+    dst = &((BtScr *)0x1F800000)->m;
+    gte_copy(dst, dst);
+    ((BtW2 *)dst)[0] = ((BtW2 *)src)[0];
+    ((BtW2 *)dst)[1] = ((BtW2 *)src)[1];
+    ((BtW2 *)dst)[2] = ((BtW2 *)src)[2];
+    ((BtW2 *)dst)[3] = ((BtW2 *)src)[3];
+    gte_use(u);
+    p = &D_80162978[D_8015169C];
+    D_801DAD30 = ((s32 (*)(void *, void *, void *))func_801B0620)((BtScr *)0x1F800000, dst, src);
+    if (p->unk2 >= 0x36) {
+        p->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (p->unk2 < 0xC) {
+            i = p->unk12;
+            t = i + 0xA;
+            for (; i < t; i++) {
+                D_801DAD38[i].unk0 = func_80042DA8() % 8 + 0x22;
+            }
+            p->unk12 = t;
+        }
+        p->unk2++;
+    }
+}
 
 void func_801B0E28(void) {
     MgTask *p;

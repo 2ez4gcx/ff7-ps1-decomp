@@ -970,7 +970,26 @@ void func_801B33C0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B34C8);
+void func_801B34C8(s16 *arg0) {
+    VhTbl *d;
+    s32 i;
+    s32 j;
+    s32 u;
+    MgSVec *a;
+    MgSVec *b;
+
+    i = func_80042DA8() % 24;
+    j = i + 1;
+    d = (VhTbl *)D_801CD0F4;
+    a = &d->v[i];
+    j %= 24;
+    b = &d->v[j];
+    i = func_80042DA8() & 0xFFF;
+    u = 0x1000 - i;
+    arg0[0] = (a->vx * i + b->vx * u) >> 12;
+    arg0[1] = (a->vy * i + b->vy * u) >> 12;
+    arg0[2] = (a->vz * i + b->vz * u) >> 12;
+}
 
 void func_801B3600(void) {
     MgTask *p;

@@ -675,7 +675,7 @@ s32 func_800C6598(WmHdr2 *arg0);
 typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 x1, y1; u8 u1, v1; u16 tpage; s16 x2, y2; u8 u2, v2; u16 pad1; s16 x3, y3; u8 u3, v3; u16 pad2; } WmFt4;
 void func_800B58F8(WmFt4 *arg0, WmRect *arg1);
 typedef struct { u16 x, y, z, pad; } WmU16x4;
-WmHdr3 *func_800B6EFC(s16);
+WmHdr3 *func_800B6EFC(s16 arg0);
 extern WmU16x4 D_800C70DC[];
 void func_800A44C4(void);
 void func_800A891C(s32 *arg0);
@@ -1062,5 +1062,6 @@ extern WQuad32 D_8010CA98[];
 extern s32 D_8010CAD8[];
 typedef struct { s32 v; } WmW;
 extern WmW D_8010CAE4[];
+extern WmHdr3 *D_8014A610;
 
 #endif /* WORLD_DECLS_H */

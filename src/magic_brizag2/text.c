@@ -1290,7 +1290,78 @@ void func_801B4124(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B438C);
+void func_801B438C(void) {
+    MgTask *p;
+    MgTask *q;
+    s32 base;
+    s32 o;
+    u16 *tp;
+    u16 *up;
+    s32 i;
+    s32 k;
+    s32 t;
+    s32 m;
+    s32 v;
+    s32 a;
+    s32 n;
+
+    if (D_80062D98 == 0) {
+        p = &D_80162978[D_8015169C];
+        k = p->unk1A;
+        t = p->unk2;
+        if (t == D_801D9234[k] && k < 6) {
+            do {
+                i = 0;
+            } while (0);
+            n = p->unk10;
+            if (n > 0x3E8) {
+                n = 0x3E8;
+            }
+            m = (n << 12) / 1250;
+            base = (s32)D_801D9240;
+            o = k * 2;
+            tp = (u16 *)((u8 *)base + o);
+            up = (u16 *)((u8 *)D_801D924C + o);
+loop:
+            do {
+                if (k < 3) {
+                    q = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B3640)];
+                    q->unk14 = func_80042DA8() % 2000 + 0xFA0;
+                    a = *tp;
+                    a += q->unk14 & 3;
+                    q->unk18 = a;
+                    q->unk16 = q->unk14 / (s16)a;
+                } else {
+                    q = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B3474)];
+                    v = func_80042DA8() % 2000 + 0xFA0;
+                    q->unk14 = v;
+                    q->unk16 = (s16)v / (*(s16 *)tp + (v & 3));
+                    q->unk18 = 0x18 - *(u16 *)((u8 *)D_801D9234 + o);
+                }
+                *(MgB8 *)&q->unk4 = *(MgB8 *)&p->unk4;
+                q->unkC = D_801D921C[i] + *up;
+                q->unkE = D_801D9228[i] + *(u16 *)((u8 *)D_801D9258 + o);
+                q->unk10 = m;
+                i++;
+            } while (0);
+            if (i < 6) {
+                goto loop;
+            }
+            k++;
+            p->unk1A = k;
+            do {
+            } while (0);
+            t = p->unk2;
+        }
+        if (t == 0x18) {
+            func_800D5138(1);
+        } else if (t == 0x1A) {
+            func_800D51D4(4);
+            p->unk0 = -1;
+        }
+        p->unk2++;
+    }
+}
 
 void func_801B46E0(void) {
     MgVec v;

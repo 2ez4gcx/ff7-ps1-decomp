@@ -306,9 +306,69 @@ s32 func_80044D64(s32 arg0, s32 arg1, s32 arg2) {
     return var_v1 | var_v0;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80044DC0);
+s32 func_80044DC0(s32 arg0, s32 arg1) {
+    s32 y;
+    s32 t;
+    s32 lim;
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80044E8C);
+    arg0 = (s16) arg0;
+    t = 0;
+    if (arg0 >= 0) {
+        lim = (s16) *(volatile u16 *) &D_80062C04 - 1;
+        do {
+            if (lim < arg0) {
+                arg0 = lim;
+            }
+        } while (0);
+        t = arg0;
+    }
+    arg0 = t;
+    y = (s16) arg1;
+    arg1 = 0;
+    if (y >= 0) {
+        arg1 = (s16) *(volatile u16 *) &D_80062C06 - 1;
+        if (arg1 < y) {
+            y = arg1;
+        }
+        arg1 = y;
+    }
+    if ((u32) (*(volatile u8 *) &D_80062C00 - 1) < 2) {
+        return 0xE3000000 | ((arg1 & 0xFFF) << 12) | (arg0 & 0xFFF);
+    }
+    return 0xE3000000 | ((arg1 & 0x3FF) << 10) | (arg0 & 0x3FF);
+}
+
+s32 func_80044E8C(s32 arg0, s32 arg1) {
+    s32 y;
+    s32 t;
+    s32 lim;
+
+    arg0 = (s16) arg0;
+    t = 0;
+    if (arg0 >= 0) {
+        lim = (s16) *(volatile u16 *) &D_80062C04 - 1;
+        do {
+            if (lim < arg0) {
+                arg0 = lim;
+            }
+        } while (0);
+        t = arg0;
+    }
+    arg0 = t;
+    y = (s16) arg1;
+    arg1 = 0;
+    if (y >= 0) {
+        arg1 = (s16) *(volatile u16 *) &D_80062C06 - 1;
+        if (arg1 < y) {
+            y = arg1;
+        }
+        arg1 = y;
+    }
+    if ((u32) (*(volatile u8 *) &D_80062C00 - 1) < 2) {
+        return 0xE4000000 | ((arg1 & 0xFFF) << 12) | (arg0 & 0xFFF);
+    }
+    return 0xE4000000 | ((arg1 & 0x3FF) << 10) | (arg0 & 0x3FF);
+}
 
 s32 func_80044F58(s16 arg0, s16 arg1) {
     u32 r;

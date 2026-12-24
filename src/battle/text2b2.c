@@ -73,7 +73,46 @@ s32 func_800D3658(u8 *arg0, s32 *arg1, s32 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b2", func_800D376C);
+s32 func_800D376C(u8 *arg0, s32 arg1, s16 arg2, u8 *arg3) {
+    s32 i;
+    u16 cnt;
+    s32 sh;
+    u8 pad[16];
+
+    cnt = *(u16 *)(arg3 + 2);
+    sh = arg3[4];
+    arg3 += 5;
+    if (arg1 == 0) {
+        *(u16 *)(arg0 + 0x28) = func_800D35D8(arg3, &arg1, 0x10);
+        *(u16 *)(arg0 + 0x2A) = func_800D35D8(arg3, &arg1, 0x10);
+        *(u16 *)(arg0 + 0x2C) = func_800D35D8(arg3, &arg1, 0x10);
+        i = 0;
+        if (arg2 > 0) {
+            do {
+                *(s16 *)(arg0 + i * 0x34 + 0x20) = func_800D35D8(arg3, &arg1, 0xC - sh) << sh;
+                *(s16 *)(arg0 + i * 0x34 + 0x22) = func_800D35D8(arg3, &arg1, 0xC - sh) << sh;
+                *(s16 *)(arg0 + i * 0x34 + 0x24) = func_800D35D8(arg3, &arg1, 0xC - sh) << sh;
+                do {
+                    i++;
+                } while (0);
+            } while (i < arg2);
+        }
+    } else {
+        *(u16 *)(arg0 + 0x28) += func_800D3548(arg3, &arg1);
+        *(u16 *)(arg0 + 0x2A) += func_800D3548(arg3, &arg1);
+        *(u16 *)(arg0 + 0x2C) += func_800D3548(arg3, &arg1);
+        i = 0;
+        if (arg2 > 0) {
+            do {
+                *(u16 *)(arg0 + i * 0x34 + 0x20) += func_800D3658(arg3, &arg1, sh);
+                *(u16 *)(arg0 + i * 0x34 + 0x22) += func_800D3658(arg3, &arg1, sh);
+                *(u16 *)(arg0 + i * 0x34 + 0x24) += func_800D3658(arg3, &arg1, sh);
+                i++;
+            } while (i < arg2);
+        }
+    }
+    return arg1 & -((u16)((arg1 + 7) / 8) < cnt);
+}
 
 void func_800D3994(s32 arg0, s32 arg1, BtlSVec *arg2) {
     BtlMatrix m;

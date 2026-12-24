@@ -459,7 +459,7 @@ extern E8c D_80163CC0[];
 void func_800C7BE8(s16 arg0, s16 arg1, s32 arg2);
 typedef struct { s32 a; s32 pad; u8 b[0x38]; } T40;
 extern T40 D_800FA6D8[];
-s32 func_800D376C(u8 *arg0, s32 arg1, s16 arg2, s32 arg3);
+s32 func_800D376C(u8 *arg0, s32 arg1, s16 arg2, u8 *arg3);
 typedef struct { u8 a; u8 b; u8 pad[3]; u8 c; s16 d; s16 e; s16 f; } BEnt12;
 BEnt12 *func_800A2F4C(void);
 void func_800A34CC(s32 arg0, s32 arg1, s32 arg2, s32 arg3);

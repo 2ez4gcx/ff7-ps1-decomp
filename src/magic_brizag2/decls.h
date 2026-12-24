@@ -132,5 +132,14 @@ s32 func_800D6260(void *, s32, s32, s32);
 extern s32 D_801D9174[];
 extern BzCol D_801D90F0[];
 extern u8 D_801D90F8[];
+void func_801B438C(void);
+void func_800D5138(s32);
+void func_800D51D4(s32);
+extern u16 D_801D921C[];
+extern u16 D_801D9228[];
+extern s16 D_801D9234[];
+extern u16 D_801D9240[];
+extern u16 D_801D924C[];
+extern u16 D_801D9258[];
 
 #endif /* MAGIC_BRIZAG2_DECLS_H */

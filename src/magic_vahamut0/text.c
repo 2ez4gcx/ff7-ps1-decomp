@@ -1164,7 +1164,53 @@ void func_801B4D20(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B5094);
+void func_801B5094(void) {
+    MgTask *p;
+    s32 t;
+    s32 w;
+
+    p = &D_80162978[D_8015169C];
+    if (p->unk2 == 0) {
+        D_801FCF44[0] = &(D_801C168C - 4)[D_801C168C[0]];
+    }
+    t = p->unk2;
+    if (t < 0xA) {
+        if (D_80062D98 == 0) {
+            p->unk2++;
+        }
+        return;
+    }
+    t -= 0xA;
+    if (t < 5) {
+        t = (t << 12) / 5;
+        w = t << 10;
+    } else {
+        t -= 5;
+        if (t >= 5) {
+            p->unk0 = -1;
+            return;
+        }
+        t = (t << 12) / 5;
+        w = (0x1000 - t) << 10;
+    }
+    ((VhPtr *)&D_801FCF54)->v->scale.vx = ((VhPtr *)&D_801FCF54)->v->scale.vy = ((VhPtr *)&D_801FCF54)->v->scale.vz = w >> 12;
+    gte_use(p);
+    t = (p->unk2 << 12) / 10;
+    D_801FCF54->rot.vx = 0;
+    D_801FCF54->rot.vy = 0;
+    D_801FCF54->rot.vz = (u32)(t * 3) >> 3;
+    func_8003C21C(&D_801FCF54->rot, &D_801FCF54->m);
+    D_801FCF54->m.t[1] = -0x128;
+    D_801FCF54->m.t[0] = 0;
+    D_801FCF54->m.t[2] = 0x1000;
+    func_8003B35C(&D_801FCF54->m, &D_801FCF54->scale);
+    func_8003B48C(&D_801FCF54->m);
+    func_8003B51C(&D_801FCF54->m);
+    D_80163C74 = func_800D29D4(D_801FCF44, D_801517C0 + 0x4068, 0, D_80163C74);
+    if (*(u8 *)0x80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B52A0(void) {
     MgTask *p;

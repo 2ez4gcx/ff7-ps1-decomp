@@ -69,5 +69,23 @@ extern s16 D_801517B4;
 typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0x24]; s32 unk30; s32 unk34; u8 pad38[0x48]; s32 unk80; s32 unk84; u8 pad88[0x48]; s32 unkD0; s32 unkD4; s32 unkD8; s32 unkDC; } SfQuad;
 void func_8003B710(void *, s32, void *);
 void func_801B0858(SfQuad *q, s32 arg1, s32 arg2);
+void func_801B1F14(void);
+typedef struct { u16 v; } MgHalf;
+typedef struct { MgTag tag; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; } DtDot;
+typedef struct { u8 pad[0x1C]; s32 depth; } DtRes;
+extern MgHalf D_801BE63C;
+extern u8 D_801D6880[];
+extern u8 D_801D6884[];
+extern u8 D_801D6886[];
+extern MgSVec D_801D6668;
+extern u8 D_801BE634[];
+extern u8 D_80062D98;
+s32 func_80039F5C(s32);
+DtRes *func_800D4368(void *, s32, s32);
+MgLineG2 *func_800D4D90(void *, s32, s32, MgLineG2 *);
+void func_801B2478(void);
+extern MgHalf D_801BE654;
+extern u8 D_801BE64C[];
+void func_80044A68(void *, s32, s32, s32, s32);
 
 #endif /* MAGIC_DEATH_DECLS_H */

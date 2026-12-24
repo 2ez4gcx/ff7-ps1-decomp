@@ -116,7 +116,7 @@ s32 func_80039B40(s32);
 s32 func_80042DA8();
 extern s32 D_801E4060;
 void func_801B1FA0();
-void func_801B22D4(s32, s32, s32);
+void func_801B22D4(s32 arg0, s32 arg1, s32 arg2);
 typedef struct { s16 mode; s16 frames; s32 unk4; s32 unk8; s16 actor; s16 part; MgSVec pos; MgSVec unk18; MgSVec vel; s16 unk28; s16 pad2A; } MgCam;
 typedef struct { s16 unk0; s16 unk2; u8 pad4[8]; s16 *script; MgMat *mat; s16 actor; u8 pad16[0xA]; } MgCamTask;
 extern MgCam D_801E40E0;

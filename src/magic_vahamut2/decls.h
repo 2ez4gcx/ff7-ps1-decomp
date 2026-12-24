@@ -191,7 +191,7 @@ extern s32 D_801F177C;
 extern s32 D_801F1780;
 extern s32 D_801F1784;
 void func_801B3804(void);
-M2C_UNK func_801B34C8(s16 *);
+void func_801B34C8(s16 *arg0);
 void func_801B712C(void);
 void func_801B6EF4(void);
 void func_801B3600(void);
@@ -255,5 +255,7 @@ extern MgMat *D_801EF15C;
 extern s16 D_801F1B14[];
 typedef struct { MgSVec v0; MgSVec v1; MgSVec v2; MgSVec v3; MgSVec c; s32 otz; s32 pad2C; s32 flag; } VhSc;
 extern VhSc *D_801EEE68;
+extern u8 D_801CD0F4[];
+typedef struct { u8 head[0x188]; MgSVec v[24]; } VhTbl;
 
 #endif /* MAGIC_VAHAMUT2_DECLS_H */

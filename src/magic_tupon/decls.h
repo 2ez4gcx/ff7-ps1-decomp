@@ -156,7 +156,7 @@ extern M2C_UNK D_801ED928;
 void func_801B32B8(void);
 typedef struct { u8 b[8]; } MgB8;
 extern MgSVec D_801EDB54;
-extern s32 func_801B30D8;
+void func_801B30D8(void);
 s32 func_80039B40(s32);
 void func_801B4BCC(TuObj *p);
 extern TuRig *D_801EDC40;
@@ -243,5 +243,11 @@ typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B114C(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
+extern s32 D_801EDC58[];
+extern s32 D_801EDC68;
+extern MgMat *D_801EDC6C;
+extern MgSVec *D_801EDB50;
+extern s32 D_801EDB44;
+extern s32 D_801EDB04[];
 
 #endif /* MAGIC_TUPON_DECLS_H */

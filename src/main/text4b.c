@@ -63,6 +63,8 @@ extern u8 D_8009D2A7;
 extern u8 D_8009D4F7;
 extern u8 D_8009D2A3[];
 extern u8 D_8009D5F0[];
+void func_80022DE4(void);
+extern struct { s16 a; s16 b; s16 c; } D_8009D808[];
 
 void func_8001FCDC(s32 arg0, u32 arg1, s32 arg2) {
     switch (arg1) {
@@ -468,7 +470,58 @@ s32 func_80022B5C(void) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text4b", func_80022DE4);
+void func_80022DE4(void) {
+    s32 i;
+    u8 t;
+    s32 one;
+    u8 pad[8];
+
+    D_80062EB0 = 0;
+    D_80062DFD = 1;
+    func_80015668(0);
+    D_80062EC4 = 0;
+    D_80062EC8 = 0;
+    for (i = 0; i < 3; i++) {
+        D_80069830[i].b = 0;
+        D_80069830[i].c = 0;
+        D_80069830[i].d = 0;
+        D_80069830[i].e = 0;
+        D_80069830[i].f = 0;
+        t = D_8009D7ED[i].a;
+        D_80069830[i].a = t;
+    }
+    D_80062EA8 = 0x64;
+    D_80062F58 = 0;
+    D_80062DD8 = 0;
+    D_80062DDA = 0;
+    D_80062F98 = 0;
+    D_80062FF4 = -3;
+    func_80021044(D_800706A4, D_8007075C);
+    D_80062EA0 = 0;
+    D_80062EA4 = (s32) &D_8006974C[D_80062F58];
+    for (i = 0; i < 4; i++) {
+        if (D_8009D808[i].a != -1) {
+            D_80062EA0 = 1;
+        }
+    }
+    one = 1;
+    gte_copyn(one, one);
+    D_800697F9 = 6;
+    D_800697F0 = 1;
+    D_800697F6 = 0;
+    D_800697EC = 0;
+    D_800697EE = 0;
+    D_800697F8 = one;
+    D_800697F2 = 6;
+    D_800697FC = 0;
+    D_800697FD = one;
+    D_800697FA = 0;
+    D_800697FB = 0;
+    D_800697F4 = 0;
+    D_800697F7 = -(D_80062EA0 == 0) & 5;
+    func_80043D3C(1);
+    func_8003CEDC(0x28);
+}
 
 void func_80022FE0(void) {
     func_800159B0();
