@@ -57,8 +57,14 @@ s16 func_8003CC1C(s32, s32);
 M2C_UNK func_800D5774(s32);
 extern u8 D_800FA6D4;
 extern u16 D_801518F6[][0x5CE];
-extern u8 func_801B07A0;
+void func_801B07A0(void);
 s32 func_80039A74(s32);
 s32 func_80039B40(s32);
+typedef struct { s32 unk0; s32 unk4; s16 unk8; s16 unkA; s16 unkC; s16 unkE; } HrCol;
+extern HrCol D_801B0020;
+extern M2C_UNK D_801B4530;
+void func_8003A63C(MgMat *, MgMat *, MgMat *);
+void func_8003B35C(MgMat *, void *);
+s32 func_800D29D4(void *, s32, s32, s32);
 
 #endif /* MAGIC_HARI1000_DECLS_H */

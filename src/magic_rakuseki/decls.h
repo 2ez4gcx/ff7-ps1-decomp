@@ -57,7 +57,7 @@ void func_801B07E4(void);
 void func_8003A63C(MgMat *, MgMat *, MgMat *);
 void func_8003B35C(MgMat *, MgVec *);
 u8 *func_800D29D4(void *, s32, s32, u8 *);
-void func_801B0520();
+void func_801B0520(void);
 extern MgVec D_801C29CC;
 extern s32 D_801C29DC;
 extern s32 D_801C29EC[];
@@ -65,5 +65,13 @@ void func_801B0A54(void);
 extern MgVec D_801C29F8;
 extern M2C_UNK D_801C2A08;
 void func_800D5774(s32);
+void func_800D4484(s32, s32);
+extern MgVec D_801C298C;
+extern s32 D_801C29A0;
+extern s16 D_801C29A6[];
+extern s32 D_801C29AC[];
+extern s8 D_801C29C0[];
+extern s8 D_801C29C1;
+extern s8 D_801C29C2;
 
 #endif /* MAGIC_RAKUSEKI_DECLS_H */

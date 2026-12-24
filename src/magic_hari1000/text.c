@@ -139,7 +139,66 @@ void func_801B069C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_hari1000/nonmatchings/text", func_801B07A0);
+INCLUDE_RODATA("../asm/us/magic_hari1000/nonmatchings/text", D_801B0020);
+
+void func_801B07A0(void) {
+    MgMat m;
+    MgMat lw;
+    HrCol col;
+    MgSVec rot;
+    u8 pad[8];
+    s16 k;
+    MgTask *p;
+    s16 n;
+    void *c;
+    s32 age;
+    s32 copy;
+
+    col = D_801B0020;
+    p = (MgTask *)&D_80162978[D_8015169C];
+    rot.vx = p->unk1A;
+    rot.vy = p->unk18;
+    rot.vz = 0;
+    func_8003C21C(&rot, &m);
+    func_8003B35C(&m, &D_801B4530);
+    m.t[0] = p->unk4;
+    m.t[1] = p->unk6;
+    m.t[2] = p->unk8;
+    func_8003A63C(&D_800FA63C, &m, &lw);
+    func_8003B48C(&lw);
+    func_8003B51C(&lw);
+    age = p->unk2;
+    do { } while (0);
+    gte_copyn(copy, age);
+    c = &col;
+    if (age >= 0x12) {
+        col.unkA = (0x1A - copy) * 0x10;
+        col.unk4 = 8;
+    }
+    D_801CC540 = (u8 *)func_800D29D4(c, D_801517C0 + 0x70, 0xC, (s32)D_801CC540);
+    if (D_80062D98 == 0) {
+        if (p->unk2 == 8) {
+            gte_use(c);
+            n = func_80042DA8() & 0xFFF;
+            k = func_80042DA8() % 16;
+            p->unkC = func_80039B40(n) * k >> 8;
+            p->unk10 = func_80039A74(n) * k >> 8;
+            func_801B01DC(-0x100, 0x32, (MgSVec *)&p->unkC);
+            p->unk1A = func_80042DA8() % 0x1000;
+            p->unk18 = func_80042DA8() % 0x1000;
+        }
+        if (p->unk2 >= 9) {
+            p->unk1A += 0x80;
+            p->unkE += 0x20;
+        }
+        p->unk4 += p->unkC;
+        p->unk6 += p->unkE;
+        p->unk8 += p->unk10;
+        if (++p->unk2 == 0x1A) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B0A38(void) {
     MgSVec rot;

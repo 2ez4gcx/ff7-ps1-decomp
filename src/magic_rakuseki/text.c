@@ -107,7 +107,89 @@ void func_801B0464(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_rakuseki/nonmatchings/text", func_801B0520);
+void func_801B0520(void) {
+    MgMat m;
+    u8 pad[0x20];
+    MgSVec rot;
+    MgSVec pos;
+    u8 pad2[0x10];
+    MgTask *p;
+    MgMat *r;
+    s16 f;
+    s16 n;
+    s32 t;
+    s32 *g;
+    s32 a;
+    s32 k;
+    u32 c;
+    s32 copy;
+    s32 age;
+    s32 old;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    age = p->unk2;
+    gte_copyn(copy, age);
+    do { } while (0);
+    f = 8;
+    if (age >= 0xC) {
+        f = 0x14 - copy;
+    }
+    rot.vx = rot.vy = 0;
+    rot.vz = p->unk16;
+    func_8003C21C(&rot, &m);
+    func_8003B35C(&m, &D_801C298C);
+    m.t[0] = p->unk4;
+    m.t[1] = p->unk6;
+    m.t[2] = p->unk8;
+    func_8003A63C(&D_800FA63C, &m, &m);
+    func_8003B48C(&m);
+    func_8003B51C(&m);
+    g = &D_801C29A0;
+    if (f != 8) {
+        *g = 8;
+    } else {
+        *g = 0;
+    }
+    D_801C29A6[0] = f << 4;
+    *(s32 *)&D_801C29A6[-5] = D_801C29AC[p->unk14];
+    D_801DAA3C = func_800D29D4(&D_801C29A6[-5], D_801517C0 + 0x70, 0xC, D_801DAA3C);
+    a = 0x80 - (-p->unk6 >> 4);
+    if (a > 0) {
+        rot.vx = 0x400;
+        rot.vz = 0;
+        rot.vy = 0;
+        pos.vx = p->unk4;
+        pos.vz = p->unk8;
+        pos.vy = 0;
+        r = func_801B00AC(&pos, &rot, 0x2000);
+        k = r->t[2];
+        if (k > 0) {
+            func_800D4484(*(s32 *)((k >> 4) * 4 + D_801517C0 + 0x70), 0x20);
+            c = (u32)(a * f) >> 3;
+            D_801C29C0[0] = D_801C29C1 = D_801C29C2 = c;
+            D_801DAA3C = func_800D4D90(&D_801C29C0[-4], D_801517C0 + 0x70, 0xC, D_801DAA3C);
+        }
+    }
+    if (D_80062D98 == 0) {
+        p->unkE += 0x50;
+        p->unk4 += p->unkC;
+        p->unk6 += p->unkE;
+        p->unk8 += p->unk10;
+        if (p->unk6 >= -0x63) {
+            p->unk6 = -0x64;
+            p->unkE = -p->unkE;
+        }
+        old = p->unk2;
+        p->unk16 += p->unk18;
+        gte_copy(n, old);
+        n++;
+        p->unk2 = n;
+        gte_copy(old, old);
+        if (n == 0x14) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B07E4(void) {
     MgMat m;
