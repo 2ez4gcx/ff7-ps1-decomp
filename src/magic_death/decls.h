@@ -101,5 +101,11 @@ extern u8 D_800F5B70[];
 extern MgHalf D_800F5B74;
 void func_801B2228(void);
 s32 func_80042DA8(void);
+typedef struct { u8 pad0[8]; s32 unk8; u8 padC[0x24]; s32 unk30; s32 unk34; u8 pad38[0x48]; s32 unk80; s32 unk84; u8 pad88[0x48]; s32 unkD0; s32 unkD4; s32 unkD8; s32 unkDC; } DeathQuad2;
+typedef struct { MgSVec a; MgSVec b; u8 pad[0x10]; } DeathTrail;
+extern MgTask D_80153E64;
+extern MgSVec D_801BE614;
+extern MgSVec D_801BE61C;
+extern DeathTrail D_801D667C[];
 
 #endif /* MAGIC_DEATH_DECLS_H */

@@ -1380,5 +1380,19 @@ extern s16 D_800DBEA0;
 extern s16 D_800DBEA2;
 typedef struct { s8 unk0; u8 unk1; u16 unk2; u8 pad4[0x10]; s16 unk14; u8 pad16[0xC]; u16 unk22; s16 unk24[1]; u8 pad26[2]; s32 unk28; s32 unk2C[1]; s32 unk30; s32 unk34; void (*unk38)(); u8 pad3C[0x30]; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[0xC]; u16 unk84; s16 unk86; u16 unk88; s16 unk8A; } SbObjR;
 void func_800AD70C(SbObjR *p);
+void func_800B0C50(s32 arg0, s32 arg1);
+typedef struct { s16 unk0; u8 pad2[0xA]; s32 unkC; u8 pad10[0xC]; s16 unk1C; u8 pad1E[6]; s32 unk24; s32 unk28; s32 unk2C; u8 pad30[8]; s32 unk38; u8 pad3C[0xC]; } SbTmplQ;
+typedef struct { s32 x; s32 y; s32 z; } SbPosQ;
+extern volatile s32 D_800FFD5C;
+void func_800B0DF0(s32 arg0, s32 arg1);
+extern volatile s32 D_800FFD68;
+void func_800B0F90(s32 arg0, s32 arg1);
+extern volatile s32 D_800FFD74;
+void func_800B1134(s32 arg0, s32 arg1);
+extern volatile s32 D_800FFD80;
+void func_800B0ACC(s32 arg0, s32 arg1);
+extern volatile s32 D_800FFD50;
+void func_800B0948(s32 arg0, s32 arg1);
+extern volatile s32 D_800FFD44;
 
 #endif /* SNOBO_DECLS_H */

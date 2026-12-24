@@ -6043,17 +6043,333 @@ block_19:
     }
 }
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B0948);
+void func_800B0948(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s16 id;
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B0ACC);
+    id = arg0;
+    if (arg1 != 0) {
+        n = 0x1F;
+        t = &D_800D123C[arg0];
+        b = (u8 *)&D_800FFDB0;
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD44)->x = (t->x - 0x25A) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD44)->y = (t->y + 2) << 12;
+        ((SbPosQ *)&D_800FFD44)->z = (t->z - 0x1BA) << 12;
+        (*(SbTmplQ *)&D_800DBF84).unk0 = D_800DBFCC;
+        (*(SbTmplQ *)&D_800DBF84).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBF84).unk24 = D_800FFD44;
+        (*(SbTmplQ *)&D_800DBF84).unk28 = ((SbPosQ *)&D_800FFD44)->y;
+        (*(SbTmplQ *)&D_800DBF84).unk2C = ((SbPosQ *)&D_800FFD44)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBF84;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B0C50);
+void func_800B0ACC(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s16 id;
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B0DF0);
+    id = arg0;
+    if (arg1 != 0) {
+        n = 0x1F;
+        t = &D_800D123C[arg0];
+        b = (u8 *)&D_800FFDB0;
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD50)->x = (t->x + 0x6C1) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD50)->y = (t->y + 2) << 12;
+        ((SbPosQ *)&D_800FFD50)->z = (t->z - 0xADB) << 12;
+        (*(SbTmplQ *)&D_800DBF84).unk0 = D_800DBFCC;
+        (*(SbTmplQ *)&D_800DBF84).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBF84).unk24 = D_800FFD50;
+        (*(SbTmplQ *)&D_800DBF84).unk28 = ((SbPosQ *)&D_800FFD50)->y;
+        (*(SbTmplQ *)&D_800DBF84).unk2C = ((SbPosQ *)&D_800FFD50)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBF84;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B0F90);
+void func_800B0C50(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s32 col;
+    s16 id;
 
-INCLUDE_ASM("../asm/us/snobo/nonmatchings/text", func_800B1134);
+    id = arg0;
+    if (arg1 != 0) {
+        col = 0x02007C00;
+        n = 0x1F;
+        t = &D_800D123C[arg0];
+        b = (u8 *)&D_800FFDB0;
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD5C)->x = (t->x + 0xF) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD5C)->y = (t->y - 0x13D) << 12;
+        ((SbPosQ *)&D_800FFD5C)->z = (t->z - 0x2C8) << 12;
+        (*(SbTmplQ *)&D_800DBCD8).unk0 = 0xF0;
+        (*(SbTmplQ *)&D_800DBCD8).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBCD8).unkC = col;
+        (*(SbTmplQ *)&D_800DBCD8).unk38 = 0;
+        (*(SbTmplQ *)&D_800DBCD8).unk28 = ((SbPosQ *)&D_800FFD5C)->y + 0xFFF60000;
+        (*(SbTmplQ *)&D_800DBCD8).unk24 = D_800FFD5C;
+        (*(SbTmplQ *)&D_800DBCD8).unk2C = ((SbPosQ *)&D_800FFD5C)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBCD8;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
+
+void func_800B0DF0(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s32 col;
+    s16 id;
+
+    id = arg0;
+    if (arg1 != 0) {
+        col = 0x02007C00;
+        n = 0x1F;
+        t = &D_800D123C[arg0];
+        b = (u8 *)&D_800FFDB0;
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD68)->x = (t->x + 0x5B7) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD68)->y = (t->y - 0x13D) << 12;
+        ((SbPosQ *)&D_800FFD68)->z = (t->z - 0x870) << 12;
+        (*(SbTmplQ *)&D_800DBCD8).unk0 = 0xF0;
+        (*(SbTmplQ *)&D_800DBCD8).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBCD8).unkC = col;
+        (*(SbTmplQ *)&D_800DBCD8).unk38 = 0;
+        (*(SbTmplQ *)&D_800DBCD8).unk28 = ((SbPosQ *)&D_800FFD68)->y + 0xFFF60000;
+        (*(SbTmplQ *)&D_800DBCD8).unk24 = D_800FFD68;
+        (*(SbTmplQ *)&D_800DBCD8).unk2C = ((SbPosQ *)&D_800FFD68)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBCD8;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
+
+void func_800B0F90(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s32 col;
+    s16 id;
+
+    id = arg0;
+    if (arg1 != 0) {
+        col = 0x02007C40;
+        n = 0x1F;
+        b = (u8 *)&D_800FFDB0;
+        t = &D_800D123C[arg0];
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD74)->x = (t->x - 0xA1) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD74)->y = (t->y - 0x17A) << 12;
+        ((SbPosQ *)&D_800FFD74)->z = (t->z - 0x377) << 12;
+        (*(SbTmplQ *)&D_800DBCD8).unk38 = 1;
+        (*(SbTmplQ *)&D_800DBCD8).unk0 = 0xF0;
+        (*(SbTmplQ *)&D_800DBCD8).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBCD8).unkC = col;
+        (*(SbTmplQ *)&D_800DBCD8).unk28 = ((SbPosQ *)&D_800FFD74)->y + 0xFFF60000;
+        (*(SbTmplQ *)&D_800DBCD8).unk24 = D_800FFD74;
+        (*(SbTmplQ *)&D_800DBCD8).unk2C = ((SbPosQ *)&D_800FFD74)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBCD8;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
+
+void func_800B1134(s32 arg0, s32 arg1) {
+    SbSlotA *p;
+    SbSlotA *s;
+    SbVec3 *t;
+    s32 i;
+    s32 n;
+    u8 *b;
+    s32 col;
+    s16 id;
+
+    id = arg0;
+    if (arg1 != 0) {
+        col = 0x02007C40;
+        n = 0x1F;
+        b = (u8 *)&D_800FFDB0;
+        t = &D_800D123C[arg0];
+        gte_use(t);
+        ((SbPosQ *)&D_800FFD80)->x = (t->x + 0x507) << 12;
+        i = D_80100F30;
+        ((SbPosQ *)&D_800FFD80)->y = (t->y - 0x17A) << 12;
+        ((SbPosQ *)&D_800FFD80)->z = (t->z - 0x91F) << 12;
+        (*(SbTmplQ *)&D_800DBCD8).unk38 = 1;
+        (*(SbTmplQ *)&D_800DBCD8).unk0 = 0xF0;
+        (*(SbTmplQ *)&D_800DBCD8).unk1C = 0xA00;
+        (*(SbTmplQ *)&D_800DBCD8).unkC = col;
+        (*(SbTmplQ *)&D_800DBCD8).unk28 = ((SbPosQ *)&D_800FFD80)->y + 0xFFF60000;
+        (*(SbTmplQ *)&D_800DBCD8).unk24 = D_800FFD80;
+        (*(SbTmplQ *)&D_800DBCD8).unk2C = ((SbPosQ *)&D_800FFD80)->z;
+        do {
+            p = (SbSlotA *)(i * 0x8C + (s32)b);
+            if (p->flag == 0) {
+                D_80100F30 = (i + 1) & 0x1F;
+                s = p;
+                goto found;
+            }
+            i = (i + 1) & 0x1F;
+        } while (--n != -1);
+        s = NULL;
+found:
+        if (s != NULL) {
+            s->flag = 1;
+            s->unk1 = 0;
+            s->unk2 = id;
+            s->unk4 = *(SbBlock48 *)&D_800DBCD8;
+            s->unk6C = 0;
+            s->unk70 = 0;
+            s->unk74 = 0;
+            s->unk78 = 0;
+            s->unk84 = 0;
+            s->unk86 = 0;
+            s->unk88 = 0;
+            s->unk8A = 0;
+        }
+    }
+}
 
 void func_800B12D8(s32 arg0, s32 arg1) {
     SbSlotA *p;

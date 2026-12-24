@@ -3838,11 +3838,89 @@ s32 func_800AB9AC(s32 arg0, s32 arg1) {
     return func_800AC580(0x1F800000, 0x100, D_80105380 + 4);
 }
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800ABB50);
+void func_800ABB50(s16 arg0) {
+    s32 c;
+    s32 a;
+    Sb2Prim *p;
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800ABC54);
+    a = arg0;
+    c = a & 0xF;
+    if (c >= 9) {
+        c = 0x10 - c;
+    }
+    c = (c * 0x10) + 0x40;
+    p = (Sb2Prim *)D_8010538C;
+    p->tag = 0x04000000;
+    a = c | ((c << 0x10) | (c << 8));
+    p->w1 = a | 0x66000000;
+    p->w2 = 0xFFC8FFA2;
+    p->w3 = 0x79C00000;
+    p->w4 = 0x3100BC;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+    p = (Sb2Prim *)((u8 *)p + 0x14);
+    *(u32 *)p = 0x01000000;
+    *((u32 *)p + 1) = 0xE1000498;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    D_8010538C = (u8 *)p + 8;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+}
 
-INCLUDE_ASM("../asm/us/snobo2/nonmatchings/text", func_800ABD5C);
+void func_800ABC54(s32 arg0) {
+    s32 c;
+    s32 a;
+    Sb2Prim *p;
+
+    a = arg0;
+    c = a & 0xF;
+    if (c >= 9) {
+        c = 0x10 - c;
+    }
+    c = (c * 0x10) + 0x40;
+    p = (Sb2Prim *)D_8010538C;
+    p->tag = 0x04000000;
+    a = c | ((c << 0x10) | (c << 8));
+    p->w1 = a | 0x66000000;
+    p->w2 = 0xFFCBFF92;
+    p->w3 = 0x79C03200;
+    p->w4 = 0x4A00E6;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+    p = (Sb2Prim *)((u8 *)p + 0x14);
+    *(u32 *)p = 0x01000000;
+    *((u32 *)p + 1) = 0xE1000498;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    D_8010538C = (u8 *)p + 8;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+}
+
+void func_800ABD5C(s16 arg0) {
+    s32 c;
+    s32 a;
+    Sb2Prim *p;
+
+    a = arg0;
+    c = a & 0xF;
+    if (c >= 9) {
+        c = 0x10 - c;
+    }
+    c = (c * 0x10) + 0x40;
+    p = (Sb2Prim *)D_8010538C;
+    p->tag = 0x04000000;
+    a = c | ((c << 0x10) | (c << 8));
+    p->w1 = a | 0x66000000;
+    p->w2 = 0xFFC6FFA6;
+    p->w3 = 0x7A408000;
+    p->w4 = 0x2400B4;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+    p = (Sb2Prim *)((u8 *)p + 0x14);
+    *(u32 *)p = 0x01000000;
+    *((u32 *)p + 1) = 0xE1000498;
+    ((Sb2Tag *)p)->addr = ((Sb2Tag *)(D_80105380 + 4))->addr;
+    D_8010538C = (u8 *)p + 8;
+    ((Sb2Tag *)(D_80105380 + 4))->addr = (u32)p;
+}
 
 void func_800ABE64(s32 arg0) {
     u8 *p;

@@ -249,5 +249,13 @@ extern MgMat *D_801EDC6C;
 extern MgSVec *D_801EDB50;
 extern s32 D_801EDB44;
 extern s32 D_801EDB04[];
+typedef struct { s16 x; s16 p0; s16 y; s16 p1; s16 z; s16 p2; } TpV;
+typedef struct { MgSVec rot; TpV v; s16 p3[2]; MgMat m; } TpFx;
+extern MgSVec D_80153D20;
+extern MgSVec D_801EDDF0;
+extern s16 D_80153D18;
+extern MgMat *D_80153D28;
+extern s16 D_800FA65C;
+extern TpFx *D_801EDC24;
 
 #endif /* MAGIC_TUPON_DECLS_H */

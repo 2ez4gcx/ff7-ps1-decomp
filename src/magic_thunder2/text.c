@@ -280,7 +280,104 @@ void func_801B0B50(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_thunder2/nonmatchings/text", func_801B0D44);
+void func_801B0D44(void) {
+    MgSVec v;
+    MgSVec rot;
+    MgMat m;
+    s32 w[2];
+    MgObj20 *b;
+    MgTask *p;
+    MgTask *q;
+    s16 i;
+    s32 s;
+    s16 a;
+    s32 t;
+    s32 k;
+
+    b = D_80162978;
+    p = (MgTask *)&b[D_8015169C];
+    if (D_80062D98 == 0) {
+        if (p->unk2 == 0) {
+            q = (MgTask *)&b[func_800BBEAC(func_801B0B50)];
+            q->unk4 = D_801EA210.vx;
+            q->unk6 = 0;
+            q->unk8 = D_801EA210.vz;
+            q->unkC = (p->unkC - D_801EA210.vx) / 10;
+            q->unk10 = (p->unk10 - D_801EA210.vz) / 10;
+            q->unkE = 0;
+        }
+        if (p->unk2 == 0xA) {
+            i = 0;
+            do {
+                s32 u;
+
+                q = &D_801621F0[func_800BC04C(func_801B04E8)];
+                q->unk4 = p->unkC;
+                q->unk6 = 0;
+                q->unk8 = p->unk10;
+                a = -func_80042DA8() % 0x400;
+                q->unk14 = a;
+                v.vx = (u32)(func_80039B40(a) * 5) >> 7;
+                {
+                    s32 c = func_80039A74(a);
+                    u = i << 16;
+                    u = (u32)u >> 8;
+                    v.vy = (u32)(c * 5) >> 7;
+                }
+                v.vz = 0;
+                rot.vz = 0;
+                rot.vx = 0;
+                rot.vy = u;
+                q->unk16 = u;
+                func_8003C21C(&rot, &m);
+                m.t[0] = m.t[1] = m.t[2] = 0;
+                func_8003B48C(&m);
+                func_8003B51C(&m);
+                func_8003BADC(&v, &q->unkC, w);
+                i++;
+            } while (i < 0xC);
+        }
+        s = (u16)p->unk2;
+        if ((u32)(s - 0xA) < 0xC && !((u16)p->unk2 & 3)) {
+            k = ((s16)s - 0xA) >> 2;
+            q = (MgTask *)&D_80162978[func_800BBEAC(func_801B09F4)];
+            t = k * 0x555;
+            q->unk4 = (u16)p->unkC + ((((s32 (*)(s32))func_80039A74)(t) * 0x258) >> 12);
+            q->unk6 = 0;
+            q->unk8 = (u16)p->unk10 + ((((s32 (*)(s32))func_80039B40)(t) * 0x258) >> 12);
+        }
+        if ((u32)((u16)p->unk2 - 0xB) < 3) {
+            i = 0;
+            do {
+                q = (MgTask *)&D_80162978[func_800BBEAC(func_801B01A4)];
+                q->unk4 = (u16)p->unkC + func_80042DA8() % 1600 - 0x320;
+                q->unk6 = -func_80042DA8() % 500;
+                i++;
+                q->unk8 = (u16)p->unk10 + func_80042DA8() % 1600 - 0x320;
+            } while (i < 2);
+            func_800BBA84(0x7C, p->unk1C, 0);
+        }
+        if ((u32)((u16)p->unk2 - 0x1B) < 7) {
+            q = &D_801621F0[func_800BC04C(func_801B00B0)];
+            q->unk4 = (u16)p->unkC + func_80042DA8() % 1200 - 0x258;
+            q->unk6 = (u16)p->unkE + -func_80042DA8() % 500 - 0xC8;
+            q->unk8 = (u16)p->unk10 + func_80042DA8() % 1200 - 0x258;
+            q->unk16 = func_80042DA8() % 2 + 2;
+            q = &D_801621F0[func_800BC04C(func_801B00B0)];
+            q->unk4 = (u16)p->unkC + func_80042DA8() % 1200 - 0x258;
+            q->unk6 = (u16)p->unkE + -func_80042DA8() % 500 - 0xC8;
+            q->unk8 = (u16)p->unk10 + func_80042DA8() % 1200 - 0x258;
+            q->unk16 = func_80042DA8() % 2;
+        }
+        if (p->unk2 == 0x1E) {
+            func_800D5774(p->unk1C);
+        }
+        p->unk2++;
+        if (p->unk2 == 0x3C) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B13B8(arg0, arg1) {
     MgObjAwa *q;

@@ -202,7 +202,90 @@ void func_801B0B1C(MgTask *arg0, MgSVec *arg1, MgSVec *arg2) {
     arg2->vz += v.vz;
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B0C20);
+void func_801B0C20(flag)
+{
+    MgSVec v1;
+    MgSVec v2;
+    DeathQuad2 *q;
+    s32 head;
+    s32 tail;
+    s32 cnt;
+    s32 count;
+    s32 old;
+    s32 n;
+
+    func_801B0B1C(&D_80153E64, &D_801BE614, &v1);
+    q = (DeathQuad2 *)0x1F800000;
+    func_801B0B1C(&D_80153E64, &D_801BE61C, &v2);
+    if (flag != 0) {
+        head = D_801D6670;
+        tail = D_801D6674;
+        cnt = D_801D6678;
+        D_801D667C[head].a = v1;
+        D_801D667C[head].b = v2;
+        cnt++;
+        *((s16 *)(D_801D668A + (head << 5))) = 1;
+        head++;
+        if (cnt >= 8) {
+            cnt = 8;
+        }
+        if (head >= 8) {
+            head = 0;
+        }
+        if (head == tail) {
+            *((s16 *)(D_801D668A + (head << 5))) = 0;
+            cnt--;
+            tail = head + 1;
+            if (cnt < 0) {
+                cnt = 0;
+            }
+            if (tail >= 8) {
+                tail = 0;
+            }
+        }
+        D_801D6670 = head;
+        D_801D6674 = tail;
+        D_801D6678 = cnt;
+    } else {
+        old = D_801D6674;
+        if (old != D_801D6670) {
+            tail = old;
+            *((s16 *)(D_801D668A + (tail << 5))) = 0;
+            tail++;
+            if (tail >= 8) {
+                tail = 0;
+            }
+            D_801D6674 = tail;
+        }
+    }
+    func_8003B48C(&D_800FA63C);
+    func_8003B51C(&D_800FA63C);
+    func_8003B69C(0x68, 0x28, 0x28);
+    cnt = D_801D6674;
+    count = D_801D6678;
+    q->unkD4 = (q->unkD8 = 0x10);
+    func_801B0978(q, (u8 *)&D_801D667C[cnt].a, (u8 *)&D_801D667C[cnt].b);
+    head = cnt;
+    for (n = 1;; n++) {
+        if (head >= 8) {
+            head = 0;
+        }
+        tail = head + 1;
+        if (tail >= 8) {
+            tail = 0;
+        }
+        if (*((s16 *)(D_801D668A + (tail << 5))) == 0) {
+            break;
+        }
+        q->unk80 = q->unk30;
+        q->unk84 = q->unk34;
+        q->unkD0 = q->unk8;
+        q->unkDC = q->unkD8;
+        func_801B0978(q, (u8 *)&D_801D667C[tail].a, (u8 *)&D_801D667C[tail].b);
+        head++;
+        func_801B0858((SfQuad *)q, n, count);
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B0EFC);
 

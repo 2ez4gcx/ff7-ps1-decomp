@@ -69,7 +69,7 @@ void func_801B13B8();
 extern u8 D_8015190F[][0xB9C];
 extern MgSVec D_801EA210;
 void func_800D3994(s32, s32, void *);
-extern M2C_UNK func_801B0D44;
+void func_801B0D44(void);
 void func_801B0B50(void);
 s32 func_80039A74(s16);
 s32 func_80039B40(s16);
@@ -84,5 +84,8 @@ extern u16 D_801D21BC;
 extern MgSVec D_801D21C0;
 extern MgSVec D_801D21C8;
 extern s16 D_801D21DA[];
+s32 func_800BC04C(void (*)());
+void func_8003BADC(MgSVec *, s16 *, s32 *);
+void func_800D5774(s32);
 
 #endif /* MAGIC_THUNDER2_DECLS_H */
