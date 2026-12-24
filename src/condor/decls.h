@@ -246,7 +246,7 @@ typedef struct { u16 flags; u8 pad02[3]; u8 b05; u8 pad06[8]; u16 wE; u8 b10; u8
 s32 func_800B00F4(void);
 typedef struct { u16 flags; u8 pad02[3]; u8 b05; u16 w06; u8 pad08[0x10]; u16 w18; u16 w1A; u8 pad1C[8]; u16 w24; u8 pad26[4]; u8 b2A; u8 pad2B; u8 b2C; u8 pad2D[0x14]; u8 b41; u8 pad42; u8 b43; u8 pad44[0x34]; } CondorObjB;
 s32 func_800A5E04(void);
-M2C_UNK func_800A2D68();
+s32 func_800A2D68();
 void func_800ABA58(s32 arg0);
 extern s32 D_8012C390;
 extern s32 D_8012C39C;
