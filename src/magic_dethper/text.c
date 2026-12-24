@@ -74,9 +74,91 @@ s16 func_801B03A8(MgSVec *p, MgSVec *q, MgVec *n) {
     return (b - a) / ((n->vx * up.vx + n->vy * up.vy + n->vz * up.vz) >> 12);
 }
 
-INCLUDE_ASM("../asm/us/magic_dethper/nonmatchings/text", func_801B048C);
+u16 *func_801B048C(DpCtx *c, u8 *verts, u16 *faces) {
+    u16 *f4;
+    DpV *a2;
+    DpV *a0;
+    DpV *a3;
+    u8 *e;
+    s32 n;
+    s32 i;
+    s32 cnt;
+    s32 off;
+    s32 k;
+    f4 = faces + 2;
+    n = c->unk24;
+    cnt = faces[0];
+    k = c->unk2C;
+    for (i = 0; i < cnt; i++) {
+        off = n * 0x18 + k * 0x240;
+        a2 = (DpV *)(verts + f4[1]);
+        a0 = (DpV *)(verts + f4[2]);
+        a3 = (DpV *)(verts + f4[0]);
+        c->a.vx = a2->x - a0->x;
+        c->a.vy = a2->y - a0->y;
+        c->a.vz = a2->z - a0->z;
+        c->b.vx = a3->x - a2->x;
+        c->b.vy = a3->y - a2->y;
+        c->b.vz = a3->z - a2->z;
+        e = D_801CF0F0 + off;
+        *(s16 *)(e + 0xC) = 0;
+        *(s16 *)(e + 0xA) = 0;
+        *(s16 *)((u8 *)D_801CF0F8 + off) = 0;
+        func_8003BA10(&c->a, &c->b, &c->n);
+        func_8003A08C(&c->n, &c->n);
+        *(u16 *)(D_801CF100 + off) = (u32)(c->n.vx * 3) >> 5;
+        *(u16 *)(D_801CF100 + 2 + off) = (u32)(c->n.vy * 3) >> 5;
+        *(u16 *)(D_801CF104 + off) = (u32)(c->n.vz * 3) >> 5;
+        n++;
+        f4 += 8;
+    }
+    gte_use(i); /* one more reference: i is allocated ahead of n */
+    c->unk24 = n;
+    return f4;
+}
 
-INCLUDE_ASM("../asm/us/magic_dethper/nonmatchings/text", func_801B0670);
+u16 *func_801B0670(DpCtx *c, u8 *verts, u16 *faces) {
+    u16 *f4;
+    DpV *a2;
+    DpV *a0;
+    DpV *a3;
+    u8 *e;
+    s32 n;
+    s32 i;
+    s32 cnt;
+    s32 off;
+    s32 k;
+    f4 = faces + 2;
+    n = c->unk24;
+    cnt = faces[0];
+    k = c->unk2C;
+    for (i = 0; i < cnt; i++) {
+        off = n * 0x18 + k * 0x240;
+        a2 = (DpV *)(verts + f4[1]);
+        a0 = (DpV *)(verts + f4[2]);
+        a3 = (DpV *)(verts + f4[0]);
+        c->a.vx = a2->x - a0->x;
+        c->a.vy = a2->y - a0->y;
+        c->a.vz = a2->z - a0->z;
+        c->b.vx = a3->x - a2->x;
+        c->b.vy = a3->y - a2->y;
+        c->b.vz = a3->z - a2->z;
+        e = D_801CF0F0 + off;
+        *(s16 *)(e + 0xC) = 0;
+        *(s16 *)(e + 0xA) = 0;
+        *(s16 *)((u8 *)D_801CF0F8 + off) = 0;
+        func_8003BA10(&c->a, &c->b, &c->n);
+        func_8003A08C(&c->n, &c->n);
+        *(u16 *)(D_801CF100 + off) = (u32)(c->n.vx * 3) >> 5;
+        *(u16 *)(D_801CF100 + 2 + off) = (u32)(c->n.vy * 3) >> 5;
+        *(u16 *)(D_801CF104 + off) = (u32)(c->n.vz * 3) >> 5;
+        n++;
+        f4 += 10;
+    }
+    gte_use(i); /* one more reference: i is allocated ahead of n */
+    c->unk24 = n;
+    return f4;
+}
 
 INCLUDE_ASM("../asm/us/magic_dethper/nonmatchings/text", func_801B0854);
 

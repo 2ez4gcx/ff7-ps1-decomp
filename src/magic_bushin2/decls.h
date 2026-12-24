@@ -103,7 +103,7 @@ extern s32 D_801DB128;
 extern s32 D_801DB138;
 extern s16 D_801F3394;
 void func_801B1818(void);
-void func_801B1580(s16);
+void func_801B1580(s16 arg0);
 extern s16 D_801DB176;
 extern MgVec D_801DB17C;
 extern s32 D_801DB180;
@@ -164,5 +164,9 @@ extern MgSVec D_801DB374;
 extern MgSVec D_801DB37C;
 extern s16 D_801DB384;
 extern s16 D_801DB388;
+typedef struct { s32 tag; s32 rgbc; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; u16 pad2; s16 x3; s16 y3; u8 u3; u8 v3; u16 pad3; } MgFT4;
+s32 func_8003BC9C(MgSVec *, MgSVec *, MgSVec *, MgSVec *, void *, void *, void *, void *, s32 *, s32 *);
+s32 func_8004656C(s32, s32, s32, s32);
+typedef struct { u32 addr : 24; u32 len : 8; } BuTag;
 
 #endif /* MAGIC_BUSHIN2_DECLS_H */

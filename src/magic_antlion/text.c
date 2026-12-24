@@ -1051,4 +1051,21 @@ void func_801B3BD8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_antlion/nonmatchings/text", func_801B3D30);
+void func_801B3D30(arg0, arg1) {
+    u8 pad[8];
+    s32 *m;
+    s32 *p;
+
+    func_800D2980(&D_801B3DE4, 0, 0, 0);
+    p = &D_801E3F28;
+    m = p - 7;
+    /* a second set of arg0: it then gets s0 ahead of m */
+    gte_copyn(arg0, arg0);
+    D_801E4160 = arg0;
+    *p = -0x7D0;
+    func_8003C21C((MgSVec *)&D_801E3F04, (MgMat *)m);
+    func_80042DA8();
+    ((void (*)(s32, s32, s32))func_801B1EAC)((s32)&D_801E3F74, (s32)m, arg1);
+    func_800BBEAC((M2C_UNK *)func_801B3BD8);
+    D_800FAFDC = 1;
+}

@@ -439,7 +439,68 @@ void func_801B139C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_bushin2/nonmatchings/text", func_801B1580);
+void func_801B1580(s16 arg0) {
+    MgSVec a;
+    MgSVec b;
+    MgSVec c;
+    MgSVec d;
+    s32 o1;
+    s32 o2;
+    u16 tp;
+    MgFT4 *q;
+    u8 *ot;
+    s32 clut;
+    s32 col;
+    s32 n;
+    s16 i;
+    s32 ang;
+    s8 k;
+    u8 x;
+    s32 y;
+
+    tp = func_8004656C(0, 1, 0x340, 0);
+    clut = func_80046634(0x80, 0x1E5);
+    col = arg0 | (arg0 << 8) | (arg0 << 16);
+    q = (MgFT4 *)D_801F338C;
+    for (i = 0; i < 0x20; i++) {
+        ang = i << 7;
+        a.vx = c.vx = (u32)(func_80039A74(ang) * 0x19) >> 10;
+        a.vz = c.vz = (u32)(func_80039B40(ang) * 0x19) >> 10;
+        ang = i + 1;
+        ang <<= 7;
+        b.vx = d.vx = (u32)(func_80039A74(ang) * 0x19) >> 10;
+        b.vz = d.vz = (u32)(func_80039B40(ang) * 0x19) >> 10;
+        a.vy = b.vy = -0x190;
+        c.vy = d.vy = 0;
+        n = func_8003BC9C(&a, &b, &c, &d, &q->x0, &q->x1, &q->x2, &q->x3, &o1, &o2);
+        if (n > 0) {
+            q->tag = 0x09000000;
+            q->rgbc = col | 0x2E000000;
+            k = i * 8;
+            x = k + 8;
+            q->u1 = x;
+            gte_copyn(y, x);
+            q->u2 = k;
+            q->u0 = k;
+            if (q->u1 == 0) {
+                y = 0xFF;
+            }
+            q->v1 = 0x80;
+            q->v0 = 0x80;
+            q->u3 = y;
+            q->u1 = y;
+            q->v3 = 0xFF;
+            q->v2 = 0xFF;
+            q->tpage = tp;
+            q->clut = clut;
+            ot = (u8 *)((n >> 2) * 4 + D_801517C0);
+            ((BuTag *)q)->addr = ((BuTag *)(ot + 0x70))->addr;
+            ((BuTag *)(ot + 0x70))->addr = (u32)q;
+            q++;
+        }
+    }
+    D_801F338C = (s32)q;
+}
 
 void func_801B1818(void) {
     MgMat m;

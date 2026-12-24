@@ -82,5 +82,12 @@ typedef struct { DtTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 w0; s32 x
 typedef struct { u8 pad0[4]; DtTag *ot; s32 shift; DtPolyFT4 *prim; s32 tpage; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 idx; u8 pad28[4]; s32 idx2; u8 pad30[0x88]; MgSVec v0; MgSVec v1; MgSVec v2; MgSVec v3; } DtQuadCtx;
 typedef struct { u16 idx[4]; s32 w8; u16 uv1; u16 uv2; u16 uv3; u16 pad12; } DtQuadEnt;
 DtQuadEnt *func_801B0CD4(DtQuadCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3);
+typedef struct { s16 x; s16 y; s16 z; } DpV;
+typedef struct { u8 pad0[0x24]; s32 unk24; u8 pad28[4]; s32 unk2C; u8 pad30[0x50]; MgVec a; MgVec b; MgVec n; } DpCtx;
+extern u8 D_801CF0F0[];
+extern u8 D_801CF100[];
+extern u8 D_801CF104[];
+u16 *func_801B048C(DpCtx *c, u8 *verts, u16 *faces);
+u16 *func_801B0670(DpCtx *c, u8 *verts, u16 *faces);
 
 #endif /* MAGIC_DETHPER_DECLS_H */

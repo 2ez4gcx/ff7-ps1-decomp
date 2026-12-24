@@ -4,7 +4,7 @@
 
 #include "main/decls.h"
 void func_801B0040(void);
-M2C_UNK func_801B3D30();
+void func_801B3D30();
 s32 func_801B0D60(s32 a, s32 b);
 s32 func_80039A74(s32);
 s32 func_801B0D24(s16 **pp);
@@ -137,5 +137,9 @@ typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } VhG4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
 MgPolyT *func_801B0060(s32 *arg0, s32 arg1, s32 arg2, MgPolyT *arg3);
+extern M2C_UNK D_801B3DE4;
+extern M2C_UNK D_801E3F04;
+extern M2C_UNK D_801E3F74;
+M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 
 #endif /* MAGIC_ANTLION_DECLS_H */
