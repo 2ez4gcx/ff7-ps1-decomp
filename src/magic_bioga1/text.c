@@ -5,7 +5,71 @@ void func_801B0000(void) {
     func_801B0C8C();
 }
 
-INCLUDE_ASM("../asm/us/magic_bioga1/nonmatchings/text", func_801B0020);
+void func_801B0020(void) {
+    MgTask *p;
+    s16 t;
+    s32 k;
+    s32 n;
+    s32 v;
+    s32 *tbl;
+    s32 *tbl2;
+    s32 cnt;
+    s32 i;
+    s32 r;
+    s32 w;
+    MgMat *mp;
+    MgHalf *hp;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    hp = (MgHalf *)&D_801E1C98;
+    D_801E1C90.m[0][0] = (func_80039A74((p->unk2 + p->unk0 * 3) * 0x111) << 9 >> 12) + 0x1200;
+    t = (func_80039A74((p->unk2 + p->unk0 * 3) * 0x199) << 9 >> 12) + 0x1200;
+    D_801E1C90.m[1][1] = t;
+    k = p->unk2;
+    if (k < 5) {
+        D_801E1C90.m[0][0] = D_801E1C90.m[0][0] * p->unk2 / 5;
+        D_801E1C90.m[1][1] = t * p->unk2 / 5;
+    } else {
+        k -= 5;
+        if (k >= 0x14) {
+            k -= 0x14;
+            if (k < 0xA) {
+                n = 10 - k;
+                D_801E1C90.m[0][0] = D_801E1C90.m[0][0] * n / 10;
+                D_801E1C90.m[1][1] = t * n / 10;
+            } else {
+                p->unk0 = -1;
+                return;
+            }
+        }
+    }
+    mp = &D_801E1C90;
+    v = mp->m[0][0] * p->unk10 >> 12;
+    mp->m[0][0] = v > 0x7FFF ? 0x7FFF : v;
+    v = D_801E1C98 * p->unk10 >> 12;
+    hp->v = v > 0x7FFF ? 0x7FFF : v;
+    tbl = D_801E1C70[p->unk0];
+    tbl2 = D_801E1C80[p->unk0] + 1;
+    cnt = *tbl++ / 8;
+    gte_use(tbl); /* three extra references: tbl is allocated before the header word */
+    gte_use(tbl);
+    gte_use(tbl);
+    for (i = 0; i < cnt; i++) {
+        r = func_80039A74(i * 0x1F4 + p->unk2 * 0x12C);
+        ((MgSVec *)tbl)[i].vx = ((MgSVec *)tbl2)[i].vx + (r * 0x32 >> 12);
+        func_80039B40(0);
+        w = ((MgSVec *)tbl2)[i].vy;
+        ((MgSVec *)tbl)[i].vy = w;
+    }
+    func_800D4284(&p->unk8, 0, &D_801E1C90);
+    func_8003B48C(&D_801E1C90);
+    func_8003B51C(&D_801E1C90);
+    D_801E1C60[0] = D_801E1C70[p->unk0];
+    D_801EDEF4 = func_800D29D4(D_801E1C60, D_801517C0 + 0x70, 0xC, D_801EDEF4);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B03B0(void) {
     MgTask *p;

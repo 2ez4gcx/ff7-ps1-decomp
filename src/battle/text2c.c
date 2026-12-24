@@ -4,7 +4,170 @@
 /* Declared here otherwise than in the other files (tools/work.py). */
 M2C_UNK func_800E53C8();
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800D93E4);
+void func_800D93E4(u8 *arg0) {
+    volatile BtlSprt *volatile *pp;
+    volatile BtlSprt *volatile *pq;
+    s32 a;
+    s32 b;
+    s32 c;
+    s32 d;
+    s32 g;
+    s32 h;
+    s32 t1;
+    s32 k;
+    s32 sx;
+    s32 e;
+    s32 f;
+    s32 o;
+    BtlSprt *p;
+    BtlSprt *q;
+
+    if (D_80162974 != 0) {
+        D_80062F24->len = 3;
+        D_80062F24->code = 0x60;
+        pp = &D_80062F24;
+        func_80046848(*pp, 1);
+        ((volatile Tile16 *)D_80062F24)->x0 = 0;
+        ((volatile Tile16 *)D_80062F24)->y0 = 0;
+        ((volatile Tile16 *)D_80062F24)->w = 0x140;
+        ((volatile Tile16 *)D_80062F24)->h = 0x4A;
+        ((volatile Tile16 *)D_80062F24)->r0 = D_80166F70;
+        ((volatile Tile16 *)D_80062F24)->g0 = D_80166F60;
+        ((volatile Tile16 *)D_80062F24)->b0 = D_80166F5C;
+        p = (BtlSprt *)*pp;
+        *(volatile BtlSprt **)pp = (BtlSprt *)((u8 *)p + 0x10);
+        func_80046794((s32 *)(arg0 + 0x8C), p);
+        ((M2C_UNK (*)(BtlWinR *, s32, s32, s32, s32))func_80043814)(&D_800F57D8, 0, (D_800F8368 == 0) ? 0x196 : 0xA6, 0x140, 0x4A);
+        q = (BtlSprt *)*pp;
+        gte_use(q);
+        D_800F57D8.f17 = 1;
+        D_800F57D8.f18 = 0;
+        D_800F57D8.f14 = 0x5F;
+        func_80044AC0((s32)q, &D_800F57D8);
+        func_80046794((s32 *)(arg0 + 0x8C), (void *)*pp);
+        *pp = (BtlSprt *)((u8 *)*pp + 0x40);
+    }
+    switch (D_800F3896) {
+    case 0:
+        break;
+    case 1:
+        if (D_800F514D == 2) {
+            c = D_800F90BE[D_800F38A0 * 0x240];
+            t1 = (s16)D_800F1EEC;
+            t1 += c * 0x2C;
+            sx = t1 - 0x12;
+            if (c != 0) {
+                sx = t1 - 0xA;
+            }
+            D_800F3898 = sx;
+            b = D_800F90BF[vsel_800F38A0 * 0x240];
+            D_800F389A = D_800F1EEE + b * 12 + 7;
+            goto L1;
+        }
+        break;
+    case 24:
+        if (D_800F5164 == 2 && D_801518E0 == 0) {
+            D_800F3898 = D_800F2C94 - 0x12;
+            a = D_800F9119[D_800F38A1 * 0x240];
+            D_800F389A = D_800F2C96 + a * 15 + 0xB;
+            goto L1;
+        }
+        break;
+    case 2:
+    case 3:
+        D_800F3898 = D_800F1E54[D_800F3896].x - 0x12;
+        D_800F389A = D_800F1E54[D_800F3896].y + 8;
+        goto L1;
+    case 5:
+        if (D_800F5151 == 2) {
+            D_800F3898 = 0x14;
+            D_800F389A = D_800F90D1[D_800F38A0 * 0x240] * 16 + 0x10;
+            goto L1;
+        }
+        break;
+    case 6:
+        if (D_800F5152 == 2) {
+            o = D_800F38A0 * 0x240;
+            D_800F3898 = D_800F90E2[o] * 0x4E - 3;
+            D_800F389A = D_800F90E2[o + 1] * 16 + 0x10;
+            goto L1;
+        }
+        break;
+    case 7:
+        if (D_800F5153 == 2) {
+            D_800F3898 = 0x1E;
+            D_800F389A = D_800F90F5[D_800F38A0 * 0x240] * 16 + 0x10;
+            goto L1;
+        }
+        break;
+    case 4:
+        if (D_800F5150 == 2) {
+            g = D_800F38A0 * 0x240;
+            D_800F3898 = -(D_800F9106[g] != 0) & 0x78;
+            D_800F389A = D_800F9106[g + 1] * 16 + 0x10;
+            goto L1;
+        }
+        break;
+    case 20:
+        if (D_800F5160 == 2) {
+            D_800F3898 = D_800F2A34 - 0x12;
+            d = D_800F912B[D_800F38A0 * 0x240] * 12 + 7;
+            D_800F389A = D_800F2A36 + d;
+            goto L1;
+        }
+        break;
+    case 19:
+        if (D_800F515F == 2) {
+            D_800F3898 = D_800F299C - 0x12;
+            h = D_800F92ED * 16 + 8;
+            D_800F389A = D_800F299E + h;
+            goto L1;
+        }
+        break;
+    case 28:
+        if (D_800F5168 == 2 && *(u8 *)&D_800F57D4 == 0) {
+            e = D_800F913C * 72 + 0x14;
+            D_800F3898 = D_800F2EF4 + e;
+            D_800F389A = D_800F2EF6 + 0x1F;
+            goto L1;
+        }
+        break;
+    case 9:
+        if (D_800F5155 == 2) {
+            f = ((s32 (*)())func_800E6820)();
+            D_800F389A = D_800F23AE + 0x1F;
+            k = D_800F914E * (f + 0x20) + 0xA;
+            D_800F3898 = D_800F23AC + k;
+L1:
+            if (!(D_80062D78 & 0x80)) {
+                D_80062F24->len = 4;
+                D_80062F24->code = 0x64;
+                pq = &D_80062F24;
+                func_80046848(*pq, 1);
+                func_80046870(*pq, 1);
+                D_80062F24->x = D_800F3898;
+                D_80062F24->y = D_800F389A;
+                D_80062F24->u = 0xE0;
+                ((BtlSprt *)D_80062F24)->v = 8;
+                D_80062F24->clut = func_80046634(0x100, 0x1E1);
+                D_80062F24->w = 0x18;
+                D_80062F24->h = 0x10;
+                func_80046794((s32 *)(arg0 + 0x8C), (void *)*pq);
+                *pq = *pq + 1;
+                ((M2C_UNK (*)(BtlWinR *, s32, s32, s32, s32))func_80043814)(&D_800F57D8, 0, (D_800F8368 == 0) ? 0x196 : 0xA6, 0x140, 0x4A);
+                q = (BtlSprt *)*pq;
+                gte_use(q);
+                D_800F57D8.f17 = 1;
+                D_800F57D8.f18 = 0;
+                D_800F57D8.f14 = 0x5F;
+                func_80044AC0((s32)q, &D_800F57D8);
+                func_80046794((s32 *)(arg0 + 0x8C), (void *)*pq);
+                *pq = (BtlSprt *)((u8 *)*pq + 0x40);
+            }
+        }
+        break;
+    }
+}
 
 INCLUDE_ASM("../asm/us/battle/nonmatchings/text2c", func_800D9BF4);
 

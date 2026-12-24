@@ -55,5 +55,17 @@ extern MgMat D_800FA63C;
 void func_8003A63C(void *, void *, void *);
 void func_8003B35C(void *, void *);
 s32 func_800D29D4(void *, s32, s32, s32);
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } MgSVec;
+s32 func_80039A74(s32);
+s32 func_80039B40(s32);
+void func_8003B48C(MgMat *);
+void func_8003B51C(MgMat *);
+void func_800D4284(void *, s32, MgMat *);
+extern void *D_801E1C60[];
+extern s32 *D_801E1C70[];
+extern s32 *D_801E1C80[];
+extern MgMat D_801E1C90;
+typedef struct { s16 v; } MgHalf;
+extern s16 D_801E1C98;
 
 #endif /* MAGIC_BIOGA1_DECLS_H */
