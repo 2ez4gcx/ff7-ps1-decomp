@@ -1092,7 +1092,77 @@ void func_801B4C74(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B4D20);
+void func_801B4D20(void) {
+    MgTask *p;
+    s32 *tp;
+    s32 x0;
+    s32 t;
+    s32 q;
+    s32 c;
+    s32 k;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    if (p->unk2 == 0) {
+        tp = D_801C1684;
+        x0 = tp[0];
+        tp -= 2;
+        D_801FCED0 = (s32)(tp + x0);
+        D_801FCEE0 = (s32)(tp + D_801C1688);
+        D_801FD108 = (s32)(tp + D_801C1690);
+        D_801FD10C = (s32)(tp + D_801C1694);
+    }
+    t = p->unk2;
+    if (t < 0x28) {
+        k = 0;
+        q = (t << 12) / 40;
+        D_801FCF1C = 0x1000;
+        D_801FCF3C = 0x1000;
+        D_801FCF14 = (q * 40 >> 12) - 0x28;
+        D_801FCF18 = (-(q * 40) >> 12) - 0x100;
+        D_801FCF34 = (q * 40 >> 12) - 0x28;
+        D_801FCF38 = (-(q * 40) >> 12) - 0x100;
+        c = 0x1000;
+    } else {
+        t -= 0x28;
+        if (t < 0xF) {
+            if (t == 0) {
+                D_801FCF38 = -0x128;
+                D_801FCF18 = -0x128;
+                D_801FCF34 = 0;
+                D_801FCF14 = 0;
+                D_801FCF3C = 0x1000;
+                D_801FCF1C = 0x1000;
+            }
+            q = (t << 12) / 15;
+            c = (q * 3 << 9 >> 12) + 0x1000;
+            D_801FCEF0 = (func_801B01E0(q, -0x2F0) << 11 >> 12) + 0x400;
+            D_801FCEF8 = (func_801B01E0(q, -0x2F0) * 3 << 9 >> 12) + 0x400;
+            k = func_801B01E0(q, 0x3FF);
+        } else {
+            p->unk0 = -1;
+            return;
+        }
+    }
+    gte_use(k);
+    gte_use(k);
+    gte_use(k);
+    gte_use(k);
+    D_801FCF40->v0 = D_801FCF40->v4 = D_801FCF40->v8 = c;
+    func_8003C21C(&D_801FCEF0, &D_801FCF00);
+    func_8003B35C(&D_801FCF00, D_801FCF40);
+    func_8003B48C(&D_801FCF00);
+    func_8003B51C(&D_801FCF00);
+    D_80163C74 = func_801B1410(&D_801FCED0, D_801517C0 + 0x406C, 0, D_80163C74, D_801FD108, k);
+    D_801FCF40->v0 = D_801FCF40->v4 = D_801FCF40->v8 = c;
+    func_8003C21C(&D_801FCEF8, &D_801FCF20);
+    func_8003B35C(&D_801FCF20, D_801FCF40);
+    func_8003B48C(&D_801FCF20);
+    func_8003B51C(&D_801FCF20);
+    D_80163C74 = func_801B1410(&D_801FCEE0, D_801517C0 + 0x406C, 0, D_80163C74, D_801FD10C, k);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_vahamut0/nonmatchings/text", func_801B5094);
 

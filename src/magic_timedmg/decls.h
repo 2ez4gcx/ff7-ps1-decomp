@@ -52,7 +52,7 @@ extern MgMat D_801B319C;
 extern u8 D_801B318C[];
 s32 func_80039A74(s32);
 s32 func_80039B40(s32);
-void func_8003B64C(void *, void *);
+void func_8003B64C(s32 *, s32 *);
 s32 func_8003B66C(void);
 MgMat *func_8003C21C(MgSVec *, MgMat *);
 u8 *func_800D4D90(void *, s32, s32, u8 *);
@@ -61,5 +61,10 @@ extern TdPt D_801B91E8[];
 extern s32 D_801B9628[];
 extern s32 D_801B3184[];
 s32 func_80039F5C(s32);
+extern u8 D_801B31BC[];
+extern u8 D_801B31C0[];
+extern MgVec D_801B31C8;
+extern MgVec D_801B31D8;
+void func_8003B35C(MgMat *, MgVec *);
 
 #endif /* MAGIC_TIMEDMG_DECLS_H */

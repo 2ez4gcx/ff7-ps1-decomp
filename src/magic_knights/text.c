@@ -2180,7 +2180,50 @@ void func_801B7090(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_knights/nonmatchings/text", func_801B72AC);
+void func_801B72AC(void) {
+    MgTask *p;
+    MgMat *m;
+    s32 i;
+    s32 a;
+    s32 k;
+    s32 s;
+    s32 oz;
+    s32 dz;
+    s32 base;
+
+    p = &D_80162978[D_8015169C];
+    k = func_801B1E7C((p->unk2 << 12) / 15, 0x3FF);
+    D_801ECA00 = p->unk2;
+    s = (k * 5000) >> 12;
+    i = 0;
+    func_8003C21C((MgSVec *)&p->unkC, &D_801ECA04->m);
+    do {
+        a = i << 8;
+        D_801ECA04->v.vx = (s * func_80039A74(a)) >> 12;
+        D_801ECA04->v.vy = 0;
+        D_801ECA04->v.vz = (s * func_80039B40(a)) >> 12;
+        func_8003B2CC(&D_801ECA04->m, &D_801ECA04->v, &D_801ECA04->v);
+        m = func_801B0070(&D_801ECA04->v, 0x2000, 0);
+        oz = m->t[2];
+        gte_copyn(oz, oz);
+        base = D_801EE9C8;
+        dz = ((oz - base) << 14) >> 12;
+        gte_use(oz);
+        *(volatile s32 *)&m->t[2] = dz + base;
+        i++;
+        if ((u32)(m->t[2] - 1) < 0x7FFF) {
+            func_8003B51C(m);
+            base = D_801517C0;
+            D_80163C74 = func_800D4D90(D_801EC9F8, base + 0x70, 0xC, D_80163C74);
+        }
+    } while (i < 0x10);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+        if (p->unk2 >= 0x10) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B7498(void) {
     MgTask *p;

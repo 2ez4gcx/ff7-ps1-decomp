@@ -213,7 +213,67 @@ void func_801B0F74(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_timedmg/nonmatchings/text", func_801B128C);
+void func_801B128C(void) {
+    s32 sp10;
+    s32 sp14;
+    MgSVec *rot;
+    MgMat *m;
+    u8 *f;
+    TdObj *p;
+    s32 t;
+    s32 g;
+    s32 u;
+    s32 c;
+
+    rot = (MgSVec *)0x1F800020;
+    p = &D_80162978[D_8015169C];
+    t = p->unk2;
+    m = (MgMat *)0x1F800000;
+    if (t < 10) {
+        D_801B31C0[3] = 0x2E;
+        c = (t << 7) / 10;
+        D_801B31C0[0] = (D_801B31C0[1] = (D_801B31C0[2] = c));
+    } else {
+        t -= 10;
+        if (t < 0x19) {
+            *((s32 *)D_801B31C0) = 0x2C808080;
+        } else {
+            t -= 0x19;
+            if (t < 10) {
+                D_801B31C0[3] = 0x2E;
+                c = ((-(t << 7)) / 10) - 0x80;
+                D_801B31C0[0] = (D_801B31C0[1] = (D_801B31C0[2] = c));
+            } else {
+                p->unk0 = -1;
+                return;
+            }
+        }
+    }
+    func_8003B64C(&sp10, &sp14);
+    rot->vx = 0;
+    rot->vy = 0;
+    rot->vz = p->unk2 * 0x100;
+    func_8003C21C(rot, m);
+    func_8003B35C(m, &D_801B31C8);
+    g = D_801B9A68[0];
+    gte_copyn(g, g);
+    u = sp10;
+    m->t[0] = (g - u) * 4;
+    m->t[1] = (D_801B9A6A - sp14) * 4;
+    m->t[2] = ((s32 (*)(s32))func_8003B66C)(sp14) * 4;
+    func_8003B48C(m);
+    func_8003B51C(m);
+    f = D_801B31BC;
+    D_801D9D1C = func_800D4D90(f, D_801517C0 + 0x4084, 0, D_801D9D1C);
+    rot->vz = rot->vz / 12;
+    func_8003C21C(rot, m);
+    func_8003B35C(m, &D_801B31D8);
+    func_8003B48C(m);
+    D_801D9D1C = func_800D4D90(f, D_801517C0 + 0x4084, 0, D_801D9D1C);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B1504(void) {
     TdObj *p;

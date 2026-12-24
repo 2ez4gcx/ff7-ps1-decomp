@@ -886,7 +886,43 @@ void func_801B2FCC(MgSVec *v0, MgSVec *v1, s32 color) {
     D_801EA264 = p;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B30D0);
+void func_801B30D0(MgSVec *p, MgSVec *q, u8 arg2) {
+    MgSVec v;
+    MgVec n;
+    BzCol *e;
+    s32 *a;
+    s32 *d;
+    s32 len;
+    s32 *b;
+    s32 i;
+    s32 k;
+    s32 o;
+    u8 c;
+
+    n.vx = q->vx - p->vx;
+    n.vy = q->vy - p->vy;
+    c = arg2;
+    n.vz = q->vz - p->vz;
+    len = func_80039F5C(func_8003A08C(&n, &n));
+    b = D_801D9174;
+    a = D_801D9174 - 1;
+    d = D_801D9174 + 1;
+    for (i = 0; i < 0x1E; i += 3) {
+        gte_use(len);
+        k = len * b[i] >> 12;
+        v.vx = p->vx + (k * n.vx >> 12);
+        v.vy = p->vy + (k * n.vy >> 12);
+        v.vz = p->vz + (k * n.vz >> 12);
+        o = a[i] << 4;
+        e = (BzCol *)((u8 *)D_801D90F0 + o);
+        e->unkA = c;
+        e->unk9 = c;
+        D_801D90F8[o] = c;
+        k = d[i];
+        ((void (*)(void *, s16, s32))func_800D4368)(&v, k, -(k >> 4));
+        D_801EA264 = func_800D6260(&D_801D90F0[a[i]], D_801517C0 + 0x70, 0xC, D_801EA264);
+    }
+}
 
 void func_801B3294(void) {
     MgSVec rot;

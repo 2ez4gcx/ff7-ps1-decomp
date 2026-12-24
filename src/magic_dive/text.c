@@ -179,7 +179,56 @@ void func_801B0650(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_dive/nonmatchings/text", func_801B08E8);
+void func_801B08E8(void) {
+    MgTask *b;
+    MgTask *p;
+    MgTask *q;
+    u16 pos[3];
+    u8 pad[16];
+    u16 *r;
+    s16 ang;
+    s16 rad;
+    s32 id;
+    s32 off;
+    s16 n;
+
+    b = (MgTask *)D_80162978;
+    p = &b[D_8015169C];
+    if (D_80062D98 == 0) {
+        if (p->unk2 == 0x36) {
+            func_800BBA84(0x30, p->unk1E, 0);
+        }
+        if (D_801BCFC8 < 6 && p->unk2 == D_801BCFCC[D_801BCFC8]) {
+            q = &b[func_800BBEAC((M2C_UNK *)func_801B0650)];
+            q->unk1E = p->unk1E;
+            id = D_801517F0[D_801BCFC8];
+            q->unk1A = D_801BCFC8;
+            q->unk1C = id;
+            gte_copyn(id, id);
+            off = id * 0xB9C;
+            r = D_80151A4C[0];
+            r = (u16 *)((u8 *)r + off);
+            pos[0] = r[0];
+            pos[1] = r[1];
+            pos[2] = r[2];
+            ang = func_8003CC1C((s16)pos[0] - p->unk4, (s16)pos[2] - p->unk8) + 0x800;
+            q->unk14 = ang;
+            rad = D_801518F6[id][0] + 0xDAC;
+            q->unk4 = pos[0] = pos[0] + (func_80039A74(ang) * rad >> 12);
+            q->unk6 = 0;
+            q->unk8 = pos[2] = pos[2] + (func_80039B40(ang) * rad >> 12);
+            D_801BCFC8++;
+        }
+        n = ++p->unk2;
+        if (n == 0xF0) {
+            D_80151A4C[p->unk1E][0] = p->unk4;
+            D_80151A4C[p->unk1E][1] = p->unk6;
+            D_80151A50[p->unk1E][0] = p->unk8;
+            D_80151A46[p->unk1E][0] = p->unk14;
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B0BD4(arg0, arg1) {
     MgTask *q;

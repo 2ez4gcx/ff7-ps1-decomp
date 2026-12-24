@@ -726,7 +726,65 @@ void func_801B2274(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_queig/nonmatchings/text", func_801B2818);
+void func_801B2818(void) {
+    MgSVec rot;
+    MgMat m;
+    u8 pad[0x10];
+    MgSVec a;
+    MgSVec b;
+    MgSVec c;
+    MgSVec d;
+    s32 ext;
+    s32 flag;
+    MgTask *p;
+    QgFT4 *q;
+    s32 r;
+    u32 k;
+    u32 t;
+
+    rot.vx = 0;
+    rot.vy = 0;
+    rot.vz = 0;
+    p = &D_80162978[D_8015169C];
+    func_8003BF8C(&rot, &m);
+    m.t[0] = p->unk4;
+    m.t[1] = p->unk6;
+    m.t[2] = p->unk8;
+    func_8003A63C(&D_800FA63C, &m, &m);
+    func_8003B48C(&m);
+    func_8003B51C(&m);
+    a.vx = -0xA00;
+    a.vy = 0;
+    a.vz = 0xA00;
+    b.vx = 0xA00;
+    b.vy = 0;
+    b.vz = 0xA00;
+    c.vx = -0xA00;
+    c.vy = 0;
+    c.vz = -0xA00;
+    d.vx = 0xA00;
+    d.vy = 0;
+    d.vz = -0xA00;
+    q = D_801E554C;
+    r = func_8003BD7C(&a, &b, &c, &d, &q->xy0, &q->xy1, &q->xy2, &q->xy3, &ext, &flag);
+    q->tag.len = 9;
+    *((u8 *)&q->rgbc + 3) = 0x2C;
+    q->tpage = 0x2D;
+    q->clut = 0x7A88;
+    q->uv0 = 0x8000;
+    q->uv1 = 0x8080;
+    q->uv2 = 0xFF00;
+    *(u32 *)((u8 *)q + 4) = 0x2E808080;
+    q->uv3 = 0xFF80;
+    r = ((r >> 2) << 2) + D_801517C0;
+    *(u32 *)q = (*(u32 *)q & 0xFF000000) | (*(u32 *)(r + 0x70) & 0xFFFFFF);
+    k = (u32)q & 0xFFFFFF;
+    t = *(u32 *)(r + 0x70) & 0xFF000000;
+    q++;
+    D_801E554C = q;
+    *(u32 *)(r + 0x70) = t | k;
+    p->unk0 = -1;
+}
 
 void func_801B29E0(void) {
     MgSVec rot;

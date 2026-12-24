@@ -34,8 +34,8 @@ executable is split into source files by how its parts were compiled. Progress, 
 | Menus (`src/*menu/`) | 13 | 243 of 243 (100%) | 100% |
 | Minigames (`src/chocobo/`, `condor/`, `highway/`, `jet/`, `snobo/`, `snobo2/`, `submar/`) | 7 | 1153 of 1317 (88%) | 69% |
 | Ending, disc change (`src/ending/`, `dschange/`) | 2 | 58 of 64 (91%) | 60% |
-| Spell effects (`src/magic_*/`) | 290 | 3816 of 3997 (95%) | 90% |
-| **All** | **319** | **7731 of 8426 (92%)** | **82%** |
+| Spell effects (`src/magic_*/`) | 290 | 3823 of 3997 (96%) | 90% |
+| **All** | **319** | **7738 of 8426 (92%)** | **82%** |
 
 The main executable's files: `text.c` … `text5.c` are the game's code
 (0x800110B8–0x80029A4F), `akao.c` the AKAO sound driver, CD and movie code

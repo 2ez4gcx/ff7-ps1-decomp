@@ -55,7 +55,12 @@ extern u16 D_80151A46[][0x5CE];
 extern u16 D_80151A4C[][0x5CE];
 extern u16 D_80151A50[][0x5CE];
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
-void func_801B08E8();
+void func_801B08E8(void);
 extern M2C_UNK D_801B0CA4;
+s32 func_8003CC1C(s32, s32);
+extern u8 D_801517F0[];
+extern u16 D_801518F6[][0x5CE];
+extern s16 D_801BCFC8;
+extern s16 D_801BCFCC[];
 
 #endif /* MAGIC_DIVE_DECLS_H */

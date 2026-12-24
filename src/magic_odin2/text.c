@@ -973,7 +973,62 @@ void func_801B2F70(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(s16 *)(D_801F7284 + 0x22 + e) = *(u16 *)(D_801F7324 + 0xE + o) + d;
 }
 
-INCLUDE_ASM("../asm/us/magic_odin2/nonmatchings/text", func_801B30B4);
+void func_801B30B4(void) {
+    MgTask *p;
+    s32 t;
+    s32 x;
+
+    p = &D_80162978[D_8015169C];
+    t = p->unk2;
+    if (t == 0) {
+        if (D_80062D98 == 0) {
+            gte_use(p);
+            func_801B2B20(p->unk0, D_801F1CF4, &p->unk4);
+            D_80151909[p->unk0 * 0xB9C] = D_801F7260[p->unk0];
+            func_800B8E48((u8)p->unk0);
+            D_801F5E7C = 0;
+            func_801B2D88(&p->unk4, 0);
+            D_801F5E80 = 0;
+            D_801F5E84 = 0;
+            D_801F5E88 = 8;
+            x = 0x2C808080;
+            gte_copyn(x, x);
+            D_801F5E8C = x;
+            D_801F5E90 = 0x404040;
+            func_800D5138(1, x);
+        }
+    } else if (t > 0) {
+        t -= 1;
+        if (t < 6) {
+            if (t == 0) {
+                func_800D51D4(3);
+            }
+            D_801F5E80 += D_801F5E88;
+            D_801F5E84 -= D_801F5E88;
+            D_801F5E88 = D_801F5E88 * 0xFF0 >> 12;
+            func_801B2F70(D_801F5E80, D_801F5E7C, D_801F1CFC, 0);
+        } else {
+            t -= 6;
+            if (t >= 2) {
+                p->unk0 = -1;
+                return;
+            }
+            D_801F5E80 += D_801F5E88;
+            D_801F5E84 -= D_801F5E88;
+            D_801F5E88 = D_801F5E88 * 0xFF0 >> 12;
+            D_801F5E8C -= D_801F5E90;
+            func_801B2F70(D_801F5E80, D_801F5E7C, D_801F1CFC, 0);
+        }
+        func_801B2F70(D_801F5E84, D_801F5E7C, D_801F1CFC, 1);
+        func_80046794((s32)((u32 *)D_801517C0 + (((s16)(u16)p->unk8 >> 2) + 0x1C)), (s32)(D_801F7284 + D_801F1CFC * 0x50));
+        func_80046794((s32)((u32 *)D_801517C0 + (((s16)(u16)p->unk8 >> 2) + 0x1C)), (s32)(D_801F7284 + 0x28 + D_801F1CFC * 0x50));
+        D_801F1CFC ^= 1;
+    }
+    gte_use(p);
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 INCLUDE_ASM("../asm/us/magic_odin2/nonmatchings/text", func_801B33DC);
 
