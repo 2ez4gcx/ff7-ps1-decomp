@@ -29,3 +29,6 @@ D_800F5194_a = 0x800F5194; // allow_duplicated:True
 D_800F5194_b = 0x800F5194; // allow_duplicated:True
 D_800F5194_c = 0x800F5194; // allow_duplicated:True
 D_800A03A0 = 0x800A03A0; // force_not_migration:True
+D_800A0000 = 0x800A0000; // force_not_migration:True
+D_800A0001 = 0x800A0001; // force_not_migration:True
+D_800A0002 = 0x800A0002; // force_not_migration:True

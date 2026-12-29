@@ -236,13 +236,13 @@ void func_800A3354(void) {
             break;
         }
         if ((u32)(c - 4) < 6) {
-            D_801636B8[c].pad[0] = D_800F83E0[c].pad[0xC];
+            D_801636B8[c].pad[0] = D_800F83E0[c].pad[8];
         }
     }
     func_800B6D6C();
     func_800A3278();
     for (i = 4; i < 10; i++) {
-        D_801636B8[i].pad[0] = D_800F83E0[i].pad[0xC];
+        D_801636B8[i].pad[0] = D_800F83E0[i].pad[8];
     }
 }
 
