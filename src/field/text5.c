@@ -2058,7 +2058,100 @@ void func_800D8710(s16 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/field/nonmatchings/text5", func_800D9C04);
+void func_800D9C04(s16 arg0, s16 arg1, u8 *arg2, s32 arg3, s32 arg4)
+{
+  u8 ch;
+  while ((*arg2) != 0)
+  {
+    if (((D_800E0748[arg0].x + D_800E074C[arg0].a) - 8) < arg3)
+    {
+      break;
+    }
+    if (D_800E41B8 >= 0x158)
+    {
+      break;
+    }
+    switch (*arg2)
+    {
+      case 0x20:
+        ch = 0x3F;
+        break;
+
+      case 0x3A:
+        ch = 0xD5;
+        break;
+
+      case 0x2E:
+        ch = 0xB2;
+        break;
+
+      case 0x2B:
+        ch = 0xB3;
+        break;
+
+      case 0x2F:
+        ch = 0xD4;
+        break;
+
+      case 0x2D:
+        ch = 0xD0;
+        break;
+
+      case 0x2A:
+        ch = 0xCF;
+        break;
+
+      case 0x21:
+        ch = 0xAE;
+        break;
+
+      case 0x3F:
+        ch = 0xAF;
+        break;
+
+      case 0x3D:
+        ch = 0xDA;
+        break;
+
+      case 0x23:
+        ch = 0xD6;
+        break;
+
+      case 0x3E:
+        ch = 0xD9;
+        break;
+
+      default:
+        if ((*arg2) < 0x3A)
+      {
+        ch = (*arg2) + 3;
+      }
+      else
+        if ((*arg2) >= 0x61)
+      {
+        ch = (*arg2) + 0x53;
+      }
+      else
+      {
+        ch = (*arg2) + 0x73;
+      }
+        break;
+
+    }
+
+    arg2++;
+    ((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8].u0 = ((ch & 0xF) * 8) - 0x80;
+    ((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8].v0 = ((ch / 16) * 8) - 0x80;
+    ((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8].x0 = arg3;
+    ((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8].y0 = arg4;
+    D_800E1036[(s16) D_800E1024][D_800E41B8][0] = D_800E4200[D_800E0748[arg0].f160[arg1]];
+    ((FdTag *) (&((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8]))->addr = ((FdTag *) (&D_800E41C8[(s16) D_800E1024][arg0]))->addr;
+    ((FdTag *) (&D_800E41C8[(s16) D_800E1024][arg0]))->addr = (u32) (&((SPRT16 (*)[0x158]) D_800E1028)[(s16) D_800E1024][D_800E41B8]);
+    D_800E41B8++;
+    arg3 += 8;
+  }
+
+}
 
 s32 func_800D9F00(s32 arg0, s32 arg1) {
     s16 i = arg0;
