@@ -86,9 +86,211 @@ u16 func_800A0450(void) {
     return (u16) D_800D16D8;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A0874);
+void func_800A0874(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4) {
+    s32 sp10[4];
+    s16 sp20[8];
+    s16 sp30[8];
+    volatile s32 *g;
+    JetMat *d;
+    JetMat *s;
+    u8 *m;
+    JetNode *parent;
+    s16 minx, maxx, miny, maxy;
+    s16 i;
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A0D78);
+    g = &D_800D1BD0;
+    d = (JetMat *)*g;
+    s = (JetMat *)&arg1->pad0[4];
+    d->m[0] = s->m[0];
+    d->m[1] = s->m[1];
+    d->m[2] = s->m[2];
+    d->m[3] = s->m[3];
+    d->m[4] = s->m[4];
+    d->m[5] = s->m[5];
+    d->m[6] = s->m[6];
+    d->m[7] = s->m[7];
+    d->m[8] = s->m[8];
+    d->t[0] = s->t[0];
+    d->t[1] = s->t[1];
+    d->t[2] = s->t[2];
+    parent = arg1->parent;
+    if (parent != &D_800D16E4) {
+        func_8003A63C(&parent->pad0[4], (u8 *)d, (u8 *)d);
+    }
+    { JetMat *t = (JetMat *)*g;
+    t->t[0] -= ((JetV3 *)&D_800A83A8)->x;
+    t->t[1] -= ((JetV3 *)&D_800A83A8)->y;
+    t->t[2] -= ((JetV3 *)&D_800A83A8)->z; }
+    m = &D_800EE404;
+    gte_SetRotMatrix(m);
+    gte_ldmcol_m((void *)*g);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((void *)*g);
+    gte_ldmcol_m((u16 *)*g + 1);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 1);
+    gte_ldmcol_m((u16 *)*g + 2);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 2);
+    gte_SetTransMatrix_m(m);
+    gte_ldv0w_m(&((JetMat *)*g)->t[0]);
+    gte_mvmva_m(1, 0, 0, 0, 0);
+    gte_stir3_m(&((JetMat *)*g)->t[0]);
+    gte_SetRotMatrix((void *)*g);
+    gte_SetTransMatrix_m((void *)*g);
+
+    { s32 k;
+    sp10[0] = *(s32 *)(*(s32 *)arg1 + 0xC);
+    sp10[1] = *(s32 *)(arg0 + 0x4370);
+    k = (s16)arg2 * 4 + 0x70;
+    sp10[2] = arg0 + k;
+    sp10[3] = *(s32 *)arg1; }
+    *(s32 *)(arg0 + 0x4370) = func_800A84DC(sp10);
+    func_800A83F0((s32 *)arg4->padDC, (s32 *)&arg4->padDC[0x40]);
+
+    {
+    s32 v;
+    sp30[0] = (*(u32 *)&arg4->padDC[0x40] & 0xFFFF0000) >> 16;
+    miny = sp30[0];
+    maxy = miny;
+    v = *(s32 *)&arg4->padDC[0x40];
+    sp20[0] = v;
+    minx = v;
+    maxx = minx;
+    for (i = 1; i < 6; i++) {
+        sp30[i] = (*(u32 *)&arg4->padDC[0x40 + i * 4] & 0xFFFF0000) >> 16;
+        {
+            s32 w = *(s32 *)&arg4->padDC[0x40 + i * 4];
+            s16 x;
+            sp20[i] = w;
+            x = w;
+            if (minx > x) {
+                minx = w;
+            }
+            if (maxx < x) {
+                maxx = w;
+            }
+        }
+        if (miny > sp30[i]) {
+            miny = sp30[i];
+        }
+        if (maxy < sp30[i]) {
+            maxy = sp30[i];
+        }
+    }
+    }
+    if (func_800A7414(&((JetMat *)D_800D1BD0)->t[0]) != 0) {
+        arg4->st.f2C = 0;
+        if ((s16)D_800E25EC < maxx && minx < (s16)D_800E25EC && (s16)D_800E25F0 < maxy && miny < (s16)D_800E25F0) {
+            if ((u8)D_800D1C4C == 1) {
+                arg4->st.f2C = (u8)D_800D1C4C;
+            }
+        }
+    }
+}
+
+extern s16 D_800A895C;
+extern s16 D_800A8960;
+extern s16 D_800A8964;
+extern s16 D_800A896C;
+extern s16 D_800A8970;
+extern s16 D_800A8974;
+extern s16 D_800A8978;
+extern s16 D_800A8980;
+extern void *D_800D186C;
+
+void func_800A0D78(s32 arg0, JetNode *arg1, u16 arg2, s32 arg3, JetObjA *arg4) {
+    s32 sp10[4];
+    s16 sp20[8];
+    s16 sp30[8];
+    u32 sp40[12];
+    s32 *g;
+    JetMat *d;
+    JetMat *s;
+    u8 *m;
+    JetNode *parent;
+
+    g = &D_800D1BD0;
+    d = (JetMat *)*g;
+    s = (JetMat *)&arg1->pad0[4];
+    d->m[0] = s->m[0];
+    d->m[1] = s->m[1];
+    d->m[2] = s->m[2];
+    d->m[3] = s->m[3];
+    d->m[4] = s->m[4];
+    d->m[5] = s->m[5];
+    d->m[6] = s->m[6];
+    d->m[7] = s->m[7];
+    d->m[8] = s->m[8];
+    d->t[0] = s->t[0];
+    d->t[1] = s->t[1];
+    d->t[2] = s->t[2];
+    parent = arg1->parent;
+    if (parent != &D_800D16E4) {
+        func_8003A63C(&parent->pad0[4], (u8 *)d, (u8 *)d);
+    }
+    { JetMat *t = (JetMat *)*g;
+    t->t[0] -= ((JetV3 *)&D_800A83A8)->x;
+    t->t[1] -= ((JetV3 *)&D_800A83A8)->y;
+    t->t[2] -= ((JetV3 *)&D_800A83A8)->z; }
+    m = &D_800EE404;
+    gte_SetRotMatrix(m);
+    gte_ldmcol_m((void *)*g);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((void *)*g);
+    gte_ldmcol_m((u16 *)*g + 1);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 1);
+    gte_ldmcol_m((u16 *)*g + 2);
+    gte_mvmva_m(1, 0, 3, 3, 0);
+    gte_stir3h_m((u16 *)*g + 2);
+    gte_SetTransMatrix_m(m);
+    gte_ldv0w_m(&((JetMat *)*g)->t[0]);
+    gte_mvmva_m(1, 0, 0, 0, 0);
+    gte_stir3_m(&((JetMat *)*g)->t[0]);
+    gte_SetRotMatrix_mm((void *)*g);
+    gte_SetTransMatrix_m((void *)*g);
+
+    {
+    s32 k = (s16)arg2 * 4 + 0x4098;
+    sp10[0] = *(s32 *)(*(s32 *)arg1 + 0xC);
+    sp10[1] = *(s32 *)(arg0 + 0x4370);
+    sp10[2] = arg0 + k;
+    sp10[3] = *(s32 *)arg1;
+    *(s32 *)(arg0 + 0x4370) = func_800A84DC(sp10);
+    }
+
+    {
+    s32 *h = (s32 *)&D_800D186C;
+    u32 *buf = sp40;
+    {
+        u32 a, b;
+        u8 *cam, *p2;
+        s32 *p = *(s32 **)((u8 *)*h + 0xC);
+        gte_use(buf);
+        func_800A84A4(p, (s32 *)buf);
+        a = buf[1];
+        cam = (u8 *)*h;
+        D_800A8964 = (s16)(a >> 16);
+        gte_clob_a0();
+        D_800A895C = (s16)a;
+        b = buf[2];
+        p2 = *(u8 **)(cam + 0xC);
+        D_800A896C = (s16)(b >> 16);
+        D_800A8960 = (s16)b;
+        func_800A84A4((s32 *)(p2 + 0x24), (s32 *)buf);
+    }
+    {
+        u32 c, d;
+        c = buf[1];
+        d = buf[2];
+        D_800A8978 = (s16)(c >> 16);
+        D_800A8970 = (s16)c;
+        D_800A8980 = (s16)(d >> 16);
+        D_800A8974 = (s16)d;
+    }
+    }
+}
 
 s32 func_800A1198(s32 arg0, s32 *arg1, s32 arg2, s32 arg3, s32 arg4) {
     JetMat *d;
@@ -198,7 +400,106 @@ void func_800A1450(void) {
     gte_SetTransMatrix_m((void *)*g);
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A16A4);
+s32 func_800A16A4(s32 arg0, s32 arg1, JetV4 *arg2, s16 *arg3) {
+    JetV4 v10;
+    JetV4 v20;
+    JetV4 v30;
+    JetV4 v40;
+    JetV4 v50;
+    JetV4 v60;
+    JetV4 v70;
+    JetV4 v80;
+    JetV4 v90;
+    JetV4 vA0;
+    JetV4 vB0;
+    s32 i;
+    s32 frac;
+    JetSV8 *base0;
+    JetSV8 *p0;
+    JetSV8 *p1;
+    JetSV8 *base1;
+    JetSV8 *j1_0;
+    JetSV8 *j1_1;
+    JetSV8 *base2;
+    JetSV8 *j2_0;
+    JetSV8 *j2_1;
+    s32 dx, dy, dz;
+    s32 vx, vy, vz;
+
+    i = (u32)arg0 >> 16;
+    frac = arg0 & 0xFFFF;
+    base0 = (JetSV8 *)D_800EE424;
+    p0 = &base0[i];
+    p1 = &base0[i + 1];
+    dx = p1->vx - p0->vx;
+    dy = p0->vy - p1->vy;
+    dz = p1->vz - p0->vz;
+    if (dx >= 0x801) dx -= 0x1000;
+    if (dy >= 0x801) dy -= 0x1000;
+    if (dz >= 0x801) dz -= 0x1000;
+    if (dx < -0x800) dx += 0x1000;
+    if (dy < -0x800) dy += 0x1000;
+    if (dz < -0x800) dz += 0x1000;
+    dx *= frac;
+    dy *= frac;
+    dz *= frac;
+
+    base1 = (JetSV8 *)D_800D1C58;
+    j1_0 = &base1[i];
+    j1_1 = &base1[i + 1];
+    vA0.x = (j1_1->vx - j1_0->vx) * frac;
+    vA0.y = (j1_1->vy - j1_0->vy) * frac;
+    vA0.z = (j1_1->vz - j1_0->vz) * frac;
+
+    base2 = (JetSV8 *)D_800EE194;
+    j2_0 = &base2[i];
+    j2_1 = &base2[i + 1];
+
+    v10.x = j1_0->vx + (vA0.x >> 16);
+    v10.y = j1_0->vy + (vA0.y >> 16);
+    v10.z = j1_0->vz + (vA0.z >> 16);
+
+    vB0.x = (j2_1->vx - j2_0->vx) * frac;
+    vB0.y = (j2_1->vy - j2_0->vy) * frac;
+    vB0.z = (j2_1->vz - j2_0->vz) * frac;
+
+    v20.x = j2_0->vx + (vB0.x >> 16);
+    v20.y = j2_0->vy + (vB0.y >> 16);
+    v20.z = j2_0->vz + (vB0.z >> 16);
+
+    v30.x = (v20.x + v10.x) >> 1;
+    v30.y = (v20.y + v10.y) >> 1;
+    v30.z = (v20.z + v10.z) >> 1;
+
+    v50.x = (j2_0->vx + j1_0->vx) >> 1;
+    v50.y = (j2_0->vy + j1_0->vy) >> 1;
+    v50.z = (j2_0->vz + j1_0->vz) >> 1;
+
+    v40.x = (j2_1->vx + j1_1->vx) >> 1;
+    v40.y = (j2_1->vy + j1_1->vy) >> 1;
+    v40.z = (j2_1->vz + j1_1->vz) >> 1;
+
+    v70.x = v40.x - v50.x;
+    v70.y = v40.y - v50.y;
+    v60.x = v20.x - v10.x;
+    v60.y = v20.y - v10.y;
+    v60.z = v20.z - v10.z;
+    v70.z = v40.z - v50.z;
+
+    ((void (*)(JetV4 *, JetV4 *, JetV4 *))func_8003BA68)(&v70, &v60, &v80);
+    func_8003A08C(&v80, &v90);
+
+    vx = v90.x; arg2->x = (s16)v30.x + ((vx * arg1) >> 12);
+    vy = v90.y; arg2->y = (s16)v30.y + ((vy * arg1) >> 12);
+    vz = v90.z; arg2->z = (s16)v30.z + ((vz * arg1) >> 12);
+
+    dx >>= 16;
+    arg3[0] = (u16)p0->vx + dx;
+    dy >>= 16;
+    arg3[1] = dy - (u16)p0->vy;
+    dz >>= 16;
+    arg3[2] = (u16)p0->vz + dz;
+}
 
 void func_800A1A64(void) {
     s32 *gp = &D_800D1964;
@@ -282,7 +583,75 @@ void func_800A1B64(s32 arg0, s16 arg1, s32 arg2, s32 arg3, s32 arg4) {
     }
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A1CD8);
+void func_800A1CD8(s32 arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4) {
+    s32 divisor;
+    u8 leading_zero;
+    s32 val;
+    s32 i;
+    s32 digit;
+    s32 x_off;
+    s32 x;
+    u16 base_x;
+    JetPolyFT4 *p;
+    JetPolyFT4 *p2;
+
+    divisor = 1000;
+    leading_zero = 1;
+    val = arg0 + 1;
+    base_x = arg1;
+    p = (JetPolyFT4 *)((JetDrawCtx3 *)D_800D1964)->prim;
+
+    for (i = 0; i < 4; i++) {
+        x = arg1 + i * 0xE;
+        x_off = i * 0xE + 0x10;
+        digit = 0;
+        while (divisor < val) {
+            val -= divisor;
+            digit++;
+        }
+        if (digit != 0) {
+            leading_zero = 0;
+        }
+        if (arg0 == 0) {
+            if (divisor == 1) {
+                leading_zero = 0;
+            }
+        }
+        if (arg3 == 1 || digit != 0 || !leading_zero) {
+            p->x0 = x;
+            p->y0 = arg2;
+            p->x1 = base_x + x_off;
+            p->y1 = arg2;
+            p->x2 = x;
+            p->y2 = arg2 + 0x10;
+            p->x3 = base_x + x_off;
+            p->y3 = arg2 + 0x10;
+            p->r0 = 0x80;
+            p->g0 = 0x80;
+            p->b0 = 0x80;
+            p->u0 = (digit << 4) + 0x30;
+            p->v0 = arg4;
+            p->u1 = (digit << 4) + 0x40;
+            p->v1 = arg4;
+            p->u2 = (digit << 4) + 0x30;
+            p->v2 = arg4 + 0x12;
+            p->u3 = (digit << 4) + 0x40;
+            p->v3 = arg4 + 0x12;
+            gte_clob_v1();
+            p->tpage = D_800A89A0;
+            gte_copy(p2, p);
+            gte_clob_v1();
+            p->clut = D_800EE1A8;
+            func_80046848(p2, 1);
+            p->tag.addr = ((JetDrawCtx3 *)D_800D1964)->ot.addr;
+            ((JetDrawCtx3 *)D_800D1964)->ot.addr = (u32)p;
+            p++;
+        }
+        divisor /= 10;
+    }
+
+    ((JetDrawCtx3 *)D_800D1964)->prim = (u8 *)p;
+}
 
 void func_800A1F18(s16 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8, u8 arg9) {
     s32 *gp = &D_800D1964;
@@ -1037,7 +1406,25 @@ void func_800A372C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A385C);
+void func_800A385C(u16 arg0) {
+    JetLink *cur = &D_800E2608[arg0];
+    JetLink *base = D_800E2608;
+    u16 *p = &D_800D1C78;
+    u16 cnt = *p;
+    if (cnt == 0) {
+        D_800A8A60 = arg0;
+        D_800D9930 = arg0;
+        *p = 1;
+    } else {
+        u16 *q = &D_800D9930;
+        u16 prev = *q;
+        u16 next_cnt = cnt + 1;
+        cur->prev = prev;
+        base[prev].next = arg0;
+        *q = arg0;
+        *p = next_cnt;
+    }
+}
 
 void func_800A38D4(u16 arg0) {
     JetLink *tbl;
@@ -1152,7 +1539,25 @@ void func_800A3AAC(void) {
     D_800EE42C = 0;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A3B58);
+void func_800A3B58(u8 arg0, u8 arg1) {
+    s32 tmp;
+    s32 *p1;
+    s32 *p2;
+    if (arg1 == 0) {
+        p1 = D_800D1C04;
+        p2 = D_800D1C08;
+        tmp = p1[arg0];
+        D_800A8984 = p2[arg0];
+        D_800A8954 = D_800D1C00 - (-tmp);
+    }
+    if (arg1 == 1) {
+        p1 = (s32 *)D_800D1BE8;
+        p2 = (s32 *)D_800D1BEC;
+        tmp = p1[arg0];
+        D_800A8984 = p2[arg0];
+        D_800A8954 = D_800D1BE4 - (-tmp);
+    }
+}
 
 void func_800A3C04(u32 arg0, u32 arg1, JetV3 *arg2, s32 arg3) {
     JetSV a;
@@ -1239,9 +1644,154 @@ void func_800A3D50(JetDrawCtx2 *arg0) {
     arg0->prim = p;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A3E58);
+void func_800A3E58(void) {
+    s32 *gp;
+    u8 *c20;
+    s32 off;
+    u8 *p;
+    u16 x0, y0;
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A40F4);
+    if ((u8)D_800D1C4C == 1) {
+        gp = &D_800D1964;
+        c20 = &D_800D1720;
+        p = ((JetDrawCtx2 *)*gp)->prim;
+        off = D_800D1C5C >> 3;
+        x0 = D_800A895C;
+        y0 = D_800A8964;
+        *(s16 *)(p + 8) = x0 + off;
+        *(s16 *)(p + 0xA) = y0;
+        {
+            gte_reg_a0(tmp);
+            *(s16 *)(p + 0x10) = D_800E25EC;
+            tmp = D_800E25F0;
+            *(s16 *)(p + 0x12) = tmp;
+            *(s16 *)(p + 0x18) = x0 - off;
+            *(s16 *)(p + 0x1A) = y0;
+            *(s16 *)(p + 0x20) = D_800E25EC;
+            *(s16 *)(p + 0x22) = tmp;
+        }
+        *(u8 *)(p + 4) = 0x80;
+        *(u8 *)(p + 5) = 0x80;
+        *(u8 *)(p + 6) = 0x80;
+        *(u8 *)(p + 0xC) = 0x20 - *c20;
+        *(u8 *)(p + 0xD) = 0;
+        *(u8 *)(p + 0x14) = 0x20 - *c20;
+        *(u8 *)(p + 0x15) = 0x40;
+        *(u8 *)(p + 0x1C) = 0x10 - *c20;
+        *(u8 *)(p + 0x1D) = 0;
+        *(u8 *)(p + 0x24) = 0x10 - *c20;
+        *(u8 *)(p + 0x25) = 0x40;
+        *(u16 *)(p + 0x16) = D_800A8992;
+        *(u16 *)(p + 0xE) = D_800EE19A;
+        func_80046848(p, 1);
+        ((JetTag *)p)->addr = ((JetDrawCtx2 *)*gp)->ot.addr;
+        ((JetDrawCtx2 *)*gp)->ot.addr = (u32)p;
+        p += 0x28;
+        {
+            u16 x2 = D_800A8970;
+            u16 y2 = D_800A8978;
+            *(s16 *)(p + 8) = x2 + off;
+            *(s16 *)(p + 0xA) = y2;
+            *(s16 *)(p + 0x10) = D_800E25EC;
+            *(s16 *)(p + 0x12) = D_800E25F0;
+            *(s16 *)(p + 0x18) = x2 - off;
+            *(s16 *)(p + 0x1A) = y2;
+        }
+        *(s16 *)(p + 0x20) = D_800E25EC;
+        *(s16 *)(p + 0x22) = D_800E25F0;
+        *(u8 *)(p + 4) = 0x80;
+        *(u8 *)(p + 5) = 0x80;
+        *(u8 *)(p + 6) = 0x80;
+        *(u8 *)(p + 0xC) = 0x20 - *c20;
+        *(u8 *)(p + 0xD) = 0;
+        *(u8 *)(p + 0x14) = 0x20 - *c20;
+        *(u8 *)(p + 0x15) = 0x40;
+        *(u8 *)(p + 0x1C) = 0x10 - *c20;
+        *(u8 *)(p + 0x1D) = 0;
+        *(u8 *)(p + 0x24) = 0x10 - *c20;
+        *(u8 *)(p + 0x25) = 0x40;
+        *(u16 *)(p + 0x16) = D_800A8992;
+        *(u16 *)(p + 0xE) = D_800EE19A;
+        func_80046848(p, 1);
+        ((JetTag *)p)->addr = ((JetDrawCtx2 *)*gp)->ot.addr;
+        ((JetDrawCtx2 *)*gp)->ot.addr = (u32)p;
+        p += 0x28;
+        ((JetDrawCtx2 *)*gp)->prim = p;
+    }
+}
+
+s16 func_800A40F4(JetObjFull *arg0, s16 arg1)
+{
+  s16 *p;
+  s16 idx;
+  JetObjFull *tbl;
+  JetObjFull *obj;
+  JetNode *par;
+  s32 tmp;
+  s32 f30;
+  JetSprDefS *def;
+  s32 mx;
+  s32 my;
+  s32 mz;
+  s32 x0;
+  s32 x1;
+  s32 y0;
+  s32 y1;
+  s32 z0;
+  s32 z1;
+  s32 pad[4];
+  p = &D_800EE42C;
+  if ((*p) < 0x63)
+  {
+    *p += 1;
+    idx = func_800A4400();
+    ((JetObjFull *) D_800D1DC0)[idx] = *arg0;
+    tbl = (JetObjFull *) D_800D1DC0;
+    obj = &tbl[idx];
+    gte_clob_s4();
+    tmp = arg0->f30;
+    obj->unkDA = 1;
+    obj->unkD8 = idx;
+    f30 = tmp;
+    if (arg1 == 0) {
+      par = &D_800D16E4;
+    } else {
+      par = tbl[arg1].node;
+    }
+    gte_copyn(tmp, tmp);
+    obj->node = ((JetNode *(*)(s16, s32, s32, s32, JetNode *, s32, s32, s32, s16, s16, s16)) func_800A80F8)(tmp, 0, 0, 1, par, arg0->x, arg0->y, arg0->z, arg0->rx, arg0->ry, arg0->rz);
+    def = &((JetSprDefS *) D_800A89D8)[(s16) f30];
+    x0 = def->unkC;
+    x1 = def->unk4;
+    y1 = def->pad6;
+    y0 = def->padE;
+    z1 = def->unk8;
+    z0 = def->unk10;
+    mx = x0 + x1;
+    mx = mx >> 1;
+    my = (((s16) y0) + ((s16) y1)) >> 1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vz = z0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vz = z1;
+    mz = (((s16) z0) + ((s16) z1)) >> 1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[0].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[1].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vy = y0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[2].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vx = mx;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vy = y1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[3].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vx = x0;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[4].vz = mz;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vx = x1;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vy = my;
+    ((JetObjFull *) D_800D1DC0)[idx].verts[5].vz = mz;
+  }
+  return idx;
+}
 
 void func_800A4390(void *arg0) {
     s16 *p;
@@ -1318,7 +1868,7 @@ void func_800A45C0(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     D_800D1CBC = 1;
     D_800D1CB0 = 0;
     D_800D1CB4 = (s16) arg4;
-    func_800A40F4(p, 0, arg2, arg3);
+    ((s16 (*)())func_800A40F4)(p, 0, arg2, arg3);
 }
 
 void func_800A4650(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
@@ -1332,7 +1882,7 @@ void func_800A4650(s16 arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4) {
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
     D_800D1CB4 = (s16) arg4;
-    func_800A40F4(p, 0, arg2, arg3);
+    ((s16 (*)())func_800A40F4)(p, 0, arg2, arg3);
 }
 
 INCLUDE_RODATA("../asm/us/jet/nonmatchings/text", D_800A0008);
@@ -1348,7 +1898,7 @@ static inline void JetSpawnAt(s32 x, s32 y, s32 z, s32 type, s32 arg) {
     D_800D1CB4 = arg;
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
-    func_800A40F4(q - 10, 0);
+    func_800A40F4((void *)(q - 10), 0);
 }
 
 static inline void JetSetAnim(JetObjA *obj, s32 n) {
@@ -1389,7 +1939,7 @@ static inline void JetSpawnSym(s32 x, s32 y, s32 z, s32 type, s32 arg) {
     D_800D1CB4 = arg;
     D_800D1CB0 = 0;
     D_800D1D2C = 0;
-    func_800A40F4(&D_800D1C84.x, 0);
+    func_800A40F4((void *)&D_800D1C84.x, 0);
 }
 
 void func_800A46E8(s32 arg0) {
@@ -1895,7 +2445,7 @@ void func_800A46E8(s32 arg0) {
                             pa[12] = 0x2A;
                             D_800D1CB0 = 0;
                             D_800D1D2C = 0;
-                            func_800A40F4(pa, 0);
+                            func_800A40F4((void *)pa, 0);
                         } while (++n < st->f84);
                     }
                 }
@@ -1964,7 +2514,7 @@ void func_800A46E8(s32 arg0) {
                                 D_800D1C88 = (s16) y;
                                 D_800D1C8C = (s16) z;
                                 D_800D1CB4 = (s16) (r % 3 + 0x44);
-                                func_800A40F4(pc - 10, 0, r / 3);
+                                ((s16 (*)())func_800A40F4)(pc - 10, 0, r / 3);
                             }
                             st->f34 = 0;
                         }
@@ -2042,7 +2592,7 @@ void func_800A46E8(s32 arg0) {
                                 z += r2 % 100;
                                 z -= 0x32;
                                 D_800D1C8C = (s16) z;
-                                func_800A40F4(pe - 10, 0);
+                                func_800A40F4((void *)(pe - 10), 0);
                             } while (n < st->f84);
                         }
                         JetSpawnAt(obj->x, obj->y, obj->z, 0x10, 0x29);
@@ -2237,7 +2787,7 @@ void func_800A46E8(s32 arg0) {
                     D_800D1CB4 = 0x3B;
                     D_800D1CB0 = 0;
                     D_800D1D2C = 0;
-                    func_800A40F4(p - 10, 0);
+                    func_800A40F4((void *)(p - 10), 0);
                 } else {
                     st->f3C++;
                 }
@@ -2426,7 +2976,7 @@ void func_800A6B08(JetSpawn *arg0) {
     D_800D1C84.x = x;
     D_800D1C88 = (s16) a;
     D_800D1C8C = (s16) b;
-    func_800A40F4((JetFld *)(p - 10), 0);
+    func_800A40F4((void *)(p - 10), 0);
 }
 
 void func_800A6BD8(arg0) {
@@ -2468,7 +3018,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3F);
-            func_800A40F4((JetFld *)(p1 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p1 - 10), 0, r / 3);
         } while (i < 3);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;
@@ -2508,7 +3058,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3C);
-            func_800A40F4((JetFld *)(p2 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p2 - 10), 0, r / 3);
         } while (i < 3);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;
@@ -2574,7 +3124,7 @@ void func_800A6BD8(arg0) {
             D_800D1C88 = (s16) y;
             D_800D1C8C = (s16) z;
             D_800D1CB4 = (s16) (r - r / 3 * 3 + 0x3F);
-            func_800A40F4((JetFld *)(p5 - 10), 0, r / 3);
+            ((s16 (*)())func_800A40F4)((JetFld *)(p5 - 10), 0, r / 3);
         } while (i < 0x64);
         D_800A89CC = 0x64;
         D_800E25E8 = 1;
@@ -2743,7 +3293,71 @@ s32 func_800A76DC(s32 arg0, s32 arg1, s32 arg2) {
     return a * (arg0 >> 2) + b * (arg1 >> 2) + c * (arg2 >> 2) + D_800A8A64;
 }
 
-INCLUDE_ASM("../asm/us/jet/nonmatchings/text", func_800A7730);
+s32 func_800A7730(s32 *arg0, s16 arg1)
+{
+  s32 a;
+  s32 b;
+  s32 c;
+  s32 d;
+  s32 e;
+  s32 f;
+  s32 temp_a0;
+  s32 temp_a0_2;
+  s32 var_t0;
+  s32 var_t1;
+  s32 var_v0;
+  s32 var_v1;
+  var_t0 = 0;
+  var_t1 = 0;
+  a = D_800A892C;
+  b = D_800A8930;
+  c = D_800A8934;
+  temp_a0 = (((a * (arg0[0] >> 2)) + (b * (arg0[1] >> 2))) + (c * (arg0[2] >> 2))) + D_800A8A5C;
+  if (D_800A8950 > 0)
+  {
+    if (temp_a0 >= 0)
+    {
+      var_t0 = 1;
+    }
+  }
+  if ((D_800A8950 < 0) && (temp_a0 <= 0))
+  {
+    var_t0 = 1;
+  }
+  if (var_t0 == 0)
+  {
+    var_v0 = (temp_a0 < 0) ? (-temp_a0) : (temp_a0);
+    var_v1 = (s32) D_800AB890;
+    var_v1 = var_v0 / var_v1;
+    if (arg1 > var_v1)
+    {
+      var_t0 = 1;
+    }
+  }
+  d = D_800A893C;
+  e = D_800A8940;
+  f = D_800A8944;
+  temp_a0_2 = (((d * (arg0[0] >> 2)) + (e * (arg0[1] >> 2))) + (f * (arg0[2] >> 2))) + D_800A8A64;
+  if ((D_800A8968 > 0) && (temp_a0_2 >= 0))
+  {
+    var_t1 = 1;
+  }
+  if ((D_800A8968 < 0) && (temp_a0_2 <= 0))
+  {
+    var_t1 = 1;
+  }
+  if (var_t1 == 0)
+  {
+    var_v0 = (temp_a0_2 < 0) ? (-temp_a0_2) : (temp_a0_2);
+    var_v1 = (s32) D_800D0550;
+    var_v1 = var_v0 / var_v1;
+    if (arg1 > var_v1)
+    {
+      var_t1 = 1;
+    }
+  }
+  return var_t0 & var_t1;
+}
 
 s32 func_800A7928(s32 arg0, s32 arg1, s32 arg2, s16 arg3) {
     s32 a, b, c;

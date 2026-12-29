@@ -565,4 +565,11 @@
 #define gte_clob_a1() asm volatile("" : : : "$5")
 
 
+#define gte_clob_s1() asm volatile("" : : : "$17")
+#define gte_clob_s4() asm volatile("" : : : "$20")
+#define gte_pad_loop() \
+    { asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); \
+      asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); asm volatile(""); }
+#define gte_reg_a0(x) register s32 x asm("$4")
+
 #endif /* GTE_H */
