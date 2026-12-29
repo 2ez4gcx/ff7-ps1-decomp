@@ -1,3 +1,5 @@
 // BATTLE/BATINI.X: name = 0xADDRESS; // type:func
 D_801B001C = 0x801B001C; // force_not_migration:True
 D_801B002C = 0x801B002C; // force_not_migration:True
+D_801B0044 = 0x801B0044; // force_not_migration:True
+D_801B003C = 0x801B003C; // force_not_migration:True
