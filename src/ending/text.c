@@ -562,7 +562,81 @@ s32 func_800A17C0(void) {
     return 1;
 }
 
-INCLUDE_ASM("../asm/us/ending/nonmatchings/text", func_800A19A4);
+s32 func_800A19A4(void) {
+    s32 sp20;
+    s32 sp24;
+    s32 sp28;
+    s32 i;
+    s32 r1;
+    s32 v;
+    u32 ot;
+    u8 *ot_base;
+    s16 *p_ad8;
+    s32 *p_ac8;
+
+    D_800A63CC ^= 1;
+    if (D_800AF3F4 & 0x1000) {
+        D_800A63D8 -= 8;
+    } else if (D_800AF3F4 & 0x4000) {
+        D_800A63D8 += 8;
+    } else if (D_800AF3F4 & 0x2000) {
+        D_800A63D4 += 8;
+    } else if (D_800AF3F4 & 0x8000) {
+        D_800A63D4 -= 8;
+    } else if (D_800AF3F4 & 4) {
+        D_800A63D0 -= 0x10;
+    } else if (D_800AF3F4 & 8) {
+        D_800A63D0 += 0x10;
+    }
+    p_ad8 = &D_800AEAD8;
+    p_ac8 = &D_800AEAC8;
+    D_800AEADC = 0;
+    *p_ad8 = 0;
+    D_800AEADA = 0;
+    D_800AEADC = 0;
+    *p_ac8 = 0;
+    D_800AEACC = -0x1000;
+    D_800AEAD0 = 0;
+    func_800A2A2C(&D_800A7684, (s16 *)(((u8 *)(&D_800A7684)) + 0x38), p_ad8, p_ac8);
+    ot_base = &D_800AEAE0[D_800A63CC << 10];
+    func_8004418C(ot_base, 0x100);
+    for (i = 0; i < 0x100; i++) {
+        if (D_800A63CC != 0) {
+            D_800A76C8[i].z -= 0x20;
+        } else {
+            D_800A76C8[i].z -= 0x80;
+        }
+        if (D_800A76C8[i].z < 0) {
+            D_800A76C8[i].z = 0x4000;
+        }
+        func_800A2F1C((EndModel *)(&D_800A76C8[i]));
+        func_8003B48C(&D_800A76C8[i].pad0[8]);
+        func_8003B51C(&D_800A76C8[i].pad0[8]);
+        ot = func_8003BC0C(&D_800A63B4[0], &D_800A63B4[2], &D_800A63B4[4], &D_800AC2C8[D_800A63CC][i].x0, &D_800AC2C8[D_800A63CC][i].x1, &sp20, &sp24, &sp28);
+        sp20 = D_800A76C8[i].z >> 6;
+        r1 = 0xA0 - sp20;
+        if (r1 < 0) {
+            D_800AC2C8[D_800A63CC][i].r1 = 0;
+        } else {
+            D_800AC2C8[D_800A63CC][i].r1 = r1;
+        }
+        v = 0xDC - sp20;
+        if (v < 0) {
+            D_800AC2C8[D_800A63CC][i].g1 = 0;
+        } else {
+            D_800AC2C8[D_800A63CC][i].g1 = v;
+        }
+        v = 0xFA - sp20;
+        if (v < 0) {
+            D_800AC2C8[D_800A63CC][i].b1 = 0;
+        } else {
+            D_800AC2C8[D_800A63CC][i].b1 = v;
+        }
+        func_80046794((s32)(ot_base + ((ot >> 6) * 4)), (s32)&D_800AC2C8[D_800A63CC][i]);
+    }
+    func_8004433C(ot_base);
+    return 0;
+}
 
 void func_800A1E20(void) {
     s16 *p;
