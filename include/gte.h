@@ -565,4 +565,7 @@
 #define gte_clob_a1() asm volatile("" : : : "$5")
 
 
+#define gte_barrier() asm volatile("" : : : "memory")
+#define gte_reg_v1(x) register s32 x asm("$3")
+
 #endif /* GTE_H */
