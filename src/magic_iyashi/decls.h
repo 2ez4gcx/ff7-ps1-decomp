@@ -3,8 +3,8 @@
 #define MAGIC_IYASHI_DECLS_H
 
 #include "main/decls.h"
-M2C_UNK *func_801B0000(void);
-M2C_UNK func_801B0D64();
+M2C_UNK *func_801B0000(s32 arg0, s32 arg1);
+void func_801B0D64(s32 arg0, s32 arg1);
 extern M2C_UNK D_801B0E3C;
 typedef struct { s16 unk0; u8 pad[0x5A]; } IyObj;
 extern IyObj D_801B8388[];
@@ -66,5 +66,10 @@ void func_8003BC6C(MgSVec *, MgVec *, s32 *);
 extern u8 D_80151A58[];
 extern MgSVec D_801B8334;
 extern M2C_UNK D_801B833C;
+M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
+typedef struct { u8 pad0[0x168]; MgSVec unk168; u8 pad170[0xB9C - 0x170]; } IyEnt;
+extern IyEnt D_801518E4[];
+extern M2C_UNK D_801B1D1C;
+extern void *D_801B837C;
 
 #endif /* MAGIC_IYASHI_DECLS_H */

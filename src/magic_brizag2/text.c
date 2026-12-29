@@ -271,7 +271,20 @@ BzG4Ent *func_801B0C04(BzG4Ctx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B0EB4);
+s32 func_801B0EB4(void *arg0, s32 arg1) {
+    s32 *temp_s0;
+    s32 *temp_a2;
+    u8 *temp_s0_2;
+
+    temp_s0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s0_2 = (u8 *)(temp_s0 + 1);
+    temp_a2 = (s32 *)(temp_s0_2 + *temp_s0);
+    M2C_FIELD(arg0, s32 *, 0x14) = *temp_a2 & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0C04((BzG4Ctx *) arg0, temp_s0_2, func_801B09C4((BzG3Ctx *) arg0, temp_s0_2, func_801B06F8((BzQuadCtx *) arg0, temp_s0_2, func_801B048C((BzPolyCtx *) arg0, temp_s0_2, (u16 *)temp_a2, arg1), arg1), arg1), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 BzIdx *func_801B0F78(BzCtx *ctx, u8 *verts, BzList *list) {
     BzRec *r;
@@ -545,7 +558,23 @@ BzIdx4b *func_801B17E8(BzCtx *ctx, u8 *verts, BzList4b *list) {
     return l;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B1AD0);
+void func_801B1AD0(BzCtx *arg0) {
+    s32 *p;
+    u8 *p1;
+    void *q;
+    BzCtx *ctx;
+
+    ctx = arg0;
+    p = *(s32 **)ctx;
+    p1 = (u8 *)(p + 1);
+    q = p1 + *p;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    q = func_801B0F78(ctx, p1, (BzList *)q);
+    q = func_801B123C(ctx, p1, (BzList4 *)q);
+    q = func_801B1524(ctx, p1, (BzListT3 *)q);
+    func_801B17E8(ctx, p1, (BzList4b *)q);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 BzPolyEnt *func_801B1B68(BzTCtxF *arg0, u8 *arg1, u16 *arg2) {
     BzPolyEnt *e;
@@ -861,7 +890,26 @@ BzG4Ent *func_801B29DC(BzTCtxG4 *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B2F08);
+s32 func_801B2F08(void *arg0, s32 arg1) {
+    s32 *temp_s0;
+    s32 *temp_a2;
+    u8 *temp_s0_2;
+
+    temp_s0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s0_2 = (u8 *)(temp_s0 + 1);
+    temp_a2 = (s32 *)(temp_s0_2 + *temp_s0);
+    M2C_FIELD(arg0, s32 *, 0x14) = *temp_a2 & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    ((void *(*)(BzTCtxG4 *, u8 *, void *, s32))func_801B29DC)((BzTCtxG4 *) arg0, temp_s0_2,
+        ((void *(*)(BzTCtx *, u8 *, void *, s32))func_801B2548)((BzTCtx *) arg0, temp_s0_2,
+            ((void *(*)(BzTCtxQ *, u8 *, void *, s32))func_801B200C)((BzTCtxQ *) arg0, temp_s0_2,
+                ((void *(*)(BzTCtxF *, u8 *, u16 *, s32))func_801B1B68)((BzTCtxF *) arg0, temp_s0_2, (u16 *)temp_a2, arg1),
+                arg1),
+            arg1),
+        arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 void func_801B2FCC(MgSVec *v0, MgSVec *v1, s32 color) {
     MgLineG2 *p;
@@ -1403,9 +1451,290 @@ void func_801B46E0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B498C);
+void func_801B498C(void) {
+    Bz2_498CScr *scr;
+    Bz2PolyG4 *p;
+    Bz2PolyG4 *p2;
+    MgTask *task;
+    s32 i;
+    s32 n;
+    s32 half;
+    s32 t;
+    s16 a;
+    MgSVec pad[3];
 
-INCLUDE_ASM("../asm/us/magic_brizag2/nonmatchings/text", func_801B5258);
+    scr = (Bz2_498CScr *)0x1F800000;
+    p = (Bz2PolyG4 *)D_801EA264;
+    scr->sv0.vx = 0;
+    task = &D_80162978[D_8015169C];
+    scr->sv0.vy = task->unk6;
+    scr->sv0.vz = 0;
+    func_8003BF8C(&scr->sv0, &scr->m10);
+    scr->m10.t[0] = *(s16 *)&D_801EA270;
+    scr->m10.t[1] = task->unk4;
+    scr->m10.t[2] = D_801EA274;
+    func_8003A63C(&D_800FA63C, &scr->m10, &scr->m10);
+
+    scr->sv1.vx = 0;
+    scr->sv1.vy = task->unk10;
+    scr->sv1.vz = 0;
+    func_8003BF8C(&scr->sv1, &scr->m30);
+
+    scr->v58.vx = task->unk18;
+    scr->v58.vy = 0;
+    scr->v58.vz = 0;
+    scr->v68.vx = (u16)task->unk18 - (u16)task->unk1C - (u16)task->unk1C;
+    scr->v68.vy = -(s16)task->unk1A;
+    scr->v68.vz = 0;
+    scr->v78.vx = (u16)task->unk18 - (u16)task->unk1C;
+    scr->v78.vy = task->unk1A;
+    scr->v78.vz = 0;
+
+    *(u32 *)&scr->c80 = D_801D8E30[task->unk1E];
+    *(u32 *)&scr->c84 = D_801D8E34[task->unk1E];
+    *(u32 *)&scr->c88 = D_801D8E38[task->unk1E];
+    *(u32 *)&scr->c8C = D_801D8E3C[task->unk1E];
+
+    if (task->unk2 >= task->unk14) {
+        t = (0x1000 / task->unk16) * (task->unk2 - task->unk14);
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    } else if (task->unk2 < 6) {
+        t = 0x1000 - task->unk2 * 0x2AA;
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    }
+
+    scr->c90 = scr->c80;
+    scr->c94 = scr->c88;
+
+    n = task->unkA;
+    half = n / 2;
+    gte_SetTransMatrix(&scr->m10);
+
+    for (i = 0; i < n; i++) {
+        p2 = p + 1;
+        *(Bz2B8 *)&scr->v50 = *(Bz2B8 *)&scr->v58;
+        gte_SetRotMatrix_d(&scr->m30);
+        gte_ldv0c(&scr->v50);
+        gte_mvmva(1, 0, 0, 3, 0);
+        *(Bz2B8 *)&scr->v60 = *(Bz2B8 *)&scr->v68;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v60);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v58.vx = scr->lvA8[0];
+        scr->v58.vy = scr->lvA8[1];
+        scr->v58.vz = scr->lvA8[2];
+        *(Bz2B8 *)&scr->v70 = *(Bz2B8 *)&scr->v78;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v70);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v68.vx = scr->lvA8[0];
+        scr->v68.vy = scr->lvA8[1];
+        scr->v68.vz = scr->lvA8[2];
+        gte_stlvnl_c(&scr->lvA8);
+
+        scr->v78.vx = scr->lvA8[0];
+        scr->v78.vy = scr->lvA8[1];
+        scr->v78.vz = scr->lvA8[2];
+
+        gte_SetRotMatrix_d(&scr->m10);
+        gte_ldv3(&scr->v50, &scr->v58, &scr->v78);
+        gte_rtpt();
+
+        t = (((i < half) ? (i + 1) : (n - i)) << 12) / half;
+
+        gte_stsxy3(&p2->xy0, &p2->xy1, &p2->xy3);
+
+        gte_ldv3(&scr->v60, &scr->v68, &scr->v70);
+        gte_rtpt();
+
+        ((u8 *)p)[3] = 8;
+        ((u8 *)p)[7] = 0x38;
+        ((u8 *)p2)[3] = 8;
+        ((u8 *)p2)[7] = 0x38;
+        p->xy2 = p2->xy0;
+        p->xy3 = p2->xy1;
+
+        gte_stsxy3(&p->xy0, &p->xy1, &p2->xy2);
+        gte_avsz3();
+        gte_stotz(&scr->otz);
+
+        gte_SetFarColor(scr->c84.r, scr->c84.g, scr->c84.b);
+        gte_ldrgb(&scr->c80);
+        gte_mtc2(8, t);
+        gte_dpcs();
+        p->c0 = *(u32 *)&scr->c90 | 0x3A000000;
+        p->c2 = *(u32 *)&scr->c94;
+        p2->c0 = *(u32 *)&scr->c94 | 0x3A000000;
+        p2->c2 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c90);
+
+        gte_SetFarColor(scr->c8C.r, scr->c8C.g, scr->c8C.b);
+        gte_ldrgb(&scr->c88);
+        gte_dpcs();
+        p->c1 = *(u32 *)&scr->c90;
+        p2->c3 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c94);
+        p->c3 = *(u32 *)&scr->c94;
+        *(s32 *)((u8 *)p2 + 0xC) = *(u32 *)&scr->c94;
+
+        p->tag.addr = ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        D_800D3544 += 2;
+        ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p;
+        D_800D3546 += 2;
+        p2->tag.addr = ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        ((MgTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p2;
+        p += 2;
+    }
+
+    D_801EA264 = (s32)p;
+    if (task->unk2 >= task->unk12) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (task->unkA >= task->unkE) {
+            task->unk6 += task->unk8;
+        }
+        task->unkA += task->unkC;
+        if (task->unkA >= 2) {
+            a = task->unkA;
+            if (task->unkE < a) {
+                a = task->unkE;
+            }
+        } else {
+            a = 2;
+        }
+        task->unkA = a;
+        task->unk2++;
+    }
+}
+
+void func_801B5258(void) {
+    MgTask *t;
+    s32 i;
+    s32 idx;
+    MgTask *dst;
+    s16 val;
+
+    if (D_80062D98 != 0) {
+        return;
+    }
+
+    t = &D_80162978[D_8015169C];
+    if (t->unk2 < 4) {
+        for (i = 0; i < 18; i++) {
+            if (t->unk2 == D_801D8EB0[i].unk0) {
+                {
+                    MgTask *d;
+                    idx = func_800BBEAC(func_801B498C);
+                    d = &D_80162978[idx];
+                    *(s32 *)&d->unk4 = *(s32 *)&D_801D8EB0[i].unk4;
+                    *(s32 *)&d->unk8 = *(s32 *)&D_801D8EB0[i].unk8;
+                    *(s32 *)&d->unkC = *(s32 *)&D_801D8EB0[i].unkC;
+                    *(s32 *)&d->unk10 = *(s32 *)&D_801D8EB0[i].unk10;
+                    *(s32 *)&d->unk14 = *(s32 *)&D_801D8EB0[i].unk14;
+                    *(s32 *)&d->unk18 = *(s32 *)&D_801D8EB0[i].unk18;
+                    *(s32 *)&d->unk1C = *(s32 *)&D_801D8EB0[i].unk1C;
+                }
+            }
+        }
+    }
+
+    if (t->unk2 == 0x14) {
+        idx = func_800BBEAC(func_801B438C);
+        dst = &D_80162978[idx];
+        *(MgB8 *)&dst->unk4 = *(MgB8 *)&t->unk4;
+        dst->unk10 = t->unk10;
+        dst->unk1A = 0;
+    }
+
+    if (t->unk2 == 0x12) {
+        idx = func_800BBEAC(func_801B3844);
+        dst = &D_80162978[idx];
+        *(MgB8 *)&dst->unk4 = *(MgB8 *)&t->unk4;
+        dst->unk6 = 0;
+        dst->unk10 = 0;
+        dst->unk12 = (t->unk10 << 12) / 9900;
+        func_800D55F4(0x28, func_800D574C(D_801EA26C), 0x1DF);
+    }
+
+    if (t->unk2 == 0x1C) {
+        idx = func_800BBEAC(func_801B3294);
+        *(MgB8 *)((u8 *)&D_80162978[0].unk4 + (idx << 5)) = *(MgB8 *)&t->unk4;
+
+        *(M2C_UNK **)0x1F800000 = &D_801D5F9C;
+        D_1F80002C = &D_801EA27C;
+        D_1F8000B4 = 0;
+        D_1F8000B6 = 0x384;
+        D_1F8000B8 = 0;
+        func_801B1AD0((BzCtx *)0x1F800000);
+
+        *(M2C_UNK **)0x1F800000 = &D_801D73C0;
+        D_1F80002C = &D_801ECA7C;
+        D_1F8000B4 = 0;
+        D_1F8000B6 = 0x12C;
+        D_1F8000B8 = 0;
+        func_801B1AD0((BzCtx *)0x1F800000);
+    }
+
+    if (t->unk2 == 0x34) {
+        idx = func_800BBEAC(func_801B3A1C);
+        dst = &D_80162978[idx];
+        *(MgB8 *)&dst->unk4 = *(MgB8 *)&t->unk4;
+        dst->unk6 -= 0x15E;
+        dst->unk10 = (t->unk10 << 12) / 1100;
+        dst->unk14 = -0x1770;
+        dst->unk16 = 0xBB8;
+    }
+
+    if (t->unk2 == 0x36) {
+        idx = func_800BBEAC(func_801B3BFC);
+        dst = &D_80162978[idx];
+        *(MgB8 *)&dst->unk4 = *(MgB8 *)&t->unk4;
+        dst->unk6 = 0;
+        dst->unk10 = 0;
+        dst->unk12 = (t->unk10 << 12) / 3600;
+    }
+
+    if (t->unk2 == 0x35) {
+        idx = func_800BBEAC(func_801B46E0);
+        dst = &D_80162978[idx];
+        *(MgB8 *)&dst->unk4 = *(MgB8 *)&t->unk4;
+        dst->unk10 = t->unk10;
+    }
+
+    if (t->unk2 < 0xA) {
+        D_800F5B70[2] = 0;
+        D_800F5B70[1] = 0;
+        D_800F5B70[0] = 0;
+        val = t->unk2 * 0xCC;
+    } else if (t->unk2 < 0x3C) {
+        val = 0x800;
+    } else {
+        val = 0x800 - (t->unk2 - 0x3C) * 0xCC;
+    }
+
+    if (t->unk2 == 0x3E) {
+        for (i = 0; i < 10; i++) {
+            if ((1 << i) & D_801EA26C) {
+                func_800D5774(i);
+            }
+        }
+    }
+
+    if (t->unk2 >= 0x46) {
+        val = 0;
+        t->unk0 = -1;
+    }
+
+    do { D_800F5B74 = val; } while (0);
+    t->unk2++;
+}
 
 void func_801B57EC(void) {
     MgTask *b;

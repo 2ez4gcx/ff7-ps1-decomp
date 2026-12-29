@@ -43,7 +43,6 @@ void func_8003B35C(MgMat *, void *);
 void func_8003B48C(MgMat *);
 void func_8003B51C(MgMat *);
 M2C_UNK func_8003B69C(s32, s32, s32);
-M2C_UNK *func_801B0020(void *, s32, s32, M2C_UNK *);
 extern MgMat D_800FA63C;
 extern u8 D_801D3C64[];
 extern s16 D_801D3C6E;
@@ -79,5 +78,12 @@ M2C_UNK func_800D5774(s32);
 extern u8 D_800F5B70;
 extern u8 D_800F5B71;
 extern u8 D_800F5B72;
+typedef struct { u32 addr : 24; u32 len : 8; } GvTag;
+typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } GvModel;
+typedef struct { s16 vi[3]; u16 pad6; u32 uv0; u16 uv1; u16 uv2; } GvFt3;
+typedef struct { s16 vi[4]; u32 uv0; u16 uv1; u16 uv2; u16 uv3; u16 pad12; } GvFt4;
+typedef struct { s16 vi[3]; u16 pad6; u32 c0; u32 c1; u32 c2; } GvG3;
+typedef struct { s16 vi[4]; u32 c0; u32 c1; u32 c2; u32 c3; } GvG4;
+u8 *func_801B0020(GvModel *arg0, u32 *arg1, s32 arg2, u8 *arg3);
 
 #endif /* MAGIC_GRAVIGA2_DECLS_H */

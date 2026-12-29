@@ -209,7 +209,23 @@ FgG4Ent *func_801B082C(FgG4Ctx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_faiga2/nonmatchings/text", func_801B0B08);
+s32 func_801B0B08(void *arg0, s32 arg1) {
+    s32 *temp_s0;
+    u32 *temp_a2;
+    u8 *temp_s0_2;
+    s32 x;
+
+    temp_s0 = M2C_FIELD(arg0, s32 **, 0);
+    temp_s0_2 = (u8 *)(temp_s0 + 1);
+    temp_a2 = (u32 *)(temp_s0_2 + *temp_s0);
+    x = *temp_a2 & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x28) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = x;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B082C((FgG4Ctx *) arg0, temp_s0_2, (u8 *)func_801B05CC((FgG3Ctx *) arg0, temp_s0_2, (u8 *)func_801B0308((FgQuadCtx *) arg0, temp_s0_2, (u8 *)func_801B00A4((FgPolyCtx *) arg0, temp_s0_2, (u16 *)temp_a2, arg1), arg1), arg1), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 void func_801B0BD0(void) {
     u8 pad[0x38];

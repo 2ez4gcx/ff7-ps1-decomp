@@ -83,7 +83,7 @@ extern MgSVec *D_801F02CC;
 void func_801B233C(void);
 void func_801B133C(void);
 s32 func_8003BBDC(s16 *, u8 *, s32 *, s32 *);
-void func_80046794(s32, u8 *);
+void func_80046794(s32, void *);
 extern MgMat D_800FA63C;
 void func_801B1798(void);
 void func_8003B69C(s32, s32, s32);
@@ -150,5 +150,18 @@ extern s32 D_801F027C;
 extern s32 D_801F0280;
 extern s32 D_801F0284;
 extern MgMat *D_801F0288;
+void func_800D2538(void *, void *);
+void func_80046A80(void *);
+extern volatile s32 D_800F8368;
+extern s32 D_801F0224;
+extern u8 D_801F0228[];
+extern u8 D_801F0230[];
+typedef struct { u32 tag; u8 r0, g0, b0, code; s16 x0, y0; u8 u0, v0; u16 clut; s16 x1, y1; u8 u1, v1; u16 tpage; s16 x2, y2; u8 u2, v2; u16 pad2; s16 x3, y3; u8 u3, v3; u16 pad3; } MgPolyFT4;
+typedef struct { u32 tag; u32 r0g0b0code; s16 x0, y0; u8 u0, v0; u16 clut; s16 x1, y1; u8 u1, v1; u16 tpage; s16 x2, y2; u8 u2, v2; u16 pad2; s16 x3, y3; u8 u3, v3; u16 pad3; } MgPolyFT4W;
+typedef struct { s16 x, y, w, h; } IfRect;
+typedef struct { u32 tag; u32 unk4; u32 unk8; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; } MgDrMove;
+extern MgDrMove D_801F034C[2][3];
+extern MgPolyFT4 *D_801F03DC;
+extern MgPolyFT4W D_801F03E0[2];
 
 #endif /* MAGIC_IFLEET_DECLS_H */

@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 #include "magic_death/decls.h"
 
 M2C_UNK *func_801B0054(void) {
@@ -105,7 +106,40 @@ void func_801B0494(DeathRing *r, s32 arg1, s32 arg2) {
     D_801D6658 = (MgLineG2 *)p;
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B05A4);
+void func_801B05A4(s32 *arg0, MgSVec *arg1, MgSVec *arg2) {
+
+    s32 i;
+    s32 x0, z0, x8, z8;
+
+    D_801D7518[0] = *arg1;
+    D_801D7518[8] = *arg2;
+
+    x0 = D_801D7518[0].vx;
+    x8 = D_801D7518[8].vx;
+    z0 = D_801D7518[0].vz;
+    z8 = D_801D7518[8].vz;
+
+    D_801D7518[4].vx = (x0 + x8) >> 1;
+    D_801D7518[4].vz = (z0 + z8) >> 1;
+    D_801D7518[2].vx = (x0 + D_801D7518[4].vx) >> 1;
+    D_801D7518[2].vz = (z0 + D_801D7518[4].vz) >> 1;
+    D_801D7518[6].vx = (D_801D7518[4].vx + x8) >> 1;
+    D_801D7518[6].vz = (D_801D7518[4].vz + z8) >> 1;
+    D_801D7518[1].vx = (x0 + D_801D7518[2].vx) >> 1;
+    D_801D7518[1].vz = (z0 + D_801D7518[2].vz) >> 1;
+    D_801D7518[3].vx = (D_801D7518[2].vx + D_801D7518[4].vx) >> 1;
+    D_801D7518[3].vz = (D_801D7518[2].vz + D_801D7518[4].vz) >> 1;
+    D_801D7518[5].vx = (D_801D7518[4].vx + D_801D7518[6].vx) >> 1;
+    D_801D7518[5].vz = (D_801D7518[4].vz + D_801D7518[6].vz) >> 1;
+    D_801D7518[7].vx = (D_801D7518[6].vx + x8) >> 1;
+    D_801D7518[7].vz = (D_801D7518[6].vz + z8) >> 1;
+
+    for (i = 0; i < 9; i++) {
+        D_801D7518[i].vy = arg1->vy;
+        arg0[0x16 + i] = func_8003BBDC(&D_801D7518[i], &arg0[0xC + i], &arg0[1], &arg0[3]);
+    }
+
+}
 
 void func_801B07A8(DeathQuad *q, s32 arg1, s32 arg2) {
     MgTag *p;
@@ -287,7 +321,199 @@ void func_801B0C20(flag)
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B0EFC);
+void func_801B0EFC(s32 flag) {
+    MgSVec v1;
+    MgSVec v2;
+    s32 col_res;
+    MdSpad *sp;
+    MgSVec *center;
+    s32 n;
+    s32 head;
+    s32 tail;
+    s32 cnt;
+    s32 count;
+    s32 steps;
+    s32 step;
+    s32 i;
+    s32 j;
+
+    sp = (MdSpad *)0x1F800000;
+    func_801B0B1C(&D_80153E64, &D_801BE614, &v1);
+    sp->v110.vy = 0;
+    sp->v110.vx = v1.vx - D_801D6668.vx;
+    sp->v110.vz = v1.vz - D_801D6668.vz;
+    func_8003A08C(&sp->v110, &sp->v110);
+    v1.vx = D_801D6668.vx + ((sp->v110.vx * 300) >> 12);
+    v1.vz = D_801D6668.vz + ((sp->v110.vz * 300) >> 12);
+    v2.vx = D_801D6668.vx + ((sp->v110.vx * 4400) >> 12);
+    v2.vz = D_801D6668.vz + ((sp->v110.vz * 4400) >> 12);
+    v1.vy = v2.vy = D_801D6668.vy - 0x2BC;
+
+    if (flag != 0) {
+        if (D_80062D98 == 0) {
+            head = D_801D6670;
+            tail = D_801D6674;
+            cnt = D_801D6678;
+            D_801D667C[head].a = v1;
+            D_801D667C[head].b = v2;
+            *((s16 *)(D_801D668A + (head << 5))) = 1;
+            *(MgVec *)D_801D667C[head].pad = sp->v110;
+            cnt++;
+            if (cnt >= 8) {
+                cnt = 8;
+            }
+            head++;
+            if (head >= 8) {
+                head = 0;
+            }
+            if (head == tail) {
+                *((s16 *)(D_801D668A + (head << 5))) = 0;
+                cnt--;
+                if (cnt < 0) {
+                    cnt = 0;
+                }
+                tail = head + 1;
+                if (tail >= 8) {
+                    tail = 0;
+                }
+            }
+            D_801D6670 = head;
+            D_801D6674 = tail;
+            D_801D6678 = cnt;
+        }
+    } else {
+        if (D_801D6674 != D_801D6670) {
+            tail = D_801D6674;
+            *((s16 *)(D_801D668A + (tail << 5))) = 0;
+            tail++;
+            if (tail >= 8) {
+                tail = 0;
+            }
+            D_801D6674 = tail;
+        }
+    }
+
+    *(s32 *)sp->cD4 = (*(s32 *)sp->cD8 = 0x10);
+    func_8003B48C(&D_800FA63C);
+    func_8003B51C(&D_800FA63C);
+    func_801B05A4((s32 *)sp, &D_801D667C[D_801D6674].a, &D_801D667C[D_801D6674].b);
+    n = 1;
+    head = D_801D6674;
+    count = D_801D6678;
+    center = &D_801D6668;
+
+    for (;; n++) {
+        gte_use10(head);
+        if (head >= 8) {
+            head = 0;
+        }
+        tail = head + 1;
+        if (tail >= 8) {
+            tail = 0;
+        }
+        if (*((s16 *)(D_801D668A + (tail << 5))) == 0) {
+            break;
+        }
+        D_801D6D18[0].a = D_801D667C[head].a;
+        sp->sv20 = D_801D6D18[0].a;
+        D_801D6D18[0].b = D_801D667C[head].b;
+        sp->sv28 = D_801D6D18[0].b;
+
+        sp->v110.vy = 0;
+        sp->v110.vx = sp->sv20.vx - center->vx;
+        sp->v110.vz = sp->sv20.vz - center->vz;
+        sp->d0 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&sp->v110, &sp->v110);
+        step = 1;
+        sp->d0 = func_80039F5C(sp->d0);
+
+        sp->v110.vx = sp->sv28.vx - center->vx;
+        sp->v110.vy = 0;
+        sp->v110.vz = sp->sv28.vz - center->vz;
+        sp->d1 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&sp->v110, &sp->v110);
+        sp->d1 = func_80039F5C(sp->d1);
+
+        sp->v110.vx = D_801D667C[tail].a.vx - center->vx;
+        sp->v110.vy = 0;
+        sp->v110.vz = D_801D667C[tail].a.vz - center->vz;
+        sp->d2 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&sp->v110, &sp->v110);
+        sp->d2 = func_80039F5C(sp->d2);
+
+        sp->v110.vx = D_801D667C[tail].b.vx - center->vx;
+        sp->v110.vy = 0;
+        sp->v110.vz = D_801D667C[tail].b.vz - center->vz;
+        sp->d3 = ((s32 (*)(MgVec *, MgVec *))func_8003A08C)(&sp->v110, &sp->v110);
+        sp->d3 = func_80039F5C(sp->d3);
+
+        sp->v110 = *(MgVec *)D_801D667C[head].pad;
+        sp->v120 = *(MgVec *)D_801D667C[tail].pad;
+        col_res = func_801B007C(&sp->v110, &sp->v120, &sp->v130);
+        steps = col_res >> 7;
+        if (steps >= 2) {
+            sp->d0 = (sp->d0 - sp->d2) / steps;
+            sp->d1 = (sp->d1 - sp->d3) / steps;
+            sp->d2 = sp->d0;
+            sp->d3 = sp->d1;
+            sp->sv20.vx -= center->vx;
+            sp->sv20.vz -= center->vz;
+            sp->sv28.vx -= center->vx;
+            sp->sv28.vz -= center->vz;
+            sp->sv10.vy = sp->sv18.vy = sp->sv20.vy;
+
+            for (i = 1; i < steps; i++) {
+                sp->sv10.vx = sp->sv20.vx - ((sp->d0 * sp->v110.vx) >> 12);
+                sp->sv10.vz = sp->sv20.vz - ((sp->d0 * sp->v110.vz) >> 12);
+                sp->sv18.vx = sp->sv28.vx - ((sp->d1 * sp->v110.vx) >> 12);
+                sp->sv18.vz = sp->sv28.vz - ((sp->d1 * sp->v110.vz) >> 12);
+                sp->d0 += sp->d2;
+                sp->d1 += sp->d3;
+                func_801B0158(i << 7, &sp->mat, &sp->v130);
+                func_8003B2CC(&sp->mat, &sp->sv10, &sp->sv10);
+                func_8003B2CC(&sp->mat, &sp->sv18, &sp->sv18);
+                D_801D6D18[step].a.vx = sp->sv10.vx + center->vx;
+                D_801D6D18[step].a.vz = sp->sv10.vz + center->vz;
+                D_801D6D18[step].b.vx = sp->sv18.vx + center->vx;
+                D_801D6D18[step].b.vz = sp->sv18.vz + center->vz;
+                D_801D6D18[step].a.vy = D_801D6D18[step].b.vy = sp->sv10.vy;
+                step++;
+            }
+            steps--;
+        } else {
+            steps = 0;
+        }
+        D_801D6D18[step].a = D_801D667C[tail].a;
+        D_801D6D18[step].b = D_801D667C[tail].b;
+        steps += 2;
+        cnt = 0x1000;
+        gte_use10(cnt);
+        j = (cnt / count) * n;
+        D_801D667C[head].a.vx += (sp->v110.vx * 800) >> 12;
+        D_801D667C[head].a.vz += (sp->v110.vz * 800) >> 12;
+        D_801D667C[head].b.vx += (sp->v110.vx * 1600) >> 12;
+        D_801D667C[head].b.vz += (sp->v110.vz * 1600) >> 12;
+        *(s32 *)sp->cDC = *(s32 *)sp->cD8;
+        func_8003B69C(0x78, 0x1A, 0x1A);
+        func_8003B710(sp->cD4, j, sp->cD8);
+        func_8003B48C(&D_800FA63C);
+        func_8003B51C(&D_800FA63C);
+        step = cnt / steps;
+        col_res = *(s32 *)sp->cDC;
+        for (i = 1; i < steps; i++) {
+            j = 0;
+            do {
+                sp->b[j] = sp->a[j];
+                sp->zb[j] = sp->za[j];
+                j++;
+            } while (j < 9);
+            func_801B05A4((s32 *)sp, &D_801D6D18[i].a, &D_801D6D18[i].b);
+            j = step * i;
+            cnt = col_res;
+            func_8003B69C(sp->cD8[0], sp->cD8[1], sp->cD8[2]);
+            func_8003B710(sp->cDC, j, &col_res);
+            func_801B0494((void *)sp, col_res, cnt);
+        }
+        head++;
+    }
+}
 
 void func_801B1AF4(void) {
     MgTask *p;
@@ -449,7 +675,53 @@ void func_801B1F14(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_death/nonmatchings/text", func_801B2228);
+void func_801B2228(void) {
+    MgSVec sp18;
+    MgSVec sp20;
+    MgMat sp28;
+    DtRes *temp_v0_2;
+    DtDot *dot;
+    MgTask *temp_s1;
+    s8 temp_v0;
+
+    temp_s1 = &D_80162978[D_8015169C];
+    *(u16 *)(D_801BE638 + 0x10) = temp_s1->unk2;
+    temp_v0 = 0x30 - (temp_s1->unk2 * 4);
+    D_801BE638[0xE] = temp_v0;
+    D_801BE638[0xD] = temp_v0;
+    D_801BE638[0xC] = temp_v0;
+    sp18.vx = 0;
+    sp18.vy = temp_s1->unkC;
+    sp18.vz = 0;
+    func_8003BF8C(&sp18, &sp28);
+    sp20.vx = temp_s1->unk12;
+    sp20.vy = 0;
+    sp20.vz = 0;
+    func_8003B2CC(&sp28, &sp20, &sp20);
+    sp20.vx += temp_s1->unk4;
+    sp20.vy += temp_s1->unk6;
+    sp20.vz += temp_s1->unk8;
+    temp_v0_2 = func_800D4368(&sp20, temp_s1->unk10, 0);
+    if (temp_v0_2->depth > 0) {
+        dot = (DtDot *)D_801D6658;
+        func_80044A68(dot, 0, 1, 0x20, 0);
+        dot->tag.addr = (((MgTag *)D_801517C0 + (temp_v0_2->depth >> 4)) + 0x1C)->addr;
+        (((MgTag *)D_801517C0 + (temp_v0_2->depth >> 4)) + 0x1C)->addr = (u32)dot;
+        dot++;
+        D_801D6658 = (MgLineG2 *)dot;
+    }
+    D_801D6658 = func_800D4D90(D_801BE638 + 8, D_801517C0 + 0x70, 0xC, D_801D6658);
+    if (temp_s1->unk2 >= 0xB) {
+        temp_s1->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        temp_s1->unk6 += temp_s1->unk14;
+        temp_s1->unkC -= temp_s1->unkE;
+        temp_s1->unk10 += (temp_s1->unk10 >> 8);
+        temp_s1->unk12 += temp_s1->unk16;
+        temp_s1->unk2++;
+    }
+}
 
 void func_801B2478(void) {
     MgVec d;

@@ -59,7 +59,7 @@ extern u8 D_801E40D0[];
 extern u16 D_801E40DC;
 extern u16 D_801E40DE;
 void func_801B2A7C(void);
-M2C_UNK func_801B241C(M2C_UNK *);
+s32 func_801B241C(s32 *arg0);
 extern u8 D_80062D98;
 extern s16 D_8015169C;
 extern M2C_UNK D_801E4140;
@@ -141,5 +141,11 @@ extern M2C_UNK D_801B3DE4;
 extern M2C_UNK D_801E3F04;
 extern M2C_UNK D_801E3F74;
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
+extern s32 D_801E4014;
+extern u8 *D_801E4018;
+s32 func_8003BD7C(s32, s32, s32, s32, void *, void *, void *, void *, void *, void *);
+M2C_UNK func_8003B69C(M2C_UNK, M2C_UNK, M2C_UNK);
+extern s32 D_801E4020;
+extern void *D_801E4024;
 
 #endif /* MAGIC_ANTLION_DECLS_H */

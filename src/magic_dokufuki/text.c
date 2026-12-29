@@ -1,7 +1,46 @@
 #include "common.h"
 #include "magic_dokufuki/decls.h"
 
-INCLUDE_ASM("../asm/us/magic_dokufuki/nonmatchings/text", func_801B006C);
+extern u8 D_801C8E7C[];
+extern u8 D_801C8E84[];
+extern s32 *D_801C8E88[];
+
+void func_801B006C(void) {
+    MgMat *mat;
+    MgTask *p;
+    u16 *u;
+    void *obj;
+    s16 next;
+    s32 z;
+    s8 col;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    mat = func_800D4368((MgSVec *)&p->unk4, (p->unk1A == 0) ? 0x2000 : 0x3000, 0);
+    u = (u16 *)D_801C8E84;
+    *u = p->unk2;
+    col = (p->unk1A == 4) ? 0x40 : 0x60;
+    D_801C8E7C[6] = col;
+    D_801C8E7C[5] = col;
+    D_801C8E7C[4] = col;
+    gte_use10(u);
+    obj = (u8 *)u - 8;
+    *(s32 **)(u - 4) = D_801C8E88[p->unk1A];
+    if (p->unk1A == 0) {
+        z = mat->t[2];
+        if (z > 0) {
+            func_800D4484(*(s32 *)(D_801517C0 + (z >> 4) * 4 + 0x70), 0x20);
+        }
+    }
+    D_801E0E9C = func_800D4D90(D_801C8E7C, D_801517C0 + 0x70, 0xC, D_801E0E9C);
+    gte_use(obj);
+    if (D_80062D98 == 0) {
+        next = p->unk2 + 1;
+        p->unk2 = next;
+        if (next == D_801C8E88[p->unk1A][1]) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B01E8(void) {
     MgTask *p;

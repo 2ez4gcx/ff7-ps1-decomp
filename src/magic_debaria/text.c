@@ -62,7 +62,19 @@ void *func_801B0054(DbCtx *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_debaria/nonmatchings/text", func_801B0314);
+void func_801B0314(void *arg0) {
+    s32 *temp_a1;
+    u8 *temp_a1_2;
+    s32 *temp_a2;
+
+    temp_a1 = M2C_FIELD(arg0, s32 **, 0);
+    temp_a1_2 = (u8 *)(temp_a1 + 1);
+    temp_a2 = (s32 *)(temp_a1_2 + *temp_a1);
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0054((DbCtx *) arg0, temp_a1_2, (u8 *)(temp_a2 + 2));
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 DbShEnt *func_801B036C(DbShCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     s32 i;
@@ -225,7 +237,23 @@ void func_801B0B58(s16 *arg0, s16 *arg1) {
     arg1[8] = (c1 * c0) >> 12;
 }
 
-INCLUDE_ASM("../asm/us/magic_debaria/nonmatchings/text", func_801B0CD4);
+s32 func_801B0CD4(DbTask *arg0, s32 arg1) {
+    s32 *temp_a2;
+    u8 *temp_a1_2;
+    s32 *temp_a1;
+    s32 val;
+
+    temp_a1 = arg0->unk0;
+    temp_a1_2 = (u8 *)(temp_a1 + 1);
+    temp_a2 = (s32 *)(temp_a1_2 + *temp_a1);
+    val = *temp_a2 & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = val;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B036C((DbShCtx *) arg0, temp_a1_2, (u8 *)(temp_a2 + 2), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->unkC;
+}
 
 void func_801B0D4C(void) {
     func_801B12F8();

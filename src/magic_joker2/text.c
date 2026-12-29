@@ -522,10 +522,97 @@ void func_801B1438(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_joker2/nonmatchings/text", func_801B17B8);
+void func_801B17B8(s32 arg0) {
+    MgTask *s1;
+    MgTask *a3;
+    s32 s0;
+    s32 s4;
+    s32 s6;
+    s16 s7;
+    s16 s2;
+    s32 v0;
 
-void func_801B1CE0(void) {
-    func_801B17B8();
+    s1 = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B0F9C)];
+    func_800D3994(arg0, D_8015190F[arg0][0], &s1->unk4);
+    s1->unkC = 0;
+    s1->unkE = *(u16 *)D_80151A46[arg0];
+    s0 = *(s16 *)D_801518F6[arg0] + 0x100;
+    if (s0 >= 0x76D) {
+        s0 = 0x76C;
+    }
+    s1->unk10 = s0;
+    if (s0 >= 0x4F3) {
+        s0 = 0x4F2;
+    }
+    s4 = s0 << 12;
+    s1->unk14 = 0;
+    s7 = s4 / 1000;
+    s1->unk1A = s7;
+    s1->unk16 = s7;
+    s1->unk16 = s1->unk16 / 4;
+    s1->unk1C = arg0;
+    s1->unk1A = s1->unk1A / 10;
+
+    a3 = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B11D4)];
+    *(MgSVec *)&a3->unk4 = *(MgSVec *)&s1->unk4;
+    a3->unkC = 0;
+    a3->unkE = s1->unkE;
+    s6 = s0 / 5;
+    a3->unk12 = s6;
+    a3->unk10 = s1->unk10 + s6;
+    a3->unk14 = 0;
+    a3->unk12 = a3->unk12 / 10;
+    s2 = s4 / 1120;
+    a3->unk1A = s2;
+    a3->unk16 = s2;
+    a3->unk16 = a3->unk16 / 8;
+    a3->unk1A = a3->unk1A / 10;
+
+    a3 = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B1438)];
+    *(MgSVec *)&a3->unk4 = *(MgSVec *)&s1->unk4;
+    a3->unkC = 0x800;
+    a3->unkE = s1->unkE;
+    v0 = (s0 * 0x108) / 1000;
+    a3->unk12 = v0;
+    a3->unk10 = s1->unk10 + v0;
+    a3->unk1A = s7;
+    a3->unk14 = s7;
+    a3->unk12 = a3->unk12 / 10;
+    a3->unk16 = s7 / 8;
+    a3->unk14 = a3->unk14 << 1;
+    a3->unk18 = a3->unk14;
+    a3->unk1A = a3->unk1A / 10;
+
+    a3 = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B11D4)];
+    *(MgSVec *)&a3->unk4 = *(MgSVec *)&s1->unk4;
+    a3->unkC = 0;
+    a3->unkE = s1->unkE;
+    a3->unk12 = s6;
+    a3->unk10 = s1->unk10 - s6;
+    a3->unk14 = 0;
+    a3->unk1A = s2;
+    a3->unk16 = s2;
+    a3->unk12 = a3->unk12 / 10;
+    a3->unk16 = s2 / 8;
+    a3->unk1A = a3->unk1A / 10;
+
+    a3 = &D_80162978[func_800BBEAC((M2C_UNK *)func_801B1438)];
+    *(MgSVec *)&a3->unk4 = *(MgSVec *)&s1->unk4;
+    a3->unkC = 0x800;
+    a3->unkE = s1->unkE;
+    a3->unk12 = v0;
+    a3->unk10 = s1->unk10 - v0;
+    a3->unk1A = s7;
+    a3->unk14 = s7;
+    a3->unk12 = a3->unk12 / 10;
+    a3->unk16 = s7 / 8;
+    a3->unk14 = a3->unk14 << 1;
+    a3->unk18 = a3->unk14;
+    a3->unk1A = a3->unk1A / 10;
+}
+
+void func_801B1CE0(s32 arg0) {
+    func_801B17B8(arg0);
     func_800D55F4(0x20, func_800D574C(D_801D825C), 0x57);
 }
 

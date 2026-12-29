@@ -5,10 +5,10 @@
 #include "main/decls.h"
 void func_801B0054(void);
 void func_801B1EA0();
-void func_801B1CE0(void);
+void func_801B1CE0(s32);
 M2C_UNK func_800D55F4(M2C_UNK, s32, M2C_UNK);
 s32 func_800D574C(s32);
-M2C_UNK func_801B17B8();
+void func_801B17B8(s32);
 extern s32 D_801D825C;
 typedef struct { s32 vx; s32 vy; s32 vz; s32 pad; } MgVec;
 void func_8003BA10(MgVec *, MgVec *, MgVec *);
@@ -83,4 +83,5 @@ void func_801B0F9C(void);
 M2C_UNK func_800D5774(s16);
 extern M2C_UNK D_801BFEA4;
 
+extern s16 D_801518F6[][0x5CE];
 #endif /* MAGIC_JOKER2_DECLS_H */

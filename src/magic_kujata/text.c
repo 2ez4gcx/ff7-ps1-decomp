@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 #include "magic_kujata/decls.h"
 
 M2C_UNK *func_801B0040(void) {
@@ -282,9 +283,280 @@ void func_801B12E4(s32 arg0, s32 arg1, s16 arg2) {
     p->unk14 = arg2;
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B1348);
+s32 func_801B1348(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s16 arg7, s16 arg8, void *arg9, void *arg10) {
+    u8 *base;
+    s16 *list;
+    s16 *a;
+    s16 *b;
+    s16 *c;
+    KjSc *sc;
+    MgMat *sm;
+    u32 *ot;
+    u32 w;
+    s32 flag;
+    s32 otz;
+    s32 i;
+    s32 n;
+    u16 tpage;
+    gte_reg_v1(p0);
+    gte_reg_v0(o);
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B1AF4);
+    func_8003B69C(0, 0, 0);
+    sc = (KjSc *)0x1F800300;
+    sm = (MgMat *)0x1F800328;
+    i = 0;
+    base = (u8 *)((KjObj *)arg0)->model + 4;
+    list = (s16 *)(base + *((KjObj *)arg0)->model);
+    n = *list;
+    list++;
+    tpage = ((KjObj *)arg0)->tpage | (*(u16 *)list & 0x19F);
+    list++;
+    a = (s16 *)(base + list[0]);
+    b = (s16 *)(base + list[1]);
+    c = (s16 *)(base + list[2]);
+    while (i < n) {
+        gte_use(arg0);
+        gte_use(arg0);
+        gte_use(arg0);
+        gte_use(list);
+        gte_use(list);
+        do {
+            sc->c.vx = (a[0] + b[0] + c[0]) / 3;
+            sc->c.vy = (a[1] + b[1] + c[1]) / 3;
+            sc->c.vz = (a[2] + b[2] + c[2]) / 3;
+            sc->v[0].vx = a[0] - sc->c.vx;
+            sc->v[0].vy = a[1] - sc->c.vy;
+            sc->v[0].vz = a[2] - sc->c.vz;
+            sc->v[1].vx = b[0] - sc->c.vx;
+            sc->v[1].vy = b[1] - sc->c.vy;
+            sc->v[1].vz = b[2] - sc->c.vz;
+            sc->v[2].vx = c[0] - sc->c.vx;
+            sc->v[2].vy = c[1] - sc->c.vy;
+            sc->v[2].vz = c[2] - sc->c.vz;
+            p0 = (sc->c.vx + ((MgSVec *)arg5)->vx) * arg7;
+            ((MgMat *)arg10)->t[0] = (p0 + ((MgSVec *)arg4)->vx * (0x1000 - arg7)) >> 12;
+            p0 = (sc->c.vy + ((MgSVec *)arg5)->vy) * arg7;
+            ((MgMat *)arg10)->t[1] = (p0 + ((MgSVec *)arg4)->vy * (0x1000 - arg7)) >> 12;
+            ((MgMat *)arg10)->t[2] = ((sc->c.vz + ((MgSVec *)arg5)->vz) * arg7 + ((MgSVec *)arg4)->vz * (0x1000 - arg7)) >> 12;
+            arg5 += 8;
+            arg4 += 8;
+            gte_SetRotMatrix(arg9);
+            gte_ldmcol_m(arg10);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m(sm);
+            gte_ldmcol_m((u8 *)arg10 + 2);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m((u8 *)sm + 2);
+            gte_ldmcol_m((u8 *)arg10 + 4);
+            gte_mvmva(1, 0, 3, 3, 0);
+            gte_stir3h_m((u8 *)sm + 4);
+            gte_SetTransMatrix_m(arg9);
+            gte_ldv0w_m(&((MgMat *)arg10)->t[0]);
+            gte_mvmva(1, 0, 0, 0, 0);
+            gte_stir3_m(&sm->t[0]);
+            gte_SetRotMatrix(sm);
+            gte_SetTransMatrix_m(sm);
+            gte_ldv3_m(sc, &sc->v[1], &sc->v[2]);
+            gte_rtpt();
+            a = (s16 *)(base + list[8]);
+            b = (s16 *)(base + list[9]);
+            c = (s16 *)(base + list[10]);
+            gte_use(a); gte_use(b); gte_use(c);
+            gte_use(arg6); gte_use(arg5); gte_use(arg4); gte_use(base); gte_use(i); gte_stflg_m(&flag);
+            if ((flag & 0x60000) == 0) {
+                gte_avsz3();
+                *(u32 *)arg3 = 0x07000000;
+                gte_stotz_m(&otz);
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                o = ((MgPolyT *)ot)->tag;
+                ((KjTag *)arg3)->addr = o;
+                ((KjTag *)ot)->addr = (u32)arg3 & 0xFFFFFF;
+                gte_stsxy3_m(arg3 + 8, arg3 + 0x10, arg3 + 0x18);
+                *(u16 *)(arg3 + 0x16) = 0x2C;
+                w = 0x808080;
+                gte_ldrgb_m(&w);
+                gte_mv12((u16)arg8);
+                gte_mtir0_t();
+                gte_dpcs();
+                gte_strgb_m(&w);
+                *(u32 *)(arg3 + 4) = w | 0x26000000;
+                *(u32 *)(arg3 + 0xC) = *(u16 *)arg6 | 0x78080000;
+                *(u16 *)(arg3 + 0x14) = ((u16 *)arg6)[1];
+                *(u16 *)(arg3 + 0x1C) = ((u16 *)arg6)[2];
+                arg3 += 0x20;
+                if (arg8 != 0) {
+                    ot = (u32 *)otz;
+                    *(u32 *)arg3 = 0x07000000;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                    ((KjTag *)arg3)->addr = ((KjTag *)ot)->addr;
+                    ((KjTag *)ot)->addr = (u32)arg3;
+                    gte_stsxy3_m(arg3 + 8, arg3 + 0x10, arg3 + 0x18);
+                    *(u16 *)(arg3 + 0x16) = tpage;
+                    w = (list[3] << 8) | list[3] | (list[3] << 16);
+                    gte_ldrgb_m(&w);
+                    gte_mv12(0x1000 - arg8);
+                    gte_mtir0_t();
+                    gte_dpcs();
+                    gte_strgb_m(&w);
+                    *(u32 *)(arg3 + 4) = w | 0x26000000;
+                    *(u32 *)(arg3 + 0xC) = *(u32 *)(list + 4);
+                    *(u16 *)(arg3 + 0x14) = list[6];
+                    *(u16 *)(arg3 + 0x1C) = list[7];
+                    arg3 += 0x20;
+                    }
+            }
+            list += 8;
+            arg6 += 6;
+            i++;
+        } while (i < n);
+        break;
+    }
+    return arg3;
+}
+
+s32 func_801B1AF4(void *arg0, s32 arg1, s32 arg2, s32 pk, s32 arg4, s32 uv, s16 arg6, s16 arg7, void *arg8, void *arg9) {
+    s32 flag;
+    s32 otz;
+    u32 w;
+    s32 n;
+    u16 tpage;
+    u8 *base;
+    s16 *list;
+    s16 *va;
+    s16 *vb;
+    s16 *vc;
+    KjSc *sc;
+    MgMat *sm;
+    u32 *ot;
+    s32 i;
+    gte_reg_v0(o);
+
+    func_8003B69C(0, 0, 0);
+    sc = (KjSc *)0x1F800300;
+    sm = (MgMat *)0x1F800328;
+    i = 0;
+    base = (u8 *)((KjObj *)arg0)->model + 4;
+    list = (s16 *)(base + *((KjObj *)arg0)->model);
+    n = *list;
+    list++;
+    tpage = ((KjObj *)arg0)->tpage | (*(u16 *)list & 0x19F);
+    list++;
+    va = (s16 *)(base + list[0]);
+    vb = (s16 *)(base + list[1]);
+    vc = (s16 *)(base + list[2]);
+    while (i < n) {
+        gte_use(arg0);
+        do {
+        gte_use(va); gte_use(va); gte_use(va);
+        gte_use(vb); gte_use(vb); gte_use(vb);
+        gte_use(sm);
+        gte_use(base); gte_use(base);
+        gte_use(arg9); gte_use(arg9);
+        gte_use(uv); gte_use(uv); gte_use(uv);
+        gte_use(arg4); gte_use(arg4); gte_use(arg4);
+        gte_use(i); gte_use(i);
+        gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0); gte_keep(0);
+        sc->c.vx = (va[0] + vb[0] + vc[0]) / 3;
+        sc->c.vy = (va[1] + vb[1] + vc[1]) / 3;
+        sc->c.vz = (va[2] + vb[2] + vc[2]) / 3;
+        sc->v[0].vx = va[0] - sc->c.vx;
+        sc->v[0].vy = va[1] - sc->c.vy;
+        sc->v[0].vz = va[2] - sc->c.vz;
+        sc->v[1].vx = vb[0] - sc->c.vx;
+        sc->v[1].vy = vb[1] - sc->c.vy;
+        sc->v[1].vz = vb[2] - sc->c.vz;
+        sc->v[2].vx = vc[0] - sc->c.vx;
+        sc->v[2].vy = vc[1] - sc->c.vy;
+        sc->v[2].vz = vc[2] - sc->c.vz;
+        ((MgMat *)arg9)->t[0] = sc->c.vx + (((MgSVec *)arg4)->vx * arg6 >> 12);
+        ((MgMat *)arg9)->t[1] = sc->c.vy + (((MgSVec *)arg4)->vy * arg6 >> 12);
+        ((MgMat *)arg9)->t[2] = sc->c.vz + (((MgSVec *)arg4)->vz * arg6 >> 12);
+        arg4 += 8;
+        gte_use((s32)arg6);
+        gte_SetRotMatrix(arg8);
+        gte_ldmcol_m(arg9);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m(sm);
+        gte_ldmcol_m((u8 *)arg9 + 2);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm + 2);
+        gte_ldmcol_m((u8 *)arg9 + 4);
+        gte_mvmva(1, 0, 3, 3, 0);
+        gte_stir3h_m((u8 *)sm + 4);
+        gte_SetTransMatrix_m(arg8);
+        gte_ldv0w_m(&((MgMat *)arg9)->t[0]);
+        gte_mvmva(1, 0, 0, 0, 0);
+        gte_stir3_m(&sm->t[0]);
+        gte_SetRotMatrix(sm);
+        gte_SetTransMatrix_m(sm);
+        gte_ldv3_m(sc, &sc->v[1], &sc->v[2]);
+        gte_rtpt();
+        va = (s16 *)(base + list[8]);
+        vb = (s16 *)(base + list[9]);
+        vc = (s16 *)(base + list[10]);
+        gte_stflg_m(&flag);
+        i++;
+        if ((flag & 0x60000) == 0) {
+            gte_avsz3();
+            ((MgPolyT *)pk)->tag = 0x07000000;
+            gte_stotz_m(&otz);
+            ot = (u32 *)otz;
+            ot = (u32 *)((s32)ot >> (14 - arg2));
+            ot = (u32 *)((s32)ot << 2);
+            ot = (u32 *)((u32)ot + (u32)arg1);
+            o = ((MgPolyT *)ot)->tag;
+            ((KjTag *)pk)->addr = o;
+            ((KjTag *)ot)->addr = (u32)pk & 0xFFFFFF;
+            gte_stsxy3_m((u8 *)pk + 8, (u8 *)pk + 0x10, (u8 *)pk + 0x18);
+            gte_use(14 - arg2);
+            *(u16 *)((u8 *)pk + 0x16) = tpage;
+            w = list[3] | (list[3] << 8) | (list[3] << 16);
+            gte_use(&w);
+            gte_ldrgb_m(&w);
+            gte_mv12((u16)arg7);
+            gte_mtir0_t();
+            gte_dpcs();
+            gte_strgb_m(&w);
+            *(u32 *)((u8 *)pk + 4) = w | 0x26000000;
+            *(u32 *)((u8 *)pk + 0xC) = *(u32 *)(list + 4);
+            *(u16 *)((u8 *)pk + 0x14) = list[6];
+            *(u16 *)((u8 *)pk + 0x1C) = list[7];
+            pk += 0x20;
+            if (arg7 != 0) {
+                ((MgPolyT *)pk)->tag = 0x07000000;
+                ot = (u32 *)otz;
+                ot = (u32 *)((s32)ot >> (14 - arg2));
+                ot = (u32 *)((s32)ot << 2);
+                ot = (u32 *)((u32)ot + (u32)arg1);
+                ((KjTag *)pk)->addr = ((KjTag *)ot)->addr;
+                ((KjTag *)ot)->addr = (u32)pk;
+                gte_stsxy3_m((u8 *)pk + 8, (u8 *)pk + 0x10, (u8 *)pk + 0x18);
+                *(u16 *)((u8 *)pk + 0x16) = 0x2C;
+                w = 0x808080;
+                gte_ldrgb_m(&w);
+                gte_mv12(0x1000 - arg7);
+                gte_mtir0_t();
+                gte_dpcs();
+                gte_strgb_m(&w);
+                *(u32 *)((u8 *)pk + 4) = w | 0x26000000;
+                *(u32 *)((u8 *)pk + 0xC) = ((u16 *)uv)[0] | 0x78080000;
+                *(u16 *)((u8 *)pk + 0x14) = ((u16 *)uv)[1];
+                *(u16 *)((u8 *)pk + 0x1C) = ((u16 *)uv)[2];
+                pk += 0x20;
+            }
+        }
+        list += 8;
+        uv += 6;
+        } while (i < n);
+        break;
+    }
+    return pk;
+}
 
 s32 func_801B2250(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s16 arg5, s16 arg6, void *arg7, void *arg8) {
     u8 *base;
@@ -1144,7 +1416,76 @@ void func_801B4B88(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B4D10);
+void func_801B4D10(void) {
+    MgSVec pts[150];
+    MgSVec *out;
+    MgSVec *nrm;
+    KjPart *e;
+    s32 i;
+    s32 tmp;
+    s32 ioff;
+    u16 *uv;
+    MgSVec *vtx;
+    s32 j;
+    u16 *src;
+    s32 k;
+    u16 *p;
+    u8 lf;
+    s32 f8v;
+
+    D_801F04B4 = 0;
+    D_801F04B6 = -0x258;
+    D_801F04B8 = 0;
+    D_801F04BA = 0x258;
+    D_801F04BC = -0x3E8;
+    D_801F04BE = -0x1F4;
+    D_801F04C0 = 0;
+    D_801F04C2 = -0x1F4;
+    D_801F04F4 = (s32)D_801B92A0;
+    vtx = (MgSVec *)D_801F04F4;
+    D_801F04F0 = (s32)(vtx + 0x118);
+    out = (MgSVec *)D_801F04F0;
+    D_801F04F8 = (s32)(vtx + 0x460);
+    uv = (u16 *)D_801F04F8;
+    e = D_801F0510;
+    nrm = (MgSVec *)D_801F04EC;
+    i = 0;
+    if (D_801F0090 > 0) {
+        ioff = 0;
+        do {
+            if (e->mode != 0) {
+                j = 0;
+                src = D_801F01BC;
+                do {
+                    vtx->vx = *(u16 *)&e->padC[0] + (func_80039A74(e->f8) * e->f4 >> 12) + (func_80039A74(e->fA) * e->f4 >> 12);
+                    vtx->vy = *(u16 *)&e->padC[2];
+                    f8v = func_80039B40(e->f8);
+                    tmp = f8v & 1;
+                    tmp &= 1;
+                    vtx->vz = *(u16 *)&e->padC[4] + (f8v * e->f4 >> 12) + (func_80039B40(e->fA) * e->f4 >> 12) + (tmp >> 1);
+                    out->vx = nrm->vx + ((vtx->vx * 0x4000) >> 16);
+                    out->vy = nrm->vy + ((vtx->vy * 0x4000) >> 16);
+                    out->vz = nrm->vz + ((vtx->vz * 0x4000) >> 16);
+                    k = 0;
+                    lf = *(u8 *)((u8 *)&D_801F0510[0].life + ioff);
+                    p = src;
+                    do {
+                        *uv++ = (((lf & 3) * 0x40) | ((lf & 4) * 0x1000)) + *p++;
+                        k++;
+                    } while (k < 3);
+                    vtx++;
+                    out++;
+                    nrm++;
+                    src += 3;
+                    j++;
+                } while (j < 2);
+            }
+            e++;
+            ioff += sizeof(KjPart);
+            i++;
+        } while (i < D_801F0090);
+    }
+}
 
 void func_801B500C(void) {
     MgTask *p;
@@ -1643,7 +1984,18 @@ void func_801B6644(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B666C);
+void func_801B666C(MgSVec *arg0) {
+    KjSlot *e;
+    s32 idx;
+
+    idx = D_801F026C;
+    e = &D_801F1140[idx];
+    e->unk0 = 1;
+    e->unk2 = 0;
+    D_801F026C = (idx + 1) % 160;
+    gte_use10(e);
+    e->d = *(MgB8 *)arg0;
+}
 
 void func_801B66F8(void) {
     MgTask *p;
@@ -1965,7 +2317,101 @@ void func_801B75D8(void) {
     func_801B3878(&m, &D_801F0374);
 }
 
-INCLUDE_ASM("../asm/us/magic_kujata/nonmatchings/text", func_801B7668);
+void func_801B7668(void) {
+    s32 sp10;
+    s32 sp18;
+    s32 sp20;
+    s32 sp28;
+    s32 i, j, k;
+    s32 a0, a2;
+    s32 v0;
+    s32 off2;
+    s32 jp1, prod;
+    s32 s2, s3, s4, s5;
+    s32 fp;
+    s32 base;
+    u8 *p0, *p1, *p2;
+    u8 *s0;
+
+    i = 0;
+    sp20 = 0x1080;
+    sp28 = 0x80;
+    do {
+        s4 = i * 4;
+        s5 = s4 + 4;
+        if (s5 >= 0x80) {
+            s5 = 0x7F;
+        }
+        j = 0;
+        sp10 = i << 7;
+        sp18 = sp28;
+        fp = 0;
+        do {
+            a0 = j + 1;
+            a2 = a0;
+            base = (s32)D_801F0330;
+            p0 = (u8 *)(sp20 + base + fp);
+            p1 = (u8 *)(sp10 + base);
+            *(void **)p0 = p1 + (j * 8);
+            if (a0 < 0) {
+                a2 = j + 0x10;
+            }
+            s2 = j << 8;
+            s3 = a0 << 8;
+            v0 = (a0 - ((a2 >> 4) * 0x10)) * 8;
+            *(void **)(p0 + 4) = p1 + v0;
+            k = 0;
+            p2 = (u8 *)(sp18 + base);
+            *(void **)(p0 + 8) = p2 + (j * 8);
+            *(void **)(p0 + 0xC) = p2 + v0;
+            s0 = p0;
+        loop_7:
+            *(s32 *)(s0 + 0x10) = 0x09000000;
+            *(s8 *)(s0 + 0x1C) = ((s4 * func_80039A74(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x1D) = ((s4 * func_80039B40(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x24) = ((s4 * func_80039A74(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x25) = ((s4 * func_80039B40(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x2C) = ((s5 * func_80039A74(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x2D) = ((s5 * func_80039B40(s2)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x34) = ((s5 * func_80039A74(s3)) >> 0xC) - 0x80;
+            *(s8 *)(s0 + 0x35) = ((s5 * func_80039B40(s3)) >> 0xC) - 0x80;
+            k++;
+            *(s16 *)(s0 + 0x26) = 0x12C;
+            s0 += 0x28;
+            if (k < 2) {
+                goto loop_7;
+            }
+            j++;
+            fp += 0x60;
+        } while (j < 0x10);
+        i++;
+        sp20 += 0x600;
+        sp28 += 0x80;
+    } while (i < 0x20);
+    i = 0;
+    s3 = 0;
+    do {
+        s4 = 0x2FA0;
+        if (i < 0x20) {
+            s4 = s3 << 7;
+        }
+        j = 0;
+        off2 = i << 7;
+    loop_14:
+        s2 = j << 8;
+        prod = s4 * func_80039A74(s2);
+        *(s16 *)((u8 *)D_801F0330 + off2 + 2) = 0;
+        *(s16 *)((u8 *)D_801F0330 + off2) = prod >> 0xC;
+        j++;
+        *(s16 *)((u8 *)D_801F0330 + off2 + 4) = ((-s4 * func_80039B40(s2)) >> 0xC) - 0x1388;
+        off2 += 8;
+        if (j < 0x10) {
+            goto loop_14;
+        }
+        i++;
+        s3 += 3;
+    } while (i < 0x21);
+}
 
 void func_801B794C(s16 arg0) {
     s32 i;

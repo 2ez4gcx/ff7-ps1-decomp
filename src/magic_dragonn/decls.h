@@ -46,5 +46,7 @@ void func_801B0720(void);
 typedef struct { u8 b[8]; } DrB8;
 extern s16 D_801C2944[];
 void func_800D5774(s32);
+extern u8 D_8015190F[];
+void func_800D3994(s32, u8, s16 *);
 
 #endif /* MAGIC_DRAGONN_DECLS_H */

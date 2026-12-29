@@ -38,7 +38,6 @@ void func_8003B48C(MgMat *);
 void func_8003B51C(MgMat *);
 s32 func_800D56A8(void *);
 void func_800D5774(s32);
-s32 func_801B09E4();
 extern MgMat D_800FA63C;
 extern M2C_UNK D_801BA544;
 extern s32 D_1F800000[];
@@ -62,5 +61,6 @@ typedef struct { HaTag tag; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; s32 c1; s32 x
 typedef struct { u8 pad0[4]; HaTag *ot; s32 shift; HaPolyG4 *prim; u8 pad10[4]; s32 area; u8 pad18[4]; s32 otz; u8 pad20[4]; s32 cnt; MgSVec v28; MgSVec v30; MgSVec v38; MgSVec v40; } HaG4Ctx;
 typedef struct { u16 idx[4]; s32 c0; s32 c1; s32 c2; s32 c3; } HaG4Ent;
 HaG4Ent *func_801B0764(HaG4Ctx *arg0, u8 *arg1, u16 *arg2);
+s32 func_801B09E4(HaPolyCtx *arg0);
 
 #endif /* MAGIC_HATENA_DECLS_H */

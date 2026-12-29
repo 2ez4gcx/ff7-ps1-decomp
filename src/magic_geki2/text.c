@@ -333,7 +333,136 @@ void func_801B0F38(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_geki2/nonmatchings/text", func_801B10BC);
+void func_801B10BC(void) {
+    MgObj20 *obj;
+    MgObj20 *s6;
+    MgTask *task;
+    s16 i;
+    s16 j;
+    s16 ang;
+    s16 rad;
+    s16 t;
+    u16 *g;
+    u8 pad[0x30];
+
+    s6 = &D_80162978[D_8015169C];
+    if (D_80062D98 == 0) {
+        if (s6->unk2 == 5) {
+            i = 0;
+            obj = &D_80162978[func_800BBEAC(func_801B04C8)];
+            obj->unk4 = 0;
+            obj->unk6 = 0;
+            M2C_FIELD(obj, s16 *, 8) = 0;
+            obj = &D_80162978[func_800BBEAC(func_801B0CDC)];
+            obj->unk4 = 0;
+            obj->unk6 = 0;
+            M2C_FIELD(obj, s16 *, 8) = 0;
+            do {
+                obj = &D_80162978[func_800BBEAC(func_801B0B6C)];
+                obj->unk4 = 0;
+                obj->unk6 = D_801D3AD4[i];
+                M2C_FIELD(obj, s16 *, 8) = 0;
+                M2C_FIELD(obj, s16 *, 0x18) = D_801D3AC4[i];
+                M2C_FIELD(obj, s16 *, 0x1A) = D_801D3AC4[i] / 3;
+                i++;
+            } while (i < 7);
+        }
+        if (s6->unk2 >= 5 && s6->unk2 < 0x14) {
+            if (s6->unk2 % 3 == 0) {
+                obj = &D_80162978[func_800BBEAC(func_801B09E8)];
+                obj->unk4 = 0;
+                obj->unk6 = 0;
+                M2C_FIELD(obj, s16 *, 8) = 0;
+            }
+            if (s6->unk2 >= 5 && s6->unk2 < 0x14) {
+                rad = s6->unk2 * 0x168;
+                i = 0;
+                do {
+                    task = &D_801621F0[func_800BC04C(func_801B0E48)];
+                    ang = func_80042DA8() % 0x1000;
+                    task->unk4 = ((s32)func_80039B40(ang) * rad) >> 0xC;
+                    task->unk8 = (func_80039A74(ang) * rad) >> 0xC;
+                    task->unk6 = 0;
+                    task->unk16 = func_80042DA8() % 6;
+                    i++;
+                } while (i < 2);
+                i = 0;
+                do {
+                    obj = &D_80162978[func_800BBEAC(func_801B06F8)];
+                    ang = func_80042DA8() % 0x1000;
+                    obj->unk4 = ((s32)func_80039B40(ang) * rad) >> 0xC;
+                    M2C_FIELD(obj, s16 *, 8) = (func_80039A74(ang) * rad) >> 0xC;
+                    obj->unk6 = 0;
+                    M2C_FIELD(obj, s16 *, 0xC) = 0;
+                    M2C_FIELD(obj, s16 *, 0xE) = -0xC8;
+                    M2C_FIELD(obj, s16 *, 0x10) = 0;
+                    i++;
+                } while (i < 8);
+            }
+        }
+        if (s6->unk2 == 0x19) {
+            func_800BBA84(0xFA, -1, 0x40);
+        }
+        if (s6->unk2 >= 0x19 && s6->unk2 < 0x1D && (s6->unk2 % 2) == 0) {
+            for (i = 0; i < 0xA; i++) {
+                if ((D_801EBB10 >> i) & 1) {
+                    obj = &D_80162978[func_800BBEAC(func_801B0F38)];
+                    func_800D3994(i, D_8015190F[i][0], &obj->unk4);
+                    obj->unk6 = 0;
+                }
+            }
+        }
+        if (s6->unk2 >= 0x1A && s6->unk2 < 0x1E) {
+            for (i = 0; i < 0xA; i++) {
+                for (j = 0; j < 2; j++) {
+                    if ((D_801EBB10 >> i) & 1) {
+                        obj = &D_80162978[func_800BBEAC(func_801B0930)];
+                        func_800D3994(i, D_8015190F[i][0], &obj->unk4);
+                        obj->unk4 += func_80042DA8() % 1200 - 0x258;
+                        obj->unk6 += func_80042DA8() % 1200 - 0x258;
+                        M2C_FIELD(obj, s16 *, 8) += func_80042DA8() % 1200 - 0x258;
+                    }
+                }
+            }
+        }
+        if (s6->unk2 >= 0x1A && s6->unk2 < 0x25) {
+            for (i = 0; i < 0xA; i++) {
+                if ((D_801EBB10 >> i) & 1) {
+                    for (j = 0; j < 2; j++) {
+                        obj = &D_80162978[func_800BBEAC(func_801B07DC)];
+                        func_800D3994(i, D_8015190F[i][0], &obj->unk4);
+                        t = (func_80042DA8() % 0xC8) + 0x1F4;
+                        M2C_FIELD(obj, s16 *, 0x14) = 0x140;
+                        M2C_FIELD(obj, s16 *, 0xC) = 0;
+                        M2C_FIELD(obj, s16 *, 0x1A) = t;
+                        obj->unk6 = -t - 0xC8;
+                        M2C_FIELD(obj, s16 *, 0xE) = func_80042DA8();
+                        M2C_FIELD(obj, s16 *, 0x10) = 0;
+                    }
+                }
+            }
+        }
+        if (s6->unk2 == 0x1A) {
+            for (i = 0; i < 0xA; i++) {
+                if ((D_801EBB10 >> i) & 1) {
+                    func_800D5774(i);
+                }
+            }
+        }
+        if (s6->unk2 < 0x30) {
+            g = &D_801031EA;
+            t = *g + 0x20;
+            *g = t - (s16)(s6->unk2 % 2) * 64;
+        }
+        if (s6->unk2 == 0x27) {
+            func_800D52A0(0, 0x10);
+        }
+        s6->unk2++;
+        if (s6->unk2 == 0x37) {
+            s6->unk0 = -1;
+        }
+    }
+}
 
 s32 func_801B18DC(arg0, arg1) {
     MgObj20 *p;
