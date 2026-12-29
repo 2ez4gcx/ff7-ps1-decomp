@@ -154,4 +154,23 @@ typedef struct { u16 flags; u16 timer; s16 f4; u16 f6; u16 f8; u8 padA[2]; u16 *
 extern EndSpr *D_80036240;
 s32 func_800A358C(s32 ot, s32 arg1, EndPoly *pkt, void *arg3);
 
+extern s32 D_800A63B4[];
+extern s32 D_800A63CC;
+extern s32 D_800A63D0;
+extern s32 D_800A63D4;
+extern s32 D_800A63D8;
+extern MgMat D_800A7684;
+extern s32 D_800AEAC8;
+extern s32 D_800AEACC;
+extern s32 D_800AEAD0;
+extern s16 D_800AEAD8;
+extern s16 D_800AEADA;
+extern s16 D_800AEADC;
+extern u8 D_800AEAE0[];
+s32 func_800A19A4(void);
+u32 func_8003BC0C(void *, void *, void *, void *, void *, s32 *, s32 *, s32 *);
+void func_8004418C(void *, s32);
+void func_8004433C(void *);
+void func_80046794(void *, void *);
+
 #endif /* ENDING_DECLS_H */
