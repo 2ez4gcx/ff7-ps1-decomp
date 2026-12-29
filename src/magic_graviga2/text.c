@@ -5,7 +5,261 @@ void func_801B0000(void) {
     func_801B1D44();
 }
 
-INCLUDE_ASM("../asm/us/magic_graviga2/nonmatchings/text", func_801B0020);
+u8 *func_801B0020(GvModel *arg0, u32 *arg1, s32 arg2, u8 *arg3) {
+    s32 flag;
+    s32 opz;
+    s32 otz;
+    u8 *base;
+    s16 *list;
+    u16 tpage;
+    u8 *va;
+    u8 *vb;
+    u8 *vc;
+    s32 n;
+    s32 i;
+    u8 *pk;
+    u32 *ot;
+    u8 *p0;
+
+    base = arg0->data + 4;
+    list = (s16 *)(base + *(u32 *)arg0->data);
+    n = *list++;
+    tpage = arg0->fC | (*(u16 *)list & 0x1F);
+    list++;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    pk = arg3;
+    for (i = 0; i < n; i++) {
+        GvFt3 *r;
+        gte_use(n);
+        gte_use(arg1);
+
+            r = (GvFt3 *)list;
+            gte_ldv3_mk(va, vb, vc);
+            gte_rtpt();
+            va = base + list[8];
+            vb = base + list[9];
+            vc = base + list[10];
+            gte_stflg_mk(&flag);
+            gte_nclip();
+            if ((flag & 0x60000) == 0) {
+                gte_stopz_m(&opz);
+                if (opz > 0) {
+                    gte_avsz3();
+                    *(u32 *)pk = 0x07000000;
+                    gte_stotz_m(&otz);
+                    ot = (u32 *)otz;
+                    ot = (u32 *)((s32)ot >> (0xE - arg2));
+                    ot = (u32 *)((s32)ot << 2);
+                    ot = (u32 *)((u32)ot + (u32)arg1);
+                    ((GvTag *)pk)->addr = ((GvTag *)ot)->addr;
+                    ((GvTag *)ot)->addr = (u32)pk;
+                    gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                    *(u32 *)(pk + 0xC) = r->uv0;
+                    *(u16 *)(pk + 0x14) = r->uv1;
+                    *(u16 *)(pk + 0x1C) = r->uv2;
+                    *(u16 *)(pk + 0x16) = tpage;
+                    *(u32 *)(pk + 4) = 0x24808080;
+                    pk += 0x20;
+                }
+            }
+        list += 8;
+    }
+
+    n = *list;
+    list += 2;
+    i = 0;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; i++) {
+            GvFt4 *r;
+
+            r = (GvFt4 *)list;
+            gte_ldv3_mk(va, vb, vc);
+            gte_rtpt();
+            va = base + list[10];
+            vb = base + list[11];
+            vc = base + list[12];
+            gte_stflg_mk(&flag);
+            gte_nclip();
+            if ((flag & 0x60000) == 0) {
+                gte_stopz_m(&opz);
+                if (opz >= 0) {
+                    u32 tg = 0x09000000;
+                    gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                    gte_ldv0(base + r->vi[3]);
+                    gte_rtps();
+                    gte_stsxy_m(pk + 0x20);
+                    gte_avsz4();
+                    gte_stotz_m(&otz);
+                    ot = (u32 *)otz;
+                    ot = (u32 *)((s32)ot >> (0xE - arg2));
+                    ot = (u32 *)((s32)ot << 2);
+                    ot = (u32 *)((u32)ot + (u32)arg1);
+                    *(u32 *)pk = tg;
+                    ((GvTag *)pk)->addr = ((GvTag *)ot)->addr;
+                    ((GvTag *)ot)->addr = (u32)pk;
+                    *(u32 *)(pk + 0xC) = r->uv0;
+                    *(u16 *)(pk + 0x14) = r->uv1;
+                    *(u16 *)(pk + 0x1C) = r->uv2;
+                    *(u16 *)(pk + 0x24) = r->uv3;
+                    *(u16 *)(pk + 0x16) = tpage;
+                    *(u32 *)(pk + 4) = 0x2C808080;
+                    pk += 0x28;
+                }
+            }
+        list += 10;
+    }
+
+    n = *list;
+    list += 2;
+    i = 0;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; i++) {
+            GvG3 *r;
+
+            r = (GvG3 *)list;
+            gte_ldv3_mk(va, vb, vc);
+            gte_rtpt();
+            va = base + list[10];
+            vb = base + list[11];
+            vc = base + list[12];
+            gte_stflg_mk(&flag);
+            gte_nclip();
+            if ((flag & 0x60000) == 0) {
+                gte_stopz_m(&opz);
+                if (opz >= 0) {
+                    gte_avsz3();
+                    gte_stotz_m(&otz);
+                    gte_copyn(p0, pk);
+                    ot = (u32 *)otz;
+                    *(u32 *)p0 = 0x02000000;
+                    pk = p0 + 0xC;
+                    *(u32 *)(p0 + 4) = 0xE1000240;
+                    *(u32 *)(p0 + 8) = 0;
+                    ot = (u32 *)((s32)ot >> (0xE - arg2));
+                    ot = (u32 *)((s32)ot << 2);
+                    ot = (u32 *)((u32)ot + (u32)arg1);
+                    ((GvTag *)p0)->addr = ((GvTag *)ot)->addr;
+                    ((GvTag *)ot)->addr = (u32)p0;
+                    *(u32 *)(p0 + 0xC) = 0x06000000;
+                    ((GvTag *)(p0 + 0xC))->addr = ((GvTag *)p0)->addr;
+                    ((GvTag *)p0)->addr = (u32)pk;
+                    gte_stsxy3_m(p0 + 0x14, p0 + 0x1C, p0 + 0x24);
+                    if (arg0->fA > 0) {
+                        gte_mv12(&r->c0);
+                        gte_mv13(&r->c1);
+                        gte_mv14(&r->c2);
+                        gte_ldrgb3_t();
+                        gte_mv12((u16)arg0->fA);
+                        gte_mtir0_t();
+                        gte_dpct();
+                        gte_mv12(p0 + 0x10);
+                        gte_mv13(p0 + 0x18);
+                        gte_mv14(p0 + 0x20);
+                        gte_strgb3_t();
+                        p0[0x13] = 0x32;
+                    } else {
+                        *(u32 *)(p0 + 0x10) = r->c0 | 0x02000000;
+                        *(u32 *)(p0 + 0x18) = r->c1;
+                        *(u32 *)(p0 + 0x20) = r->c2;
+                    }
+                    *(u32 *)(pk + 0x1C) = 0x02000000;
+                    *(u32 *)(pk + 0x20) = 0xE1000220;
+                    *(u32 *)(pk + 0x24) = 0;
+                    p0 = pk + 0x1C;
+                    ((GvTag *)(pk + 0x1C))->addr = ((GvTag *)pk)->addr;
+                    ((GvTag *)pk)->addr = (u32)p0;
+                    pk += 0x28;
+                }
+            }
+        list += 10;
+    }
+
+    n = *list;
+    list += 2;
+    i = 0;
+    va = base + list[0];
+    vb = base + list[1];
+    vc = base + list[2];
+    for (i = 0; i < n; i++) {
+            GvG4 *r;
+
+            r = (GvG4 *)list;
+            gte_ldv3_mk(va, vb, vc);
+            gte_rtpt();
+            va = base + list[12];
+            vb = base + list[13];
+            vc = base + list[14];
+            gte_stflg_ms(&flag);
+            gte_nclip();
+            if ((flag & 0x60000) == 0) {
+                gte_stopz_m(&opz);
+                if (opz >= 0) {
+                    p0 = pk;
+                    *(u32 *)p0 = 0x02000000;
+                    *(u32 *)(p0 + 4) = 0xE1000240;
+                    *(u32 *)(p0 + 8) = 0;
+                    pk = p0 + 0xC;
+                    gte_stsxy3_m(pk + 8, pk + 0x10, pk + 0x18);
+                    gte_ldv0(base + r->vi[3]);
+                    gte_rtps();
+                    gte_mv12(pk + 0x20);
+                    gte_stsxy_t();
+                    gte_avsz4();
+                    gte_mv12(&otz);
+                    gte_stotz_t();
+                    ot = (u32 *)otz;
+                    ot = (u32 *)((s32)ot >> (0xE - arg2));
+                    ot = (u32 *)((s32)ot << 2);
+                    ot = (u32 *)((u32)ot + (u32)arg1);
+                    *(u32 *)pk = 0x08000000;
+                    ((GvTag *)p0)->addr = ((GvTag *)ot)->addr;
+                    ((GvTag *)ot)->addr = (u32)p0;
+                    ((GvTag *)pk)->addr = ((GvTag *)p0)->addr;
+                    ((GvTag *)p0)->addr = (u32)pk;
+                    if (arg0->fA > 0) {
+                        gte_mv12(&r->c0);
+                        gte_mv13(&r->c1);
+                        gte_mv14(&r->c2);
+                        gte_ldrgb3_t();
+                        gte_mv12((u16)arg0->fA);
+                        gte_mtir0_t();
+                        gte_dpct();
+                        gte_mv12(pk + 4);
+                        gte_mv13(pk + 0xC);
+                        gte_mv14(pk + 0x14);
+                        gte_strgb3_t();
+                        gte_ldrgb_m(&r->c3);
+                        gte_mv12((u16)arg0->fA);
+                        gte_mtir0_t();
+                        gte_dpcs();
+                        gte_strgb_m(pk + 0x1C);
+                        pk[7] = 0x3A;
+                    } else {
+                        *(u32 *)(pk + 4) = r->c0 | 0x02000000;
+                        *(u32 *)(pk + 0xC) = r->c1;
+                        *(u32 *)(pk + 0x14) = r->c2;
+                        *(u32 *)(pk + 0x1C) = r->c3;
+                    }
+                    p0 = pk + 0x24;
+                    *(u32 *)p0 = 0x02000000;
+                    *(u32 *)(p0 + 4) = 0xE1000220;
+                    *(u32 *)(p0 + 8) = 0;
+                    ((GvTag *)p0)->addr = ((GvTag *)pk)->addr;
+                    ((GvTag *)pk)->addr = (u32)p0;
+                    pk = p0 + 0xC;
+                }
+            }
+        list += 12;
+    }
+
+    return pk;
+}
 
 void func_801B09D0(void) {
     MgMat *m;

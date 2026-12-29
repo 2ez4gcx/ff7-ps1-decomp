@@ -4,7 +4,7 @@
 
 #include "main/decls.h"
 void func_801B0050(void);
-M2C_UNK func_801BE87C();
+void func_801BE87C(s16, s32);
 void func_801B62D4(void *arg0);
 void func_801B3154(s32 arg0, s32 arg1, s16 arg2);
 extern M2C_UNK *D_8016207C;
@@ -141,7 +141,7 @@ void func_8003BC0C(void *, void *, void *, void *, void *, void *, void *, void 
 s32 func_8003BD7C(s32, s32, s32, s32, void *, void *, void *, void *, void *, void *);
 void func_80046794(s32, void *);
 void func_801B33E0(void);
-void func_801B3748(s32, s32, s32);
+void func_801B3748(s32 arg0, s32 arg1, s32 arg2);
 extern u8 *D_801EC834;
 extern s32 D_801EC880;
 extern u8 *D_801EC884;
@@ -357,7 +357,7 @@ void func_80044244(s32, s32);
 void func_800D4484(s32, s32);
 u8 *func_801B1244(void *arg0, s32 arg1, M2C_UNK arg2, u8 *arg3, MgMat *arg4, s32 *arg5);
 void func_801BCB04(void);
-void func_801BCF1C(MgMat *, s32);
+void func_801BCF1C(MgMat *arg0, s32 arg1);
 extern u8 D_80151909[];
 extern u8 D_801ED0E8[];
 extern s32 D_801ED0F8;
@@ -470,5 +470,16 @@ void func_8003B05C(MgMat *, MgMat *);
 void func_800D44E8(MgSVec *, MgMat *);
 extern u16 D_801EC922;
 extern KnRig5 *D_801EC928;
+extern KnRig3 *D_801ED0E0;
+typedef struct { s16 unk0; s16 unk2; s16 unk4; s16 unk6; s16 unk8; s16 unkA; s16 unkC; s16 unkE; s16 unk10; s16 unk12; s16 unk14; s16 unk16; s16 unk18; s16 unk1A; s16 unk1C; s16 unk1E; s16 unk20; s16 unk22; s16 unk24; s16 unk26; } KnPrt2;
 
+M2C_UNK func_800D2538(void *, void *);
+M2C_UNK func_800D54EC(s16, M2C_UNK *);
+extern M2C_UNK D_80151A4C;
+extern M2C_UNK D_80151A50;
+extern M2C_UNK D_801CBB28;
+extern s32 D_801CBB30;
+extern s32 D_801CBB34;
+extern MgSVec D_801EC32C;
+extern M2C_UNK D_801EC4E8;
 #endif /* MAGIC_KNIGHTS_DECLS_H */

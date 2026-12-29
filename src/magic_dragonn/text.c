@@ -214,7 +214,36 @@ void func_801B0720(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_dragonn/nonmatchings/text", func_801B08E0);
+void func_801B08E0(void)
+{
+  s16 new_var2;
+  s16 new_var;
+  MgTask *t;
+  MgTask *t2;
+  MgTask *base;
+  t = &D_80162978[D_8015169C];
+  t->unk0 = -1;
+  base = D_80162978;
+  t = &base[func_800BBEAC((M2C_UNK *) func_801B0720)];
+  func_800D3994(D_801DA95C, D_8015190F[D_801DA95C * 0xB9C], &t->unk4);
+  t->unk10 = 0x1000;
+  t->unkC = 0;
+  t->unk14 = 0;
+  new_var = t->unk10;
+  t->unk18 = 0;
+  new_var2 = new_var;
+  t->unkE = -0x120;
+  t->unk12 = 0x155;
+  t->unk16 = new_var2 / 12;
+  t2 = &base[func_800BBEAC((M2C_UNK *) func_801B01D8)];
+  *((DrB8 *) (&t2->unk4)) = *((DrB8 *) (&t->unk4));
+  t2->unk10 = 0x1333;
+  t2->unkC = 0;
+  t2->unk14 = 0;
+  t2->unkE = 0x20;
+  t2->unk12 = 0x199;
+  t2->unk16 = t2->unk10 / 12;
+}
 
 INCLUDE_RODATA("../asm/us/magic_dragonn/nonmatchings/text", D_801B0000);
 

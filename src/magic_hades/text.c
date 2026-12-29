@@ -218,7 +218,20 @@ HdQuadEnt *func_801B0708(HdClipCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text", func_801B0B90);
+MgLineG2 *func_801B0B90(HdPolyCtx *arg0, s32 arg1) {
+    s32 *p;
+    u8 *p1;
+    u16 *p2;
+
+    p = *(s32 **)arg0;
+    p1 = (u8 *)p + 4;
+    p2 = (u16 *)(p1 + *p);
+    M2C_FIELD(arg0, s32 *, 0x10) = p2[1];
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0708((HdClipCtx *)arg0, p1, (s32 *)func_801B0480(arg0, p1, p2, arg1), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (MgLineG2 *)arg0->prim;
+}
 
 HdPolyEnt *func_801B0C24(HdTriCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     HdPolyEnt *e;
@@ -355,4 +368,17 @@ HdQuadEnt *func_801B1144(HdQuadCtx *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_hades/nonmatchings/text", func_801B140C);
+MgLineG2 *func_801B140C(HdTriCtx *arg0, s32 arg1) {
+    s32 *p;
+    u8 *p1;
+    u16 *p2;
+
+    p = *(s32 **)arg0;
+    p1 = (u8 *)p + 4;
+    p2 = (u16 *)(p1 + *p);
+    M2C_FIELD(arg0, s32 *, 0x10) = p2[1];
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    ((HdQuadEnt *(*)(HdQuadCtx *, u8 *, s32 *, s32))func_801B1144)((HdQuadCtx *)arg0, p1, (s32 *)func_801B0C24(arg0, p1, p2, arg1), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (MgLineG2 *)arg0->prim;
+}

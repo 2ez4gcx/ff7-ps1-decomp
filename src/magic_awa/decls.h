@@ -15,7 +15,7 @@ extern u8 D_8015190F[][0xB9C];
 void func_801B0CB4(void);
 void func_801B0458(void);
 M2C_UNK func_800D4368(void *, s32, s32);
-M2C_UNK func_801B0148(M2C_UNK, s16, M2C_UNK, s16);
+M2C_UNK func_801B0148(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 extern u8 D_80062D98;
 extern s16 D_8015169C;
 extern s16 D_801C9834;
@@ -67,5 +67,7 @@ typedef struct { s8 v; } MgByte;
 extern MgByte D_800F5B70;
 extern MgByte D_800F5B71;
 extern MgByte D_800F5B72;
+s32 func_8004656C(s32 tp, s32 abr, s32 x, s32 y);
+typedef struct { s32 tag; s32 r0; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; s16 pad22; s16 x3; s16 y3; u8 u3; u8 v3; s16 pad26; } AwaPoly148;
 
 #endif /* MAGIC_AWA_DECLS_H */

@@ -54,7 +54,7 @@ s32 func_800BBEAC(void (*)());
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_800D52A0(M2C_UNK, M2C_UNK);
 void func_800D54EC(s32, void *);
-void func_801B10BC();
+void func_801B10BC(void);
 extern s16 D_8009A000;
 extern s32 D_8009A004;
 extern s32 D_8009A008;
@@ -99,5 +99,11 @@ extern s32 D_801D39CC;
 extern MgWord D_801D39D0;
 extern u16 D_801D39D6;
 extern s32 D_801D39DC[];
+M2C_UNK func_800BBA84(M2C_UNK, M2C_UNK, M2C_UNK);
+s32 func_800BC04C(void (*)());
+M2C_UNK func_800D5774(s16);
+extern u16 D_801031EA;
+extern s16 D_801D3AC4[];
+extern s16 D_801D3AD4[];
 
 #endif /* MAGIC_GEKI2_DECLS_H */

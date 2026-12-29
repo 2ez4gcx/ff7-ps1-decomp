@@ -49,5 +49,12 @@ void func_801B073C(void);
 extern u8 D_8015190F[][0xB9C];
 void func_800D3994(s32, s32, void *);
 extern s16 D_801518F6[][0x5CE];
+extern s32 func_80039A74(s32);
+extern s32 func_80039B40(s32);
+extern s32 func_800D5774(s32);
+extern u8 D_800F5B70;
+extern u8 D_800F5B71;
+extern u8 D_800F5B72;
+extern s16 D_800F5B74;
 
 #endif /* MAGIC_DETHFO_DECLS_H */

@@ -305,7 +305,62 @@ void func_801B130C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_gospel/nonmatchings/text", func_801B1404);
+void func_801B1404(void) {
+    u8 pad[16];
+    s32 i;
+    s32 n;
+    struct {
+        s32 hdr;
+        u32 g3_c0;
+        s16 g3_x0;
+        s16 g3_y0;
+        u32 g3_c1;
+        s16 g3_x1;
+        s16 g3_y1;
+        u32 g3_c2;
+        s16 g3_x2;
+        s16 g3_y2;
+    } *pk;
+    MgTask *p;
+    s32 k;
+    u32 *q;
+    s32 t;
+
+    p = &D_80162978[D_8015169C];
+    n = p->unk2;
+    t = n << 11;
+    if (n < 2) {
+        k = (p->unk14 * t) >> 12;
+    } else {
+        n -= 2;
+        if (n >= 2) {
+            p->unk0 = -1;
+            return;
+        }
+        t = (s32)(n << 12) >> 1;
+        k = (p->unk14 * (0x1000 - t)) >> 12;
+    }
+    q = (u32 *)D_801E09A8;
+    pk = (void *)q;
+    for (i = 0; i < 16; i++) {
+        *q = 0x06000000;
+        pk->g3_c0 = 0x32FFFFFF;
+        pk->g3_c1 = 0;
+        pk->g3_c2 = 0;
+        pk->g3_x0 = p->unk4;
+        pk->g3_y0 = p->unk6;
+        pk->g3_x1 = p->unk4 + ((k * func_80039A74(i << 8)) >> 12);
+        pk->g3_y1 = p->unk6 + ((k * func_80039B40(i << 8)) >> 12);
+        pk->g3_x2 = p->unk4 + ((k * func_80039A74((i + 1) << 8)) >> 12);
+        pk->g3_y2 = p->unk6 + ((k * func_80039B40((i + 1) << 8)) >> 12);
+        q += 7;
+        func_80046794(D_801517C0 + 0x4084, (u8 *)(pk++));
+    }
+    D_801E09A8 = (u8 *)q;
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B15D4(void) {
     MgTask *p;

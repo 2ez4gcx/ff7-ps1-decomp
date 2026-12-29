@@ -115,7 +115,7 @@ extern GosScr *D_801E07DC;
 void func_801B1890(GosPtl *p);
 void func_801B15D4(void);
 extern s32 D_801E07A8;
-extern s32 func_801B1404;
+void func_801B1404(void);
 void func_800D5774(s32);
 void func_801B2B38(void);
 typedef struct { s16 v; } MgHalf;

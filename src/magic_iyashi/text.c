@@ -1,8 +1,8 @@
 #include "common.h"
 #include "magic_iyashi/decls.h"
 
-M2C_UNK *func_801B0000(void) {
-    func_801B0D64();
+M2C_UNK *func_801B0000(s32 arg0, s32 arg1) {
+    func_801B0D64(arg0, arg1);
     return &D_801B0E3C;
 }
 
@@ -313,4 +313,21 @@ void func_801B0D04(void) {
     p->unk2 ^= 1;
 }
 
-INCLUDE_ASM("../asm/us/magic_iyashi/nonmatchings/text", func_801B0D64);
+void func_801B0D64(s32 arg0, s32 arg1) {
+    s32 i;
+    s32 off;
+    u8 *p;
+
+    func_800D2980(&D_801B1D1C, 0, 0, 0);
+    func_800BBEAC((void *)func_801B0D04);
+    func_800BBEAC((void *)func_801B0A74);
+    D_801B8384 = arg0;
+    D_801B8378 = arg1;
+    off = arg1 * sizeof(IyEnt);
+    p = (u8 *)D_801518E4;
+    D_801B837C = p + off;
+    D_801B8380 = (p - (-off)) + 0x168;
+    for (i = 99 * sizeof(IyObj); i >= 0; i -= sizeof(IyObj)) {
+        *(s16 *)((u8 *)D_801B8388 + i) = 0;
+    }
+}

@@ -67,7 +67,23 @@ BsPolyEnt *func_801B0078(BsPolyCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_beast/nonmatchings/text", func_801B0398);
+s32 func_801B0398(void *arg0) {
+    u8 *p;
+    s32 off;
+    u16 *q;
+    u8 *sp_addr;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u16 *)(p + off);
+    ((BsPolyCtx *)arg0)->w10 = *(u32 *)q & 0xFFFF0000;
+    sp_addr = (u8 *)0x1F8003FC;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    ((BsPolyEnt *(*)(BsPolyCtx *, u8 *, u16 *))func_801B0078)((BsPolyCtx *)arg0, p, q);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((BsPolyCtx *)arg0)->prim;
+}
 
 void func_801B0408(void) {
     MgTask *p;

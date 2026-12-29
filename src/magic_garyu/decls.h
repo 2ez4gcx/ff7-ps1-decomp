@@ -110,12 +110,25 @@ extern MgActorPos D_80151A4C[];
 extern u8 D_80151909[][0xB9C];
 extern u8 D_801D62FC[];
 extern u16 D_801D6302;
-extern GyB8 D_801D6304[];
+extern u16 D_801D6304[][4];
 extern GyB8 D_801D6354[];
 extern u8 D_801D63A4[];
-extern GyEnt D_801D9DD8[];
-void func_801B2D34();
+void func_801B2D34(void);
 typedef struct { s32 tag; s32 col; s32 xy0; u8 u0; u8 v0; u16 clut; s32 xy1; u8 u1; u8 v1; u16 tpage; s32 xy2; u8 u2; u8 v2; u16 pad2; s32 xy3; u8 u3; u8 v3; u16 pad3; } GyFt4;
 extern GyFt4 D_801DA0D4[15][16][2];
+extern u16 D_80161DE8;
+extern s16 D_801D6300;
+extern u8 D_80151919[][0xB9C];
+s32 func_800D56A8(void *);
+void func_800D55F4(s32, s32, s32);
+void func_800D5774(s32);
+void func_801B1C9C(void);
+typedef struct { s16 flag; s16 val; s32 pad[10]; } GyEnt2;
+typedef struct { MgSVec v; s32 arr[10]; } GyStack;
+extern GyEnt2 D_801D9DD8[];
+typedef struct { u8 pad0[4]; GyB8 pre; GyB8 pos; u8 pad[0xB88]; } GyAct40;
+extern GyAct40 D_80151A40[];
+extern u16 D_80151A44[][0x5CE];
+extern s16 D_80151A48[][0x5CE];
 
 #endif /* MAGIC_GARYU_DECLS_H */

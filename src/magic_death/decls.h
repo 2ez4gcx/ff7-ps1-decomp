@@ -57,7 +57,7 @@ MgTask *func_800D4FA8(s32);
 s32 func_800D56A8(s16 *);
 void func_800D55F4(s32, s32, s32);
 void func_800D5774(s32);
-void func_801B0EFC();
+void func_801B0EFC(s32 flag);
 extern s16 D_8015169C;
 extern s32 D_801D6670;
 extern s32 D_801D6674;
@@ -107,5 +107,13 @@ extern MgTask D_80153E64;
 extern MgSVec D_801BE614;
 extern MgSVec D_801BE61C;
 extern DeathTrail D_801D667C[];
+extern u8 D_801BE638[];
+void func_8003BF8C(MgSVec *, MgMat *);
+void func_801B05A4(s32 *arg0, MgSVec *arg1, MgSVec *arg2);
+extern MgSVec D_801D7518[9];
+typedef struct { MgSVec a; MgSVec b; } MdSeg;
+typedef struct { s32 unk0[4]; MgSVec sv10; MgSVec sv18; MgSVec sv20; MgSVec sv28; s32 a[10]; s32 za[10]; s32 b[10]; s32 zb[10]; s32 unkD0; u8 cD4[4]; u8 cD8[4]; u8 cDC[4]; s32 d0; s32 d1; s32 d2; s32 d3; MgMat mat; MgVec v110; MgVec v120; MgVec v130; } MdSpad;
+extern MdSeg D_801D6D18[];
+void func_8003B69C(s32, s32, s32);
 
 #endif /* MAGIC_DEATH_DECLS_H */

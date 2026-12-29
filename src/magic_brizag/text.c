@@ -67,7 +67,22 @@ u16 *func_801B0074(BzCtx2 *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B0368);
+void func_801B0368(BzCtx2 *arg0) {
+    u8 *p;
+    s32 off;
+    u8 *sp_addr;
+    s32 *q;
+
+    p = *(u8 **)arg0;
+    sp_addr = (u8 *)0x1F8003FC;
+    off = *(s32 *)p;
+    p += 4;
+    arg0->unk24 = 0;
+    q = (s32 *)(p + off);
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B0074(arg0, p, q + 2);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)\n\tnop" : : : "memory");
+}
 
 BzG3Ent *func_801B03C0(BzShCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     s32 i;
@@ -247,7 +262,23 @@ void func_801B0BCC(s16 *arg0, s16 *arg1, s32 *arg2) {
     arg1[8] = m8;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B0DD0);
+s32 func_801B0DD0(void *arg0, s32 arg1) {
+    s32 *p;
+    u8 *p1;
+    u32 *p2;
+    s32 x;
+
+    p = M2C_FIELD(arg0, s32 **, 0);
+    p1 = (u8 *)(p + 1);
+    p2 = (u32 *)(p1 + *p);
+    x = *p2 & 0xFFFF0000;
+    M2C_FIELD(arg0, s32 *, 0x24) = 0;
+    M2C_FIELD(arg0, s32 *, 0x10) = x;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B03C0((BzShCtx *) arg0, p1, (u16 *)((u8 *)p2 + 8), arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return M2C_FIELD(arg0, s32 *, 0xC);
+}
 
 u16 *func_801B0E48(BzCtx *arg0, u8 *arg1, s32 *arg2) {
     u16 *d;
@@ -293,7 +324,19 @@ u16 *func_801B0E48(BzCtx *arg0, u8 *arg1, s32 *arg2) {
     return d;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B1114);
+void func_801B1114(BzCtx *arg0) {
+    s32 *p;
+    u8 *p1;
+    s32 *p2;
+
+    p = M2C_FIELD(arg0, s32 **, 0);
+    p1 = (u8 *)(p + 1);
+    p2 = (s32 *)(p1 + *p);
+    arg0->unk24 = 0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0E48(arg0, p1, p2 + 2);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 BzG3Ent *func_801B116C(BzDCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     BzG3Ent *e;
@@ -368,7 +411,46 @@ BzG3Ent *func_801B116C(BzDCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B15A8);
+s32 func_801B15A8(BzShCtx *arg0, s32 arg1)
+{
+  u8 *p;
+  s32 off;
+  int new_var;
+  s32 *q;
+  u16 scale;
+  MgMat *m;
+  u8 *sp_addr;
+  p = *((u8 **) arg0);
+  off = *((s32 *) p);
+  p += 4;
+  sp_addr = (s32 *) (p + off);
+  q = sp_addr;
+  arg0->w10 = (*q) & 0xFFFF0000;
+  scale = arg0->scale;
+  m = &arg0->m4C;
+  m->m[2][2] = scale;
+  m->m[1][1] = scale;
+  m->m[0][0] = scale;
+  arg0->cnt = 0;
+  m->m[2][1] = 0;
+  m->m[2][0] = 0;
+  new_var = 2;
+  m->m[1][new_var] = 0;
+  m->m[1][0] = 0;
+  m->m[0][2] = 0;
+  m->m[0][1] = 0;
+  m->t[0] = arg0->vAC.vx;
+  m->t[1] = arg0->vAC.vy;
+  m->t[new_var] = arg0->vAC.vz;
+  func_8003A63C(&arg0->m2C, m, m);
+  func_8003B48C(m);
+  func_8003B51C(m);
+  sp_addr = (u8 *) 0x1F8003FC;
+  asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+  func_801B116C((BzDCtx *) arg0, p, q + 2, arg1);
+  asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+  return (s32) arg0->prim;
+}
 
 void func_801B16B0(void) {
     MgSVec rot;
@@ -683,7 +765,166 @@ void func_801B210C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_brizag/nonmatchings/text", func_801B254C);
+void func_801B254C(void) {
+    Bz254CScr *scr;
+    BzPolyG4 *p;
+    BzPolyG4 *p2;
+    MgTask *task;
+    s32 i;
+    s32 n;
+    s32 half;
+    s32 t;
+    s16 a;
+    MgSVec pad[3];
+
+    scr = (Bz254CScr *)0x1F800000;
+    p = (BzPolyG4 *)D_801D95FC;
+    scr->sv0.vx = 0;
+    task = &D_80162978[D_8015169C];
+    scr->sv0.vy = task->unk6;
+    scr->sv0.vz = 0;
+    func_8003BF8C(&scr->sv0, &scr->m10);
+    scr->m10.t[0] = *(s16 *)&D_801D9608;
+    scr->m10.t[1] = task->unk4;
+    scr->m10.t[2] = D_801D960C;
+    func_8003A63C(&D_800FA63C, &scr->m10, &scr->m10);
+
+    scr->sv1.vx = 0;
+    scr->sv1.vy = task->unk10;
+    scr->sv1.vz = 0;
+    func_8003BF8C(&scr->sv1, &scr->m30);
+
+    scr->v58.vx = task->unk18;
+    scr->v58.vy = 0;
+    scr->v58.vz = 0;
+    scr->v68.vx = (u16)task->unk18 - (u16)task->unk1C - (u16)task->unk1C;
+    scr->v68.vy = -(s16)task->unk1A;
+    scr->v68.vz = 0;
+    scr->v78.vx = (u16)task->unk18 - (u16)task->unk1C;
+    scr->v78.vy = task->unk1A;
+    scr->v78.vz = 0;
+
+    *(u32 *)&scr->c80 = D_801C0AF0[task->unk1E];
+    *(u32 *)&scr->c84 = D_801C0AF4[task->unk1E];
+    *(u32 *)&scr->c88 = D_801C0AF8[task->unk1E];
+    *(u32 *)&scr->c8C = D_801C0AFC[task->unk1E];
+
+    if (task->unk2 >= task->unk14) {
+        t = (0x1000 / task->unk16) * (task->unk2 - task->unk14);
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    } else if (task->unk2 < 6) {
+        t = 0x1000 - task->unk2 * 0x2AA;
+        func_8003B69C(0, 0, 0);
+        func_8003B91C((u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088, t, (u8 *)0x1F800080, (u8 *)0x1F800084, (u8 *)0x1F800088);
+        func_8003B710((u8 *)0x1F80008C, t, (u8 *)0x1F80008C);
+    }
+
+    scr->c90 = scr->c80;
+    scr->c94 = scr->c88;
+
+    n = task->unkA;
+    half = n / 2;
+    gte_SetTransMatrix(&scr->m10);
+
+    for (i = 0; i < n; i++) {
+        p2 = p + 1;
+        *(BzB8 *)&scr->v50 = *(BzB8 *)&scr->v58;
+        gte_SetRotMatrix_d(&scr->m30);
+        gte_ldv0c(&scr->v50);
+        gte_mvmva(1, 0, 0, 3, 0);
+        *(BzB8 *)&scr->v60 = *(BzB8 *)&scr->v68;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v60);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v58.vx = scr->lvA8[0];
+        scr->v58.vy = scr->lvA8[1];
+        scr->v58.vz = scr->lvA8[2];
+        *(BzB8 *)&scr->v70 = *(BzB8 *)&scr->v78;
+        gte_stlvnl_c(&scr->lvA8);
+
+        gte_ldv0c(&scr->v70);
+        gte_mvmva(1, 0, 0, 3, 0);
+        scr->v68.vx = scr->lvA8[0];
+        scr->v68.vy = scr->lvA8[1];
+        scr->v68.vz = scr->lvA8[2];
+        gte_stlvnl_c(&scr->lvA8);
+
+        scr->v78.vx = scr->lvA8[0];
+        scr->v78.vy = scr->lvA8[1];
+        scr->v78.vz = scr->lvA8[2];
+
+        gte_SetRotMatrix_d(&scr->m10);
+        gte_ldv3(&scr->v50, &scr->v58, &scr->v78);
+        gte_rtpt();
+
+        t = (((i < half) ? (i + 1) : (n - i)) << 12) / half;
+
+        gte_stsxy3(&p2->xy0, &p2->xy1, &p2->xy3);
+
+        gte_ldv3(&scr->v60, &scr->v68, &scr->v70);
+        gte_rtpt();
+
+        ((u8 *)p)[3] = 8;
+        ((u8 *)p)[7] = 0x38;
+        ((u8 *)p2)[3] = 8;
+        ((u8 *)p2)[7] = 0x38;
+        p->xy2 = p2->xy0;
+        p->xy3 = p2->xy1;
+
+        gte_stsxy3(&p->xy0, &p->xy1, &p2->xy2);
+        gte_avsz3();
+        gte_stotz(&scr->otz);
+
+        gte_SetFarColor(scr->c84.r, scr->c84.g, scr->c84.b);
+        gte_ldrgb(&scr->c80);
+        gte_mtc2(8, t);
+        gte_dpcs();
+        p->c0 = *(u32 *)&scr->c90 | 0x3A000000;
+        p->c2 = *(u32 *)&scr->c94;
+        p2->c0 = *(u32 *)&scr->c94 | 0x3A000000;
+        p2->c2 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c90);
+
+        gte_SetFarColor(scr->c8C.r, scr->c8C.g, scr->c8C.b);
+        gte_ldrgb(&scr->c88);
+        gte_dpcs();
+        p->c1 = *(u32 *)&scr->c90;
+        p2->c3 = *(u32 *)&scr->c90;
+        gte_strgb(&scr->c94);
+        p->c3 = *(u32 *)&scr->c94;
+        *(s32 *)((u8 *)p2 + 0xC) = *(u32 *)&scr->c94;
+
+        p->tag.addr = ((BzTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        ((BzTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p;
+        p2->tag.addr = ((BzTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr;
+        ((BzTag *)D_801517C0 + (scr->otz >> 2) + 0x1C)->addr = (u32)p2;
+        p += 2;
+    }
+
+    D_801D95FC = (s32)p;
+    if (task->unk2 >= task->unk12) {
+        task->unk0 = -1;
+    }
+    if (D_80062D98 == 0) {
+        if (task->unkA >= task->unkE) {
+            task->unk6 += task->unk8;
+        }
+        task->unkA += task->unkC;
+        if (task->unkA >= 2) {
+            a = task->unkA;
+            if (task->unkE < a) {
+                a = task->unkE;
+            }
+        } else {
+            a = 2;
+        }
+        task->unkA = a;
+        task->unk2++;
+    }
+}
 
 void func_801B2DF0(void) {
     MgTask *p;

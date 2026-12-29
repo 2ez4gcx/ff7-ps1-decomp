@@ -159,7 +159,75 @@ void func_801B0570(s32 amp, s32 step, s32 phase, s32 bright) {
     ((DfTag *)D_801517C0 + 0x20)->addr = (u32)p;
 }
 
-INCLUDE_ASM("../asm/us/magic_dethfo/nonmatchings/text", func_801B073C);
+void func_801B073C(void) {
+    MgTask *p;
+    MgTask *q;
+    s32 amp;
+    s32 phase;
+    s32 bright;
+    s32 v;
+
+    p = &D_80162978[D_8015169C];
+    phase = p->unk2 << 7;
+    if (p->unk2 < 21) {
+        amp = func_80039B40(p->unk2 * 51);
+        amp = (amp << 7) >> 12;
+    } else if (p->unk2 >= 50) {
+        amp = func_80039A74((p->unk2 - 50) * 51);
+        amp = (amp << 8) >> 12;
+    } else {
+        amp = 0;
+    }
+
+    if (p->unk2 < 16) {
+        bright = p->unk2 * 8;
+    } else if (p->unk2 < 58) {
+        bright = 128;
+    } else {
+        bright = 128 - (p->unk2 - 58) * 10;
+    }
+
+    if (p->unk2 == 21) {
+        q = &D_80162978[func_800BBEAC((s32 *)func_801B0144)];
+        *(DfB8 *)&q->unk4 = *(DfB8 *)&p->unk4;
+        q->unkE = 0x84;
+        q->unk12 = 0x30;
+        q->unkC = 0;
+        q->unk10 = 0;
+        q->unk14 = 0;
+        q->unk16 = -0x52;
+        q->unk18 = (p->unk18 << 12) / 800;
+        q->unk1A = p->unk18;
+    }
+
+    func_801B0570(amp, 0x20, phase, bright);
+
+    if (p->unk2 < 12) {
+        D_800F5B72 = 0;
+        D_800F5B71 = 0;
+        D_800F5B70 = 0;
+        do {
+            v = p->unk2 << 8;
+        } while (0);
+    } else if (p->unk2 >= 62) {
+        v = 0xC00 - (p->unk2 - 62) * 0x180;
+    } else {
+        v = 0xC00;
+    }
+
+    if (p->unk2 >= 70) {
+        v = 0;
+        p->unk0 = -1;
+    }
+    D_800F5B74 = v;
+
+    if (D_80062D98 == 0) {
+        if (p->unk2 == 55) {
+            func_800D5774(D_801D0820);
+        }
+        p->unk2++;
+    }
+}
 
 void func_801B09A0(void) {
     MgTask *p;

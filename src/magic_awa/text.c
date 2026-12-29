@@ -31,7 +31,79 @@ void func_801B008C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_awa/nonmatchings/text", func_801B0148);
+M2C_UNK func_801B0148(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    s16 v0[4];
+    s16 v1[4];
+    s16 v2[4];
+    s16 v3[4];
+    s32 sp48;
+    s32 sp4C;
+    u16 sp50;
+    u16 sp58;
+    s32 sp60;
+    s16 i;
+    s32 a0;
+    s32 a1;
+    s32 y0;
+    s32 y1;
+    s32 x0;
+    s32 x1;
+    u8 *ot;
+    s32 x2;
+    s32 x3;
+    s32 z;
+    AwaPoly148 *p;
+
+    sp60 = ((0x2E000000 | (arg3 << 16)) | (arg3 << 8)) | arg3;
+    sp58 = func_8004656C(0, 1, 0x340, 0);
+    sp50 = func_80046634(0x80, 0x1E4);
+    p = (AwaPoly148 *)D_801E1EA8;
+    for (i = 0; i < 0x20; i++) {
+        a0 = (func_80039A74(arg1 + (i * arg2)) * arg0) >> 12;
+        a1 = (func_80039A74(arg1 + ((i + 1) * arg2)) * arg0) >> 12;
+        x0 = a0 - 0x78;
+        x1 = a0 + 0x78;
+        v0[0] = x0;
+        v1[0] = x1;
+        x2 = a1 - 0x78;
+        x3 = a1 + 0x78;
+        v2[0] = x2;
+        v3[0] = x3;
+        y0 = ((i * 0xF0) / 32) - 0x78;
+        v0[1] = (v1[1] = y0);
+        y1 = (((i + 1) * 0xF0) / 32) - 0x78;
+        v2[1] = (v3[1] = y1);
+        v0[0] = x0 * 8;
+        v1[0] = x1 * 8;
+        v2[0] = x2 * 8;
+        v3[0] = x3 * 8;
+        v0[1] = y0 * 8;
+        v1[1] = y0 * 8;
+        v2[1] = y1 * 8;
+        v3[1] = y1 * 8;
+        v3[2] = 0;
+        v2[2] = 0;
+        v1[2] = 0;
+        v0[2] = 0;
+        z = func_8003BC9C(v0, v1, v2, v3, &p->x0, &p->x1, &p->x2, &p->x3, &sp48, &sp4C);
+        if (z > 0) {
+            p->tag = 0x09000000;
+            p->r0 = sp60;
+            p->u0 = (p->u2 = 0);
+            p->u1 = (p->u3 = 0xF0);
+            p->v0 = (p->v1 = (i * 0xF0) / 32);
+            p->v2 = (p->v3 = ((i + 1) * 0xF0) / 32);
+            p->tpage = sp58;
+            p->clut = sp50;
+            ot = ((u8 *)D_801517C0) + ((z >> 2) * 4);
+            *((u32 *)p) = ((*((u32 *)p)) & 0xFF000000) | ((*((u32 *)(ot + 0x70))) & 0xFFFFFF);
+            *((u32 *)(ot + 0x70)) = ((*((u32 *)(ot + 0x70))) & 0xFF000000) | (((u32)p) & 0xFFFFFF);
+            p++;
+        }
+    }
+
+    D_801E1EA8 = (u8 *)p;
+}
 
 void func_801B0458(void) {
     MgObj20 *temp_s0;
