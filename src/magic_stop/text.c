@@ -212,7 +212,92 @@ void func_801B0510(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_stop/nonmatchings/text", func_801B0890);
+void func_801B0890(s32 arg0)
+{
+  MgTask *t0;
+  MgTask *t;
+  s32 s0;
+  s16 s7;
+  s16 s5;
+  unsigned int s6;
+  s16 s2;
+  s16 s4;
+  s32 unused;
+  t0 = &D_80162978[func_800BBEAC(&func_801B0074)];
+  func_800D3994(arg0, D_8015190F[arg0 * 0xB9C], &t0->unk4);
+  t0->unkC = 0;
+  t0->unkE = D_80151A46[(arg0 * 0xB9C) / 2];
+  s0 = D_801518F6[(arg0 * 0xB9C) / 2] + 0x100;
+  if (s0 >= 0x76D)
+  {
+    s0 = 0x76C;
+  }
+  t0->unk10 = s0;
+  if (s0 >= 0x4F3)
+  {
+    s0 = 0x4F2;
+  }
+  t0->unk14 = 0;
+  s5 = (s7 = (s0 << 12) / 1000);
+  t0->unk1A = s7;
+  t0->unk16 = s7;
+  t0->unk16 = ((s32) s5) / 4;
+  t0->unk1C = arg0;
+  t0->unk1A /= 10;
+  t = &D_80162978[func_800BBEAC(&func_801B02AC)];
+  *((MgSVec *) (&t->unk4)) = *((MgSVec *) (&t0->unk4));
+  t->unkC = 0;
+  t->unkE = t0->unkE;
+  s6 = s0 / 5;
+  t->unk12 = s6;
+  t->unk10 = t0->unk10 + s6;
+  t->unk12 /= 10;
+  t->unk14 = 0;
+  s4 = (s2 = (s0 << 12) / 1120);
+  t->unk1A = s2;
+  t->unk16 = s2;
+  t->unk16 = (u16) (((s32) s4) / 8);
+  t->unk1A /= 10;
+  t = &D_80162978[func_800BBEAC(&func_801B0510)];
+  *((MgSVec *) (&t->unk4)) = *((MgSVec *) (&t0->unk4));
+  t->unkC = 0x800;
+  s0 = (s0 * 0x108) / 1000;
+  t->unkE = t0->unkE;
+  t->unk12 = s0;
+  t->unk10 = t0->unk10 + s0;
+  t->unk12 /= 10;
+  t->unk1A = s7;
+  t->unk14 = s7;
+  t->unk16 = ((s32) s5) / 8;
+  t->unk14 = ((u16) t->unk14) * 2;
+  t->unk18 = t->unk14;
+  t->unk1A /= 10;
+  t = &D_80162978[func_800BBEAC(&func_801B02AC)];
+  *((MgSVec *) (&t->unk4)) = *((MgSVec *) (&t0->unk4));
+  t->unkC = 0;
+  t->unkE = t0->unkE;
+  t->unk12 = s6;
+  t->unk10 = t0->unk10 - s6;
+  t->unk12 /= 10;
+  t->unk14 = 0;
+  t->unk1A = s2;
+  t->unk16 = s2;
+  t->unk16 = (u16) (((s32) s4) / 8);
+  t->unk1A /= 10;
+  t = &D_80162978[func_800BBEAC(&func_801B0510)];
+  *((MgSVec *) (&t->unk4)) = *((MgSVec *) (&t0->unk4));
+  t->unkC = 0x800;
+  t->unkE = t0->unkE;
+  t->unk12 = s0;
+  t->unk10 = t0->unk10 - s0;
+  t->unk12 /= 10;
+  t->unk1A = s7;
+  t->unk14 = s7;
+  t->unk16 = ((s32) s5) / 8;
+  t->unk14 = ((u16) t->unk14) * 2;
+  t->unk18 = t->unk14;
+  t->unk1A /= 10;
+}
 
 INCLUDE_RODATA("../asm/us/magic_stop/nonmatchings/text", D_801B0000);
 

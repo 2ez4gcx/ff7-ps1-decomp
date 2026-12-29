@@ -32,7 +32,112 @@ void func_801B008C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_smog2/nonmatchings/text", func_801B0190);
+typedef struct {
+    s32 tag;
+    s32 r0;
+    s16 x0;
+    s16 y0;
+    u8 u0;
+    u8 v0;
+    u16 clut;
+    s16 x1;
+    s16 y1;
+    u8 u1;
+    u8 v1;
+    u16 tpage;
+    s16 x2;
+    s16 y2;
+    u8 u2;
+    u8 v2;
+    s16 pad22;
+    s16 x3;
+    s16 y3;
+    u8 u3;
+    u8 v3;
+    s16 pad26;
+} SmogPoly190;
+
+void func_801B0190(s16 arg0, s16 arg1, s16 arg2, s16 arg3) {
+    s16 v0[4];
+    s16 v1[4];
+    s16 v2[4];
+    s16 v3[4];
+    s32 sp48;
+    s32 sp4C;
+    u16 sp50;
+    u16 sp58;
+    s32 sp60;
+    s16 i;
+    s32 *r0;
+    s32 a0;
+    s32 a1;
+    s32 u0;
+    s32 u1;
+    s32 y0;
+    s32 y1;
+    s32 x0;
+    s32 x1;
+    u8 *ot;
+    s32 x2;
+    s32 x3;
+    s32 z;
+    SmogPoly190 *p;
+
+    sp60 = ((0x2E000000 | (arg3 << 16)) | (arg3 << 8)) | arg3;
+    sp58 = func_8004656C(0, 1, 0x3C0, 0);
+    sp50 = func_80046634(0x80, 0x1E3);
+    p = (SmogPoly190 *)D_801E9A18;
+    for (i = 0; i < 8; i++) {
+        a0 = (func_80039A74(arg1 + (i * arg2)) * arg0) >> 12;
+        a1 = (func_80039A74(arg1 + ((i + 1) * arg2)) * arg0) >> 12;
+        u0 = i * 0x10;
+        u1 = (i + 1) * 0x10;
+        v0[0] = a0 - 0x40;
+        x0 = (a0 - 0x40) * 8;
+        v1[0] = a0 + 0x40;
+        x1 = (a0 + 0x40) * 8;
+        y0 = u0 - 0x40;
+        y1 = u1 - 0x40;
+        v0[1] = (v1[1] = y0);
+        v2[1] = (v3[1] = y1);
+        y0 *= 8;
+        y1 *= 8;
+        v0[0] = x0;
+        v1[0] = x1;
+        v0[1] = y0;
+        v1[1] = y0;
+        v2[1] = y1;
+        v3[1] = y1;
+        v3[2] = 0;
+        v2[2] = 0;
+        v1[2] = 0;
+        v0[2] = 0;
+        x2 = a1 - 0x40;
+        x3 = a1 + 0x40;
+        v2[0] = x2;
+        v3[0] = x3;
+        v2[0] = x2 * 8;
+        v3[0] = x3 * 8;
+        z = func_8003BC9C(v0, v1, v2, v3, &p->x0, &p->x1, &p->x2, &p->x3, &sp48, &sp4C);
+        r0 = &p->r0;
+        if (z > 0) {
+            p->tag = 0x09000000;
+            *((s32 *)r0) = sp60;
+            p->u1 = (p->u3 = 0x80);
+            p->v0 = (p->v1 = u0);
+            p->u0 = (p->u2 = 0);
+            p->v2 = (p->v3 = u1);
+            p->tpage = sp58;
+            p->clut = sp50;
+            ot = ((u8 *)D_801517C0) + ((z >> 2) * 4);
+            *((u32 *)p) = ((*((u32 *)p)) & 0xFF000000) | ((*((u32 *)(ot + 0x70))) & 0xFFFFFF);
+            *((u32 *)(ot + 0x70)) = ((*((u32 *)(ot + 0x70))) & 0xFF000000) | (((u32)p) & 0xFFFFFF);
+            p++;
+        }
+    }
+
+    D_801E9A18 = (u8 *)p;
+}
 
 void func_801B0458(void) {
     MgTask *p;

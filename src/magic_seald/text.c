@@ -51,7 +51,22 @@ void *func_801B0074(SdCtx *arg0, u8 *arg1, u16 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_seald/nonmatchings/text", func_801B0330);
+void func_801B0330(SdCtx *arg0) {
+    u8 *p;
+    u8 *sp_addr;
+    s32 off;
+    u16 *q;
+
+    p = *(u8 **)arg0;
+    sp_addr = (u8 *)0x1F8003FC;
+    off = *(s32 *)p;
+    p += 4;
+    arg0->unk24 = 0;
+    q = (u16 *)(p + off);
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B0074(arg0, p, q);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)\n\tnop" : : : "memory");
+}
 
 SdPolyEnt *func_801B0388(SdPolyCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     SdPolyEnt *e;
@@ -125,7 +140,26 @@ SdPolyEnt *func_801B0388(SdPolyCtx *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_seald/nonmatchings/text", func_801B0728);
+s32 func_801B0728(SdPolyCtx *arg0, s32 arg1) {
+    u8 *p;
+    u8 *sp_addr;
+    s32 off;
+    u16 *q;
+    u32 tpage;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u16 *)(p + off);
+    tpage = *(u32 *)q & 0xFFFF0000;
+    sp_addr = (u8 *)0x1F8003FC;
+    *(s32 *)((u8 *)arg0 + 0x24) = 0;
+    arg0->tpage = tpage;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B0388(arg0, p, q, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)arg0->prim;
+}
 
 void func_801B07A0(void) {
     MgSVec rot;

@@ -46,5 +46,9 @@ extern s32 D_801D9B54;
 extern s32 D_801D9B5C;
 extern u16 D_801D9B64;
 extern u16 D_801D9B6C;
+extern s16 D_80158D00;
+extern s16 D_80158D04;
+extern MgVec D_801D9B44;
+void func_800D54EC(s32, void *);
 
 #endif /* MAGIC_RENBAKU_DECLS_H */

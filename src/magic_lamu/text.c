@@ -738,7 +738,103 @@ void func_801B275C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_lamu/nonmatchings/text", func_801B2870);
+void func_801B2870(void)
+{
+  s32 sp10;
+  MgMat *mat0;
+  MgVec *vec20;
+  MgSVec *svec30;
+  MgObj20 *obj;
+  s32 step;
+  MgVec *new_var;
+  u16 idx;
+  u16 *p48;
+  mat0 = (MgMat *) 0x1F800000;
+  vec20 = (MgVec *) 0x1F800020;
+  svec30 = (MgSVec *) 0x1F800030;
+  obj = &D_80162978[D_8015169C];
+  step = obj->unk2;
+  if (step < 2)
+  {
+    s32 s = step * 0x3800;
+    *((s32 *) 0x1F800028) = s;
+    *((s32 *) 0x1F800024) = s;
+    vec20->vx = s;
+    D_801E7D46 = 0x80;
+    D_801E7D45 = 0x80;
+    D_801E7D44 = 0x80;
+  }
+  else
+  {
+    step -= 2;
+    if (step < 0x26)
+    {
+      *((s32 *) 0x1F800028) = 0x7000;
+      *((s32 *) 0x1F800024) = 0x7000;
+      vec20->vx = 0x7000;
+      D_801E7D46 = 0x80;
+      D_801E7D45 = 0x80;
+      D_801E7D44 = 0x80;
+    }
+    else
+    {
+      step -= 0x26;
+      if (step < 5)
+      {
+        s32 c;
+        *((s32 *) 0x1F800028) = 0x7000;
+        *((s32 *) 0x1F800024) = 0x7000;
+        vec20->vx = 0x7000;
+        c = ((-(step << 7)) / 5) - 0x80;
+        D_801E7D46 = c;
+        D_801E7D45 = c;
+        D_801E7D44 = c;
+      }
+      else
+      {
+        obj->unk0 = -1;
+        return;
+      }
+    }
+  }
+  func_8003C21C((MgSVec *) (&obj->pad[4]), mat0);
+  mat0->t[0] = ((s16 *) D_801E7AE0)[0];
+  mat0->t[1] = ((s16 *) D_801E7AE0)[1];
+  mat0->t[2] = ((s16 *) D_801E7AE0)[2];
+  func_8003A63C(&D_801E8258, mat0, mat0);
+  func_8003A63C((MgMat *) D_800FA63C, mat0, mat0);
+  func_800D461C(mat0);
+  func_8003B35C(mat0, vec20);
+  func_8003B48C(mat0);
+  func_8003B51C(mat0);
+  idx = ((u16) obj->unk2) & 7;
+  p48 = &D_801E7D48;
+  *p48 = idx;
+  if (idx < 4U)
+  {
+    D_801E7D40 = &D_801D3F44;
+  }
+  else
+  {
+    D_801E7D40 = &D_801D3FAC;
+    *p48 = idx - 4;
+  }
+  D_80163C74 = func_801B1090(&D_801E7D40, D_801517C0 + 0x70, 0xC, D_80163C74);
+  new_var = &D_801E7D70;
+  svec30->vx = 0;
+  svec30->vy = -0x7C0;
+  svec30->vz = 0;
+  func_8003BC6C(svec30, new_var, &sp10);
+  func_8003B48C((MgMat *) (((u8 *) new_var) - 0x14));
+  func_8003B51C((MgMat *) (((u8 *) new_var) - 0x14));
+  D_80163C74 = func_800D6260(&D_801E7D4C, D_801517C0 + 0x70, 0xC, D_80163C74);
+  if (D_80062D98 == 0)
+  {
+    u16 u2 = ((u16) obj->unk2) + 1;
+    *((u16 *) (((s8 *) obj) + 0xE)) += 0x50;
+    obj->unk2 = u2;
+  }
+}
 
 void func_801B2B38(void) {
     MgTask *p;

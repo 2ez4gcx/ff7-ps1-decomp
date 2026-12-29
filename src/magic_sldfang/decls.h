@@ -75,7 +75,7 @@ void func_801B1E04(void);
 void func_801B29F8(void);
 extern s16 D_801518F6[][0x5CE];
 void func_801B0F9C(void);
-extern M2C_UNK func_801B21B8;
+void func_801B21B8(void);
 void func_8003AB84(MgMat *, MgVec *, MgVec *);
 void func_8003BF8C(MgSVec *, MgMat *);
 s32 func_80042DA8();
@@ -115,5 +115,6 @@ extern MgVec D_801BCC4C;
 typedef struct { s32 w; } SfW;
 extern SfTbl D_801BCD30[];
 extern SfTbl D_801BCD34[];
+extern MgVec D_801BCC5C;
 
 #endif /* MAGIC_SLDFANG_DECLS_H */

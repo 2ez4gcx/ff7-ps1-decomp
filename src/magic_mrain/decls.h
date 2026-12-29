@@ -64,7 +64,6 @@ extern u16 D_801ED836;
 extern u8 D_801D2AF0[];
 void func_800D3994(s32, s32, void *);
 void func_801B2048(void);
-void func_801B083C(void *);
 void func_801B1B24(void);
 u8 *func_800D6260(void *, s32, s32, u8 *);
 extern u8 D_801D5814[];
@@ -101,5 +100,13 @@ extern u8 D_800F5B71[];
 extern u8 D_800F5B72[];
 extern s16 D_800F5B74[];
 typedef struct { u8 b[8]; } MrB8;
+typedef struct { u8 *f0; s32 f4; s32 f8; s32 fC; u32 f10; } MrScr2;
+s32 func_801B083C(MrScr2 *arg0);
+typedef struct { s16 f0; u8 f2; u8 f3; } MrSort;
+typedef struct { u16 i[4]; u8 f8; u8 f9; u8 fA; u8 fB; u8 fC; u8 fD; u8 fE; u8 fF; u8 f10; u8 f11; u8 f12; u8 f13; } MrEntry;
+typedef struct { s32 count; MrEntry entries[1]; } MrHdr;
+typedef struct { u8 *f0; s32 f4; s32 f8; s32 fC; u32 f10; u8 pad[0x88]; MgVec f9C; MgVec fAC; MgVec fBC; } MrScr2Full;
+extern MrSort D_801EFC38[];
+MrEntry *func_801B0494(MrScr2Full *arg0, u8 *arg1, MrHdr *arg2);
 
 #endif /* MAGIC_MRAIN_DECLS_H */

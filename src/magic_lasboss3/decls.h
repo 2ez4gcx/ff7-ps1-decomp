@@ -226,7 +226,7 @@ void func_801B34C0(void);
 void func_801B3360(void);
 void func_801B4004(void);
 typedef struct { s16 u0; u16 u2; } Lb3U;
-extern M2C_UNK func_801B3DB8;
+void func_801B3DB8(void);
 extern s16 D_801BA9B0;
 void func_801B60C4(void);
 extern Lb3Tmpl D_801BBB18;
@@ -422,5 +422,9 @@ extern s32 D_801BBEB0;
 extern s32 D_801BBEB8;
 extern s32 D_801BBEBC;
 extern s32 D_801BBEC0;
+extern s32 D_801BB8DC;
+extern s32 D_801BB8E0;
+extern s16 D_801BB8E6;
+extern s32 *D_801BB8EC[];
 
 #endif /* MAGIC_LASBOSS3_DECLS_H */

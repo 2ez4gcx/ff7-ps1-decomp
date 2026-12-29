@@ -547,7 +547,29 @@ void func_801B17F8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_reazer/nonmatchings/text", func_801B1D54);
+void func_801B1D54(void) {
+    MgTask *tasks;
+    MgTask *temp_s0;
+    s32 var_v1;
+    s16 temp;
+
+    tasks = D_80162978;
+    D_80162978[D_8015169C].unk0 = -1;
+    temp_s0 = &tasks[func_800BBEAC((s32 *) func_801B17F8)];
+    func_800D3994(D_801D2688, D_8015190F[D_801D2688][0], &temp_s0->unk4);
+    var_v1 = D_801518F6[D_801D2688][0] + 0xAA;
+    if (var_v1 >= 0x4F3) {
+        var_v1 = 0x4F2;
+    }
+    temp_s0->unkC = var_v1;
+    temp_s0->unk14 = 0;
+    func_800D3994(D_801D268C, D_8015190F[D_801D268C][0], &D_801D2694.vx);
+    temp = D_801518F6[D_801D268C][0] + 0x12C;
+    D_801D269C = temp;
+    if (temp >= 0x76D) {
+        D_801D269C = 0x76C;
+    }
+}
 
 void func_801B1EF0(void) {
     MgLineG2 *q;

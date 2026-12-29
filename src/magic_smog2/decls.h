@@ -37,7 +37,7 @@ extern MgByte D_801D1A05;
 extern MgByte D_801D1A06;
 extern s16 D_801D1A0C[];
 void func_801B0458(void);
-M2C_UNK func_801B0190(s16, s16, s16, s16);
+void func_801B0190(s16, s16, s16, s16);
 typedef struct { s16 m[3][3]; s32 t[3]; } MgMat;
 typedef struct { s16 vx; s16 vy; s16 vz; s16 pad; } MgSVec;
 void func_8003B2CC(MgMat *, MgSVec *, MgSVec *);

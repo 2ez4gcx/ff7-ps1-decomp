@@ -38,9 +38,12 @@ s32 func_800D574C(s32);
 extern u8 D_801B0000[];
 extern u8 D_801B0E54[];
 extern MgTask *D_801CB284;
-extern M2C_UNK func_801B0890;
+void func_801B0890(s32 arg0);
 void func_801B0074(void);
 M2C_UNK func_800D5774(s16);
 extern M2C_UNK D_801B2EF0;
+extern u8 D_8015190F[];
+extern u16 D_80151A46[];
+extern s16 D_801518F6[];
 
 #endif /* MAGIC_STOP_DECLS_H */

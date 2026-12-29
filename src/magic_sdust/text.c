@@ -228,7 +228,80 @@ void func_801B0818(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_sdust/nonmatchings/text", func_801B09AC);
+void func_801B09AC(SdWork *arg0, MgSVec *arg1, s32 arg2, s32 arg3) {
+    s32 j;
+    s32 i;
+    u32 c;
+    SdLineG2 *pk;
+    s32 rnd;
+
+    gte_SetRotMatrix_d(&D_800FA63C);
+    gte_SetTransMatrix(&D_800FA63C);
+
+    arg0->base = *arg1;
+    arg0->v[0] = arg0->base;
+
+    j = 1;
+    for (i = 0; i < arg2; i++) {
+        D_801E4034 = (D_801E4034 + 1) & 0xFF;
+        rnd = D_801B91B0[D_801E4034] % 200 - 100;
+        if (rnd > 0) {
+            arg0->rnd.vx = rnd + 70;
+        } else {
+            arg0->rnd.vx = rnd - 70;
+        }
+
+        D_801E4034 = (D_801E4034 + 1) & 0xFF;
+        rnd = D_801B91B0[D_801E4034] % 200 - 100;
+        if (rnd > 0) {
+            arg0->rnd.vy = rnd + 70;
+        } else {
+            arg0->rnd.vy = rnd - 70;
+        }
+
+        D_801E4034 = (D_801E4034 + 1) & 0xFF;
+        rnd = D_801B91B0[D_801E4034] % 200 - 100;
+        if (rnd > 0) {
+            arg0->rnd.vz = rnd + 70;
+        } else {
+            arg0->rnd.vz = rnd - 70;
+        }
+
+        gte_ldv0c(&arg0->v[j - 1]);
+        gte_rtps();
+        arg0->v[j].vx = arg0->base.vx + arg0->rnd.vx;
+        arg0->v[j].vy = arg0->base.vy + arg0->rnd.vy;
+        arg0->v[j].vz = arg0->base.vz + arg0->rnd.vz;
+        gte_stsxy(&arg0->sxy[j - 1]);
+        j++;
+
+        gte_ldv0c(&arg0->v[j - 1]);
+        gte_rtps();
+        arg0->v[j].vx = arg0->base.vx - arg0->rnd.vx;
+        arg0->v[j].vy = arg0->base.vy - arg0->rnd.vy;
+        arg0->v[j].vz = arg0->base.vz - arg0->rnd.vz;
+        gte_stsxy(&arg0->sxy[j - 1]);
+        j++;
+    }
+
+    gte_ldv0c(&arg0->v[j - 1]);
+    gte_rtps();
+    gte_stsxy(&arg0->sxy[j - 1]);
+
+    pk = (SdLineG2 *)D_801E15F8;
+    for (j = 1, c = ((arg3 & 0xFF) << 16) | ((arg3 & 0xFF) << 8) | (arg3 & 0xFF) | 0x52000000; j <= arg2 * 2; j++) {
+        *(s32 *)((u8 *)pk + 8) = arg0->sxy[0];
+        *(s32 *)((u8 *)pk + 16) = arg0->sxy[j];
+        *(u32 *)&pk->r0 = c;
+        *(u32 *)&pk->r1 = 0;
+        pk->hdr.len = 4;
+        pk->hdr.addr = ((MgTag *)D_801517C0)[arg0->otIdx + 0x1C].addr;
+        D_800D3546++;
+        ((MgTag *)D_801517C0)[arg0->otIdx + 0x1C].addr = (u32)pk;
+        pk++;
+    }
+    D_801E15F8 = (s32)pk;
+}
 
 void func_801B0DCC(void) {
     MgTask *p;
@@ -264,7 +337,7 @@ void func_801B0DCC(void) {
             m = func_800D4368(e, (s16)u, -((s16)u >> 3));
             s[2] = m->t[2] >> 4;
             D_801E15F8 = func_800D4D90(c - 4, D_801517C0 + 0x70, 0xC, D_801E15F8);
-            func_801B09AC(s, e, D_801E1602.e[i].f14, c[0]);
+            func_801B09AC((void *)s, (void *)e, D_801E1602.e[i].f14, c[0]);
             if (D_80062D98 == 0) {
                 D_801E1602.e[i].f4 += D_801E1602.e[i].fC;
                 D_801E1602.e[i].f6 += D_801E1602.e[i].fE;

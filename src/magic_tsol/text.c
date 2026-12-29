@@ -100,7 +100,52 @@ void func_801B02AC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_tsol/nonmatchings/text", func_801B04EC);
+void func_801B04EC(void) {
+    struct MgB8_ { u8 b[8]; };
+    MgSVec rot;
+    MgIVec scale;
+    MgTask *t;
+    s32 ang;
+    s32 s;
+    s32 c;
+
+    {
+        MgSVec *p;
+        s32 idx;
+        idx = D_801CDBB8;
+        gte_copyn(idx, idx);
+        D_80162978[D_8015169C].unk0 = -1;
+        p = &D_801CDBC4;
+        do {} while (0);
+        func_800D3994(idx, D_8015190F[idx][0], p);
+    }
+    func_800D54EC(D_801CDBB4, &D_801CDBBC);
+    ang = func_8003CC1C(D_801CDBC4.vx - D_801CDBBC.vx, D_801CDBC8 - D_801CDBC0);
+    ang = 0x800 - ang;
+    {
+        MgTask *base = D_80162978;
+        t = &base[(s32)func_800BBEAC((M2C_UNK *)func_801B02AC)];
+    }
+    *(struct MgB8_ *)&t->unk4 = *(struct MgB8_ *)&D_801CDBC4;
+    s = func_80039A74(ang);
+    t->unk6 = 0;
+    t->unk4 -= s * 0x14A >> 12;
+    c = func_80039B40(ang);
+    t->unkA = 0x800 - ang;
+    t->unk8 += c * 0x14A >> 12;
+    s = func_80039A74(ang);
+    t->unkC = -(s * 0x2D >> 12);
+    c = func_80039B40(ang);
+    t->unk10 = c * 0x2D >> 12;
+    rot.vx = 0;
+    rot.vy = 0x800 - ang;
+    rot.vz = 0;
+    func_8003BF8C(&rot, &D_801CDBCC);
+    scale.vz = 0x4000;
+    scale.vy = 0x4000;
+    scale.vx = 0x4000;
+    func_8003B35C(&D_801CDBCC, &scale);
+}
 
 INCLUDE_RODATA("../asm/us/magic_tsol/nonmatchings/text", D_801B0000);
 

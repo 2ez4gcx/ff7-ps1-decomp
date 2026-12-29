@@ -344,7 +344,82 @@ void func_801B0F08(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_raise/nonmatchings/text", func_801B10D0);
+void func_801B10D0(void) {
+    MgTask *task;
+    s32 i;
+    s32 j;
+    s32 v;
+    RaiseEnt *ent;
+
+    if (D_80062D98 == 0) {
+        task = &D_80162978[D_8015169C];
+        if (task->unk2 == 0) {
+            for (i = 0; i < 10; i++) {
+                D_801DBD20[i].s0 = D_801518E4[i].s14;
+                D_801DBD20[i].s2 = D_801518E4[i].b24;
+                D_801DBD20[i].b4 = D_801518E4[i].b28;
+                D_801DBD20[i].b5 = D_801518E4[i].b29;
+                D_801DBD20[i].b6 = D_801518E4[i].b2A;
+                D_801518E4[i].b25 |= 1;
+                D_801518E4[i].s14 = 0;
+                ent = &D_801518E4[i];
+                ent->b2A = 0;
+                ent->b29 = 0;
+                D_801518E4[i].b28 = 0;
+            }
+        }
+        if (task->unk2 < 10) {
+            v = task->unk2 * 0x199;
+            for (j = 9 * 0xB9C; j >= 0; j -= 0xB9C) {
+                *(s16 *)((u8 *)D_801518E4 + j + 0x14) = v;
+            }
+        } else if (task->unk2 >= 0x43) {
+            v = 0x1000 - ((task->unk2 - 0x43) << 9);
+            for (i = 0; i < 10; i++) {
+                if (!((1 << i) & D_801DBD10)) {
+                    D_801518E4[i].s14 = v;
+                }
+            }
+        }
+        if ((u16)(task->unk2 - 0x26) < 0x13U) {
+            v = 0x1000 - ((task->unk2 - 0x26) * 0xE3);
+            for (i = 0; i < 10; i++) {
+                if ((1 << i) & D_801DBD10) {
+                    D_801518E4[i].s14 = v;
+                }
+            }
+        }
+        v = task->unk2;
+        if (v < 10) {
+            do {
+                D_800F5B72 = 0;
+                D_800F5B71 = 0;
+                D_800F5B70 = 0;
+            } while (0);
+            v = task->unk2 * 0x199;
+        } else if (v >= 0x43) {
+            v = 0x1000 - ((v - 0x43) << 9);
+        } else {
+            v = 0x1000;
+        }
+        do {
+            D_800F5B74 = v;
+        } while (0);
+        if (task->unk2 >= 0x4B) {
+            for (i = 0; i < 10; i++) {
+                D_801518E4[i].b25 &= ~1;
+                D_801518E4[i].s14 = D_801DBD20[i].s0;
+                D_801518E4[i].b24 = D_801DBD20[i].s2;
+                D_801518E4[i].b28 = D_801DBD20[i].b4;
+                D_801518E4[i].b29 = D_801DBD20[i].b5;
+                D_801518E4[i].b2A = D_801DBD20[i].b6;
+            }
+            D_800F5B74 = 0;
+            task->unk0 = -1;
+        }
+        task->unk2++;
+    }
+}
 
 void func_801B14BC(void) {
     MgTask *p;

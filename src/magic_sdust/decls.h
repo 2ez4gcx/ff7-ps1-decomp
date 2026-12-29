@@ -80,7 +80,6 @@ void func_801B1ADC(void);
 extern u8 D_801B95C0[];
 typedef struct { s16 pad; SdPart e[180]; } SdParts;
 extern SdParts D_801E1602;
-void func_801B09AC(void *, void *, s32, s32);
 MgMat *func_800D4368(void *, s32, s32);
 void func_801B1424(void);
 extern u8 D_801B95C8[];
@@ -90,5 +89,10 @@ extern SdParts2 D_801E26E2;
 void func_800D4284(void *, s32, MgMat *);
 extern u8 D_801B95D4[];
 extern u8 D_801B95D8[];
+extern s32 D_801B91B0[];
+extern s16 D_800D3546;
+typedef struct { MgTag hdr; u8 r0; u8 g0; u8 b0; u8 code; s32 xy0; u8 r1; u8 g1; u8 b1; u8 pad; s32 xy1; } SdLineG2;
+typedef struct { u8 pad0[8]; s32 otIdx; u8 padC[4]; MgSVec v[24]; MgSVec base; MgSVec rnd; s32 sxy[32]; } SdWork;
+void func_801B09AC(SdWork *arg0, MgSVec *arg1, s32 arg2, s32 arg3);
 
 #endif /* MAGIC_SDUST_DECLS_H */

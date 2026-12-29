@@ -1,4 +1,5 @@
 #include "common.h"
+#include "gte.h"
 #include "magic_wep3/decls.h"
 
 void func_801B0054(void) {
@@ -489,7 +490,168 @@ void func_801B1514(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_wep3/nonmatchings/text", func_801B16EC);
+void func_801B16EC(void) {
+    MgTask *p;
+    MgTask *q;
+    s32 i;
+    u32 n;
+    s32 k;
+    s32 s;
+    s32 ang;
+    s32 x;
+
+    if (D_80062D98 != 0) {
+        return;
+    }
+
+    p = &D_80162978[D_8015169C];
+    if (p->unk2 < 0x40) {
+        MgVec *v;
+        s32 t0;
+        MgSVec *sv = (MgSVec *)&D_801EB6C8;
+        func_800D3994(D_801EB6BC, D_80151918[D_801EB6BC * 0xB9C], sv);
+        v = &D_801EB6D8;
+        t0 = D_801518F6[D_801EB6BC][0];
+        v->vx = ((MgSVec *)D_801EB6C0)->vx - sv->vx;
+        D_801EB6CE[0] = t0 + 0x100;
+        D_801EB6DC = ((MgSVec *)D_801EB6C0)->vy - sv->vy;
+        D_801EB6E0 = ((MgSVec *)D_801EB6C0)->vz - sv->vz;
+        func_8003A08C(v, v);
+    }
+
+    if ((u16)(p->unk2 - 6) < 0x23) {
+        if (p->unk2 < 0x14) {
+            n = 3;
+        } else if (p->unk2 < 0x1E) {
+            n = 2;
+        } else {
+            n = 1;
+        }
+        k = 0x4CC;
+        for (i = 0; i < (s32)n; i++) {
+            s32 b;
+            s32 rnd;
+            gte_reg_a2(b2);
+            q = &D_80162978[func_800BBEAC(func_801B0F78)];
+            ang = func_80042DA8() % 0x1000;
+            rnd = func_80042DA8();
+            b2 = (s16)(D_801EB6CE[0] / 3) * 2;
+            gte_copyn(b2, b2);
+            x = b2 + rnd % 100;
+            q->unk4 = D_801EB6CE[-3] + ((func_80039B40(ang) * x) >> 12);
+            q->unk6 = (s16)(D_801EB6CE[-2] + 0xC8) - func_80042DA8() % 400;
+            q->unk8 = D_801EB6CE[-1] + ((func_80039A74(ang) * x) >> 12);
+            {
+                gte_reg_v0(rem);
+                rem = func_80042DA8() % 90;
+                gte_copyn(rem, rem);
+                b = rem + 0x5A;
+            }
+            q->unkC = (func_80039B40(ang) * b) >> 12;
+            q->unkE = -(func_80042DA8() % 20 + 0x1A);
+            q->unk10 = (func_80039A74(ang) * b) >> 12;
+            ang = func_80042DA8() % 0x600 + 0xD00;
+            q->unk14 = (k * ang) >> 12;
+        }
+    }
+
+    if (p->unk2 == 0xE) {
+        k = 0x14CC;
+        i = 0;
+        D_801EB6D0.vx = D_801EB6C8 + ((D_801EB6D8.vx * 240) >> 12);
+        D_801EB6D0.vy = D_801EB6CA + ((D_801EB6DC * 240) >> 12);
+        D_801EB6D0.vz = D_801EB6CC + ((D_801EB6E0 * 240) >> 12);
+        do {
+            s16 d;
+            q = &D_80162978[func_800BBEAC(func_801B0D34)];
+            ang = (func_80042DA8() % 0x400 + 0x200) * i;
+            s = 0x118 - func_80042DA8() % 0x230;
+            s += i * 0x46;
+            q->unk4 = D_801EB6D0.vx + ((func_80039B40(ang) * s) >> 12);
+            q->unk6 = (s16)(D_801EB6D0.vy - 0x50) - func_80042DA8() % 160;
+            q->unk8 = D_801EB6D0.vz + ((func_80039A74(ang) * s) >> 12);
+            ang = func_80042DA8() % 0x900 + 0xB00;
+            q->unkC = func_80042DA8() % 0x1000;
+            q->unkE = func_80042DA8() % 0x80 + 0x40;
+            q->unk10 = q->unkC >> 1;
+            q->unk12 = func_80042DA8() % 0x60 + 0x20;
+            q->unk16 = (k * ang) >> 12;
+            q->unk14 = 0;
+            q->unk1C = func_80042DA8() % 6;
+            d = func_80042DA8() % 14 + 0x1C;
+            q->unk1E = d;
+            q->unk16 /= d;
+            i++;
+        } while (i < 3);
+    }
+
+    if (p->unk2 == 0x14) {
+        D_80162994[func_800BBEAC(func_801B1514)].unk0 = 0;
+    }
+
+    if ((u16)(p->unk2 - 0x40) < 0x1F && !(p->unk2 & 1)) {
+        q = &D_80162978[func_800BBEAC(func_801B10EC)];
+        *(MgB8 *)&q->unk4 = *(MgB8 *)D_801EB6C0;
+        q->unk4 += 0x898 - func_80042DA8() % 0x1130;
+        q->unk6 = -(func_80042DA8() % 700 + 0x96);
+        q->unk8 += 0x44C - func_80042DA8() % 0x898;
+        q->unk1C = p->unk1C;
+        p->unk1C++;
+        if (p->unk1C >= 8) {
+            p->unk1C = 0;
+        }
+    }
+
+    if (p->unk2 == 0x3C) {
+        q = &D_80162978[func_800BBEAC(func_801B0510)];
+        *(MgB8 *)&q->unk4 = *(MgB8 *)&D_801EB6C8;
+        q->unk16 = 0xAAA;
+        q->unk14 = 0xAAA;
+    }
+
+    if ((u16)(p->unk2 - 0x42) < 0x2D) {
+        D_800FA666 = (p->unk2 & 1) * 0x50;
+    }
+
+    if (p->unk2 == 6) {
+        func_800D55F4(0x28, func_800D56A8(&D_801EB6C8), 0x1CF);
+    }
+    if (p->unk2 == 0x2C) {
+        func_800D55F4(0x28, func_800D56A8(&D_801EB6C8), 0x78);
+    }
+    if (p->unk2 == 0x14) {
+        func_800D55F4(0x29, func_800D56A8(&D_801EB6C8), 0x217);
+    }
+
+    if (p->unk2 < 0x14) {
+        D_800F5B70 = D_800F5B71 = D_800F5B72 = 0;
+        s = 0;
+    } else if ((u16)(p->unk2 - 0x14) < 0x28) {
+        s = (p->unk2 - 0x14) * 51;
+    } else if (p->unk2 < 0x7A) {
+        s = 0x800;
+    } else {
+        s = 0x800 - ((p->unk2 - 0x7A) << 8);
+    }
+
+    if (p->unk2 == 0x78) {
+        for (i = 0; i < 10; i++) {
+            s32 mask = 1;
+            if (D_801EB6B8 & (mask << i)) {
+                func_800D5774(i);
+            }
+        }
+    }
+
+    if (p->unk2 >= 0x82) {
+        s = 0;
+        D_800FA666 = 0;
+        p->unk0 = -1;
+    }
+
+    D_800F5B74.v = s;
+    p->unk2++;
+}
 
 void func_801B21F8(void) {
     u8 pad[8];

@@ -83,5 +83,13 @@ extern s16 D_800F836C;
 extern u8 D_801EBD5C[];
 typedef struct { s16 v; } MgHalf;
 extern MgHalf D_801EBD60;
+typedef struct { u8 p00[0x14]; s16 s14; u8 p16[0xE]; u8 b24; u8 b25; u8 b26; u8 b27; u8 b28; u8 b29; u8 b2A; u8 p2B[0xB71]; } SfEnt;
+typedef struct { s16 s0; s16 s2; u8 b4; u8 b5; u8 b6; u8 p7; } SfSave;
+extern SfEnt D_801518E4[10];
+extern SfSave D_801EBD64[10];
+extern u8 D_800F8380;
+extern struct { s16 v; } D_800F5B74;
+void func_8003B69C(s32, s32, s32);
+void func_8003B710(void *, s32, void *);
 
 #endif /* MAGIC_SFLEA_DECLS_H */

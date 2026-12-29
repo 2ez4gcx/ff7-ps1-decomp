@@ -92,5 +92,20 @@ s32 func_8003BBDC(u16 *, u16 *, s32 *, s32 *);
 extern s16 D_801C55F6;
 extern MgMat D_801C55FC;
 extern MgMat *D_801C561C;
+void func_8003B64C(s32 *, s32 *);
+s32 func_8003B66C(void);
+extern MgMat D_801C5514;
+extern s32 D_801C5508;
+extern s32 D_801C5528;
+extern s32 D_801C552C;
+extern s32 D_801C5530;
+s32 func_80039A74(s32);
+extern s16 D_801C553C;
+extern s16 D_801C5540;
+extern s16 D_801C5548;
+extern s16 D_801C5550;
+extern s32 D_801C5554;
+extern s32 D_801C5558;
+extern s32 D_801C555C;
 
 #endif /* MAGIC_S_BEAM_DECLS_H */

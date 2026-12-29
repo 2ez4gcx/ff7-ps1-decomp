@@ -75,9 +75,136 @@ s16 func_801B03B0(MgSVec *p, MgSVec *q, MgVec *n) {
     return (b - a) / ((n->vx * up.vx + n->vy * up.vy + n->vz * up.vz) >> 12);
 }
 
-INCLUDE_ASM("../asm/us/magic_mrain/nonmatchings/text", func_801B0494);
+MrEntry *func_801B0494(MrScr2Full *arg0, u8 *arg1, MrHdr *arg2) {
+    MrEntry *e;
+    s32 i;
+    s32 j;
+    s32 n;
+    s32 c;
+    u8 prev_c;
+    s32 rem;
+    s32 vx;
+    s32 vy;
+    s32 vz;
+    s32 len;
+    MgSVec *v;
+    s32 tmp;
 
-INCLUDE_ASM("../asm/us/magic_mrain/nonmatchings/text", func_801B083C);
+    arg0->f9C.vx = 0;
+    arg0->f9C.vy = 0;
+    arg0->f9C.vz = -0x1000;
+    n = arg2->count;
+    e = arg2->entries;
+    for (i = 0; i < n; i++, e++) {
+        v = (MgSVec *)(arg1 + e->i[0]);
+        vx = v->vx;
+        vy = v->vy;
+        vz = v->vz;
+        v = (MgSVec *)(arg1 + e->i[1]);
+        vx += v->vx;
+        vy += v->vy;
+        vz += v->vz;
+        v = (MgSVec *)(arg1 + e->i[2]);
+        vx += v->vx;
+        vy += v->vy;
+        vz += v->vz;
+        v = (MgSVec *)(arg1 + e->i[3]);
+        vx += v->vx;
+        vy += v->vy;
+        vz += v->vz;
+        e->f10 = 0;
+        e->fE = 0;
+        e->fC = 0;
+        e->f8 = 0;
+        vx /= 4;
+        vy /= 4;
+        vz /= 4;
+        arg0->fAC.vx = vx;
+        arg0->fAC.vy = 0;
+        arg0->fAC.vz = vz;
+        func_8003A08C(&arg0->fAC, &arg0->fAC);
+        len = func_801B007C(&arg0->f9C, &arg0->fAC, &arg0->fBC);
+        if (arg0->fBC.vy > 0) {
+            len = 0x1000 - len;
+        }
+        gte_clob_a3();
+        D_801EFC38[i].f0 = len;
+        D_801EFC38[i].f2 = i;
+        D_801EFC38[i].f3 = 0;
+    }
+
+    len = n;
+    for (i = 0; i < len - 1; i++) {
+        j = i + 1;
+        gte_clob_a1();
+        gte_clob_a2();
+        for (; j < len; j++) {
+            if (D_801EFC38[i].f0 > D_801EFC38[j].f0) {
+                gte_reg_a0(t2);
+                tmp = *(s32 *)&D_801EFC38[j];
+                t2 = *(s32 *)&D_801EFC38[i];
+                *(s32 *)&D_801EFC38[i] = tmp;
+                *(s32 *)&D_801EFC38[j] = t2;
+            }
+        }
+        gte_use(j);
+    }
+
+    c = 0xFF;
+    gte_clob_a1();
+    gte_clob_a2();
+    rem = 0x100 % len;
+    e = arg2->entries;
+    for (i = 0; i < len; i++) {
+        gte_reg_t5(idx);
+        gte_reg_a0(next_c);
+        gte_reg_v0(q);
+        idx = D_801EFC38[i].f2;
+        if (i < len - rem) {
+            q = 0x100 / len;
+            next_c = c - q;
+        } else {
+            q = 0x100 / len;
+            q = c - q;
+            next_c = q - 1;
+            if (next_c < 0) {
+                next_c = 0;
+            }
+        }
+        prev_c = c;
+        c = next_c;
+        {
+            u8 c2 = c;
+            e[idx].fC = prev_c;
+            e[idx].f8 = prev_c;
+            e[idx].f10 = c2;
+            e[idx].fE = c2;
+            e[idx].fF = 0xFF;
+            e[idx].f9 = 0xFF;
+            e[idx].f11 = 0x80;
+            e[idx].fD = 0x80;
+        }
+    }
+    return e;
+}
+
+s32 func_801B083C(MrScr2 *arg0) {
+    u8 *p;
+    s32 off;
+    s32 *q;
+    u8 *sp_addr;
+
+    p = arg0->f0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (s32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    arg0->f10 = (u32)(*q) & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B0494(arg0, p, q + 1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->fC;
+}
 
 void func_801B08AC(void) {
     s32 otz;

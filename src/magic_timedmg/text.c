@@ -30,7 +30,41 @@ void func_801B0020(s32 arg0, void *arg1) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_timedmg/nonmatchings/text", func_801B0124);
+void func_801B0124(s32 arg0, s32 arg1) {
+    s32 i;
+    s32 j;
+    s32 a0;
+    s32 a1;
+
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 16; j++) {
+            D_801B31E8[i][j].poly[D_800F8368].px0 = D_801B31E8[i][j].pts[0]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py0 = D_801B31E8[i][j].pts[0]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px1 = D_801B31E8[i][j].pts[1]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py1 = D_801B31E8[i][j].pts[1]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px2 = D_801B31E8[i][j].pts[2]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py2 = D_801B31E8[i][j].pts[2]->y + arg1;
+            D_801B31E8[i][j].poly[D_800F8368].px3 = D_801B31E8[i][j].pts[3]->x + arg0;
+            D_801B31E8[i][j].poly[D_800F8368].py3 = D_801B31E8[i][j].pts[3]->y + arg1;
+        }
+    }
+    for (i = 0; i < 16; i++) {
+        a0 = j << 8;
+        a1 = (j + 1) << 8;
+        D_801B9A6C[D_800F8368][i].px0 = arg0;
+        D_801B9A6C[D_800F8368][i].py0 = arg1;
+        D_801B9A6C[D_800F8368][i].px1 = ((func_80039A74(a0) * D_801B3164) >> 12) + arg0;
+        D_801B9A6C[D_800F8368][i].py1 = ((func_80039B40(a0) * D_801B3164) >> 12) + arg1;
+        D_801B9A6C[D_800F8368][i].px2 = ((func_80039A74(a1) * D_801B3164) >> 12) + arg0;
+        D_801B9A6C[D_800F8368][i].py2 = ((func_80039B40(a1) * D_801B3164) >> 12) + arg1;
+    }
+    func_800467D0((MainTag *)(D_801517C0 + 0x4088), (u32)&D_801B31E8[0][0].poly[D_800F8368], (MainTag *)&D_801B31E8[15][15].poly[D_800F8368]);
+    func_800467D0((MainTag *)(D_801517C0 + 0x4088), (u32)&D_801B9A6C[D_800F8368][0], (MainTag *)&D_801B9A6C[D_800F8368][15]);
+    func_80046A80(&D_801B9CEC[D_800F8368]);
+    D_801B9CEC[D_800F8368].sx = arg0 - (u16)D_801B3164;
+    D_801B9CEC[D_800F8368].sy = (arg1 - (u16)D_801B3164) + ((D_800F8368 ^ 1) * 0xF0);
+    func_80046794(D_801517C0 + 0x4088, &D_801B9CEC[D_800F8368]);
+}
 
 void func_801B06E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     MgSVec v;
@@ -84,7 +118,97 @@ void func_801B06E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } while (i < 16);
 }
 
-INCLUDE_ASM("../asm/us/magic_timedmg/nonmatchings/text", func_801B095C);
+extern u16 D_801B3160;
+extern u8 D_801B9CFC[];
+extern u8 D_801B9CFE[];
+extern u8 D_801B9D00[];
+extern u8 D_801B9A70[];
+
+typedef struct { u8 tag[4]; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; u16 pad2; s16 x3; s16 y3; u8 u3; u8 v3; u16 pad3; } TdFt4;
+typedef struct { TdPt *p[4]; TdFt4 poly[2]; } TdCell;
+typedef struct { u8 tag[4]; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; s16 x1; s16 y1; s16 x2; s16 y2; } TdF3;
+typedef struct { u8 tag[4]; u8 r0; u8 g0; u8 b0; u8 code; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 w; s16 h; s16 w2; s16 h2; } TdSprt0;
+
+void func_801B095C(void) {
+    s32 i;
+    s32 j;
+    s32 k;
+    s32 r;
+    s32 d;
+    s32 *row;
+    s32 *e;
+    s32 off;
+    TdCell *cell;
+    TdSprt0 *sp;
+    u16 sz;
+
+    i = 0;
+    row = D_801B9628;
+    do {
+        r = (i * D_801B3164) / 16;
+        j = 0;
+        d = ((D_801B3164 - r) << 12) / D_801B3164;
+        d = (d * d) >> 12;
+        e = row;
+        off = i << 6;
+        do {
+            *(s16 *)((u8 *)D_801B91E8 + off) = (r * func_80039A74(j << 8)) >> 12;
+            *(s16 *)((u8 *)D_801B91E8 + off + 2) = (r * func_80039B40(j << 8)) >> 12;
+            *e++ = d;
+            j++;
+            off += 4;
+        } while (j < 16);
+        i++;
+        row += 16;
+    } while (i < 17);
+
+    for (i = 0; i < 16; i++) {
+        for (j = 0; j < 16; j++) {
+            cell = (TdCell *)&D_801B31E8[i][j];
+            cell->p[0] = &((TdPt (*)[16])D_801B91E8)[i][j];
+            cell->p[1] = &((TdPt (*)[16])D_801B91E8)[i][(j + 1) % 16];
+            cell->p[2] = &((TdPt (*)[16])D_801B91E8)[i + 1][j];
+            cell->p[3] = &((TdPt (*)[16])D_801B91E8)[i + 1][(j + 1) % 16];
+            for (k = 0; k < 2; k++) {
+                func_800468FC(&cell->poly[k]);
+                cell->poly[k].u0 = cell->p[0]->x + D_801B3164;
+                cell->poly[k].v0 = cell->p[0]->y + D_801B3164;
+                cell->poly[k].u1 = cell->p[1]->x + D_801B3164;
+                cell->poly[k].v1 = cell->p[1]->y + D_801B3164;
+                cell->poly[k].u2 = cell->p[2]->x + D_801B3164;
+                cell->poly[k].v2 = cell->p[2]->y + D_801B3164;
+                cell->poly[k].u3 = cell->p[3]->x + D_801B3164;
+                cell->poly[k].v3 = cell->p[3]->y + D_801B3164;
+                cell->poly[k].b0 = 0x80;
+                cell->poly[k].g0 = 0x80;
+                cell->poly[k].r0 = 0x80;
+                cell->poly[k].tpage = 0x10C;
+                if (i != 0 || j != 0) {
+                    func_8004680C((s32 *)&cell[-1].poly[k], (s32)&cell->poly[k]);
+                }
+            }
+        }
+    }
+
+    for (i = 0; i < 2; i++) {
+        for (j = 0; j < 16; j++) {
+            func_80046898(&D_801B9A6C[i][j]);
+            ((TdF3 (*)[16])D_801B9A6C)[i][j].b0 = 0;
+            ((TdF3 (*)[16])D_801B9A6C)[i][j].g0 = 0;
+            D_801B9A70[i * 320 + j * 20] = 0;
+            if (j != 0) {
+                func_8004680C((s32 *)&D_801B9A6C[i][j - 1], (s32)&D_801B9A6C[i][j]);
+            }
+        }
+        sp = (TdSprt0 *)&D_801B9CEC[i];
+        func_80046A80(sp);
+        sz = D_801B3160;
+        *(u16 *)&D_801B9CFC[i * 24] = 0x300;
+        *(u16 *)&D_801B9CFE[i * 24] = 0;
+        sp->h2 = sz + 1;
+        *(u16 *)&D_801B9D00[i * 24] = sz + 1;
+    }
+}
 
 void func_801B0DD0(void) {
     TdObj *p;

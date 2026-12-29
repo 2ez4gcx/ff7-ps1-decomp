@@ -49,7 +49,7 @@ s32 func_800BBEAC(M2C_UNK *);
 M2C_UNK func_800D2980(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_800D55F4(M2C_UNK, s32, M2C_UNK);
 s32 func_800D574C(s32);
-extern M2C_UNK func_801B1D54;
+void func_801B1D54(void);
 extern M2C_UNK D_801B2090;
 extern s32 D_801D2688;
 extern s32 D_801D268C;
@@ -81,5 +81,8 @@ extern u16 D_801D269C;
 typedef struct { s16 x; s16 y; s16 z; s16 f; } RzPt;
 typedef struct { s32 unk0; s32 unk4; s32 unk8; s32 unkC; s32 unk10; s32 unk14; s32 unk18; u8 pad1C[8]; MgSVec org; MgSVec pos; MgSVec dir; MgVec va; MgVec vb; MgVec d; s32 unk6C; s32 unk70; s32 unk74; u8 pad78[4]; RzTrail trail[24]; u8 pad13C[0x3C]; } RzBoltU;
 s32 func_800D56A8(void *);
+void func_800D3994(s32, u8, s16 *);
+extern s16 D_801518F6[][0x5CE];
+extern u8 D_8015190F[][0xB9C];
 
 #endif /* MAGIC_REAZER_DECLS_H */

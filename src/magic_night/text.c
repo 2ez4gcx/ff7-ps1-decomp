@@ -74,9 +74,162 @@ s16 func_801B03A8(MgSVec *p, MgSVec *q, MgVec *n) {
     return (b - a) / ((n->vx * up.vx + n->vy * up.vy + n->vz * up.vz) >> 12);
 }
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B048C);
+NtG3Ent *func_801B048C(NtScr2Work *arg0, u8 *arg1, s32 *arg2) {
+    NtG3Ent *e;
+    s32 n;
+    s32 i;
+    s32 j;
+    s32 half;
+    s32 rem;
+    s32 c1;
+    u8 prev;
+    s32 off2;
+    s32 off1;
+    s32 sx;
+    s32 sy;
+    s32 sz;
+    MgSVec *v;
+    s32 tmp;
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B0948);
+    arg0->v9C.vx = 0;
+    arg0->v9C.vy = 0;
+    arg0->v9C.vz = -0x1000;
+    n = arg2[0];
+    e = (NtG3Ent *)(arg2 + 1);
+    off2 = 0;
+    off1 = 0;
+    for (i = 0; i < n; i++, e++) {
+        v = (MgSVec *)(arg1 + e->idx[0]);
+        sx = v->vx;
+        sy = v->vy;
+        sz = v->vz;
+        v = (MgSVec *)(arg1 + e->idx[1]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        v = (MgSVec *)(arg1 + e->idx[2]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        v = (MgSVec *)(arg1 + e->idx[3]);
+        sx += v->vx;
+        sy += v->vy;
+        sz += v->vz;
+        e->b10 = 0;
+        e->bE = 0;
+        e->bC = 0;
+        e->b8 = 0;
+        sx /= 4;
+        sy /= 4;
+        sz /= 4;
+        arg0->vAC.vx = sx;
+        arg0->vAC.vy = 0;
+        arg0->vAC.vz = sz;
+        func_8003A08C(&arg0->vAC, &arg0->vAC);
+        half = func_801B0074(&arg0->v9C, &arg0->vAC, &arg0->vBC);
+        if (arg0->vBC.vy > 0) {
+            half = 0x1000 - half;
+        }
+        gte_clob_a0();
+        gte_clob_a1();
+        gte_clob_a2();
+        gte_use10(half);
+        if (sy < -0x22B) {
+            D_801DC734[off1].ang = half;
+            D_801DC734[off1].idx = i;
+            D_801DC734[off1].flag = 1;
+            off1++;
+        } else {
+            D_801DC794[off2].ang = half;
+            D_801DC794[off2].idx = i;
+            D_801DC794[off2].flag = 0;
+            off2++;
+        }
+    }
+
+    half = n / 2;
+    for (i = 0; i < half - 1; i++) {
+        j = i + 1;
+        gte_clob_a0();
+        gte_clob_a1();
+        gte_clob_a2();
+        for (; j < half; j++) {
+            if (D_801DC734[i].ang > D_801DC734[j].ang) {
+                tmp = *(s32 *)&D_801DC734[i];
+                *(s32 *)&D_801DC734[i] = *(s32 *)&D_801DC734[j];
+                *(s32 *)&D_801DC734[j] = tmp;
+            }
+            if (D_801DC794[i].ang > D_801DC794[j].ang) {
+                tmp = *(s32 *)&D_801DC794[i];
+                *(s32 *)&D_801DC794[i] = *(s32 *)&D_801DC794[j];
+                *(s32 *)&D_801DC794[j] = tmp;
+            }
+        }
+        gte_use(j);
+    }
+
+    c1 = 0xFF;
+    gte_clob_a2();
+    rem = 0x100 % half;
+    e = (NtG3Ent *)(arg2 + 1);
+    for (i = 0; i < half; i++) {
+        s32 next_c;
+        sx = D_801DC734[i].idx;
+        sy = D_801DC794[i].idx;
+        if (i < half - rem) {
+            next_c = c1 - 0x100 / half;
+        } else {
+            s32 d = c1 - 0x100 / half;
+            next_c = d - 1;
+            gte_clob_v0();
+            if (next_c < 0) {
+                next_c = 0;
+            }
+        }
+        prev = c1;
+        c1 = next_c;
+        {
+            u8 c2;
+            e[sx].bE = c2 = c1;
+            e[sx].b8 = c2;
+            e[sx].b10 = prev;
+            e[sx].bC = prev;
+            e[sx].bD = 0xC0;
+            e[sx].b9 = 0xC0;
+            e[sx].b11 = 0x80;
+            e[sx].bF = 0x80;
+
+            e[sy].bE = prev;
+            e[sy].b8 = prev;
+            e[sy].b10 = c2;
+            e[sy].bC = c2;
+            e[sy].bD = 0xC0;
+            e[sy].b9 = 0xC0;
+            e[sy].b11 = 0xFF;
+            e[sy].bF = 0xFF;
+        }
+    }
+
+    return e;
+}
+
+s32 func_801B0948(NtScr2 *arg0) {
+    u8 *p;
+    s32 off;
+    s32 *q;
+    u8 *sp_addr;
+
+    p = arg0->f0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (s32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    arg0->f10 = (u32)(*q) & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B048C(arg0, p, q + 1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->fC;
+}
 
 NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     s32 n;
@@ -178,7 +331,23 @@ NtG4Ent *func_801B09B8(NtColCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B0E58);
+s32 func_801B0E58(NtScr2 *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    s32 *q;
+    u8 *sp_addr;
+
+    p = arg0->f0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (s32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    arg0->f10 = (u32)(*q) & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    func_801B09B8(arg0, p, q + 3, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return arg0->fC;
+}
 
 void func_801B0ECC(MgRing *r, s32 v) {
     s32 head;
@@ -216,7 +385,152 @@ void func_801B0ECC(MgRing *r, s32 v) {
     r->size = size;
 }
 
-INCLUDE_ASM("../asm/us/magic_night/nonmatchings/text", func_801B0F4C);
+void func_801B0F4C(void)
+{
+  MgTask *p;
+  NtFx *fx;
+  MgSVec *pts;
+  MgSVec rot;
+  MgSVec vec;
+  MgMat m;
+  MgMat m2;
+  MgVec scale;
+  MgVec v1;
+  MgVec v2;
+  MgSVec *a;
+  MgSVec *b;
+  MgScratch *s;
+  s32 s0;
+  s32 k;
+  s32 v;
+  s32 res;
+  u8 *p_col;
+  s16 *p_idx;
+  p = &D_80162978[D_8015169C];
+  fx = &D_801DBEF4[p->unk1C];
+  pts = D_801DC234[p->unk1C];
+  if (p->unk1E < p->unkA)
+  {
+    if (D_80062D98 == 0)
+    {
+      p->unk1E++;
+    }
+    return;
+  }
+  rot.vx = 0;
+  rot.vy = p->unkC;
+  rot.vz = 0;
+  func_8003BF8C(&rot, &m);
+  vec.vx = 0;
+  vec.vy = 0;
+  vec.vz = -p->unk10;
+  func_8003B2CC(&m, &vec, &vec);
+  vec.vx += p->unk4;
+  vec.vy += p->unk6;
+  vec.vz += p->unk8;
+  if (D_80062D98 == 0)
+  {
+    pts[fx->w[0]] = vec;
+    func_801B0ECC((MgRing *) fx, (s32) (&pts[fx->w[0]]));
+  }
+  if (p->unk2 == 0)
+  {
+    if (D_80062D98 == 0)
+    {
+      p->unk2++;
+      p->unkC += p->unkE;
+    }
+    return;
+  }
+  a = (MgSVec *)(fx->w[4] * 8 + (s32)pts);
+  b = (MgSVec *)((v = fx->w[5]) * 8 + (s32)pts);
+  v1.vx = a->vx - b->vx;
+  v1.vy = 0;
+  v1.vz = a->vz - b->vz;
+  func_8003A08C(&v1, &v1);
+  func_801B0150(func_801B0074(&D_801C3EB8, &v1, &v2), &m, &v2);
+  v2.vx = a->vx - b->vx;
+  v2.vy = a->vy - b->vy;
+  v2.vz = a->vz - b->vz;
+  func_8003A08C(&v2, &v2);
+  func_801B0150(func_801B0074(&v1, &v2, &v2), &m2, &v2);
+  func_8003B16C(&m2, &m);
+  m.t[0] = a->vx;
+  m.t[1] = a->vy;
+  m.t[2] = a->vz;
+  scale.vx = (scale.vy = (scale.vz = p->unk18));
+  func_8003B35C(&m, &scale);
+  func_8003A63C(&D_800FA63C, &m, &m);
+  func_8003B48C(&m);
+  func_8003B51C(&m);
+  s = (MgScratch *) 0x1F800000;
+  s->unk0 = &D_801C291C;
+  ((MgScratch *) 0x1F800000)->unk4 = 0x88;
+  ((MgScratch *) 0x1F800000)->unk8 = 0;
+  ((MgScratch *) 0x1F800000)->unkA = 0;
+  ((MgScratch *) 0x1F800000)->unkC = 0;
+  ((MgScratch *) 0x1F800000)->unkE = 0;
+  if (p->unk2 < 4)
+  {
+    ((MgScratch *) 0x1F800000)->unkA = 0x1000 - (p->unk2 * 512);
+    s0 = p->unk2 * 14;
+  }
+  else if (p->unk2 >= 0x14)
+  {
+    k = p->unk2 - 0x14;
+    ((MgScratch *) 0x1F800000)->unkA = k << 9;
+    s0 = 0x70 - (k * 14);
+  }
+  else
+  {
+    ((MgScratch *) 0x1F800000)->unkA = 0;
+    s0 = 0x70;
+  }
+  func_8003B69C(0, 0, 0);
+  res = func_800D29D4(s, D_801517C0 + 0x70, 0xC, D_801DBEE0);
+  D_801C3ECE = s0;
+  D_801C3ECD = s0;
+  p_col = &D_801C3ECC;
+  gte_copyn(p_col, p_col);
+  *p_col = s0;
+  D_801DBEE0 = res;
+  k = fx->w[1];
+  v = 0x1C20;
+  gte_copyn(fx, fx);
+  for (s0 = 0; s0 < fx->w[2]; s0++)
+  {
+    p_idx = (s16 *) (p_col + 4);
+    gte_copyn(p_idx, p_idx);
+    if (k >= 8)
+    {
+      k = 0;
+    }
+    *p_idx = s0 * 2;
+    func_800D4368((void *) fx->w[k + 6], (s16) v, -(v >> 4));
+    k++;
+    D_801DBEE0 = func_800D4D90(((u8 *) p_idx) - 8, D_801517C0 + 0x70, 0xC, D_801DBEE0);
+  }
+
+  if (p->unk2 >= 0x1C)
+  {
+    p->unk0 = -1;
+  }
+  if (D_80062D98 == 0)
+  {
+    p->unkC += p->unkE;
+    p->unkE += p->unkE >> 6;
+    p->unk6 += p->unk1A;
+    if (p->unk2 < 0xC)
+    {
+      p->unk1A += p->unk1A >> 4;
+    }
+    else
+    {
+      p->unk1A += p->unk1A / 12;
+    }
+    p->unk2++;
+  }
+}
 
 void func_801B14C8(void) {
     MgSVec rot;

@@ -42,7 +42,7 @@ void func_801B0F74(void);
 void func_801B128C(void);
 extern TdObj D_80162978[];
 extern s16 D_801B9A6A;
-void func_801B0124(s32, s32);
+void func_801B0124(s32 arg0, s32 arg1);
 void func_801B06E0(s32 arg0, s32 arg1, s32 arg2, s32 arg3);
 typedef struct { s32 vx; s32 vy; s32 vz; s32 pad; } MgVec;
 typedef struct { s16 m[3][3]; s32 t[3]; } MgMat;
@@ -66,5 +66,14 @@ extern u8 D_801B31C0[];
 extern MgVec D_801B31C8;
 extern MgVec D_801B31D8;
 void func_8003B35C(MgMat *, MgVec *);
+void func_80046794(s32, void *);
+extern volatile s32 D_800F8368;
+typedef struct { u8 pad_a[8]; s16 px0; s16 py0; u32 pad_1; s16 px1; s16 py1; u32 pad_2; s16 px2; s16 py2; u32 pad_3; s16 px3; s16 py3; u32 pad_4; } TdPolyFt4;
+typedef struct { TdPt *pts[4]; TdPolyFt4 poly[2]; } TdGridCell;
+typedef struct { u8 pad_c[8]; s16 px0; s16 py0; s16 px1; s16 py1; s16 px2; s16 py2; } TdPolyF3;
+typedef struct { u8 pad_d[12]; s16 sx; s16 sy; u8 pad_e[8]; } TdSprt;
+extern TdGridCell D_801B31E8[16][16];
+extern TdPolyF3 D_801B9A6C[2][16];
+extern TdSprt D_801B9CEC[2];
 
 #endif /* MAGIC_TIMEDMG_DECLS_H */

@@ -60,7 +60,7 @@ extern u8 D_800F5B70;
 extern u8 D_800F5B71;
 extern u8 D_800F5B72;
 extern MgSVec D_801BA330[];
-extern M2C_UNK func_801B01A4;
+void func_801B01A4(void);
 void func_801B0994(void);
 typedef struct { s32 *p; } MdPtr;
 extern u8 D_801BA320;
@@ -68,5 +68,14 @@ extern u8 D_801BA321;
 extern u8 D_801BA322;
 extern u16 D_801BA324;
 extern s32 *D_801BA328[];
+M2C_UNK func_800D44E8(MgSVec *, MgMat *);
+extern s16 D_801BA25C;
+typedef struct { s32 a0; s32 a4; s16 a8; s16 aA; s16 aC; s16 aE; } ModScr;
+extern ModScr D_801BA280;
+extern s32 D_801BA290[];
+extern s32 D_801BA2C8[];
+extern s32 D_801BA2D8[];
+extern s16 D_801BA2E4;
+extern s16 D_801BA2E8[];
 
 #endif /* MAGIC_MOD_DECLS_H */

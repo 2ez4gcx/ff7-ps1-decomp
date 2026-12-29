@@ -203,7 +203,25 @@ SaQuadEnt *func_801B0818(SaQuadCtx *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B0B5C);
+s32 func_801B0B5C(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    u32 *q;
+    u8 *sp_addr;
+    SaPolyEnt *r;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    ((SaPolyCtx *)arg0)->w14 = *q & 0xFFFF0000;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    r = func_801B0540((SaPolyCtx *)arg0, p, (u16 *)q, arg1);
+    func_801B0818((SaQuadCtx *)arg0, p, (s32 *)r, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((SaPolyCtx *)arg0)->prim;
+}
 
 void *func_801B0BF8(SatCtx3 *arg0, u8 *arg1, u16 *arg2) {
     u16 *e;
@@ -330,7 +348,21 @@ u16 *func_801B0EA8(SatCtx3 *arg0, u8 *arg1, s32 *arg2) {
     return e;
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B1178);
+s32 func_801B1178(SatCtx3 *arg0) {
+    s32 *p;
+    u8 *p1;
+    s32 off;
+    u8 *p2;
+
+    p = *(s32 **)arg0;
+    p1 = M2C_FIELD(arg0, u8 **, 4);
+    off = *p + 4;
+    arg0->unk2C = 0;
+    p2 = (u8 *)(off + (s32)p);
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(0x1F8003FC) : "$8", "memory");
+    func_801B0EA8(arg0, p1, (void *)func_801B0BF8(arg0, p1, p2));
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+}
 
 SaPolyEnt *func_801B11F8(SaShCtx3 *arg0, u8 *arg1, u16 *arg2, s32 arg3) {
     s32 i;
@@ -527,7 +559,26 @@ SaQuadEnt *func_801B1790(SaShCtx4 *arg0, u8 *arg1, s32 *arg2, s32 arg3) {
     return r;
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B1DC0);
+s32 func_801B1DC0(void *arg0, s32 arg1) {
+    u8 *p;
+    s32 off;
+    u32 *q;
+    u8 *sp_addr;
+    SaPolyEnt *r;
+
+    p = *(u8 **)arg0;
+    off = *(s32 *)p;
+    p += 4;
+    q = (u32 *)(p + off);
+    sp_addr = (u8 *)0x1F8003FC;
+    ((SaShCtx3 *)arg0)->w14 = *q & 0xFFFF0000;
+    ((SaShCtx3 *)arg0)->cnt = 0;
+    asm volatile("move $8,%0\n\tsw $sp,0($8)\n\taddiu $8,$8,-4\n\tmove $sp,$8" : : "r"(sp_addr) : "$8", "memory");
+    r = func_801B11F8((SaShCtx3 *)arg0, p, (u16 *)q, arg1);
+    func_801B1790((SaShCtx4 *)arg0, p, (s32 *)r, arg1);
+    asm volatile("addiu $sp,$sp,4\n\tlw $sp,0($sp)" : : : "memory");
+    return (s32)((SaShCtx3 *)arg0)->prim;
+}
 
 u8 *func_801B1E60(SatMdl *m, u8 *base, u8 *blk) {
     u16 *p;
@@ -1453,7 +1504,54 @@ void func_801B46C0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B4B98);
+void func_801B4B98(void) {
+    MgTask *s7;
+    s32 s5;
+    s32 s1;
+    MgSVec sp10;
+    MgVec sp18;
+    MgTask *t;
+
+    if (D_80062D98 == 0) {
+        s7 = &D_80162978[D_8015169C];
+        if ((u16)s7->unk2 < 10) {
+            s1 = D_801E11EC;
+            for (s5 = 0; s5 < 8; s5++) {
+                if (D_801C8454[s5].s_0 == s7->unk2) {
+                    D_801C8454[s5].s_0 = -1;
+                    t = &D_80162978[func_800BBEAC((void *)func_801B46C0)];
+                    t->unkC = 0x1B85;
+                    t->unkE = s5;
+                    t->unk14 = 0;
+                    t->unk16 = s1;
+                    D_801E11F0[s1].s_0 |= 0x04000000;
+                    func_8003B2CC(&D_801E0824, &D_801C8454[s5].s_4, &sp10);
+                    D_801E11F0[s1].s_4.vx = sp10.vx + D_801E0838;
+                    D_801E11F0[s1].s_4.vy = sp10.vy + D_801E083C;
+                    D_801E11F0[s1].s_4.vz = sp10.vz + D_801E0840;
+                    func_8003B2CC(&D_801E0824, &D_801C8454[s5].s_C, &sp10);
+                    D_801E11F0[s1].s_34 = sp10.vx + D_801E0838;
+                    D_801E11F0[s1].s_36 = sp10.vy + D_801E083C;
+                    D_801E11F0[s1].s_38 = sp10.vz + D_801E0840;
+                    func_8003A08C((MgVec *)&D_801C8454[s5].s_1C, &sp18);
+                    func_8003AB84(&D_801E0824, &sp18, &D_801E11F0[s1].s_14);
+                    D_801E11F0[s1].s_4C = D_801C8454[s5].s_2C;
+                    D_801E11F0[s1].s_58 = D_801C8454[s5].s_30;
+                    D_801E11F0[s1].s_64 = 0x4B0;
+                    func_8003AB84(&D_801E0824, (MgVec *)&D_801C8614, &D_801E11F0[s1].s_68);
+                    D_801E1810[s1].v[0] = D_801E11F0[s1].s_4;
+                    func_801B43B0(&D_801E16B0[s1], &D_801E1810[s1].v[0]);
+                    s1++;
+                }
+            }
+            D_801E11EC = s1;
+        }
+        if (s7->unk2 >= 12) {
+            s7->unk0 = -1;
+        }
+        s7->unk2++;
+    }
+}
 
 void func_801B4F68(void) {
     MgSVec rot;
@@ -1618,7 +1716,7 @@ void func_801B5884(void *arg0) {
     M2C_SFIELD(arg0, s32 *, 0x10) = 0;
     M2C_SFIELD(arg0, s32 *, 4) = (s32) (D_801517C0 + 0x70);
     M2C_SFIELD(arg0, s32 *, 0xC) = (s32) D_801E07AC;
-    D_801E07AC = func_801B0B5C();
+    D_801E07AC = ((s32 (*)(void))func_801B0B5C)();
 }
 
 void func_801B58DC(SatCtx *ctx, s32 amp) {
@@ -1848,7 +1946,100 @@ void func_801B5ACC(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_satan/nonmatchings/text", func_801B6060);
+extern s16 D_80151A4E[][0x5CE];
+extern s16 D_800F5B74;
+void func_800D5774(s32);
+
+void func_801B6060(void) {
+    MgSat5 *p;
+    MgSat5 *q;
+    char mask;
+    s32 cnt;
+    s32 i;
+    s32 off2;
+    u8 *p1909;
+    s32 off1;
+    if (((D_801E1A10 & 0x40000000) == 0) && (D_80062D98 == 0)) {
+        p = &D_801621F0[D_801590D4];
+        if (p->unk14 == 1) {
+            goto do_spawn;
+        }
+        if (((p->unk14 < 2) && (p->unk14 == 0)) && (p->unk2 >= 0xF)) {
+            p->unk14 = 1;
+do_spawn:
+            q = &D_801621F0[func_800BC04C((M2C_UNK *)func_801B5ACC)];
+
+            *((MgB8 *)(((u8 *)q) + 4)) = *((MgB8 *)(((u8 *)p) + 4));
+            q->unk16 = 0;
+            q->unk14 = 0;
+            p->unk14 = 2;
+        }
+        if (D_801E1A10 & 0x10000000) {
+            D_801E1A10 &= ~0x10000000;
+            p->unk16 = p->unk2;
+        }
+        if (p->unk2 < 0x10) {
+            cnt = 0;
+        } else if ((p->unk2 >= 0x10) && (p->unk2 < 0x20)) {
+            do {
+                D_800F5B72 = 0;
+                D_800F5B71 = 0;
+                D_800F5B70 = 0;
+            } while (0);
+            cnt = (p->unk2 - 0x10) << 7;
+        } else if (p->unk2 < p->unk16) {
+            cnt = 0x800;
+        } else {
+            cnt = 0x800 - ((p->unk2 - p->unk16) << 8);
+        }
+        if (p->unk2 == 0x29) {
+            mask = 1;
+            for (i = 0; i < 0xA; i++) {
+                if (D_801E07B4 & (mask << i)) {
+                    func_800D5774(i);
+                }
+            }
+        }
+        if ((p->unk2 == 0x61) && (!(D_801E1A10 & 0x20000000))) {
+            mask = 1;
+            for (i = 0; i < 0xA; i++) {
+                if (D_801E07B4 & (mask << i)) {
+                    func_800D5774(i);
+                }
+            }
+        }
+        if (p->unk2 >= (p->unk16 + 8)) {
+            if (!(D_801E1A10 & 0x20000000)) {
+                i = 0;
+                do {
+                    p1909 = D_80151909;
+                } while (0);
+                off2 = 0;
+                off1 = 0;
+                do {
+                    do {
+                        *((s16 *)(((u8 *)D_80151A4E) + off1)) = *((u16 *)(((u8 *)D_801E07CA) + off2));
+                    } while (0);
+                    if (!(D_801E0818[i] & 0x10)) {
+                        p1909[0] &= ~0x10;
+                    }
+                    off2 += 8;
+                    p1909 += 0xB9C;
+                    i++;
+                    off1 += 0xB9C;
+                } while (i < 0xA);
+            }
+            cnt = 0;
+            p->unk0 = -1;
+            D_800FAFDC = 0;
+            D_801E1A10 |= 0x800000C0;
+        }
+        do {
+            D_800F5B74 = cnt;
+        } while (0);
+        p->unk2++;
+    }
+}
 
 void func_801B639C(void) {
     MgSVec rot;

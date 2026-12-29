@@ -36,7 +36,7 @@ typedef struct { s16 unk0; s16 unk2; u8 pad4[8]; s32 unkC; s32 unk10; s16 unk14;
 void func_801B29CC(void);
 M2C_UNK func_800BC04C(M2C_UNK *);
 void func_801B5884(void *arg0);
-s32 func_801B0B5C();
+s32 func_801B0B5C(void *arg0, s32 arg1);
 extern s32 D_801517C0;
 extern M2C_UNK D_801BF980;
 void func_801B5804(void);
@@ -54,7 +54,6 @@ typedef struct { s32 unk0; s16 unk4; s16 unk6; s16 unk8; u8 pad[0x2A]; s16 unk34
 typedef struct { s32 unk0; s32 unk4; s32 unk8; MgSatObj *unkC[8]; } MgSatLst;
 typedef struct { u8 pad[0x20]; s32 unk20; u8 pad24[0x14]; } MgSat38;
 typedef struct { void *unk0; s32 unk4; s16 unk8; s16 unkA; s16 unkC; s16 unkE; } MgScratch;
-extern MgSatObj D_801E11F0[];
 extern MgSatLst D_801E16B0[];
 typedef struct { MgSVec v[8]; } MgSVec8;
 extern MgSVec8 D_801E1810[];
@@ -83,11 +82,11 @@ s32 func_800BBEAC(void *);
 void func_8003A28C(void *, void *, s32, s32);
 void func_800D55F4(s32, s32, s32);
 s32 func_800D574C(s32);
-s32 func_801B1DC0(void *, s32);
+s32 func_801B1DC0(void *arg0, s32 arg1);
 extern s16 D_801590D4;
 extern u8 D_801C58C8[];
 extern u8 D_801E0844[];
-extern u8 func_801B4B98[];
+void func_801B4B98(void);
 void func_801B4F68(void);
 extern MgSat5 D_801621F0[];
 void func_801B4424(void);
@@ -132,8 +131,7 @@ typedef struct { s16 unk0; s16 unk2; MgSVec pos; u8 padC[8]; s16 unk14; s16 unk1
 M2C_UNK func_800D54EC();
 void func_8003BF8C(MgSVec *, MgMat *);
 s32 func_801B5388(u16 *arg0);
-M2C_UNK func_801B1178();
-M2C_UNK func_801B6060();
+void func_801B6060();
 extern MgB8 D_801E07C8[];
 extern s16 D_80151A46[][0x5CE];
 extern u8 D_801C2514[];
@@ -200,5 +198,11 @@ typedef struct { u8 pad0[4]; SaTag *ot; s32 shift; SaPolyFT3 *prim; s32 flags; s
 SaPolyEnt *func_801B11F8(SaShCtx3 *arg0, u8 *arg1, u16 *arg2, s32 arg3);
 typedef struct { u8 pad0[4]; SaTag *ot; s32 shift; SaPolyFT4 *prim; s32 flags; s32 w14; s32 area; u8 pad1C[4]; s32 otz; s32 flag; s32 w28; s32 cnt; MgMat m30; MgMat m50; MgSVec v70; MgSVec v78; MgSVec v80; MgSVec v88; MgSVec v90; } SaShCtx4;
 SaQuadEnt *func_801B1790(SaShCtx4 *arg0, u8 *arg1, s32 *arg2, s32 arg3);
+s32 func_801B1178(SatCtx3 *arg0);
+typedef struct { s32 s_0; MgSVec s_4; MgSVec s_C; MgVec s_14; u8 p24[0x10]; s16 s_34; s16 s_36; s16 s_38; u8 p3A[0x12]; s32 s_4C; u8 p50[8]; s32 s_58; u8 p5C[8]; s32 s_64; MgVec s_68; u8 p78[0x20]; } SatObj98;
+typedef struct { s32 s_0; MgSVec s_4; MgSVec s_C; MgSVec s_14; MgSVec s_1C; u8 p24[8]; s32 s_2C; s32 s_30; s32 s_34; } SatC8454;
+extern SatC8454 D_801C8454[];
+extern MgSVec D_801C8614;
+extern SatObj98 D_801E11F0[];
 
 #endif /* MAGIC_SATAN_DECLS_H */

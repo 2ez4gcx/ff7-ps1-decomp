@@ -669,7 +669,90 @@ void func_801B1E04(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_sldfang/nonmatchings/text", func_801B21B8);
+void func_801B21B8(void) {
+    MgSVec rot;
+    MgMat mat;
+    MgVec fwd;
+    MgVec dir;
+    MgTask *t;
+    MgTask *p;
+    s32 i;
+    s32 idx;
+    s32 r;
+    s32 k;
+    s32 sp;
+    s32 m;
+
+    if (D_80062D98 == 0) {
+        t = &D_80162978[D_8015169C];
+        if ((u16)(t->unk2 - 1) < 4U) {
+            m = 0x2333;
+            rot.vx = 0;
+            rot.vy = D_80151A46[D_801D4DD4][0];
+            rot.vz = 0;
+            func_8003BF8C(&rot, &mat);
+            r = 0x600;
+            func_8003AB84(&mat, &D_801BCC5C, &fwd);
+            for (i = 0; i < 4; i++) {
+                p = &D_80162978[func_800BBEAC(func_801B1720)];
+                dir.vx = (func_80042DA8() % 0x1000) - 0x800;
+                dir.vy = 0;
+                dir.vz = func_80042DA8() % 0x800;
+                func_8003A08C(&dir, &dir);
+                func_8003AB84(&mat, &dir, &dir);
+                k = (r >> 1) + (func_80042DA8() % r);
+                p->unk4 = t->unk4 + ((k * dir.vx) >> 12);
+                p->unk6 = -0x50;
+                p->unk8 = t->unk8 + ((k * dir.vz) >> 12);
+                k = (func_80042DA8() % 160) + 100;
+                p->unkC = (k * fwd.vx) >> 12;
+                p->unkE = 0;
+                p->unk10 = (k * fwd.vz) >> 12;
+                k = (func_80042DA8() % 3072) + 0xA00;
+                p->unk14 = (m * k) >> 12;
+            }
+        }
+        if ((u16)t->unk2 < 3U) {
+            MgTask *q;
+            idx = D_801D4DD8;
+            q = &D_80162978[func_800BBEAC(func_801B18FC)];
+            q->unkC = 0xB;
+            q->unk14 = idx;
+            rot.vx = 0;
+            rot.vy = D_80151A46[D_801D4DD4][0];
+            rot.vz = 0;
+            func_8003BF8C(&rot, &mat);
+            m = 0xDDD;
+            for (i = 0; i < 11; i++) {
+                fwd.vx = (func_80042DA8() % 0x1000) - 0x800;
+                fwd.vy = (func_80042DA8() % 0x1000) - 0x800;
+                fwd.vz = -((func_80042DA8() % 0x800) + 0x800);
+                func_8003A08C(&fwd, &fwd);
+                func_8003AB84(&mat, &fwd, &fwd);
+                D_801D4DDC[idx].flag = 0;
+                k = func_80042DA8() % 260;
+                D_801D4DDC[idx].x = t->unk4 + ((k * fwd.vx) >> 12);
+                D_801D4DDC[idx].y = t->unk6 + ((k * fwd.vy) >> 12);
+                D_801D4DDC[idx].z = t->unk8 + ((k * fwd.vz) >> 12);
+                k = (func_80042DA8() % 120) + 0x122;
+                D_801D4DDC[idx].vx = (k * fwd.vx) >> 12;
+                D_801D4DDC[idx].vy = (k * fwd.vy) >> 12;
+                D_801D4DDC[idx].vz = (k * fwd.vz) >> 12;
+                k = (func_80042DA8() % 3072) + 0xC00;
+                D_801D4DDC[idx].r = (m * k) >> 12;
+                idx++;
+                if (idx >= 0xDE) {
+                    idx = 0;
+                }
+            }
+            D_801D4DD8 = idx;
+        }
+        if (t->unk2 >= 0xE) {
+            t->unk0 = -1;
+        }
+        t->unk2++;
+    }
+}
 
 void func_801B27B8(void) {
     MgSVec v;

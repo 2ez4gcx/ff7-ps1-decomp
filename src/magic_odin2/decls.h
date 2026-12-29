@@ -203,6 +203,23 @@ extern s32 D_801F5E90;
 void func_800B8E48(s32);
 void func_800D5138(s32, s32);
 void func_800D51D4(s32);
-void func_801B2D88(void *, s32);
+void func_801B2D88(void *arg0_p, s32 arg1);
+extern s16 D_801517B4;
+extern s16 *D_801F1D04;
+extern MgSVec D_801F5E94;
+extern MgSVec D_801F5E9C;
+extern s16 D_801518F6[];
+void func_800D5774(s32);
+extern M2C_UNK D_801F7288;
+extern M2C_UNK D_801F7290;
+extern M2C_UNK D_801F7291;
+extern M2C_UNK D_801F7298;
+extern M2C_UNK D_801F729A;
+extern M2C_UNK D_801F72A1;
+extern M2C_UNK D_801F72A9;
+extern M2C_UNK D_801F72C9;
+typedef struct { s32 tag; s32 code_rgb; s16 f8; s16 fA; u8 fC; u8 fD; s16 fE; s16 f10; s16 f12; u8 f14; u8 f15; s16 f16; s16 f18; s16 f1A; u8 f1C; u8 f1D; u8 f1E; u8 f1F; s16 f20; s16 f22; u8 f24; u8 f25; u8 f26; u8 f27; } OdFT4_801B2D88;
+typedef struct { OdFT4_801B2D88 p[2]; } OdPair_801B2D88;
+typedef struct { s16 f0; s16 f2; s16 f4; s16 f6; s16 f8; s16 fA; s16 fC; s16 fE; } OdVtx_801B2D88;
 
 #endif /* MAGIC_ODIN2_DECLS_H */

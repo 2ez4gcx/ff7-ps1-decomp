@@ -60,7 +60,7 @@ void func_8003BF3C(void *, MgMat *);
 MgVec *func_8003AB84(MgMat *, MgVec *, MgVec *);
 void func_801B1EEC(MgSVec *arg0, MgSVec *arg1, MgSVec *arg2, s32 arg3);
 void func_801B2B38(void);
-extern s32 func_801B2870;
+void func_801B2870(void);
 s32 func_80042DA8();
 void func_801B2D80(void);
 extern u8 D_801D42CC[];
@@ -151,5 +151,14 @@ void func_800D5774(s32);
 MgTask *func_800D4FA8(s32);
 extern u8 D_8015190F[][0xB9C];
 extern u8 D_8016297C[];
+extern M2C_UNK D_801D3F44;
+extern M2C_UNK D_801D3FAC;
+extern M2C_UNK *D_801E7D40;
+extern u8 D_801E7D44;
+extern u8 D_801E7D45;
+extern u8 D_801E7D46;
+extern u16 D_801E7D48;
+extern M2C_UNK D_801E7D4C;
+extern MgVec D_801E7D70;
 
 #endif /* MAGIC_LAMU_DECLS_H */
