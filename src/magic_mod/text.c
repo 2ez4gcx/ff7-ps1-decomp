@@ -42,7 +42,115 @@ void func_801B0094(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_mod/nonmatchings/text", func_801B01A4);
+void func_801B01A4(void) {
+    MgMat sp10;
+    MgMat sp30;
+    MgSVec sp50;
+    MgSVec sp58;
+    MgSVec sp60;
+    MgVec sp68;
+    MgObj20 *temp_s1_2;
+    MgObj20 *temp_s2;
+    MgSVec *temp_v0_2;
+    MgSVec *temp_v0_5;
+    MgSVec *temp_v1_2;
+    s16 temp_s0;
+    s16 temp_v0;
+    s16 temp_v0_4;
+    s16 temp_v1_4;
+    s16 temp_v1_5;
+    s16 var_s0;
+    s16 var_s5;
+    s32 temp_s1;
+    s32 temp_v1;
+    s32 var_a1;
+
+    temp_s2 = &D_80162978[D_8015169C];
+    if (temp_s2->unk2 >= 0xF) {
+        for (var_s5 = 0; var_s5 < 0xE; var_s5++) {
+            temp_s1 = var_s5;
+            temp_v1 = D_801BA25C + temp_s1;
+            temp_v0_2 = &D_801BA330[(temp_v1 + 1) & 0xF];
+            sp50.vx = temp_v0_2->vx;
+            sp50.vy = temp_v0_2->vy;
+            sp50.vz = temp_v0_2->vz;
+            temp_v1_2 = &D_801BA330[(temp_v1 + 2) & 0xF];
+            sp58.vx = temp_v1_2->vx;
+            sp58.vy = temp_v1_2->vy;
+            sp58.vz = temp_v1_2->vz;
+            sp60.vx = sp58.vx - sp50.vx;
+            sp60.vy = sp58.vy - sp50.vy;
+            sp60.vz = sp58.vz - sp50.vz;
+            func_800D44E8(&sp60, &sp10);
+            temp_v0_4 = D_801BA2E8[temp_s1];
+            sp68.vz = temp_v0_4;
+            sp68.vy = temp_v0_4;
+            sp68.vx = temp_v0_4;
+            func_8003B35C(&sp10, &sp68);
+            sp10.t[0] = sp50.vx;
+            sp10.t[1] = sp50.vy;
+            sp10.t[2] = sp50.vz;
+            func_8003A63C(&D_800FA63C, &sp10, &sp30);
+            func_8003B48C(&sp30);
+            func_8003B51C(&sp30);
+            func_8003B69C(0, 0, 0);
+            { s32 t = D_801BA2E4; D_801BA280.aA = 0x1000 - (t << 8); var_a1 = 0x80;
+            if (t != 0x10) {
+                var_a1 = 0x88;
+            } }
+            D_801BA280.a4 = var_a1;
+            if (temp_s1 == 0) {
+                for (var_s0 = 0; var_s0 < 4; var_s0++) {
+                    D_801BA280.a0 = D_801BA2C8[var_s0];
+                    D_801D23B0 = func_800D29D4(&D_801BA280, D_801517C0 + 0x70, 0xC, D_801D23B0);
+                }
+                D_801BA280.a0 = D_801BA2D8[temp_s2->unk2 % 3];
+                D_801D23B0 = func_800D29D4(&D_801BA280, D_801517C0 + 0x70, 0xC, D_801D23B0);
+            } else {
+                D_801BA280.a0 = D_801BA290[temp_s1];
+                D_801D23B0 = func_800D29D4(&D_801BA280, D_801517C0 + 0x70, 0xC, D_801D23B0);
+            }
+        }
+    }
+    if (D_80062D98 == 0) {
+        if (temp_s2->unk2 < M2C_FIELD(temp_s2, s16 *, 0x1A)) {
+            temp_s2->unk4 = (u16)temp_s2->unk4 + M2C_FIELD(temp_s2, u16 *, 0xC);
+            M2C_FIELD(temp_s2, u16 *, 8) = (u16)(M2C_FIELD(temp_s2, u16 *, 8) + M2C_FIELD(temp_s2, u16 *, 0x10));
+            temp_s2->unk6 = (u16)temp_s2->unk6 + ((s32)(func_80039A74(temp_s2->unk2 * 0x190) * 0x78) >> 0xC);
+        } else {
+            if (M2C_FIELD(temp_s2, s16 *, 0x18) != 0x320) {
+                M2C_FIELD(temp_s2, s16 *, 0x18) += 0x50;
+            }
+            temp_s2->unk6 += ((s32)(func_80039A74(temp_s2->unk2 << 9) * 0x32) >> 0xC) - 0x64;
+        }
+        if ((M2C_FIELD(temp_s2, s16 *, 0x1A) + 5) < temp_s2->unk2) {
+            temp_s0 = (func_80042DA8() % 14) + 1;
+            temp_s1_2 = &D_80162978[func_800BBEAC((s32 *)func_801B0094)];
+            temp_v0_5 = &D_801BA330[(D_801BA25C + temp_s0) & 0xF];
+            temp_s1_2->unk4 = (s16)(u16)temp_v0_5->vx;
+            temp_s1_2->unk6 = (s16)(u16)temp_v0_5->vy;
+            M2C_FIELD(temp_s1_2, u16 *, 8) = (u16)temp_v0_5->vz;
+            temp_s1_2->unk4 += func_80042DA8() % 1000 - 0x1F4;
+            temp_s1_2->unk6 += (func_80042DA8() % 1000) - 0x1F4;
+            M2C_FIELD(temp_s1_2, s16 *, 8) += func_80042DA8() % 1000 - 0x1F4;
+            M2C_FIELD(temp_s1_2, s16 *, 0x16) = 2;
+        }
+        D_801BA330[D_801BA25C].vx = (u16)temp_s2->unk4 + ((s32)(func_80039A74(temp_s2->unk2 << 8) * M2C_FIELD(temp_s2, s16 *, 0x18)) >> 0xC);
+        D_801BA330[D_801BA25C].vz = M2C_FIELD(temp_s2, u16 *, 8) + ((s32)(func_80039B40(temp_s2->unk2 << 8) * M2C_FIELD(temp_s2, s16 *, 0x18)) >> 0xC);
+        D_801BA330[D_801BA25C].vy = (u16)temp_s2->unk6;
+        D_801BA25C = (D_801BA25C - 1) & 0xF;
+        if ((u32)((u16)temp_s2->unk2 - 0x18) < 0x10U) {
+            D_801BA2E4 = (u16)D_801BA2E4 + 1;
+        }
+        if ((M2C_FIELD(temp_s2, s16 *, 0x1A) + 0x32) < temp_s2->unk2) {
+            D_801BA2E4 -= 1;
+            if (D_801BA2E4 == 0) {
+                temp_s2->unk0 = -1;
+            }
+        }
+        temp_s2->unk2 = (u16)temp_s2->unk2 + 1;
+    }
+}
 
 void func_801B081C(void) {
     MgVec sc;

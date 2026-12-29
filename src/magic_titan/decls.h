@@ -4,7 +4,7 @@
 
 #include "main/decls.h"
 M2C_UNK *func_801B0040(void);
-M2C_UNK func_801B5190();
+void func_801B5190(s32 arg0, s32 arg1);
 extern M2C_UNK D_801C0EC8;
 s32 func_801B1A24(s16 **pp);
 extern s16 D_801D3E02[];
@@ -21,7 +21,8 @@ typedef struct { s32 vx; s32 vy; s32 vz; s32 pad; } MgVec;
 typedef struct { s16 m[3][3]; s32 t[3]; } MgMat;
 typedef struct { s16 mode; s16 frames; s32 unk4; s32 unk8; s16 actor; s16 part; MgSVec pos; MgSVec unk18; MgSVec vel; s16 unk28; s16 pad2A; } MgCam;
 typedef struct { s16 unk0; s16 unk2; u8 pad4[8]; s16 *script; MgMat *mat; s16 actor; u8 pad16[0xA]; } MgCamTask;
-typedef struct { s16 vx; s16 vy; s16 vz; u8 pad[0xB96]; } MgActorPos;
+typedef struct { s16 vx; s16 vy; s16 vz; s16 pad0; } TiPos8;
+typedef struct { TiPos8 pos; u8 pad[0xB94]; } MgActorPos;
 extern s16 D_8015169C;
 extern u8 D_80062D98;
 extern MgCam D_801D39A8;
@@ -134,7 +135,7 @@ s32 func_800D29D4(void *, s32, s32, s32);
 void func_800D4484(s32, s32);
 void func_8003B69C(s32, s32, s32);
 void func_8003A3AC(void *, void *, s32, s32, void *);
-s32 func_801B0830(void *, s32, s32, s32, MgMat *, TiPart *);
+s32 func_801B0830(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgMat *arg4, TiPart *arg5);
 extern u8 D_801BD4AC[];
 extern u8 D_801D3A64[];
 extern u8 D_801D38A0[];
@@ -156,6 +157,22 @@ extern u8 D_801D393C[];
 extern u8 D_801D394C[];
 extern s16 D_801D3956;
 void func_801B3C2C(void);
-s32 func_801B0E64(void *, s32, s32, s32, MgMat *, TiPart *);
+s32 func_801B0E64(void *arg0, s32 arg1, s32 arg2, s32 arg3, MgMat *arg4, TiPart *arg5);
+extern M2C_UNK D_801D390C;
+extern s32 D_801D3910;
+extern s16 D_801D3916;
+extern u8 D_801B5468[];
+extern u8 D_801D39A0;
+extern u8 D_801D399C;
+extern s32 D_801D3DA4;
+extern s16 D_801517B4;
+extern MgSVec D_801D35B4;
+extern u8 D_801D36D8;
+extern u8 D_801D35CC;
+extern s32 D_801D3DD4[];
+void func_800D2538(void *, void *);
+void func_800D54EC(s32, void *);
+extern MgVec D_801D35BC;
+typedef struct { u32 tag; } TiHdr;
 
 #endif /* MAGIC_TITAN_DECLS_H */

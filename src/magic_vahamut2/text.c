@@ -1197,7 +1197,77 @@ void func_801B3904(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B3B84);
+void func_801B3B84(void) {
+    MgTask *temp_s2;
+    MgTask *temp_s6;
+    s16 var_s7;
+    s32 t;
+    s32 temp_lo;
+    s32 temp_ret;
+    s32 temp_s0;
+    s32 temp_s1;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_s5;
+    s32 var_v0_2;
+    s32 temp_v1_4;
+    u8 pad[8];
+
+    temp_s6 = &D_80162978[D_8015169C];
+    if (D_80062D98 != 0) {
+        return;
+    }
+    t = temp_s6->unk2;
+    if (t < 0x19) {
+        var_s4 = t * -0x6F;
+        var_s5 = 5;
+        var_s7 = 0;
+    } else if ((t -= 0x19) < 0x14) {
+        temp_s6->unk2++;
+        return;
+    } else {
+        t -= 0x14;
+        if (t >= 0x4B) {
+            temp_s6->unk0 = -1;
+            return;
+        }
+        var_s4 = -(t * 0xC8);
+        var_s5 = 1;
+        var_s7 = 0x200;
+    }
+    var_s3 = 0;
+    if (var_s5 != 0) {
+        do {
+            s32 x;
+            temp_s2 = &D_80162978[func_800BBEAC((s32 *)func_801B3904)];
+            temp_ret = func_80042DA8();
+            temp_s2->unk0 = temp_ret % 3;
+            temp_s1 = func_80042DA8(temp_ret / 3) & 0xFFF;
+            M2C_FIELD(D_801EF1C0, s16 *, 0) = (s16)((u32)(func_80039A74(temp_s1) * 0x7D) >> 7);
+            M2C_FIELD(D_801EF1C0, s16 *, 4) = (s16)((u32)(func_80039B40(temp_s1) * 0x7D) >> 7);
+            temp_s1 = func_80042DA8() & 0xFFF;
+            x = M2C_FIELD(D_801EF1C0, s16 *, 0) * temp_s1;
+            temp_s2->unk6 = var_s4 + ((s32)((0x1000 - temp_s1) * 0xFA0) >> 0xC);
+            temp_s2->unk4 = (s16)(x >> 0xC);
+            temp_s2->unk8 = (s16)((s32)(M2C_FIELD(D_801EF1C0, s16 *, 4) * temp_s1) >> 0xC);
+            temp_s0 = func_80042DA8((s32)D_801EF1C0) % 100;
+            temp_lo = temp_s0 * func_80039A74(temp_s1);
+            temp_s2->unkE = 0;
+            temp_s2->unkC = (s16)(temp_lo >> 0xC);
+            temp_s2->unk10 = (s16)((s32)(temp_s0 * func_80039B40(temp_s1)) >> 0xC);
+            var_v0_2 = func_80042DA8();
+            temp_v1_4 = var_v0_2;
+            if (temp_v1_4 < 0) {
+                var_v0_2 = temp_v1_4 + 0xFF;
+            }
+            temp_s2->unk18 = (temp_v1_4 - ((var_v0_2 >> 8) << 8)) + 0x100;
+            M2C_FIELD(temp_s2, s32 *, 0x14) = (s32)(func_80042DA8() & 0xFFFFFF);
+            temp_s2->unk1A = var_s7;
+            var_s3 += 1;
+        } while (var_s3 < var_s5);
+    }
+    temp_s6->unk2 = (u16)temp_s6->unk2 + 1;
+}
 
 void func_801B3E50(void) {
     MgTask *p;
@@ -1505,7 +1575,86 @@ done:
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B4DD4);
+void func_801B4DD4(void) {
+    MgTask *p;
+    s32 t;
+    s32 k;
+    s32 sp20;
+    s32 sp24;
+    s32 i;
+    Vh2PolyG4 *p1;
+    Vh2PolyG4 *p2;
+
+    p = &D_80162978[D_8015169C];
+    t = p->unk2;
+    if (t >= 0xDA) {
+        t -= 0xDA;
+        if (t < 0x2A) {
+            k = (t << 12) / 42;
+            k = (k * 3 << 10) >> 12;
+            func_8003B69C(0, 0, 0);
+            func_8003B710(D_801EF398, k, &sp20);
+            func_8003B710(D_801EF39C, k, &sp24);
+            *(u32 *)&D_801EF2C8[D_801EF3A0].r0 = (sp20 & 0xFFFFFF) | 0x60000000;
+            *(u32 *)&D_801EF308[D_801EF3A0].r2 =
+                *(u32 *)&D_801EF308[D_801EF3A0].r3 =
+                *(u32 *)&D_801EF350[D_801EF3A0].r0 =
+                *(u32 *)&D_801EF350[D_801EF3A0].r1 = (sp24 & 0xFFFFFF) | 0x3A000000;
+        } else {
+            t -= 0x2A;
+            if (t < 0xF) {
+                k = 0x1000 - ((t << 12) / 15);
+                k = (k * 3 << 10) >> 12;
+                func_8003B69C(0, 0, 0);
+                func_8003B710(D_801EF398, k, &sp20);
+                func_8003B710(D_801EF39C, k, &sp24);
+                *(u32 *)&D_801EF2C8[D_801EF3A0].r0 = (sp20 & 0xFFFFFF) | 0x60000000;
+                *(u32 *)&D_801EF308[D_801EF3A0].r2 =
+                    *(u32 *)&D_801EF308[D_801EF3A0].r3 =
+                    *(u32 *)&D_801EF350[D_801EF3A0].r0 =
+                    *(u32 *)&D_801EF350[D_801EF3A0].r1 = (sp24 & 0xFFFFFF) | 0x3A000000;
+            } else {
+                t -= 0xF;
+                if (t < 0x5F) {
+                    if (t == 0) {
+                        for (i = 0; i < 2; i++) {
+                            *(u32 *)&D_801EF2C8[i].r0 = *(u32 *)D_801EF398 | 0x60000000;
+                            *(u32 *)&D_801EF308[i].r2 =
+                                *(u32 *)&D_801EF308[i].r3 =
+                                *(u32 *)&D_801EF350[i].r0 =
+                                *(u32 *)&D_801EF350[i].r1 = *(u32 *)D_801EF39C | 0x3A000000;
+                        }
+                    }
+                } else {
+                    p->unk0 = -1;
+                    return;
+                }
+            }
+        }
+    }
+    func_80046794(D_801517C0 + 0x406C, (s32)&D_801EF2C8[D_801EF3A0]);
+    *(MgMat *)D_801EF3BC = D_801F1AC0;
+    func_800D461C(D_801EF3BC);
+    D_801EF3BC->v28 = 0x3800;
+    D_801EF3BC->v24 = 0x3800;
+    D_801EF3BC->v20 = 0x3800;
+    ((void (*)(MgMat *, s32 *))func_8003B35C)(&D_801EF3BC->m, &D_801EF3BC->v20);
+    func_8003B48C(&D_801EF3BC->m);
+    func_8003B51C(&D_801EF3BC->m);
+    func_8003BC0C(&D_801EF3A4, &D_801EF3AC, &D_801EF3B4, (s32 *)&D_801EF3BC->x0, (s32 *)&D_801EF3BC->x1, (s32 *)&D_801EF3BC->x2, (s32 *)&D_801EF3BC->x3, (s32 *)&D_801EF3BC->x4);
+    p1 = &D_801EF308[D_801EF3A0];
+    D_801EF308[D_801EF3A0].y0 = p1->y1 = D_801EF3BC->y1;
+    D_801EF308[D_801EF3A0].y2 = p1->y3 = D_801EF3BC->y0;
+    p2 = &D_801EF350[D_801EF3A0];
+    D_801EF350[D_801EF3A0].y0 = p2->y1 = D_801EF3BC->y0;
+    D_801EF350[D_801EF3A0].y2 = p2->y3 = D_801EF3BC->y2;
+    func_80046794(D_801517C0 + 0x4060, (s32)p1);
+    func_80046794(D_801517C0 + 0x4060, (s32)&D_801EF350[D_801EF3A0]);
+    D_801EF3A0 ^= 1;
+    if (D_80062D98 == 0) {
+        p->unk2++;
+    }
+}
 
 void func_801B5238(void) {
     MgTask *p;
@@ -2211,7 +2360,69 @@ void func_801B7254(void) {
     D_801EF498 ^= 1;
 }
 
-INCLUDE_ASM("../asm/us/magic_vahamut2/nonmatchings/text", func_801B7340);
+void func_801B7340(void) {
+    MgTask *temp_s0;
+    MgTask *temp_s2;
+    s32 t;
+    s32 temp_v0;
+    s16 a0;
+
+    temp_s2 = &D_80162978[D_8015169C];
+    if (D_80062D98 != 0) {
+        return;
+    }
+    t = temp_s2->unk2;
+    if (t < 0xCF) {
+        temp_s2->unk2++;
+    } else {
+        t -= 0xCF;
+        if (t < 0x6E) {
+            if (t == 0) {
+                temp_s0 = func_800D4FA8(1);
+                func_8003B2CC((MgMat *)&D_801EEDD8, &D_801EF49C, D_801EF4A8);
+                temp_s0->unk4 = D_801EF4A8->vx + D_801EEDEC;
+                temp_s0->unk6 = D_801EF4A8->vy + D_801EEDF0;
+                temp_s0->unk8 = D_801EF4A8->vz + D_801EEDF4;
+                do {
+                    temp_s0->unk10 = (u16)D_801EEDD2 + 0x800;
+                } while (0);
+            }
+            temp_v0 = func_801B16E4((t << 0xC) / 110, 0x3E0);
+            D_801EF49E = ((temp_v0 * 0x2BC0) >> 0xC) - 0x2710;
+        } else {
+            t -= 0x6E;
+            if (t >= 0x70) {
+                t -= 0x70;
+                if (t < 0xF) {
+                    s32 y;
+                    temp_v0 = func_801B16E4((t << 0xC) / 15, 0x1C0);
+                    y = -(temp_v0 * 0x1F40) >> 0xC;
+                    a0 = y - 0x2710;
+                    D_801EF49E = 0x4B0;
+                    D_801EF49C.vx = 0;
+                    D_801EEDF8.vx = 0;
+                    D_801EEDFA = -0x5DC;
+                    D_801EF4A0 = a0;
+                    D_801EEDFC = y - 0x1D4C;
+                } else {
+                    t -= 0xF;
+                    if (t >= 0x4B) {
+                        temp_s2->unk0 = -1;
+                        return;
+                    }
+                    if (t == 0x4A) {
+                        func_800D4FA8(2);
+                    }
+                }
+            }
+        }
+        func_8003B2CC((MgMat *)&D_801EEDD8, &D_801EF49C, D_801EF4A8);
+        M2C_FIELD(D_801EF4A4, s16 *, 0x168) = D_801EF4A8->vx + D_801EEDEC;
+        M2C_FIELD(D_801EF4A4, s16 *, 0x16A) = D_801EF4A8->vy + D_801EEDF0;
+        M2C_FIELD(D_801EF4A4, s16 *, 0x16C) = D_801EF4A8->vz + D_801EEDF4;
+        temp_s2->unk2 = (u16)temp_s2->unk2 + 1;
+    }
+}
 
 void func_801B7610(void) {
     MgTask *p;

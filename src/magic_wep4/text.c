@@ -14,7 +14,7 @@ void func_801B0074(s16 arg0, s16 *arg1, s16 *arg2) {
 
     lo = 0x7FFF;
     hi = -0x8000;
-    for (i = 0; i < D_801518F4[arg0][0]; i++) {
+    for (i = 0; i < D_801518F4[arg0].f0; i++) {
         func_800D3994(arg0, i, &v);
         t = v.vy;
         if (t < lo) {
@@ -28,7 +28,78 @@ void func_801B0074(s16 arg0, s16 *arg1, s16 *arg2) {
     *arg2 = hi;
 }
 
-INCLUDE_ASM("../asm/us/magic_wep4/nonmatchings/text", func_801B0178);
+extern MgSVec D_801EF538[10];
+extern MgSVec D_801EF588[10];
+extern u8 D_801EF5D8[10];
+
+void func_801B0178(void) {
+    MgSVec sp10;
+    MgSVec sp18;
+    MgSVec sp20;
+    MgMat sp28;
+    MgTask *p;
+    s32 idx;
+
+    if (D_80062D98 != 0) {
+        return;
+    }
+    p = &D_80162978[D_8015169C];
+    idx = p->unk1C;
+    if (p->unk2 == 0) {
+        D_801EF538[idx] = D_801518F4[idx].sub.pos;
+        D_801EF588[idx] = D_801518F4[idx].sub.rot;
+        D_801EF5D8[idx] = D_801518F4[idx].f15;
+        D_801518F4[idx].f15 |= 0x11;
+        func_801B0074(idx, &p->unkC, &sp10.vx);
+        func_800D3994(idx, D_801518F4[idx].f1B, &p->unk4);
+        p->unk14 = func_80042DA8() % 180 + 0xA8;
+        p->unk16 = func_80042DA8() % 208 + 0x96;
+        p->unk18 = -(func_80042DA8() % 200 + 0x226);
+        p->unk1A = func_80042DA8() % 14 + 0x22;
+        p->unk12 = D_801EF538[idx].vy;
+        p->unk2++;
+        return;
+    }
+    p->unk12 += p->unk18;
+    p->unk18 += p->unk1A;
+    p->unk1A += p->unk1A >> 4;
+    D_801518F4[idx].sub.rot.vx += p->unk14;
+    D_801518F4[idx].sub.rot.vz += p->unk16;
+    func_8003C21C(&D_801518F4[idx].sub.rot, &sp28);
+    sp10.vx = p->unk4 - D_801EF538[idx].vx;
+    sp10.vy = p->unk6 - D_801EF538[idx].vy;
+    sp10.vz = p->unk8 - D_801EF538[idx].vz;
+    func_8003B2CC(&sp28, &sp10, &sp18);
+    sp20.vx = D_801EF538[idx].vx + sp10.vx - sp18.vx;
+    sp20.vy = p->unk12 + (D_801EF538[idx].vy + sp10.vy - sp18.vy) - p->unk6;
+    sp20.vz = D_801EF538[idx].vz + sp10.vz - sp18.vz;
+    if (p->unk12 < D_801EF538[idx].vy) {
+        if (p->unk14 != 0) {
+            D_801518F4[idx].sub.pos = sp20;
+        }
+    } else if (p->unk14 != 0 && p->unk16 != 0) {
+        D_801518F4[idx].sub.pos = D_801EF538[idx];
+        D_801518F4[idx].sub.pos.vy = p->unk6;
+        D_801518F4[idx].sub.rot.vx = 0x800;
+        D_801518F4[idx].sub.rot.vy = ((u16)p->unk14 + (u16)p->unk16) * 4;
+        D_801518F4[idx].sub.rot.vz = 0;
+        p->unk16 = 0;
+        p->unk14 = 0;
+        func_800D5774(idx);
+    }
+    if (p->unk2 >= 0x1E) {
+        D_801518F4[idx].sub.pos = D_801EF538[idx];
+        D_801518F4[idx].sub.rot = D_801EF588[idx];
+        if (!(D_801EF5D8[idx] & 0x10)) {
+            D_801518F4[idx].f15 &= 0xEF;
+        }
+        if (!(D_801EF5D8[idx] & 1)) {
+            D_801518F4[idx].f15 &= 0xFE;
+        }
+        p->unk0 = -1;
+    }
+    p->unk2++;
+}
 
 void func_801B08D0(void) {
     MgSVec rot;
@@ -873,7 +944,7 @@ void func_801B2A4C(void) {
         for (i = 0; i < D_801EF534; i++) {
             e = &D_80162978[func_800BBEAC(func_801B0B0C)];
             func_800D3994(i, D_8015190F[i][0], &e->unk4);
-            len = D_801518F4[i][1] * 3;
+            len = D_801518F4[i].f2 * 3;
             e->unk4 += func_80042DA8() % (len * 2) - len;
             e->unk6 = 0;
             e->unk8 += func_80042DA8() % (len * 2) - len;

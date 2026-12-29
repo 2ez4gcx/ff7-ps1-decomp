@@ -83,7 +83,7 @@ extern u16 D_801D3BDA;
 extern MgVec D_801BBBA4;
 extern MgMat D_801D3BDC;
 void func_801B1878(void);
-extern M2C_UNK func_801B1D00;
+void func_801B1D00(void);
 typedef struct { void *unk0; s32 unk4; s16 unk8; s16 unkA; s16 unkC; s16 unkE; } MgScratch;
 MgMat *func_8003B16C(MgMat *, MgMat *);
 MgMat *func_8003A63C(MgMat *, MgMat *, MgMat *);
@@ -100,6 +100,14 @@ void func_801B11F8(void);
 void func_8003B35C(MgMat *, MgVec *);
 void func_801B0F20(void);
 s32 func_80042DA8();
-extern u8 D_801518F6[][0xB9C];
+extern s16 D_801518F6[][0xB9C / 2];
+extern s32 D_801D3BBC;
+extern s16 D_801D3BD6;
+extern s16 D_801D3BD8;
+extern struct { s32 a; s16 b; s16 c; s16 d; s16 e; s32 f; s32 g; } D_801D3C04[];
+extern s32 D_801D3C7C[];
+extern s32 D_801D3C94;
+extern s32 D_801D3C98;
+extern s32 D_801D3C9C;
 
 #endif /* MAGIC_WPYU_DECLS_H */

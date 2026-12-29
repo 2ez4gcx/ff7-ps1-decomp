@@ -571,7 +571,96 @@ s32 func_801B17C8(void) {
     return func_800D55F4(0x20, func_800D56A8(&p->unk4), 0x174);
 }
 
-INCLUDE_ASM("../asm/us/magic_sflea/nonmatchings/text", func_801B1938);
+void func_801B1938(void) {
+    u8 sp10[4];
+    MgTask *p;
+    SfEnt *ent;
+    s32 i;
+    s32 j;
+    s32 v;
+    s32 val;
+
+    if (D_801EBD5C[3] != 0) {
+        func_8003B69C(D_801EBD5C[0], D_801EBD5C[1], D_801EBD5C[2]);
+        sp10[2] = 0;
+        sp10[1] = 0;
+        sp10[0] = 0;
+        func_8003B710(sp10, D_801EBD60.v, sp10);
+        D_801EBD5C[3] = 1;
+        func_801B0074(sp10[0], sp10[1], sp10[2]);
+        D_800F8380 |= 7;
+    } else {
+        D_800F8380 &= 0xF8;
+    }
+
+    if (D_80062D98 == 0) {
+        p = (MgTask *)&D_80162978[D_8015169C];
+        if (p->unk2 == 0) {
+            for (i = 0; i < 10; i++) {
+                D_801EBD64[i].s0 = D_801518E4[i].s14;
+                D_801EBD64[i].s2 = D_801518E4[i].b24;
+                D_801EBD64[i].b4 = D_801518E4[i].b28;
+                D_801EBD64[i].b5 = D_801518E4[i].b29;
+                D_801EBD64[i].b6 = D_801518E4[i].b2A;
+                D_801518E4[i].b25 |= 1;
+                D_801518E4[i].s14 = 0;
+                ent = &D_801518E4[i];
+                ent->b2A = 0;
+                ent->b29 = 0;
+                D_801518E4[i].b28 = 0;
+            }
+        }
+        if (p->unk2 < 8) {
+            val = p->unk2 << 9;
+            for (j = 9 * 0xB9C; j >= 0; j -= 0xB9C) {
+                *(s16 *)((u8 *)D_801518E4 + j + 0x14) = val;
+            }
+        } else if (p->unk2 >= 0x55) {
+            val = 0x1000 - ((p->unk2 - 0x55) << 9);
+            if (val < 0) {
+                val = 0;
+            }
+            for (j = 9 * 0xB9C; j >= 0; j -= 0xB9C) {
+                *(s16 *)((u8 *)D_801518E4 + j + 0x14) = val;
+            }
+        }
+        if (p->unk2 < 8) {
+            v = p->unk2 << 9;
+            if ((s16)v > 0x1000) {
+                v = 0x1000;
+            }
+        } else if (p->unk2 >= 0x55) {
+            s32 t = p->unk2 - 0x55;
+            s32 d;
+            t <<= 9;
+            d = 0x1000 - t;
+            gte_copy(v, d);
+            if ((s16)d < 0) {
+                v = 0;
+            }
+            gte_use(t);
+        } else {
+            v = 0x1000;
+        }
+        if (p->unk2 == 8) {
+            func_800BBEAC((M2C_UNK *)func_801B17C8);
+        }
+        if (p->unk2 >= 0x5D) {
+            for (i = 0; i < 10; i++) {
+                D_801518E4[i].b25 &= ~1;
+                D_801518E4[i].s14 = D_801EBD64[i].s0;
+                D_801518E4[i].b24 = D_801EBD64[i].s2;
+                D_801518E4[i].b28 = D_801EBD64[i].b4;
+                D_801518E4[i].b29 = D_801EBD64[i].b5;
+                D_801518E4[i].b2A = D_801EBD64[i].b6;
+            }
+            v = 0;
+            p->unk0 = -1;
+        }
+        D_800F5B74.v = v;
+        p->unk2++;
+    }
+}
 
 INCLUDE_RODATA("../asm/us/magic_sflea/nonmatchings/text", D_801B0000);
 

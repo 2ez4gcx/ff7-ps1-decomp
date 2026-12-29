@@ -138,5 +138,9 @@ extern u8 D_801F356C[];
 extern u8 D_801F3574[];
 extern MgMat D_801F357C;
 extern s16 D_801F3584;
+extern s32 D_801CB328;
+extern MgSVec D_801CB32C[];
+extern s16 D_801F403E[][4];
+extern s16 D_801F4040[][4];
 
 #endif /* MAGIC_RIVA_DECLS_H */

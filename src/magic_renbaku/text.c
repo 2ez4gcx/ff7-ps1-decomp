@@ -118,7 +118,49 @@ void func_801B02D0(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_renbaku/nonmatchings/text", func_801B067C);
+void func_801B067C(void) {
+    MgSVec sp10;
+    u8 sp18[0x30];
+    MgTask *base;
+    MgTask *s0;
+    MgVec *s1;
+    MgVec *p;
+    s32 r;
+    s32 k;
+    s32 c;
+
+    D_80162978[D_8015169C].unk0 = -1;
+    base = D_80162978;
+    s0 = &base[func_800BBEAC((M2C_UNK *)func_801B02D0)];
+    func_800D54EC(D_801D9174, &s0->unk4);
+    r = func_80042DA8();
+    s0->unk10 = 0x360;
+    s0->unk12 = 0x6C0;
+    s0->unk14 = 0x170A;
+    s0->unkC = s0->unkE = (r % 60) + 0xC8;
+    s1 = &D_801D9B44;
+    gte_use(s1);
+    s1->vx = s0->unk4 - D_80158D00;
+    D_801D9B44.vy = 0;
+    gte_copy(p, s1);
+    D_801D9B44.vz = s0->unk8 - D_80158D04;
+    func_8003A08C(s1, p);
+    k = 0xEA0;
+    sp10.vx = s0->unk4 - ((s1->vx * k) >> 12);
+    sp10.vy = s0->unk6;
+    sp10.vz = s0->unk8 - ((D_801D9B44.vz * k) >> 12);
+    c = 0xF9;
+    s0->unk18 = c;
+    *(MgSVec *)&D_801D9B3C = sp10;
+    ((MgVec *)&D_801D9B54)->vy = 0;
+    ((MgVec *)&D_801D9B64)->vy = 0;
+    ((MgVec *)&D_801D9B54)->vx = -D_801D9B44.vz;
+    ((MgVec *)&D_801D9B54)->vz = s1->vx;
+    ((MgVec *)&D_801D9B64)->vx = (s1->vx * c) >> 12;
+    ((MgVec *)&D_801D9B64)->vz = (D_801D9B44.vz * c) >> 12;
+    *(MgSVec *)&s0->unk4 = *(MgSVec *)&D_801D9B3C;
+    D_801D9B34 = *(MgSVec *)&s0->unk4;
+}
 
 INCLUDE_RODATA("../asm/us/magic_renbaku/nonmatchings/text", D_801B0000);
 

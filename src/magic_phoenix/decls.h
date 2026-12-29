@@ -183,5 +183,23 @@ typedef struct { s16 vi[3]; u8 col; u8 pad7; u32 uv0; u16 uv1; u16 uv2; } VhFt3;
 typedef struct { s16 vi[4]; u32 uv0; u16 uv1; u16 uv2; u16 uv3; u8 col; u8 pad13; } VhFt4;
 typedef struct { u32 addr : 24; u32 len : 8; } VhTag;
 typedef struct { u8 *data; u32 f4; u8 pad8[2]; s16 fA; u16 fC; } VhModel;
+void func_8003B2CC(MgMat *, MgVec *, MgSVec *, MgSVec *);
+void func_800D41FC(MgMat *, void *, void *);
+void *func_800D4FA8(s32);
+void func_800D55F4(s32, s32, s32, s32, s32);
+void func_800D5774(s32);
+void func_801B35F8(void);
+extern MgMat D_800FA63C;
+extern u16 D_801031EA;
+extern u16 D_801031EC;
+extern u8 D_80153F34[];
+extern u16 D_80158D02;
+extern u16 D_80158D04;
+extern MgSVec D_801EC85C;
+extern u16 D_801EC864;
+extern MgSVec D_801EC86C;
+extern u8 *D_801EC87C;
+typedef struct { u32 tag; u32 code; u32 x0; u8 u0; u8 v0; u16 clut; u32 x1; u8 u1; u8 v1; u16 tpage; u32 x2; u8 u2; u8 v2; u16 pad1; u32 x3; u8 u3; u8 v3; u16 pad2; } MgPhxPoly;
+typedef struct { s32 p0; s32 p1; s32 p2; s32 p3; MgPhxPoly poly[2]; } MgPhxQ;
 
 #endif /* MAGIC_PHOENIX_DECLS_H */

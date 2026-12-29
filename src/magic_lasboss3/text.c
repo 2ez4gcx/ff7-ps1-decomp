@@ -1128,7 +1128,59 @@ void func_801B3C4C(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_lasboss3/nonmatchings/text", func_801B3DB8);
+void func_801B3DB8(void) {
+    MgTask *p;
+    MgMat m;
+    MgSVec rot;
+    MgVec scale;
+    s32 c;
+    s16 a;
+    s16 b;
+
+    p = (MgTask *)&D_80162978[D_8015169C];
+    rot.vx = -(p->unk2 * 0x100);
+    rot.vy = p->unk2 * 0x64;
+    rot.vz = p->unk2 * 0x14;
+    func_8003C21C(&rot, &m);
+    scale.vx = scale.vy = scale.vz = p->unk18;
+    func_8003B35C(&m, &scale);
+    m.t[0] = p->unk4;
+    m.t[1] = p->unk6;
+    m.t[2] = p->unk8;
+    func_8003A63C(&D_800FA63C, &m, &m);
+    func_8003B48C(&m);
+    func_8003B51C(&m);
+    do {
+        D_801BB8DC = *D_801BB8EC[p->unk16];
+    } while (0);
+    a = p->unk2;
+    b = p->unk14;
+    if (a < b - 8) {
+        D_801BB8E0 = 0;
+        D_801BB8E6 = 0x80;
+    } else {
+        s32 d;
+        do {
+            d = (s16)(b - a) << 7;
+        } while (0);
+        D_801BB8E0 = 8;
+        D_801BB8E6 = (u32)func_80039A74(d) >> 5;
+    }
+    D_80163C74 = func_800D29D4(&D_801BB8DC, D_801517C0 + 0x70, 0xC, D_80163C74);
+    if (D_80062D98 == 0) {
+        p->unkC = (p->unkC * D_801BA9B0) >> 12;
+        p->unkE = (p->unkE * D_801BA9B0) >> 12;
+        p->unk10 = (p->unk10 * D_801BA9B0) >> 12;
+        p->unkE += p->unk1A;
+        p->unk4 += p->unkC;
+        p->unk6 += p->unkE;
+        p->unk8 += p->unk10;
+        p->unk2++;
+        if (p->unk2 == p->unk14) {
+            p->unk0 = -1;
+        }
+    }
+}
 
 void func_801B4004(void) {
     MgTask *p;

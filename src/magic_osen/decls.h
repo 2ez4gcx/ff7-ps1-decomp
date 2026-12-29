@@ -62,7 +62,7 @@ extern s32 D_801D2D0C[];
 extern u16 D_801D2D04;
 extern s16 D_801D2D22[];
 void func_801B0718(void);
-void func_801B040C(s16, s16, s16, s16);
+void func_801B040C(s16 arg0, s16 arg1, s16 arg2, s16 arg3);
 extern s32 D_801D2A0C;
 extern u8 D_801D2CFC[];
 extern s16 D_801D2D00[];
@@ -74,5 +74,7 @@ s32 func_80042DA8(void);
 s32 func_800BC04C(void (*)());
 void func_800D5774(s32);
 extern u8 D_8015190F[][0xB9C];
+s32 func_8003BC9C(s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s16 *, s32 *, s32 *);
+typedef struct { s32 tag; s32 r0; s16 x0; s16 y0; u8 u0; u8 v0; u16 clut; s16 x1; s16 y1; u8 u1; u8 v1; u16 tpage; s16 x2; s16 y2; u8 u2; u8 v2; s16 pad22; s16 x3; s16 y3; u8 u3; u8 v3; s16 pad26; } OsenPoly;
 
 #endif /* MAGIC_OSEN_DECLS_H */

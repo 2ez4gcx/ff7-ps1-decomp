@@ -74,7 +74,99 @@ void func_801B01A8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_triangle/nonmatchings/text", func_801B0320);
+typedef struct { u32 z_00; u8 z_04[6]; u16 z_0A; u8 z_0C[4]; } Tri10;
+typedef struct { u8 z_00[0xA]; s16 z_0A; u8 z_0C[0x1E]; } Tri28;
+typedef struct { u8 z_00[0xA]; s16 z_0A; u8 z_0C[0x1E]; } Tri28b;
+
+extern u16 D_801D30F8;
+extern Tri10 D_801D30FC;
+extern Tri28 D_801D310C;
+extern u32 D_801D311C[];
+extern Tri28b D_801D3134;
+
+void func_801B0320(void) {
+    MgMat sp10;
+    MgMat sp30;
+    MgMat sp50;
+    MgMat sp70;
+    MgVec sp90;
+    MgSVec spA0;
+    MgSVec spA8;
+    MgTask *task;
+    s16 i;
+
+    task = &D_80162978[D_8015169C];
+    if (task->unk2 < 0xF && ((u16)task->unk2 % 2)) {
+        goto skip;
+    }
+    spA0.vx = task->unk16;
+    spA0.vy = task->unk16 + 0x800;
+    spA0.vz = 0;
+    func_8003C21C(&spA0, &sp10);
+    sp90.vx = sp90.vy = sp90.vz = task->unk18;
+    func_8003B35C(&sp10, &sp90);
+    sp10.t[0] = task->unk4;
+    sp10.t[1] = task->unk6;
+    sp10.t[2] = task->unk8;
+    func_8003A63C(&D_800FA63C, &sp10, &sp30);
+    func_8003B48C(&sp30);
+    func_8003B51C(&sp30);
+    func_8003B69C(0, 0, 0);
+    D_801D30FC.z_0A = D_801D30F8;
+    D_801D30FC.z_00 = D_801D311C[task->unk2 % 6];
+    D_801EB1C0 = func_800D29D4(&D_801D30FC, D_801517C0 + 0x70, 0xC, D_801EB1C0);
+    D_801D310C.z_0A = 0x1000 - (D_801D30F8 << 5);
+    D_801EB1C0 = func_800D29D4(&D_801D310C, D_801517C0 + 0x70, 0xC, D_801EB1C0);
+    D_801D3134.z_0A = 0x1000 - (D_801D30F8 << 5);
+    D_801EB1C0 = func_800D29D4(&D_801D3134, D_801517C0 + 0x70, 0xC, D_801EB1C0);
+    spA0.vx = task->unk16;
+    spA0.vy = task->unk16 + 0x800;
+    spA0.vz = 0;
+    func_8003C21C(&spA0, &sp10);
+    i = 0;
+    do {
+        spA8.vx = 0x4D8;
+        spA8.vy = i * 0x555;
+        spA8.vz = 0;
+        func_8003C21C(&spA8, &sp30);
+        func_8003A79C(&sp10, &sp30, &sp50);
+        func_8003B35C(&sp50, &sp90);
+        sp50.t[0] = task->unk4;
+        sp50.t[1] = task->unk6;
+        sp50.t[2] = task->unk8;
+        func_8003A63C(&D_800FA63C, &sp50, &sp50);
+        func_8003B48C(&sp50);
+        func_8003B51C(&sp50);
+        D_801D3134.z_0A = 0x1000 - (D_801D30F8 << 5);
+        D_801EB1C0 = func_800D29D4(&D_801D3134, D_801517C0 + 0x70, 0xC, D_801EB1C0);
+        i++;
+    } while (i < 3);
+skip:
+    if (D_80062D98 == 0) {
+        if (task->unk2 < 0xF) {
+            D_801D30F8 += 8;
+        }
+        if ((u16)(task->unk2 - 0xF) < 5U) {
+            task->unk4 += task->unkC;
+            task->unk6 += task->unkE;
+            task->unk8 += task->unk10;
+            task->unk16 += 0x80;
+        }
+        if ((u16)(task->unk2 - 0x14) < 5U) {
+            task->unk16 += 0x80;
+        }
+        if (task->unk2 >= 0x19) {
+            task->unk16 += 0x100;
+            task->unk18 -= 0x7D0;
+            task->unk6 += 0x50;
+            D_801D30F8 -= 4;
+        }
+        task->unk2++;
+        if (task->unk2 == 0x28) {
+            task->unk0 = -1;
+        }
+    }
+}
 
 void func_801B07A0(void) {
     MgMat m[2];

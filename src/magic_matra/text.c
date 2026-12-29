@@ -93,7 +93,284 @@ void func_801B04A8(void) {
     }
 }
 
-INCLUDE_ASM("../asm/us/magic_matra/nonmatchings/text", func_801B0574);
+void func_801B0574(void)
+{
+  typedef struct 
+  {
+    s32 st;
+    s32 step;
+    s32 scale;
+    s32 timer;
+    s32 maxDist;
+    s32 dist;
+    s32 pad18;
+    u8 pad1C[8];
+    MgSVec pos;
+    MgSVec dst;
+    MgSVec rot;
+    struct 
+    {
+      s32 vx;
+      s32 vy;
+      s32 vz;
+    } dir;
+    s32 spd;
+    struct 
+    {
+      s32 vx;
+      s32 vy;
+      s32 vz;
+    } vel;
+    s32 spd2;
+    struct 
+    {
+      s32 vx;
+      s32 vy;
+      s32 vz;
+    } acc;
+    s32 accel;
+    s32 minDist;
+    s32 head;
+    s32 tail;
+    MgSVec ring[6];
+    u8 padA8[0x30];
+  } MatraObj2;
+  MgSVec sp10;
+  MgSVec sp18;
+  MgSVec sp20;
+  MgSVec sp28;
+  MgVec sp30;
+  MgVec sp40;
+  MgMat sp50;
+  MgTask *t_s5;
+  MgTask *q;
+  MatraObj2 *t_s3;
+  MtBeam *t_s4;
+  s16 t_s6;
+  s32 t_s1;
+  s32 t_s0;
+  s32 t_s2;
+  s32 t_a3;
+  s32 t_v0;
+  s32 i;
+  t_s5 = &D_80162978[D_8015169C];
+  t_s4 = (MtBeam *) 0x1F800000;
+  t_s3 = &((MatraObj2 *) D_801DC8BC)[t_s5->unk4];
+  gte_use(t_s4);
+  t_s6 = (u16) t_s5->unk2;
+  if (D_80062D98 != 0)
+  {
+    t_v0 = 0x63;
+  }
+  else
+  {
+    t_v0 = *((u16 *) (&t_s3->st));
+  }
+  do { t_s1 = 0; } while (0);
+  switch ((s16) t_v0)
+  {
+    case 0:
+      t_s3->st = 1;
+      t_s3->scale = D_801DC8AC + (D_801DC8AC >> 1);
+      t_s3->step = (s16) (D_801DC8AC / 10);
+
+    case 1:
+      sp10.vx = (t_s3->step * t_s3->vel.vx) >> 12;
+      sp10.vy = (t_s3->step * t_s3->vel.vy) >> 12;
+      sp10.vz = (t_s3->step * t_s3->vel.vz) >> 12;
+      t_s3->pos.vx += sp10.vx;
+      t_s3->pos.vy += sp10.vy;
+      t_s3->pos.vz += sp10.vz;
+      t_a3 = (func_80039A74((t_s6 + 1) * 0xAA) * t_s3->scale) >> 12;
+      sp20.vx = t_s3->pos.vx + ((t_a3 * (-t_s3->dir.vx)) >> 12);
+      sp20.vy = t_s3->pos.vy + ((t_a3 * (-t_s3->dir.vy)) >> 12);
+      sp20.vz = t_s3->pos.vz + ((t_a3 * (-t_s3->dir.vz)) >> 12);
+      t_s1 = 1;
+      if (t_s6 == 0xB)
+    {
+      t_s3->st = 2;
+    }
+      break;
+
+    case 2:
+      t_s3->st = 3;
+      t_s3->step = 0x25B;
+      t_s3->timer = (func_80042DA8() % 14) + 0x10;
+      t_s3->maxDist = (func_80042DA8() % 12) + 0xC;
+      t_s3->pad18 = 0;
+      t_s3->acc.vx = t_s3->dst.vx - t_s3->pos.vx;
+      t_s3->acc.vy = t_s3->dst.vy - t_s3->pos.vy;
+      t_s3->acc.vz = t_s3->dst.vz - t_s3->pos.vz;
+      t_s3->dist = ((s32 (*)(void *, void *)) func_8003A08C)(&t_s3->acc, &t_s3->acc);
+      t_s2 = func_801B0090(&t_s3->dir, &t_s3->acc, &sp30);
+      func_801B016C(t_s2, &sp50, &sp30);
+      func_8003AB84(&sp50, &t_s3->vel, &t_s3->vel);
+      t_s3->scale = (t_s2 << 1) + (t_s2 >> 1);
+      t_v0 = (t_s3->spd2 = 0x1000 / ((func_80042DA8() % 8) + 0xA));
+      t_s3->spd = t_v0;
+      t_s3->accel = (func_80042DA8() % 8) + 6;
+
+    case 3:
+      sp10.vx = (t_s3->step * t_s3->acc.vx) >> 12;
+      sp10.vy = (t_s3->step * t_s3->acc.vy) >> 12;
+      sp10.vz = (t_s3->step * t_s3->acc.vz) >> 12;
+      t_s3->pos.vx += sp10.vx;
+      t_s3->pos.vy += sp10.vy;
+      t_s3->pos.vz += sp10.vz;
+      t_a3 = (func_80039A74(t_s3->spd) * t_s3->scale) >> 12;
+      sp20.vx = t_s3->pos.vx + ((t_a3 * t_s3->vel.vx) >> 12);
+      sp20.vy = t_s3->pos.vy + ((t_a3 * t_s3->vel.vy) >> 12);
+      sp20.vz = t_s3->pos.vz + ((t_a3 * t_s3->vel.vz) >> 12);
+      t_s1 = 1;
+      t_s3->step += t_s3->timer;
+      t_s3->scale += t_s3->maxDist;
+      t_s3->spd += t_s3->spd2;
+      t_s3->spd2 -= t_s3->accel;
+      sp30.vx = t_s3->dst.vx - t_s3->pos.vx;
+      sp30.vy = t_s3->dst.vy - t_s3->pos.vy;
+      sp30.vz = t_s3->dst.vz - t_s3->pos.vz;
+      t_s2 = ((s32 (*)(MgVec *, MgVec *)) func_8003A08C)(&sp30, &sp30);
+      if ((t_s2 < t_s3->minDist) || (t_s3->dist < t_s2))
+    {
+      t_s3->st = 4;
+      t_s3->rot = sp20;
+    }
+      t_s3->dist = t_s2;
+      break;
+
+    case 4:
+      t_s3->st = 5;
+      t_s3->step = t_s6;
+      t_s0 = func_800BBEAC(func_801B04A8);
+      q = &D_80162978[t_s0];
+      if (t_s5->unk6 != 0)
+    {
+      func_800D55F4(0x29, func_800D56A8(&q->unk4), 0xFA);
+    }
+      *((MgSVec *) (&q->unk4)) = t_s3->rot;
+      q->unkC = (t_s3->dst.pad << 12) / 300;
+
+    case 5:
+      t_a3 = t_s3->tail;
+      t_s3->ring[t_a3].pad = 0;
+      t_a3++;
+      if (t_a3 >= 6)
+    {
+      t_a3 = 0;
+    }
+      if (t_a3 == t_s3->head)
+    {
+      t_s3->st = 6;
+    }
+      t_s3->tail = t_a3;
+      break;
+
+    case 6:
+      t_s5->unk0 = -1;
+      t_s3->st = -1;
+      break;
+
+  }
+
+  if (t_s1 != 0)
+  {
+    t_s2 = t_s3->head;
+    t_a3 = t_s3->tail;
+    t_s3->ring[t_s2] = sp20;
+    t_s3->ring[t_s2].pad = 1;
+    t_s2++;
+    if (t_s2 >= 6)
+    {
+      t_s2 = 0;
+    }
+    if (t_s2 == t_a3)
+    {
+      t_s3->ring[t_s2].pad = 0;
+      t_a3 = t_s2 + 1;
+      if (t_a3 >= 6)
+      {
+        t_a3 = 0;
+      }
+    }
+    t_s3->head = t_s2;
+    t_s3->tail = t_a3;
+  }
+  t_s0 = t_s3->tail;
+  *((MgSVec *) (&t_s4->x38)) = t_s3->ring[t_s0];
+  *((MgSVec *) (&t_s4->x30)) = *((MgSVec *) (&t_s4->x38));
+  ((MtRing *) t_s4)->c0 = 0xC0C0C;
+  ((MtRing *) t_s4)->rgb = 0xC0C0C;
+  t_s4->x30 -= 0x64;
+  t_s4->y30 -= 0x64;
+  t_s4->z30 -= 0x64;
+  func_801B107C(t_s4, 0xC, 0);
+  t_s1 = 0;
+  t_s2 = t_s0;
+  while (1)
+  {
+    if (t_s2 >= 6)
+    {
+      t_s2 = 0;
+    }
+    t_a3 = t_s2 + 1;
+    if (t_a3 >= 6)
+    {
+      t_a3 = 0;
+    }
+    if (t_s3->ring[t_a3].pad == 0)
+    {
+      break;
+    }
+    t_s2++;
+    t_s1++;
+  }
+
+  t_s2 = t_s0;
+  t_s0 = 1;
+  while (1)
+  {
+    if (t_s2 >= 6)
+    {
+      t_s2 = 0;
+    }
+    t_a3 = t_s2 + 1;
+    if (t_a3 >= 6)
+    {
+      t_a3 = 0;
+    }
+    if (t_s3->ring[t_a3].pad == 0)
+    {
+      break;
+    }
+    *((MgSVec *) (&t_s4->x30)) = t_s3->ring[t_s2];
+    *((MgSVec *) (&t_s4->x38)) = t_s3->ring[t_a3];
+    for (i = 0; i < 4; i++)
+    {
+      (&t_s4->sxy40)[i + 4] = (&t_s4->sxy40)[i];
+    }
+
+    ((MtRing *) t_s4)->otz2 = t_s4->otz;
+    ((MtRing *) t_s4)->c1 = ((MtRing *) t_s4)->c0;
+    func_801B107C(t_s4, 0x30, 0);
+    func_801B0EE0((MtRing *) t_s4, t_s0, t_s1, 0);
+    if ((t_s0 == t_s1) && (t_s3->st < 4))
+    {
+      func_801B12B8((MgObjM *) t_s4);
+    }
+    t_s2++;
+    t_s0++;
+  }
+
+  if (t_s6 >= 0x37)
+  {
+    t_s5->unk0 = -1;
+    t_s3->st = -1;
+  }
+  if (D_80062D98 == 0)
+  {
+    t_s5->unk2++;
+  }
+}
 
 void func_801B0EE0(MtRing *arg0, s32 arg1, s32 arg2, s32 arg3) {
     MtPolyG4 *p;

@@ -69,11 +69,19 @@ extern u8 D_8015190F[][0xB9C];
 extern u16 D_80151A46[][0xB9C / 2];
 extern u16 D_80151A4E[][0xB9C / 2];
 extern s32 D_801DBD14;
-extern M2C_UNK func_801B10D0;
+void func_801B10D0(void);
 void func_801B14BC(void);
 void func_801B18D8(void);
 extern u8 D_80151919[][0xB9C];
 extern s16 D_801518F6[][0x5CE];
 void func_800D5774(s32);
+typedef struct { u8 p00[0x14]; s16 s14; u8 p16[0xE]; u8 b24; u8 b25; u8 b26; u8 b27; u8 b28; u8 b29; u8 b2A; u8 p2B[0xB71]; } RaiseEnt;
+typedef struct { s16 s0; s16 s2; u8 b4; u8 b5; u8 b6; u8 p7; } RaiseSave;
+extern s8 D_800F5B70;
+extern s8 D_800F5B71;
+extern s8 D_800F5B72;
+extern s16 D_800F5B74;
+extern RaiseEnt D_801518E4[10];
+extern RaiseSave D_801DBD20[10];
 
 #endif /* MAGIC_RAISE_DECLS_H */

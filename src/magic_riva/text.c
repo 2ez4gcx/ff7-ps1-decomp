@@ -298,7 +298,58 @@ MgMat *func_801B1348(MgSVec *arg0, s32 arg1, MgMat *arg2) {
     return arg2;
 }
 
-INCLUDE_ASM("../asm/us/magic_riva/nonmatchings/text", func_801B142C);
+void func_801B142C(void) {
+    MgSVec *base = D_801CB32C;
+    s16 *ptr;
+    s32 n;
+    s32 i;
+    s32 count;
+    s32 i0;
+    s32 i1;
+    s32 i2;
+    s32 i3;
+    s32 sp0[4];
+    (void)sp0;
+
+    ptr = (s16 *)&base[D_801CB328 / 8];
+    n = *ptr;
+    ptr += 2;
+    i = 0;
+    count = 0;
+    if (n > 0) {
+        do {
+            i0 = ptr[0] / 8;
+            i1 = ptr[1] / 8;
+            i2 = ptr[2] / 8;
+            D_801F403C[count][0] = (base[i0].vx + base[i1].vx + base[i2].vx) / 6;
+            D_801F403E[count][0] = (base[i0].vy + base[i1].vy + base[i2].vy) / 6;
+            D_801F4040[count][0] = (base[i0].vz + base[i1].vz + base[i2].vz) / 6;
+            ptr += 8;
+            D_801F36DC[count][0] = D_801F36DC[count][1] = D_801F36DC[count][2] = 0;
+            count++;
+            i++;
+        } while (i < n);
+    }
+    n = *ptr;
+    ptr += 2;
+    i = 0;
+    if (n > 0) {
+        do {
+            i0 = ptr[0] / 8;
+            i1 = ptr[1] / 8;
+            i2 = ptr[2] / 8;
+            i3 = ptr[3] / 8;
+            ptr += 10;
+            D_801F403C[count][0] = ((base[i0].vx + base[i1].vx) + base[i2].vx + base[i3].vx) / 8;
+            D_801F403E[count][0] = (base[i0].vy + base[i1].vy + base[i2].vy + base[i3].vy) / 8;
+            D_801F4040[count][0] = (base[i0].vz + base[i1].vz + base[i2].vz + base[i3].vz) / 8;
+            D_801F36DC[count][0] = D_801F36DC[count][1] = D_801F36DC[count][2] = 0;
+            count++;
+            i++;
+        } while (i < n);
+    }
+    D_801F499C = count;
+}
 
 void func_801B1744(void) {
     MgMat m;
