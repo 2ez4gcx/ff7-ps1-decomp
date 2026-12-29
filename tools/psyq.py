@@ -112,6 +112,7 @@ FILE_OPTIONS = {
     # functions in C match either way).
     'battle/text2b2.c': {'unit_start': True},
     'battle/text2c.c': {'unit_start': True, 'gcc': '2.7.2'},
+    'battle/text2d.c': {'unit_start': True, 'gcc': '2.7.2'},
     'battle/text3.c': {'gcc': '2.7.2'},
     # FIELD.BIN's files, found where its jump tables change from 8-byte to
     # 4-byte alignment: text2.c and text4.c begin where the game's files

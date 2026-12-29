@@ -4,9 +4,10 @@
 /* Declared here otherwise than in the other files (tools/work.py). */
 void func_800CD400(s16 arg0, s32 *arg1, s32 arg2);
 typedef struct { s16 k; u8 pad[0xB9A]; } BtlB9Ck;
-typedef struct { u8 f; u8 pad[0xB9B]; } BtlB9Cf;
 extern BtlB9Ck D_801518F2[];
 extern BtlB9Cf D_8015190B[];
+extern u8 D_80151A44[];
+extern BtlB9Cx D_801518FC[];
 
 s32 func_800D3548(u8 *buf, s32 *pos) {
     s32 p = *pos;
@@ -1068,7 +1069,31 @@ void func_800D6814(s32 arg0) {
     func_800D6734(arg0, 2);
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b2", func_800D6840);
+void func_800D6840(s32 arg0) {
+    S800F169C *p;
+    void *q;
+
+    func_8003B69C(0, 0, 0);
+    func_8003B48C((MgMat *)arg0);
+    func_8003B51C((MgMat *)arg0);
+    p = &D_800F169C;
+    q = (u8 *)p - 4;
+    p->z0 &= ~5;
+    D_80163C74 = func_800D29D4(q, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    p->z0 |= 1;
+    D_80163C74 = func_800D29D4(q, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    p->z0 |= 4;
+    D_80163C74 = func_800D29D4(q, D_801517C0 + 0x70, 0xC, D_80163C74);
+    func_8003B48C((MgMat *)arg0);
+    p->z0 &= ~1;
+    D_80163C74 = func_800D29D4(q, D_801517C0 + 0x70, 0xC, D_80163C74);
+    q = &p->z4;
+    *(s16 *)q = 0;
+    q = (u8 *)q + 6;
+    *(s16 *)q = 0;
+}
 
 void func_800D6998(void) {
     u8 *e;
@@ -1681,7 +1706,169 @@ void func_800D8B60(void) {
     ((BtlBuf4 *)(D_800FF0DC + m))->w = (u32)(D_800F8368 == 0 ? D_801031D4 : D_800FF0E0) & 0xFFFFFF;
 }
 
-INCLUDE_ASM("../asm/us/battle/nonmatchings/text2b2", func_800D8D78);
+s32 func_800D8D78(void) {
+    struct BtlUnk1517C0 {
+        u8 b_pad0[0x19];
+        u8 b_b19;
+        u8 b_b1A;
+        u8 b_b1B;
+    };
+    struct BtlUnk512C {
+        u8 b_unk0;
+        u8 b_unk1;
+        u8 b_unk2;
+        u8 b_unk3;
+        s8 b_unk4;
+        s8 b_unk5;
+        s8 b_unk6;
+        u8 b_unk7;
+        s16 b_unk8;
+        s16 b_unkA;
+        s16 b_unkC;
+        s16 b_unkE;
+    };
+    s32 pad[4];
+    u8 *var_a0;
+    u32 temp_v0;
+    u32 temp_v0_3;
+
+    D_80062FDC = 0;
+    if (D_800F1990 != D_800F8368) {
+        D_80062FDC = 1;
+        func_800444AC((void *)(D_801517C0 + 0x5C));
+        func_800443B0((void *)D_801517C0);
+        if (D_801620A0 == 0) {
+            func_80043F6C((Rect16 *)D_801517C0, ((struct BtlUnk1517C0 *)D_801517C0)->b_b19, ((struct BtlUnk1517C0 *)D_801517C0)->b_b1A, ((struct BtlUnk1517C0 *)D_801517C0)->b_b1B);
+        }
+        func_800D8B60();
+        var_a0 = D_800FF0D4;
+        if (D_800F8368 == 0) {
+            var_a0 += 0x40F4;
+        }
+        func_8004433C(var_a0);
+        D_800F198C = D_80163762;
+        func_800D9F80();
+        D_800F199C = 0;
+    }
+    D_800F1994 ^= 1;
+    func_800DBF54();
+    func_8004418C((s32)D_800F508C[D_800F1994], 2);
+    func_8004418C((s32)D_800F4E8C[D_800F1994], 0x40);
+    temp_v0 = func_800484A8();
+    if (temp_v0 != -1U) {
+        func_800DBEC8((s32)D_800F508C[D_800F1994]);
+        while (func_80048540(1) != 0);
+        func_800485A0(D_800F508C[D_800F1994], temp_v0);
+    }
+    {
+        struct BtlUnk512C *p;
+        u8 (*ot)[0x100];
+        gte_reg_v1(c3);
+        gte_reg_a2(base);
+        gte_reg_a0(h);
+        c3 = 3;
+        gte_copyn(c3, c3);
+        base = (s32)D_800F512C;
+        gte_copyn(base, base);
+        {
+            gte_reg_v0(i0);
+            i0 = D_800F1994;
+            gte_copyn(i0, i0);
+            h = 0x4A;
+            gte_copyn(h, h);
+            i0 <<= 4;
+            D_800F512F[i0] = c3;
+        }
+        D_800F5133[D_800F1994 * 0x10] = 0x60;
+        {
+            gte_reg_v0(p0);
+            c3 = 0x140;
+            p0 = (D_800F1994 << 4) + base;
+            gte_copyn(p0, p0);
+            p = (struct BtlUnk512C *)p0;
+            p->b_unkC = c3;
+            p->b_unk4 = 0;
+            c3 = D_800F1994;
+            gte_hide(c3);
+            ot = D_800F4E8C;
+            gte_copyn(ot, ot);
+            gte_use10(ot);
+            p->b_unk8 = 0;
+            p->b_unkA = 0;
+            p->b_unkE = h;
+            gte_barrier();
+            c3 = (c3 << 4) + base;
+            ((struct BtlUnk512C *)c3)->b_unk5 = 0;
+        }
+        ((struct BtlUnk512C *)((D_800F1994 << 4) + base))->b_unk6 = 0;
+        {
+            gte_reg_a1(i1);
+            gte_reg_a0(a0p);
+            i1 = D_800F1994;
+            a0p = i1 << 8;
+            gte_copyn(a0p, a0p);
+            a0p += (s32)ot;
+            gte_copyn(a0p, a0p);
+            func_80046794((s32 *)a0p, (void *)((i1 << 4) + base));
+        }
+        {
+            gte_reg_a2(y);
+            BtlWinR *w;
+            y = 0xA6;
+            gte_copyn(y, y);
+            w = &D_800F57D8;
+            if (D_800F8368 == 0) {
+                gte_barrier();
+                y = 0x196;
+            }
+            ((M2C_UNK (*)(BtlWinR *, s32, s32, s32, s32))func_80043814)(w, 0, y, 0x140, 0x4A);
+            D_800F57F0 = 0;
+            D_800F57EF = 1;
+            func_80044AC0(&D_800F50AC, w);
+        }
+        {
+            gte_reg_a0(a0p);
+            a0p = D_800F1994 << 8;
+            gte_copyn(a0p, a0p);
+            func_80046794((s32 *)(a0p + (s32)ot), &D_800F50AC);
+        }
+        {
+            gte_reg_v0(ot4);
+            gte_reg_a0(idx8);
+            idx8 = D_800F1994;
+            gte_copyn(idx8, idx8);
+            ot4 = (s32)ot + 4;
+            gte_copyn(ot4, ot4);
+            idx8 <<= 8;
+            gte_copyn(idx8, idx8);
+            func_800DDE90((u8 *)(idx8 + ot4));
+        }
+    }
+    temp_v0_3 = func_800484A8();
+    if (temp_v0_3 != -1U) {
+        while (func_80048540(1) != 0);
+        func_800485A0(D_800F4E8C[D_800F1994], temp_v0_3);
+    }
+    func_8001CB48();
+    if (D_800F1990 != D_800F8368) {
+        D_800F1990 = D_800F8368;
+        func_8001C980();
+        D_80062D98 = D_80062D99;
+    }
+    if (D_80062D99 == 0) {
+        func_800E0E34();
+    }
+    if ((D_80062D7C & 0x800) && (D_80163C7C == 4)) {
+        D_80062D99 ^= 1;
+        func_800D8AF0((D_80062D99 != 0) ? 0x99 : 0x98);
+    }
+    if (D_80062D99 == 0) {
+        func_800A38FC();
+    }
+    D_800F1998 += 1;
+    gte_barrier();
+    return D_800F1998;
+}
 
 s32 func_800D91DC(s32 arg0, s32 arg1, s32 arg2, u8 arg3, u8 arg4, u8 arg5) {
     s32 t;
