@@ -18,10 +18,45 @@ MainTag *func_8004418C(MainTag *arg0, s32 arg1);
 MainTag *func_80044244(MainTag *arg0, M2C_UNK arg1);
 s32 func_800440C8(Rect16 *rect, s32 x, s32 y);
 Spr *func_800443B0(Spr *arg0);
+void func_80044AC0(u32 *p, DrawEnvInfo *env);
+extern u8 D_80062BB8;
+extern u16 D_80062C80[][2];
+extern u16 D_80062C94[][2];
+void func_80042DC8(char *fmt, ...);
+void func_80046530(u8 *arg0, s32 arg1, s32 arg2);
+void func_8003D0C0(void);
+void func_8004655C(u32 arg0);
+s32 func_8004602C(s32 arg0);
+void *func_800444AC(void *arg0);
 
 INCLUDE_RODATA("../asm/us/main/nonmatchings/lib4", D_80010C98);
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80043938);
+s32 func_80043938(s32 arg0) {
+    u8 *p;
+    u16 *w;
+    u16 *h;
+
+    if ((arg0 & 7) == 0) {
+        p = &D_80062C00;
+        func_80042DC8("ResetGraph:jtb=%08x,env=%08x\n", &D_80062BB8, p);
+        func_80046530(p, 0, 0x80);
+        func_8003D0C0();
+        func_8004655C((u32)D_80062BF8 & 0xFFFFFF);
+        *p = func_8004602C(arg0);
+        D_80062C01 = 1;
+        w = &D_80062C80[*p][0];
+        D_80062C04 = *w;
+        h = D_80062C94[*p];
+        D_80062C06 = h[0];
+        func_80046530(p + 0x10, -1, 0x5C);
+        func_80046530(p + 0x6C, -1, 0x14);
+        return *p;
+    }
+    if (D_80062C02 >= 2) {
+        D_80062BFC("ResetGraph(%d)...\n", arg0);
+    }
+    return M2C_FIELD(D_80062BF8, s32 (**)(s32), 0x34)(1);
+}
 
 u8 func_80043A94(s32 arg0) {
     u8 *p;
@@ -230,7 +265,82 @@ s32 func_80044474(s32 arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_800444AC);
+static inline s32 dr_disp(Rect16 *r) {
+    if ((u8)(D_80062C00 - 1) < 2) {
+        return 0x05000000 | (((r->y & 0xFFF) << 12) | (func_80045024(r) & 0xFFF));
+    } else {
+        return 0x05000000 | (((r->y & 0x3FF) << 10) | (r->x & 0x3FF));
+    }
+}
+
+void *func_800444AC(void *arg0) {
+    DispEnv *env = arg0;
+    s32 h0, h1, v0, v1, mode, small, dh;
+
+    mode = 0x08000000;
+    if (*(volatile u8 *)&D_80062C02 >= 2) {
+        D_80062BFC("PutDispEnv(%08x)...\n", env);
+    }
+
+    M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(dr_disp(&env->disp));
+
+    if (D_80062C74 != *(s32 *)&env->screen.x || D_80062C78 != *(s32 *)&env->screen.w) {
+        env->pad0 = func_80043928();
+        h0 = env->screen.x * 10 + 0x260;
+        v0 = env->screen.y + (env->pad0 ? 0x13 : 0x10);
+        h1 = h0 + (env->screen.w ? env->screen.w * 10 : 0xA00);
+        v1 = v0 + (env->screen.h ? env->screen.h : 0xF0);
+
+        h0 = h0 < 0x1F4 ? 0x1F4 : (h0 > 0xCDA ? 0xCDA : h0);
+        h1 = h1 < h0 + 0x50 ? h0 + 0x50 : (h1 > 0xCDA ? 0xCDA : h1);
+        v0 = v0 < 0 ? 0 : (v0 > (env->pad0 ? 0x136 : 0xFE) ? (env->pad0 ? 0x136 : 0xFE) : v0);
+        v1 = v1 < v0 + 1 ? v0 + 1 : (v1 > (env->pad0 ? 0x138 : 0x100) ? (env->pad0 ? 0x138 : 0x100) : v1);
+
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(0x06000000 | ((h1 & 0xFFF) << 12) | (h0 & 0xFFF));
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(0x07000000 | ((v1 & 0x3FF) << 10) | (v0 & 0x3FF));
+    }
+
+    if (D_80062C7C != *(s32 *)&env->isinter || *(s32 *)D_80062C6C != *(s32 *)&env->disp.x || D_80062C70 != *(s32 *)&env->disp.w) {
+        env->pad0 = func_80043928();
+        if (env->pad0 == 1) {
+            mode |= 0x08;
+        }
+        if (env->isrgb24) {
+            mode |= 0x10;
+        }
+        if (env->isinter) {
+            mode |= 0x20;
+        }
+        if (*(volatile u8 *)&D_80062C03) {
+            mode |= 0x80;
+        }
+
+        if (env->disp.w <= 280) {
+            mode |= 0;
+        } else if (env->disp.w <= 352) {
+            mode |= 0x01;
+        } else if (env->disp.w <= 400) {
+            mode |= 0x40;
+        } else if (env->disp.w <= 560) {
+            mode |= 0x02;
+        } else {
+            mode |= 0x03;
+        }
+
+        small = env->pad0;
+        dh = env->disp.h;
+        if (small ? dh <= 288 : dh <= 256) {
+            mode |= 0;
+        } else {
+            mode |= 0x24;
+        }
+
+        M2C_FIELD(D_80062BF8, void (**)(s32), 0x10)(mode);
+    }
+
+    func_80042D98((u8 *)D_80062C6C, env, 0x14);
+    return env;
+}
 
 s32 func_800448D0(s32 arg0) {
     func_80042D98(arg0, D_80062C6C, 0x14);
@@ -277,7 +387,46 @@ void func_80044A68(void *arg0, M2C_UNK arg1, M2C_UNK arg2, s32 arg3, s32 arg4) {
     M2C_FIELD(arg0, s32 *, 8) = func_80044FA0(arg4);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib4", func_80044AC0);
+void func_80044AC0(u32 *p, DrawEnvInfo *env) {
+    u32 *pkt = p;
+    s32 n;
+    Rect16 r;
+    s32 l1, l2;
+    
+
+    pkt[1] = func_80044DC0(env->env44.clip.x, env->env44.clip.y);
+    pkt[2] = func_80044E8C((s16)(env->env44.clip.w + env->env44.clip.x - 1), (s16)(env->env44.clip.y + env->env44.clip.h - 1));
+    pkt[3] = func_80044F58(env->env44.ofs[0], env->env44.ofs[1]);
+    pkt[4] = func_80044D64(env->env44.dfe, env->env44.dtd, env->env44.tpage);
+    pkt[5] = func_80044FA0(&env->env44.tw);
+    pkt[6] = 0xE6000000;
+    n = 7;
+
+    if (env->bg_on) {
+        r.x = env->env44.clip.x;
+        r.y = env->env44.clip.y;
+        r.w = env->env44.clip.w;
+        r.h = env->env44.clip.h;
+        r.w = r.w < 0 ? 0 : (l1 = *(volatile s16 *)&D_80062C04 - 1, r.w <= l1 ? r.w : l1);
+        r.h = r.h < 0 ? 0 : (l2 = *(volatile s16 *)&D_80062C06 - 1, r.h <= l2 ? r.h : l2);
+
+        if ((r.x & 0x3F) || (r.w & 0x3F)) {
+            r.x -= env->env44.ofs[0];
+            r.y -= env->env44.ofs[1];
+            pkt[n++] = 0x60000000 | (env->bg_b << 16) | (env->bg_g << 8) | env->bg_r;
+            pkt[n++] = *(u32 *)&r.x;
+            pkt[n++] = *(u32 *)&r.w;
+            r.x += env->env44.ofs[0];
+            r.y += env->env44.ofs[1];
+        } else {
+            pkt[n++] = 0x02000000 | (env->bg_b << 16) | (env->bg_g << 8) | env->bg_r;
+            pkt[n++] = *(u32 *)&r.x;
+            pkt[n++] = *(u32 *)&r.w;
+        }
+    }
+
+    ((u8 *)pkt)[3] = n - 1;
+}
 
 s32 func_80044D64(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_v0;

@@ -52,7 +52,7 @@ FILE_OPTIONS = {
     # delay slot where 2.6.3 does not, and allocates some registers otherwise.
     'main/text.c': {'aspsx': '2.21'},
     'main/text1b.c': {'aspsx': '2.21'},
-    'main/text2.c': {'nop_at_expansion': True, 'gcc': '2.7.2'},
+    'main/text2.c': {'gcc': '2.7.2'},
     # text3.c's loops hoist constants as if one register fewer were free
     # (found by matching: -ffixed-25 gives it, and changes nothing else there;
     # only func_80018834 needs it). func_8001AEE4 uses $t9, so text3b.c, from
@@ -60,6 +60,8 @@ FILE_OPTIONS = {
     'main/text3.c': {'aspsx': '2.21', 'cflags': ['-O2', '-G8', '-ffixed-25']},
     'main/text3b.c': {'aspsx': '2.21', 'cflags': ['-O2', '-G8']},
     'main/text4.c': {'aspsx': '2.21', 'gcc': '2.7.2'},
+    'main/text4a2.c': {'aspsx': '2.34', 'gcc': '2.7.2'},
+    'main/text4a3.c': {'aspsx': '2.21', 'gcc': '2.7.2'},
     # text4b.c begins one of the game's files (its jump tables are 8-byte aligned from 0x80010314).
     'main/text4b.c': {'aspsx': '2.21', 'gcc': '2.7.2', 'unit_start': True},
     'main/text5.c': {'aspsx': '2.21', 'gcc': '2.7.2'},

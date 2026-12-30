@@ -15,6 +15,12 @@ s32 func_80046D0C(s32 arg0);
 s32 func_800484A8(void);
 s32 func_8004656C(s32 tp, s32 abr, s32 x, s32 y);
 M2C_UNK func_80042DC8();
+void func_80048498(void *, s32, s32);
+s32 func_80048998(s32 arg0);
+void func_80042AF0(void);
+void func_80042B00(void);
+void func_80042BA0(s32);
+void func_800489F0(s32 arg0);
 
 s32 func_8004602C(s32 arg0) {
     D_80062D14 = ((s32 (*)(s32)) func_8003D23C)(0);
@@ -483,7 +489,382 @@ s32 func_80047180(u32 *arg0, s32 arg1, u32 *arg2, u32 *arg3, u32 *arg4) {
     return o[arg1].nprim;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80047318);
+s32 func_80047318(void *p0, void *p1) {
+    u8 *arg0 = p0;
+    u8 *arg1 = p1;
+    u32 tag;
+
+    func_80048498(arg1, 0, 4);
+    tag = *(u32 *)arg0;
+    *(u32 *)arg1 = tag;
+    switch (tag & 0xFDFFFFFF) {
+        case 0x20000304:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("F3L ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xc);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0xe);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x8);
+            return 0x10;
+        case 0x30000406:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("G3L ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xe);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x12);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0xc);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x10);
+            return 0x14;
+        case 0x24000507:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("FT3L ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x12);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x10);
+            return 0x18;
+        case 0x34000609:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("GT3L ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x12);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x1a);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x18);
+            return 0x1c;
+        case 0x21010304:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("F3 ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0xc);
+            return 0x10;
+        case 0x31010506:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("G3 ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x8];
+            arg1[0x9] = arg0[0x9];
+            arg1[0xa] = arg0[0xa];
+            arg1[0xc] = arg0[0xc];
+            arg1[0xd] = arg0[0xd];
+            arg1[0xe] = arg0[0xe];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x12);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x14);
+            return 0x18;
+        case 0x25010607:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("FT3 ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            arg1[0x4] = arg0[0x10];
+            arg1[0x5] = arg0[0x11];
+            arg1[0x6] = arg0[0x12];
+            arg1[0x8] = arg0[0x10];
+            arg1[0x9] = arg0[0x11];
+            arg1[0xa] = arg0[0x12];
+            arg1[0xc] = arg0[0x10];
+            arg1[0xd] = arg0[0x11];
+            arg1[0xe] = arg0[0x12];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x18);
+            return 0x1c;
+        case 0x35010809:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("GT3 ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x1c);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x1e);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x20);
+            arg1[0x4] = arg0[0x10];
+            arg1[0x5] = arg0[0x11];
+            arg1[0x6] = arg0[0x12];
+            arg1[0x8] = arg0[0x14];
+            arg1[0x9] = arg0[0x15];
+            arg1[0xa] = arg0[0x16];
+            arg1[0xc] = arg0[0x18];
+            arg1[0xd] = arg0[0x19];
+            arg1[0xe] = arg0[0x1a];
+            return 0x24;
+        case 0x28000405:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("F4L ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            arg1[0x10] = arg0[0x4];
+            arg1[0x11] = arg0[0x5];
+            arg1[0x12] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xc);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0xe);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x76) = *(u16 *)(arg0 + 0x8);
+            return 0x14;
+        case 0x38000508:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("G4L ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            arg1[0x10] = arg0[0x4];
+            arg1[0x11] = arg0[0x5];
+            arg1[0x12] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xe);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x12);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0xc);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x10);
+            *(u16 *)(arg1 + 0x76) = *(u16 *)(arg0 + 0x14);
+            return 0x18;
+        case 0x2C000709:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("FT4L ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            arg1[0x1e] = arg0[0x10];
+            arg1[0x1f] = arg0[0x11];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x18);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x1a);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x1c);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x76) = *(u16 *)(arg0 + 0x14);
+            return 0x20;
+        case 0x3C00080C:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("GT4L ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            arg1[0x1e] = arg0[0x10];
+            arg1[0x1f] = arg0[0x11];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x1a);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x1e);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x22);
+            *(u16 *)(arg1 + 0x70) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x72) = *(u16 *)(arg0 + 0x18);
+            *(u16 *)(arg1 + 0x74) = *(u16 *)(arg0 + 0x1c);
+            *(u16 *)(arg1 + 0x76) = *(u16 *)(arg0 + 0x20);
+            return 0x24;
+        case 0x29010305:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("F4 ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x4];
+            arg1[0x9] = arg0[0x5];
+            arg1[0xa] = arg0[0x6];
+            arg1[0xc] = arg0[0x4];
+            arg1[0xd] = arg0[0x5];
+            arg1[0xe] = arg0[0x6];
+            arg1[0x10] = arg0[0x4];
+            arg1[0x11] = arg0[0x5];
+            arg1[0x12] = arg0[0x6];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x8);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0xc);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0xe);
+            return 0x10;
+        case 0x39010608:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("G4 ");
+            }
+            arg1[0x4] = arg0[0x4];
+            arg1[0x5] = arg0[0x5];
+            arg1[0x6] = arg0[0x6];
+            arg1[0x8] = arg0[0x8];
+            arg1[0x9] = arg0[0x9];
+            arg1[0xa] = arg0[0xa];
+            arg1[0xc] = arg0[0xc];
+            arg1[0xd] = arg0[0xd];
+            arg1[0xe] = arg0[0xe];
+            arg1[0x10] = arg0[0x10];
+            arg1[0x11] = arg0[0x11];
+            arg1[0x12] = arg0[0x12];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x14);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x16);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x18);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x1a);
+            return 0x1c;
+        case 0x2D010709:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("FT4 ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            arg1[0x1e] = arg0[0x10];
+            arg1[0x1f] = arg0[0x11];
+            arg1[0x4] = arg0[0x14];
+            arg1[0x5] = arg0[0x15];
+            arg1[0x6] = arg0[0x16];
+            arg1[0x8] = arg0[0x14];
+            arg1[0x9] = arg0[0x15];
+            arg1[0xa] = arg0[0x16];
+            arg1[0xc] = arg0[0x14];
+            arg1[0xd] = arg0[0x15];
+            arg1[0xe] = arg0[0x16];
+            arg1[0x10] = arg0[0x14];
+            arg1[0x11] = arg0[0x15];
+            arg1[0x12] = arg0[0x16];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x18);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x1a);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x1c);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x1e);
+            return 0x20;
+        case 0x3D010A0C:
+            if (((s32 (*)(void)) func_80043CD0)() == 2) {
+                func_80042DC8("GT4 ");
+            }
+            *(u16 *)(arg1 + 0x14) = *(u16 *)(arg0 + 0xa);
+            *(u16 *)(arg1 + 0x16) = *(u16 *)(arg0 + 0x6);
+            arg1[0x18] = arg0[0x4];
+            arg1[0x19] = arg0[0x5];
+            arg1[0x1a] = arg0[0x8];
+            arg1[0x1b] = arg0[0x9];
+            arg1[0x1c] = arg0[0xc];
+            arg1[0x1d] = arg0[0xd];
+            arg1[0x1e] = arg0[0x10];
+            arg1[0x1f] = arg0[0x11];
+            *(u16 *)(arg1 + 0x68) = *(u16 *)(arg0 + 0x24);
+            *(u16 *)(arg1 + 0x6a) = *(u16 *)(arg0 + 0x26);
+            *(u16 *)(arg1 + 0x6c) = *(u16 *)(arg0 + 0x28);
+            *(u16 *)(arg1 + 0x6e) = *(u16 *)(arg0 + 0x2a);
+            arg1[0x4] = arg0[0x14];
+            arg1[0x5] = arg0[0x15];
+            arg1[0x6] = arg0[0x16];
+            arg1[0x8] = arg0[0x18];
+            arg1[0x9] = arg0[0x19];
+            arg1[0xa] = arg0[0x1a];
+            arg1[0xc] = arg0[0x1c];
+            arg1[0xd] = arg0[0x1d];
+            arg1[0xe] = arg0[0x1e];
+            arg1[0x10] = arg0[0x20];
+            arg1[0x11] = arg0[0x21];
+            arg1[0x12] = arg0[0x22];
+            return 0x2c;
+        default:
+            func_80042DC8("unsupported type (%08x)\n", *(u32 *)arg1 & 0xFDFFFFFF);
+            return -1;
+    }
+}
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048498);
 
@@ -578,9 +959,27 @@ void func_800487F0(MainTag *arg0, u32 arg1) {
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048968);
 
+INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048978);
+
+INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_80048988);
+
+s32 func_80048998(s32 arg0) {
+    func_800489E0(arg0);
+    return func_800489D0(arg0, 0x3F, 0);
+}
+
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_800489D0);
 
 INCLUDE_ASM("../asm/us/main/nonmatchings/lib5", func_800489E0);
+
+void func_800489F0(s32 arg0) {
+    func_80042BA0(0);
+    func_80042AF0();
+    func_80048AAC(arg0);
+    func_80048B34();
+    func_80048BEC();
+    func_80042B00();
+}
 
 void func_80048A44(void) {
     func_80042AF0();
