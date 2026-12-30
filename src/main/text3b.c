@@ -8,6 +8,7 @@ void func_800197B8(u32 arg0);
 void func_80017678(void);
 extern u8 D_8009D302[];
 extern M2C_UNK D_800730D0;
+extern s16 D_80069548;
 
 void func_8001AEE4(void) {
     s16 t;
@@ -178,7 +179,55 @@ void func_8001B5E4(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text3b", func_8001B704);
+void func_8001B704(s32 arg0, u32 arg1)
+{
+  s32 temp_a2;
+  s32 temp_s0;
+  s32 var_a0;
+  u8 *new_var;
+  s32 var_v0;
+  u8 *var_a1;
+  u8 *var_v1;
+  u8 temp_v0;
+  temp_s0 = arg0 & 0xFF;
+  temp_a2 = func_8001AC9C(temp_s0);
+  if (D_80063020 == 0)
+  {
+    var_a0 = temp_a2 - 1;
+    if (var_a0 >= 0)
+    {
+      s32 ff = 0xFF;
+      u8 *p = (temp_s0 * 0x14) + D_800730DE;
+      var_v1 = (u8 *)(var_a0 + (s32)p);
+      while (var_a0 >= 0 && *var_v1 == ff) { var_a0--; var_v1--; }
+
+    }
+    new_var = ((arg0 & 0xFF) * 0x14) + D_800730DE;
+    func_8001B834((s32) (*(new_var + var_a0)));
+    return;
+  }
+  var_a0 = 0;
+  {
+    Obj1A *q = D_80062F7C;
+    var_a1 = (temp_s0 * 0x14) + D_800730DE;
+    do
+    {
+      temp_v0 = *var_a1;
+      var_a1 += 1;
+      ((u8 *) q)[(var_a0 * 2) + 0x1B] = 0;
+      ((u8 *) q)[(var_a0 * 2) + 0x1A] = temp_v0;
+      var_a0 += 1;
+    }
+    while (var_a0 < 5);
+    if (((u8 *) q)[1] == temp_a2) {
+      var_v0 = temp_a2 - 2;
+    } else {
+      var_v0 = temp_a2 - 1;
+    }
+    { u8 *r = (u8 *)q + (var_v0 * 2); r[0x1B] = 1; }
+    D_80062FFC = 3;
+  }
+}
 
 s32 func_8001B834(s32 arg0) {
     s32 i;

@@ -15,6 +15,7 @@ s32 func_80041E30(s32 arg0, s32 arg1);
 s32 func_800436C0(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 s32 func_80042168(s32);
 s32 func_80041D28(s32 arg0, s32 arg1, s32 arg2);
+void func_80042DC8(char *fmt, ...);
 
 void func_80041620(s32 *arg0, s32 *arg1, u32 arg2) {
     u32 i;
@@ -25,7 +26,76 @@ void func_80041620(s32 *arg0, s32 *arg1, u32 arg2) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib3a", func_80041654);
+void func_80041654(s32 arg0, u32 arg1, s32 arg2, s32 arg3, u32 arg4, u8 arg5, s32 arg6) {
+    volatile u32 sp10;
+    s32 i;
+    u32 val;
+    u8 *p;
+    u32 *dma;
+    u32 mask;
+    u32 tmp;
+    u32 bcr;
+
+    i = 0;
+    while (*(volatile u32 *) ((arg0 << 4) + 0x1F801088) & 0x01000000) {
+        if (i == 0x10000) {
+            func_80042DC8("DMA STATUS ERROR %x\n", *(volatile u32 *) ((arg0 << 4) + 0x1F801088));
+            break;
+        }
+        i++;
+    }
+    if (arg5 == 1) {
+        p = D_800519D8;
+        do {
+            do {
+                do {
+                    val = p[2];
+                } while (0);
+            } while (0);
+        } while (0);
+        val |= 1 << arg0;
+    } else {
+        p = D_800519D8;
+        val = p[2];
+        val &= ~(1 << arg0);
+    }
+    do {
+        do {
+            p[2] = val;
+        } while (0);
+    } while (0);
+    do {
+        sp10 = *(volatile u32 *) D_800519D8;
+    } while (0);
+    tmp = arg0 << 2;
+    tmp += 3;
+    mask = 1 << tmp;
+    do {
+        do {
+            do {
+                dma = (u32 *) 0x1F801080;
+            } while (0);
+            dma = (u32 *) ((arg0 << 4) + (u32) dma);
+        } while (0);
+    } while (0);
+    do {
+        do {
+            val = (u32) D_800519D4;
+        } while (0);
+    } while (0);
+    bcr = (arg2 << 16) | arg3;
+    tmp = *(u32 *) val;
+    tmp |= mask;
+    *(u32 *) val = tmp;
+    do {
+        *dma++ = arg1;
+    } while (0);
+    *dma++ = bcr;
+    while (!(*D_800519BC & 0x40)) {
+    }
+    *(volatile u32 *) dma = arg4;
+    sp10 = *(volatile u32 *) dma;
+}
 
 void func_80041810(s16 *arg0, s16 *arg1) {
     s32 i;

@@ -28,3 +28,9 @@ D_80010014 = 0x80010014; // force_not_migration:True
 D_80010020 = 0x80010020; // force_not_migration:True
 // The ten words after func_80034CAC are data in .text (the save area D_80034CF0 to jtbl_80034D14); a symbol of their own ends the function there
 func_80034CF0 = 0x80034CF0; // type:func
+D_8001029C = 0x8001029C; // force_not_migration:True
+// Memory card BIOS stubs and C wrappers in lib5
+func_80048978 = 0x80048978; // type:func
+func_80048988 = 0x80048988; // type:func
+func_80048998 = 0x80048998; // type:func
+func_800489F0 = 0x800489F0; // type:func
