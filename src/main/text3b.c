@@ -8,6 +8,7 @@ void func_800197B8(u32 arg0);
 void func_80017678(void);
 extern u8 D_8009D302[];
 extern M2C_UNK D_800730D0;
+s32 func_8001B704(s32 arg0);
 
 void func_8001AEE4(void) {
     s16 t;
@@ -178,7 +179,59 @@ void func_8001B5E4(s32 arg0) {
     }
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/text3b", func_8001B704);
+s32 func_8001B704(s32 arg0) {
+    s32 id;
+    s32 r;
+    s32 i;
+    s32 v;
+    s32 ret;
+    u8 *p;
+    u8 *q;
+    u8 x;
+    u8 *base;
+    ObjSlots *s;
+
+    id = arg0 & 0xFF;
+    r = func_8001AC9C(id);
+    if (D_80063020 == 0) {
+        i = r - 1;
+        if (i >= 0) {
+            v = 0xFF;
+            base = id * 0x14 + D_800730DE;
+            p = (u8 *)(i + (s32)base);
+            while (1) {
+                if (*p != v) {
+                    break;
+                }
+                i--;
+                p--;
+                if (i < 0) {
+                    break;
+                }
+            }
+        }
+        p = (arg0 & 0xFF) * 0x14 + D_800730DE;
+        p += i;
+        return func_8001B834(*p);
+    }
+    s = (ObjSlots *)D_80062F7C;
+    i = 0;
+    q = id * 0x14 + D_800730DE;
+    do {
+        x = *q++;
+        s->e[i].b = 0;
+        s->e[i].a = x;
+        i++;
+    } while (i < 5);
+    if (s->f1 == r) {
+        s->e[r - 2].b = 1;
+    } else {
+        s->e[r - 1].b = 1;
+    }
+    ret = 3;
+    D_80062FFC = ret;
+    return ret;
+}
 
 s32 func_8001B834(s32 arg0) {
     s32 i;

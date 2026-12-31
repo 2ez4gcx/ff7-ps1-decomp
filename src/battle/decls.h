@@ -1852,7 +1852,7 @@ typedef struct { A79Slot s[0x88]; } A79Rec;
 extern u8 D_800A0240[];
 extern u8 D_800F692C;
 void func_800ABB0C(s32 arg0, s32 arg1);
-M2C_UNK func_800AC73C(s8);
+void func_800AC73C(s32 arg0);
 void func_800AE82C(void);
 extern s32 D_800F4920;
 extern s8 D_800F494C;
@@ -1945,5 +1945,12 @@ extern s32 D_800E7C7C[];
 extern u8 D_800E7CBC[];
 extern u8 D_800E7CDC[];
 extern V8 D_800EA1C8[];
+typedef struct { s8 pad[0x80]; s32 src[3]; s8 pad1[0x228 - 0x8C]; u32 flags; s8 pad2[0x238 - 0x22C]; s32 cur[3]; s32 acc; } SF_AC;
+s32 func_800ACE88();
+void func_800A5BC8(s32 arg0, s32 arg1);
+typedef struct { u8 id; u8 pct; u8 cnt; } BtlBdSlot;
+extern struct { BtlBdSlot s[8]; u8 pad[0x440 - 24]; } D_8009D870[];
+typedef struct { u16 v; u8 pad[0x66]; } BtlT68;
+extern BtlT68 D_800F83FA[];
 
 #endif /* BATTLE_DECLS_H */

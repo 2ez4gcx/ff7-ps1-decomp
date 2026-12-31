@@ -594,7 +594,45 @@ void func_80037964(s32 arg0, s32 arg1) {
     func_80037988(arg0, arg1, 0xCA, 0xCB);
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_80037988);
+s32 func_80037988(s32 arg0, u32 arg1, s32 arg2, s32 arg3) {
+    volatile u16 *p;
+    s32 t2;
+
+    if (D_8004AAEC & 1) {
+        p = D_80077DA0;
+    } else {
+        p = D_8004AAF4;
+    }
+    t2 = ((p[arg3] & 0xFF) << 16) | p[arg2];
+    if (arg0 != 0) {
+        if (arg0 == 1) {
+            gte_copyn(arg2, arg2);
+            gte_copyn(arg3, arg3);
+            if (D_8004AAEC & 1) {
+                D_80077DA0[arg2] |= arg1;
+                D_80077DA0[arg3] |= (arg1 >> 16) & 0xFF;
+                D_8004A6B8 = (1 << ((arg2 - 0xC6) >> 1)) | D_8004A6B8;
+            } else {
+                D_8004AAF4[arg2] |= arg1;
+                D_8004AAF4[arg3] |= (arg1 >> 16) & 0xFF;
+            }
+            t2 |= arg1 & 0xFFFFFF;
+        }
+    } else {
+        gte_copyn(arg2, arg2);
+        gte_copyn(arg3, arg3);
+        if (D_8004AAEC & 1) {
+            D_80077DA0[arg2] &= ~arg1;
+            D_80077DA0[arg3] &= ~((arg1 >> 16) & 0xFF);
+            D_8004A6B8 = (1 << ((arg2 - 0xC6) >> 1)) | D_8004A6B8;
+        } else {
+            D_8004AAF4[arg2] &= ~arg1;
+            D_8004AAF4[arg3] &= ~((arg1 >> 16) & 0xFF);
+        }
+        t2 &= ~(arg1 & 0xFFFFFF);
+    }
+    return t2 & 0xFFFFFF;
+}
 
 s32 func_80037B90(s32 arg0) {
     s32 v;
@@ -1910,7 +1948,62 @@ s32 func_8003D334(void) {
     return func_80042AB0();
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_8003D51C);
+s32 func_8003D51C(s32 arg0, s32 arg1) {
+    s32 *p;
+    u8 *b;
+    s32 old;
+    u32 s;
+    s32 m;
+    s32 clr;
+    s32 z;
+
+    b = (u8 *)D_800504B0;
+    gte_copyn(b, b);
+    p = (s32 *)(arg0 * 4 + (s32)b);
+    old = *p;
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    gte_use(p);
+    if (arg1 == old) {
+        return old;
+    }
+    if (*(u16 *)(b - 4) == 0) {
+        return old;
+    }
+    s = *D_8005153C;
+    *D_8005153C = 0;
+    if (arg1 != 0) {
+        m = 1;
+        m <<= arg0;
+        *p = arg1;
+        s |= m;
+        *(u16 *)(b + 0x2C) |= m;
+    } else {
+        clr = ~(1 << arg0);
+        *p = 0;
+        s &= clr;
+        D_800504DC &= clr;
+    }
+    if (arg0 == 0) {
+        z = arg1 == 0;
+        func_80042BA0(z);
+        func_80042BB0(3, z);
+    }
+    if (arg0 == 4) {
+        func_80042BB0(0, arg1 == 0);
+    }
+    if (arg0 == 5) {
+        func_80042BB0(1, arg1 == 0);
+    }
+    if (arg0 == 6) {
+        func_80042BB0(2, arg1 == 0);
+    }
+    *D_8005153C = s;
+    do {
+    } while (0);
+    return old;
+}
 
 u16 *func_8003D670(void) {
     u16 *p;
@@ -2010,7 +2103,34 @@ M2C_UNK *func_8003D8F8(void) {
     return &func_8003DACC;
 }
 
-INCLUDE_ASM("../asm/us/main/nonmatchings/lib", func_8003D948);
+void func_8003D948(void) {
+    s32 cb;
+    s32 i;
+    u32 flags;
+
+    flags = ((u32) *D_80051570 >> 24) & 0x7F;
+    while (flags != 0) {
+        for (i = 0; flags != 0; i++, flags >>= 1) {
+            if (i >= 7) {
+                break;
+            }
+            if (flags & 1) {
+                *D_80051570 &= (1 << (i + 24)) | 0xFFFFFF;
+                cb = D_80051574[i];
+                if (cb != 0) {
+                    ((void (*)(void)) cb)();
+                }
+            }
+        }
+        flags = ((u32) *D_80051570 >> 24) & 0x7F;
+    }
+    if ((*D_80051570 & 0xFF000000) == 0x80000000 || (*D_80051570 & 0x8000)) {
+        func_80042DC8("DMA bus error: code=%08x\n", *D_80051570);
+        for (i = 0; i < 7; i++) {
+            func_80042DC8("MADR[%d]=%08x\n", i, *(s32 *) (i * 0x10 + D_80051594));
+        }
+    }
+}
 
 s32 func_8003DACC(s32 arg0, s32 arg1) {
     s32 old;
